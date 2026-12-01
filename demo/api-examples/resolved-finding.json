@@ -1,0 +1,150 @@
+{
+  "findingId": "finding-7d2304f4-1535-42b2-9b93-0d9ddf0ed66c",
+  "repositoryId": "repo-demo",
+  "mrIid": 1,
+  "sourceBranch": "demo/review",
+  "targetBranch": "main",
+  "mrUrl": null,
+  "ruleIds": [
+    "CR-03.mvc-path-suffix"
+  ],
+  "ruleId": "CR-03.mvc-path-suffix",
+  "ruleVersion": "1",
+  "detectorId": "java.mvc-path",
+  "detectorVersion": "1",
+  "moduleKey": "app-web",
+  "recipientRole": "DEVELOPER",
+  "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+  "source": "STATIC",
+  "severity": "MINOR",
+  "status": "RESOLVED",
+  "version": 7,
+  "feedbackPending": false,
+  "assigneeId": "demo-dev",
+  "assignmentStatus": "ASSIGNED",
+  "assignmentReason": "评审确认手工指派",
+  "assignmentCommitSha": null,
+  "assignmentCommitShas": [
+    "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+  ],
+  "subjectPath": "app-web/src/main/java/demo/web/VoucherController.java",
+  "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+  "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+  "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+  "title": "MVC 路由使用 .do 后缀",
+  "description": "/api/vouchers/list.do",
+  "impact": "组合类级与方法级映射。支持字面量、数组和字面值拼接。配置表达式等未知路径记为未覆盖。",
+  "verification": "移除最终路径末段的 .do 后缀并复扫。",
+  "evidence": [
+    {
+      "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "path": "app-web/src/main/java/demo/web/VoucherController.java",
+      "startLine": 11,
+      "endLine": 11,
+      "symbol": "demo.web/VoucherController/list()",
+      "fileDigest": "4264aa687fe96f051d7d571db47655e76cb9bc86c9c384d6b98cc56b7bd834e8",
+      "anchorText": "    @GetMapping(\"/list.do\")",
+      "sourceUrl": null
+    }
+  ],
+  "details": {
+    "route": "/api/vouchers/list.do"
+  },
+  "insufficientEvidenceReason": null,
+  "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+  "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+  "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+  "history": [
+    {
+      "action": "AUTO_ASSIGNED",
+      "actorName": "system",
+      "note": "引入改动的提交作者已匹配仓库开发者",
+      "fromStatus": null,
+      "toStatus": "OPEN",
+      "oldAssigneeId": null,
+      "newAssigneeId": "demo-dev",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "changedAt": "2026-12-01T08:31:25.984019800Z"
+    },
+    {
+      "action": "ASSIGN",
+      "actorName": "演示管理员",
+      "note": "评审确认手工指派",
+      "fromStatus": "OPEN",
+      "toStatus": "OPEN",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "changedAt": "2026-12-01T08:31:26.197574Z"
+    },
+    {
+      "action": "REPORT_FALSE_POSITIVE",
+      "actorName": "演示开发者",
+      "note": "请求核对依据",
+      "fromStatus": "OPEN",
+      "toStatus": "OPEN",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "changedAt": "2026-12-01T08:31:26.245368900Z"
+    },
+    {
+      "action": "REJECT_FEEDBACK",
+      "actorName": "演示管理员",
+      "note": "保留待办，依据真实快照",
+      "fromStatus": "OPEN",
+      "toStatus": "OPEN",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "changedAt": "2026-12-01T08:31:26.261694100Z"
+    },
+    {
+      "action": "HEAD_UPDATED",
+      "actorName": "system",
+      "note": "新的待审提交已进入检查",
+      "fromStatus": "OPEN",
+      "toStatus": "AWAITING_RESCAN",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "changedAt": "2026-12-01T08:31:26.561951100Z"
+    },
+    {
+      "action": "REQUEST_RESCAN",
+      "actorName": "演示开发者",
+      "note": "修复已提交，请复验",
+      "fromStatus": "OPEN",
+      "toStatus": "AWAITING_RESCAN",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "changedAt": "2026-12-01T08:31:26.561951100Z"
+    },
+    {
+      "action": "RECHECK_RESOLVED",
+      "actorName": "system",
+      "note": "原规则和问题范围已覆盖，当前提交不再命中",
+      "fromStatus": "AWAITING_RESCAN",
+      "toStatus": "RESOLVED",
+      "oldAssigneeId": "demo-dev",
+      "newAssigneeId": "demo-dev",
+      "runId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "headSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "changedAt": "2026-12-01T08:31:27.480598800Z"
+    }
+  ]
+}

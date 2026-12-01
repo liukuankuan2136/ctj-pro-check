@@ -1,0 +1,38 @@
+# Pro Check
+
+Pro Check 在合并请求上运行代码规约检查，记录证据并分发待办，支持开发者在 IDEA 查看问题以及评审人在云端跟踪复验。
+
+## 当前阶段 · 2026-12-01
+
+**v0.1 云端和规约扫描已完成本地验收，开发环境已部署演示实例。下一阶段是 IDEA 实机联调及公司 GitLab 试点。** 当前采用提示模式，命中进入待办。
+
+| 范围 | 现在的状态 |
+| --- | --- |
+| 云端 | 可运行的 Spring Boot 服务、管理页、H2 持久化、规则草稿与发布、MR 运行明细、权限、指派和复验已实现。 |
+| 规约扫描 | 已实现 Spring MVC 路由后缀、MyBatis Mapper 一致性、Java 空 catch、公共 Util 内部包导入、Maven 直接依赖变更和随仓库提交 JAR 六条检查。扫描只读固定 base/head 的 Git 对象与规则快照。 |
+| IDEA | HTTP DTO 和真实响应样例已可用。插件实现及目标 IDEA 沙箱验收由 IDEA 端继续。 |
+| 业务规则 | 统一接口、检测器注册、业务元数据和人工验证流程已通过测试适配器验收。默认演示启用六条规约。 |
+| 开发环境 | 演示实例由 systemd 的 `pro-check.service` 管理，部署目录为 `/home/pro-check`。已验证内网访问、远程扫描和重启后保留运行结果。实例地址、令牌和团队策略从开发环境配置获取。 |
+
+## 接手入口
+
+- 从 [本轮开发范围](docs/Pro%20Check%20v0.1%20开发提示词.txt) 开始，然后读 [整体设计](docs/整体设计.md)、[云端详细设计](docs/云端详细设计.md) 与 [IDEA 端详细设计](docs/IDEA端详细设计.md)。早期设计中的三条规则演示已更新为本轮六条规约及业务扩展验收。
+- 云端构建和启动见 [cloud/README.md](cloud/README.md)。现场演示、API 命令和期望结果见 [demo/README.md](demo/README.md)。
+- 云端执行和复验从 [Runs.java](cloud/app/src/main/java/com/procheck/cloud/Runs.java) 入手，规则发布与模块适用判定位于 [Rules.java](cloud/app/src/main/java/com/procheck/cloud/Rules.java)，HTTP 接口位于 [Api.java](cloud/app/src/main/java/com/procheck/cloud/Api.java)。
+- 检测器输入输出定义在 [Review.java](review-engine/java-static/src/main/java/com/procheck/engine/Review.java)，内置检测器登记在 [StaticDetectors.java](review-engine/java-static/src/main/java/com/procheck/engine/StaticDetectors.java)，业务接入见 [业务引擎说明](review-engine/business/README.md)。
+
+从仓库根目录复跑交付验收。
+
+```powershell
+mvn -B -f cloud/pom.xml clean verify
+python demo/verify.py
+```
+
+预期首轮生成六条开发待办和五条依赖变更。修复后沿用六个原 `findingId`，状态更新为 `RESOLVED`，处理历史可追溯。当前样例的未解析依赖版本仍显示为未覆盖。[开发者列表](demo/api-examples/idea-findings.json) · [依赖明细](demo/api-examples/dependency-changes.json) · [复验后列表](demo/api-examples/idea-resolved.json) · [问题历史](demo/api-examples/resolved-finding.json)
+
+## 下一阶段
+
+1. **IDEA 实机联调。** 先用已提交的 JSON 样例核对 DTO，再接演示 API，验证仓库识别、个人列表、定位与重定位、权限变化和复验后的历史。最终在目标 IDEA 沙箱验证插件。
+2. **公司 GitLab 试点。** 选择一个项目，配置仓库登记、HTTPS、事件凭据和身份映射。用真实 MR 验证事件重放、`diff_refs`、普通与 fork MR 对象同步，以及作者和问题归属。沿用提示模式，记录现场反馈。
+3. **校准团队策略。** 确认项目模块的技术栈、规则适用范围、Util 包边界、JAR 路径例外和 Maven 坐标策略。演示策略使用虚构坐标。
+4. **业务规则接入。** 待产品确认业务场景、通过条件和证据要求后，按现有业务检测器接口实现首条规则，并验收人工核验闭环。

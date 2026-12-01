@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pro Check · 代码变更审查架构</title>
+<style>
+:root{--ink:#192e35;--sub:#4b6066;--muted:#526b70;--line:#d5deda;--teal:#12615c;--paper:#fff;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.2rem}
+body{margin:0;background:#f5f7f5;color:var(--ink);font:15px/1.65 "Inter","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1192px,calc(100% - 72px));margin-inline:auto}
+a{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,.viewport:focus-visible{outline:3px solid #218a78;outline-offset:4px}
+.mast{background:#fff;border-bottom:1px solid var(--line)}
+.mast-inner,.brand,nav,.identity,.hero-inner,.statline,.section-title,.figure-head,.legend,.sources,.print{display:flex;align-items:center}
+.mast-inner{min-height:62px;justify-content:space-between;gap:24px}
+.brand{gap:10px;color:#182f33;font-weight:750;letter-spacing:-.5px;font-size:18px}
+.brand svg{width:31px;height:31px}
+.identity{gap:14px}
+.identity span{border-left:1px solid var(--line);padding-left:14px;font-size:13px;color:var(--sub)}
+nav{gap:24px;font-size:13px}
+nav a{text-decoration:none;font-weight:600;color:var(--sub)}
+nav a:hover,.sources a:hover{color:#00796d;text-decoration:underline}
+.print{cursor:pointer;gap:6px;border:1px solid var(--line);color:var(--sub);border-radius:6px;padding:5px 10px;background:white;font:inherit}
+.print:hover{background:#f1f6f3}
+.hero{background:#153c3e;color:#f3fbf7}
+.hero-inner{min-height:211px;gap:42px;justify-content:space-between;padding-block:32px}
+.meta{display:flex;align-items:center;gap:12px;font:12px/1.5 var(--mono);letter-spacing:.3px;color:#c0d9d1}
+.meta b{font:600 12px/1.5 "Microsoft YaHei",sans-serif;border:1px solid #6a958b;padding:1px 8px;border-radius:4px;color:#d5f0e3}
+h1{font-size:clamp(32px,3vw,43px);line-height:1.2;letter-spacing:-1.5px;margin:13px 0 10px}
+.hero p{color:#d1e3de;font-size:15px;margin:0;max-width:720px}
+.summary{border-left:1px solid #507574;padding:0 0 0 30px;min-width:238px}
+.summary>span{display:block;font-size:12px;letter-spacing:1px;color:#d1e3de}
+.statline{gap:28px;margin-top:9px}
+.statline strong{font:500 33px/1.1 var(--mono);color:#9bdbbd}
+.statline small{display:block;color:#e1eee8;font-size:12px;margin-top:4px}
+main{padding:32px 0 0}
+section{margin-bottom:38px;scroll-margin-top:20px}
+.section-title{gap:13px}
+.sec-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;border:1px solid #c9d9d1;background:#e8f2eb;color:#23645a;flex-shrink:0}
+.sec-icon svg{width:22px;height:22px}
+h2{font-size:25px;line-height:1.35;letter-spacing:-.6px;margin:0}
+.intro{margin:7px 0 17px;color:var(--sub)}
+figure{border:1px solid #cfdad5;border-radius:13px;background:white;margin:0;overflow:hidden;box-shadow:0 3px 10px #17392d06}
+.figure-head{justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line);gap:12px}
+.figure-head strong{font-weight:650;font-size:14px}
+.legend{gap:16px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.dot{height:9px;width:9px;border:1px solid;border-radius:3px}
+.dot.navy{background:#d8e5f6;border-color:#8faacb}.dot.green{background:#d4ece2;border-color:#87bbaa}.dot.gray{background:#e5eaf0;border-color:#a0b1c2}.dot.gold{background:#ffebc7;border-color:#c89857}
+.viewport{overflow-x:auto;background-color:#fff;background-image:radial-gradient(#dce5df .7px,transparent .8px);background-size:12px 12px;padding:3px 8px}
+.diagram{width:100%;display:block;height:auto;min-width:850px}
+.diagram text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+.nt{font-size:20px;font-weight:700}.tag{font-size:12.5px;font-weight:600}.st{font-size:14px;fill:#374e57}
+.route{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.route.green{stroke:#4b8177}.route.blue{stroke:#547ca0}.route.amber{stroke:#9b7745}
+.edge-label{font-size:12.5px;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.edge-label.green{fill:#37665d}.edge-label.blue{fill:#3b6388}.edge-label.amber{fill:#826230}
+.zone{fill:#28594e;font-size:17px;font-weight:700}.zone-sub{fill:#4e6a60;font-size:12.5px}
+figcaption{border-top:1px solid var(--line);padding:11px 22px;color:var(--sub);background:#fbfcfa;font-size:13px}
+figcaption b{color:var(--ink);margin-right:8px}
+.pan{display:none}
+h3{font-size:17px;margin:21px 0 10px}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+thead{background:#eaf0ec;color:#48605a}
+th,td{padding:11px 17px;border-bottom:1px solid #e0e6e1;vertical-align:top}
+th{font-size:12px;font-weight:650}
+td:first-child{font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}
+code{font: .92em var(--mono)}
+td code{font-size:12px}
+.ruleid{color:#48705e;display:block;font:11px/1.5 var(--mono)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:18px 2px 0}
+.notes article{border-left:2px solid #98b8a8;padding-left:14px}
+.notes h3{margin:0 0 4px;font-size:15px}.notes p{margin:0;font-size:13px;color:var(--sub)}
+footer{padding:17px 0 28px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+.sources{gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sources b{color:var(--ink)}footer p{margin:0}
+@media(max-width:860px){.wrap{width:calc(100% - 36px)}.summary{min-width:205px;padding-left:20px}.hero-inner{gap:20px}.pan{display:block;color:var(--muted);font-size:12px;padding:6px 16px 0}.notes{gap:14px}.identity span{display:none}}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.mast-inner{min-height:55px;gap:8px}nav{gap:13px;font-size:12px}.print{display:none}.brand{font-size:16px;gap:6px}.brand svg{width:26px;height:26px}.hero-inner{display:block;padding:22px 0}.summary{border:0;border-top:1px solid #507574;margin-top:15px;padding:12px 0 0;display:flex;gap:15px;align-items:center}.statline{margin:0;gap:12px}.statline strong{font-size:18px}.statline small{display:inline;margin-left:5px;font-size:11px}.hero p,.intro{font-size:14px}main{padding-top:24px}h2{font-size:22px}.figure-head{align-items:flex-start;flex-direction:column;gap:5px;padding:9px 14px}.legend{gap:12px}figcaption{padding:10px 14px}.notes{grid-template-columns:1fr}.tablewrap table{min-width:640px}.sources{gap:12px}section{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4 landscape;margin:8mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white;font-size:10pt}.wrap{width:100%}.mast,nav,.pan,.summary{display:none}.hero{background:white;color:var(--ink)}.hero-inner{padding:0;min-height:0}.meta,.meta b,.hero p{color:var(--sub)}h1{font-size:23px;margin:4px 0}.hero p,.intro{font-size:11px}main{padding-top:8px}section{margin:0}.sec-icon{width:25px;height:25px}h2{font-size:18px}.intro{margin:2px 0 6px}.figure-head,figcaption{padding:4px 10px}.viewport{padding:0;background:white;overflow:visible}.diagram{min-width:0;width:auto;max-width:100%;margin:auto;height:91mm}figure,.notes,.tablewrap{break-inside:avoid}#framework{break-before:page}#framework .diagram{height:137mm}.notes{margin:5px 0;gap:10px}.notes h3,.notes p,figcaption,.legend,td,th{font-size:10px}h3{margin:7px 0 4px;font-size:13px}td,th{padding:3px 7px}footer{padding:4px 0;font-size:9px}.sources{margin:0}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><div class="identity"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#175d54"/><g stroke="#d7f6df" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v14m0-5h5c4 0 7-2 7-7M17 10l3 3 5-6"/><circle cx="9" cy="8" r="2" fill="#175d54"/><circle cx="9" cy="24" r="2" fill="#175d54"/></g></svg>Pro Check</div><span>工程设计文档</span></div><nav aria-label="文档导航"><a href="#usage">使用架构</a><a href="#framework">框架架构</a><button type="button" class="print" onclick="window.print()">打印</button></nav></div></header>
+<div class="hero"><div class="wrap hero-inner"><div><div class="meta"><b>设计阶段</b> v0.1 <span>／</span> 2026.12.01</div><h1>代码变更审查架构</h1><p>Pro Check 在合并请求上检查代码规约和业务风险。云端按发布的规则检查变更。开发者在 IDEA 修复分给自己的问题，产品人员在云端接收人工指定的待办，评审人核验业务结论。</p></div><aside class="summary" aria-label="首版演示验收目标"><span>首版演示预期</span><div class="statline"><div><strong>2</strong><small>条静态问题</small></div><div><strong>1</strong><small>条业务待验证</small></div></div></aside></div></div>
+<main class="wrap">
+<section id="usage"><div class="section-title"><span class="sec-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="12" r="2.3"/><circle cx="6" cy="18" r="2.3"/><path d="M6 8.5v7m2-9 7.7 4.5M8 17l7.7-4"/></svg></span><h2>使用架构图</h2></div>
+<p class="intro">规则发布后可以按模块查看触发条件。一次合并请求（MR）扫描产生新问题时，云端按该版本规则指定的接收对象分发。</p>
+<figure><div class="figure-head"><strong>规则如何生效，命中后由谁处理</strong><div class="legend"><span><i class="dot navy"></i>角色与界面</span><span><i class="dot green"></i>云端处理</span><span><i class="dot gray"></i>代码与事件</span></div></div><div class="pan">左右滑动查看完整图</div><div class="viewport" tabindex="0" role="region" aria-label="使用架构图，可横向滚动"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 508" aria-labelledby="usage-title usage-desc" role="img"><title id="usage-title">使用架构图</title><desc id="usage-desc">维护人预览并发布规则，按模块查看可触发状态。MR 或演示扫描的新增命中按规则接收对象分发。开发类按引入问题的提交作者自动指派到 IDEA；产品类由评审人或管理员手动指定产品人员，进入云端个人待办。</desc><defs><marker id="usage-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4b8177"/></marker><marker id="usage-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#547ca0"/></marker><marker id="usage-amber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9b7745"/></marker></defs><path d="M 296 83 H 418" class="route green" marker-end="url(#usage-green)"/><text x="357" y="69" text-anchor="middle" class="edge-label green">预览并发布</text>
+<path d="M 560 139 V 183" class="route green" marker-end="url(#usage-green)"/><text x="560" y="168" text-anchor="middle" class="edge-label green">匹配本次变更</text>
+<path d="M 296 246 H 418" class="route green" marker-end="url(#usage-green)"/><text x="357" y="231" text-anchor="middle" class="edge-label green">触发审查</text>
+<path d="M 699 246 H 824" class="route blue" marker-end="url(#usage-blue)"/><text x="761" y="231" text-anchor="middle" class="edge-label blue">产品 · 待指派</text>
+<path d="M 963 187 V 142" class="route blue" marker-end="url(#usage-blue)"/><text x="963" y="170" text-anchor="middle" class="edge-label blue">手动选人</text>
+<path d="M 560 302 V 376 H 824" class="route blue" marker-end="url(#usage-blue)"/><text x="661" y="362" text-anchor="middle" class="edge-label blue">开发 · 按引入变更的提交作者自动指派</text>
+<path d="M 960 462 V 488 H 158 V 305" class="route blue" stroke-dasharray="6 5" marker-end="url(#usage-blue)"/><text x="558" y="492" text-anchor="middle" class="edge-label blue">修复并提交，更新 MR 或再次扫描演示分支</text>
+<g><rect x="24" y="25" width="268" height="114" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="39" y="48" class="tag" fill="#244974">规则维护人  /  管理页面</text><text x="39" y="75" class="nt" fill="#244974">维护规则</text><text x="39" y="100" class="st">选择模块、检测器与触发条件</text><text x="39" y="121" class="st">指定接收对象为开发或产品</text></g>
+<g><rect x="422" y="25" width="274" height="114" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="437" y="48" class="tag" fill="#12615c">云端  /  已发布版本</text><text x="437" y="75" class="nt" fill="#12615c">查看规则是否可触发</text><text x="437" y="100" class="st">展示快照、适用模块与原因</text><text x="437" y="121" class="st">草稿仅供预览，发布后生效</text></g>
+<g><rect x="828" y="25" width="268" height="114" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="843" y="48" class="tag" fill="#244974">产品人员  /  云端「我的待办」</text><text x="843" y="75" class="nt" fill="#244974">接收本人产品待办</text><text x="843" y="100" class="st">查看业务影响、证据和验证条件</text><text x="843" y="121" class="st">评审人核验后可查看处理结论</text></g>
+<g><rect x="24" y="187" width="268" height="114" rx="10" fill="#f5f7fa" stroke="#c8d2de"/><text x="39" y="210" class="tag" fill="#3f5268">审查入口</text><text x="39" y="237" class="nt" fill="#3f5268">合并请求或本地演示</text><text x="39" y="262" class="st">GitLab MR 更新或手动扫描</text><text x="39" y="283" class="st">固定待审提交与比较基线</text></g>
+<g><rect x="422" y="187" width="274" height="114" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="437" y="210" class="tag" fill="#12615c">云端  /  运行明细</text><text x="437" y="237" class="nt" fill="#12615c">规则命中后分发</text><text x="437" y="262" class="st">记录实际执行结果与证据</text><text x="437" y="283" class="st">按规则快照中的接收对象分流</text></g>
+<g><rect x="828" y="187" width="268" height="114" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="843" y="210" class="tag" fill="#244974">评审人或管理员  /  待指派</text><text x="843" y="237" class="nt" fill="#244974">手动指定产品人员</text><text x="843" y="262" class="st">从本仓库产品成员中选人</text><text x="843" y="283" class="st">保留分派人、接收人和时间</text></g>
+<g><rect x="828" y="347" width="268" height="114" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="843" y="370" class="tag" fill="#244974">开发者  /  IDEA 插件</text><text x="843" y="397" class="nt" fill="#244974">定位并修复个人问题</text><text x="843" y="422" class="st">查看引入提交与源码位置</text><text x="843" y="443" class="st">提交修复后同步复验结果</text></g></svg></div><figcaption><b>开发归属有歧义时</b>若命中代码涉及多位作者，或提交作者无法匹配到有权限的仓库开发者，问题进入云端「待指派」，由评审人或管理员选人。复扫保留已有指派。</figcaption></figure>
+<h3>三条演示规则的分发与复验</h3>
+<div class="tablewrap"><table><thead><tr><th scope="col">检查项</th><th scope="col">首次扫描的预期发现</th><th scope="col">待办去向</th><th scope="col">处理与复验</th></tr></thead><tbody>
+<tr><td><span class="ruleid">CR-03</span>MVC 路由后缀</td><td>新增 <code>/api/vouchers/list.do</code>。基线中仅移行的旧路由仍属存量。</td><td>开发 · 提交作者的 IDEA 待办</td><td>移除新增路径的 <code>.do</code> 并提交，复扫覆盖该规则后确认修复。</td></tr>
+<tr><td><span class="ruleid">CR-07</span>MyBatis 语句映射</td><td>Mapper XML 写成 <code>findOneTypo</code>，与接口方法 <code>findOne</code> 不符。</td><td>开发 · 提交作者的 IDEA 待办</td><td>恢复匹配的语句名并提交，复扫确认修复。该规则适用于 MyBatis 模块。</td></tr>
+<tr><td><span class="ruleid">BR-05</span>邮箱跨系统一致性</td><td>远端开通后，本地写入可能失败。演示收集调用、写入和异常分支的证据。</td><td>产品 · 手动指定后进入云端个人待办</td><td>模拟远端成功、本地失败并从实际入口重试。评审人依据当前提交的验证结果给出结论。</td></tr>
+</tbody></table></div></section>
+<section id="framework"><div class="section-title"><span class="sec-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><h2>框架架构图</h2></div>
+<p class="intro">首版设计采用单实例云端服务，管理页面、调度和两类审查共用一个运行边界。IDEA 插件独立构建，通过云端 API 同步问题和提交反馈。</p>
+<figure><div class="figure-head"><strong>组件边界与审查数据流</strong><div class="legend"><span><i class="dot navy"></i>客户端</span><span><i class="dot green"></i>云端组件</span><span><i class="dot gold"></i>业务审查</span><span><i class="dot gray"></i>数据来源与存储</span></div></div><div class="pan">左右滑动查看完整图</div><div class="viewport" tabindex="0" role="region" aria-label="框架架构图，可横向滚动"><svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 866" aria-labelledby="frame-title frame-desc" role="img"><title id="frame-title">框架架构图</title><desc id="frame-desc">管理浏览器与独立 IDEA 插件访问云端服务。GitLab 和演示仓库提供触发或快照。Spring Boot 单进程内编排任务，调用 Java 静态引擎和业务审查引擎。当前运行的命中按接收角色分发，开发按提交匹配、产品手动指派。结果与指派依据写入 H2 文件库。</desc><defs><marker id="frame-green" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4b8177"/></marker><marker id="frame-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#547ca0"/></marker><marker id="frame-amber" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9b7745"/></marker></defs><rect x="15" y="175" width="1090" height="672" rx="18" fill="#fbfdfc" stroke="#80aa9f" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="35" y="207" class="zone">云端单进程</text>
+<text x="35" y="229" class="zone-sub">Spring Boot 3.5.x · Java 17 · Maven</text>
+<path d="M 151 121 V 146 H 284" class="route blue" />
+<path d="M 422 121 V 146 H 284 V 248" class="route blue" marker-end="url(#frame-blue)"/>
+<path d="M 699 121 V 146 H 838" class="route blue" />
+<path d="M 970 121 V 146 H 838 V 248" class="route blue" marker-end="url(#frame-blue)"/>
+<path d="M 290 346 V 367 H 560" class="route green" />
+<path d="M 831 346 V 367 H 560 V 392" class="route green" marker-end="url(#frame-green)"/>
+<path d="M 560 494 V 519 H 289 V 547" class="route green" marker-end="url(#frame-green)"/>
+<path d="M 560 519 H 830 V 547" class="route green" marker-end="url(#frame-green)"/>
+<path d="M 289 673 V 709" class="route green" marker-end="url(#frame-green)"/>
+<path d="M 830 673 V 690 H 522 V 709" class="route green" marker-end="url(#frame-green)"/>
+<path d="M 635 767 H 741" class="route green" marker-end="url(#frame-green)"/>
+<text x="688" y="753" text-anchor="middle" class="edge-label green">事务写入</text>
+<g><rect x="24" y="17" width="254" height="104" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="41" y="41" class="tag" fill="#244974">交互入口</text><text x="41" y="70" class="nt" fill="#244974">管理端浏览器</text><text x="41" y="95" class="st">规则可用性、待指派与个人待办</text></g>
+<g><rect x="294" y="17" width="255" height="104" rx="10" fill="#f2f6fc" stroke="#becfe3"/><text x="311" y="41" class="tag" fill="#244974">idea-plugin/</text><text x="311" y="70" class="nt" fill="#244974">IDEA 插件</text><text x="311" y="95" class="st">Java 21 · Gradle 独立构建</text></g>
+<g><rect x="571" y="17" width="255" height="104" rx="10" fill="#f5f7fa" stroke="#c8d2de"/><text x="588" y="41" class="tag" fill="#3f5268">公司环境接入</text><text x="588" y="70" class="nt" fill="#3f5268">GitLab</text><text x="588" y="95" class="st">Webhook 事件 · MR API · Git</text></g>
+<g><rect x="842" y="17" width="254" height="104" rx="10" fill="#f5f7fa" stroke="#c8d2de"/><text x="859" y="41" class="tag" fill="#3f5268">demo/</text><text x="859" y="70" class="nt" fill="#3f5268">本地演示仓库</text><text x="859" y="95" class="st">合成 Git 提交 · 手动触发</text></g>
+<g><rect x="49" y="252" width="482" height="94" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="66" y="276" class="tag" fill="#12615c">cloud/   ·   交互接口</text><text x="66" y="305" class="nt" fill="#12615c">管理页面、待办与 V1 HTTP API</text><text x="66" y="330" class="st">同源静态页面 · 原生 JavaScript · 身份与仓库权限</text></g>
+<g><rect x="589" y="252" width="482" height="94" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="606" y="276" class="tag" fill="#12615c">cloud/   ·   触发与取数</text><text x="606" y="305" class="nt" fill="#12615c">事件校验与代码快照</text><text x="606" y="330" class="st">真实 MR 读取 diff_refs，演示分支使用固定基线</text></g>
+<g><rect x="278" y="396" width="564" height="98" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="295" y="420" class="tag" fill="#12615c">cloud/   ·   执行编排</text><text x="295" y="449" class="nt" fill="#12615c">规则匹配与任务调度</text><text x="295" y="474" class="st">固定 base / head 与规则快照，任务持久化、去重后交给有界线程池</text></g>
+<g><rect x="49" y="551" width="482" height="122" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="66" y="575" class="tag" fill="#12615c">review-engine/java-static/   ·   进程内库</text><text x="66" y="604" class="nt" fill="#12615c">Java 静态引擎</text><text x="66" y="629" class="st">Checkstyle 语法树检查 MVC 路由</text><text x="66" y="650" class="st">解析 Mapper XML，核对 namespace、语句 ID 与接口方法</text></g>
+<g><rect x="589" y="551" width="482" height="122" rx="10" fill="#fff6e7" stroke="#e0c59c"/><text x="606" y="575" class="tag" fill="#835221">review-engine/business/   ·   统一审查接口</text><text x="606" y="604" class="nt" fill="#835221">业务审查引擎</text><text x="606" y="629" class="st">演示模式按固定提交提取跨系统调用与状态证据</text><text x="606" y="650" class="st">后续可接业务 Worker 和获批模型端点</text></g>
+<g><rect x="49" y="713" width="586" height="111" rx="10" fill="#eaf6f1" stroke="#9ecabe"/><text x="66" y="737" class="tag" fill="#12615c">cloud/   ·   结果管理</text><text x="66" y="766" class="nt" fill="#12615c">发布结果、分发问题与复验</text><text x="66" y="791" class="st">当前运行新增命中后读取接收角色，开发按提交分派，产品手动指定。</text><text x="66" y="812" class="st">静态检查按覆盖结果复验，业务风险由评审人核验。</text></g>
+<g><rect x="745" y="713" width="326" height="111" rx="10" fill="#f5f7fa" stroke="#c8d2de"/><text x="762" y="737" class="tag" fill="#3f5268">持久化  /  版本化迁移</text><text x="762" y="766" class="nt" fill="#3f5268">H2 文件库</text><text x="762" y="791" class="st">项目、规则快照、任务与覆盖明细</text><text x="762" y="812" class="st">问题、提交证据、指派及处理历史</text></g></svg></div><figcaption><b>运行方式</b>本地演示固定 <code>main</code> 基线，读取 <code>demo/review</code> 的当前提交，业务发现标记为 <code>DEMO_EVIDENCE</code>。真实 GitLab 项目与模型端点属于后续接入范围。</figcaption></figure>
+<div class="notes"><article><h3>规则如何生效</h3><p>发布详情列出快照、触发条件和接收角色。模块匹配、规则启用、无生效例外且检测器可用时显示「可触发」，其余情况列原因。用样例提交试扫，再从同一快照的运行明细确认通过、命中或未覆盖。</p></article><article><h3>旧任务如何处理</h3><p>重复事件复用任务，手动重审产生新尝试。发布时核对 MR 当前期望运行，晚到的旧结果留在历史。</p></article><article><h3>IDEA 如何定位</h3><p>由 Git remote 匹配仓库。文件摘要一致时跳到证据行，文件变动时按符号与上下文重定位，无法唯一匹配时展示原提交位置。</p></article></div></section>
+</main>
+<footer><div class="wrap"><div class="sources"><b>设计依据</b><a href="整体设计.md">整体设计 ↗</a><a href="云端详细设计.md">云端详细设计 ↗</a><a href="IDEA端详细设计.md">IDEA 端详细设计 ↗</a></div><p>仓库现状为三份 v0.1 设计与各模块占位目录。图中组件、交互和演示结果均为初版设计目标。</p></div></footer>
+</body></html>

@@ -1,0 +1,46 @@
+# Pro Check v0.1 云端
+
+云端由 Spring Boot 3.5.8、H2 文件库和两个审查引擎库组成。管理页和 IDEA 使用同一 REST 服务。演示和测试需要 JDK 17 或 21、Maven 3.6.3+、Git 2.28+、Python 3.10+。本地启动使用 JDK，其中的 Java 编译器仅用于源码语法树解析。
+
+在仓库根目录打开 PowerShell。
+
+```powershell
+mvn -B -f cloud/pom.xml clean verify
+python demo/init.py --repo demo/fixture-repo
+$env:PROCHECK_DEMO_REPO = (Resolve-Path demo/fixture-repo).Path
+$env:PROCHECK_DATA_DIR = Join-Path (Get-Location) 'demo/.work/data'
+$env:PROCHECK_DEMO_ADMIN_TOKEN = 'local-admin'
+$env:PROCHECK_DEMO_DEV_TOKEN = 'local-dev'
+$env:PROCHECK_DEMO_PRODUCT_TOKEN = 'local-product'
+$env:PROCHECK_GITLAB_WEBHOOK_TOKEN = 'local-webhook'
+java -jar cloud/app/target/pro-check-cloud.jar --spring.profiles.active=demo
+```
+
+访问 [本地管理页](http://127.0.0.1:18080/)。演示账号以运行环境指定的三枚令牌登录。相同数据目录保留已发布规则、首次启动记录的演示 base 和处理历史。需要重做首轮发现时选用新演示仓库与新数据目录。完整验收及 IDEA 请求见 [演示说明](../demo/README.md)。
+
+## 运行和复验
+
+Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持久化运行、当前问题及历史。单实例启动恢复仍被 MR 引用的中断任务。每次最多执行一个任务，其余在库中排队。发布运行结果时在同一事务比较 MR 的当前运行，只有当前结果能更新待办。发布快照固定规则、检测器版本、模块范围和参数。例外按运行入队时间判断。
+
+运行明细显示原始命中、新增或扩大命中和每项覆盖。已完整覆盖的规则和文件可以独立确认修复。复验按原口径、原模块和问题路径判断，仍命中时保留问题及接收人。缺少检测器的已发布绑定报告未覆盖。预览标出缺少能力，允许登记预期启用的绑定。无效参数和冲突绑定拒绝发布。
+
+`GET /api/v1/runs/{runId}` 返回运行的规则快照与 `dependencyChanges`。`GET /api/v1/runs/{runId}/dependency-changes` 单独返回依赖明细。`policyDecision` 为 `DENIED`、`APPROVED` 或 `REVIEW`，版本覆盖与坐标策略分别记录。变更口径包含项目顶层和命名 profile 的直接依赖，采用 Maven 默认 jar 和 compile。支持本 POM 属性和管理值，外部 BOM 与父级未解析的值保留缺口。依赖策略样本在 [demo-policy.json](app/src/main/resources/rules/demo-policy.json)，使用虚构坐标。实际发布绑定保存团队确认的策略值。
+
+## 扩展检测器
+
+1. 在引擎中实现 `Review.Detector`，独立设置 `id()` 与 `version()`。在应用配置中将检测器注册为 Spring Bean，或在静态库的 `StaticDetectors` 中登记内置检测器。
+2. 提供含稳定 ID、规则版本、检测器版本、适用范围、参数定义、判定说明和正反样例的 JSON 目录。扩展模块可注册 `RuleCatalog` Bean 提供 classpath 资源路径。参数定义支持 `TEXT`、`PACKAGE_PREFIXES`、`PATHS` 与 `POLICY_SET`。
+3. 通过同一草稿、预览和发布流程选用新规则。检测器输入由固定 Git 对象、Git 变更、模块和参数组成。用 `Review.Output` 保存路径级覆盖、原始及新增命中。需要随运行保存的结构化明细通过 `summaries` 返回。
+4. 业务侧实现 `BusinessDetector`，在目录标注 `source: BUSINESS`，并提供业务场景、通过标准、证据要求和人工验证条件。证据不足的风险填写 `insufficientEvidenceReason`，缺少材料无法得出风险判断时返回 `NOT_COVERED`。产品待验证问题由评审在当前提交上记录依据后确认。
+
+样例见 [扩展集成测试](app/src/test/java/com/procheck/cloud/ExtensionTest.java) 和 [业务接入说明](../review-engine/business/README.md)。
+
+## 公司 GitLab 联调
+
+非演示启动使用 `PROCHECK_REGISTRY` 指向本地 JSON 授权登记文件。文件仅由管理员配置，`repositories` 数组提供 `repositoryId`、`productName`、`repositoryName`、`targetBranches`、`aliases`、`git`、`modules`、`gitlabInstance` 和数字 `gitlabProject`。每个模块提供 `moduleKey`、仓库相对目录 `pathPrefix` 和 `stacks`。根模块前缀为空字符串。技术栈选用 `SPRING_MVC`、`MYBATIS_INTERFACE`、`JDBC` 等实际值，未确认可使用 `UNKNOWN`。
+
+`users` 数组提供 `userId`、`displayName`、`token`、已验证的 `emails` 和 `memberships`，其中 `memberships` 是以仓库 ID 为键、角色数组为值的对象。管理员通过规则页为允许的目标分支初次发布。
+
+设置 `PROCHECK_GITLAB_INSTANCE` 为可信 HTTPS GitLab 根地址，`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。对象由配置的本地 Git 镜像提供，运维需在事件入队前同步目标项目和相关 fork MR 对象。扫描器按对象读取源码，Git 镜像无需检出被审分支。
+
+现场需要核对真实 webhook、fork MR 的对象同步及权限、公司身份源与已验证邮件映射、HTTPS 部署、真实仓库的模块技术栈和团队策略。本地测试使用受控 webhook 和实际 Git 对象。

@@ -1,0 +1,383 @@
+{
+  "items": [
+    {
+      "findingId": "finding-19b97748-71f5-42d5-9a7a-f2cf1b8786ce",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-07.mybatis-mapper-statement"
+      ],
+      "ruleId": "CR-07.mybatis-mapper-statement",
+      "ruleVersion": "1",
+      "detectorId": "java.mybatis-mapper",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 3,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997",
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/VoucherMapper.xml",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "MyBatis Mapper 语句不匹配",
+      "description": "demo.ledger.VoucherMapper 没有对应方法 findOneTypo",
+      "impact": "比较固定提交中的 namespace、语句 ID 和接口声明。无法确定的绑定记为未覆盖。",
+      "verification": "使 XML 的语句 ID 和接口方法一致。",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "ledger-mybatis/src/main/resources/VoucherMapper.xml",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "demo.ledger.VoucherMapper#findOneTypo",
+          "fileDigest": "39524161fd4ea7e6c6c814b348ba4585d34f3cfd3132265d6a74049380a1cd4e",
+          "anchorText": "    <select id=\"findOneTypo\" databaseId=\"example\">SELECT 1</select>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "ledger-mybatis/src/main/java/demo/ledger/VoucherMapper.java",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "demo.ledger.VoucherMapper",
+          "fileDigest": "a141a01dfa0e69b924f33c51295d0e3c6f150671768a9b00a1959cca0d76bf61",
+          "anchorText": "public interface VoucherMapper { int findOne(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "subjectPath": "ledger-mybatis/src/main/resources/VoucherMapper.xml",
+        "statementId": "findOneTypo",
+        "namespace": "demo.ledger.VoucherMapper"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    },
+    {
+      "findingId": "finding-2a7499f0-b7ab-49b7-9d01-05454817a623",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-09.util-internal-import"
+      ],
+      "ruleId": "CR-09.util-internal-import",
+      "ruleVersion": "1",
+      "detectorId": "java.util-import",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 3,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997",
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "app-web/src/main/java/demo/web/VoucherService.java",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "导入共享 Util 内部类型",
+      "description": "com.example.shared.internal.DateParser",
+      "impact": "仅支持普通单类型 import。通配符、静态 import 和代码中的全限定名留作扩展。",
+      "verification": "改用公开入口 com.example.shared.DateUtils",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "app-web/src/main/java/demo/web/VoucherService.java",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "com.example.shared.internal.DateParser",
+          "fileDigest": "9ba65a260a722840655c5bb8ea6657cd160d597efd4f13960a6297fbe36e3de6",
+          "anchorText": "import com.example.shared.internal.DateParser;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    },
+    {
+      "findingId": "finding-71e9bbe0-6f19-4b80-b1aa-7ae7acf152e0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-10.maven-direct-dependency"
+      ],
+      "ruleId": "CR-10.maven-direct-dependency",
+      "ruleVersion": "1",
+      "detectorId": "maven.direct-dependency",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 3,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997",
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "直接依赖命中禁用策略",
+      "description": "demo.policy:blocked-lib：演示禁用策略，验证明确命中才派发",
+      "impact": "展示顶层和命名 profile 的直接依赖变更。静态读取本 POM 的属性和 dependencyManagement。按坐标独立检查策略。",
+      "verification": "改用 demo.policy:approved-lib 或移除依赖",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "app-web/pom.xml",
+          "startLine": 19,
+          "endLine": 22,
+          "symbol": "project:demo.policy:blocked-lib",
+          "fileDigest": "2062a0a43dfc7bb17fd2b0b4c7316f4f96afbd473c111ba3c1e6d27a96a1f9c1",
+          "anchorText": "        <dependency>\n            <groupId>demo.policy</groupId><artifactId>blocked-lib</artifactId>\n            <version>1</version>\n        </dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coordinate": "demo.policy:blocked-lib",
+        "coverageAspect": "coordinate",
+        "policy": {
+          "decision": "DENIED",
+          "reason": "演示禁用策略，验证明确命中才派发",
+          "purpose": "演示旧组件",
+          "basis": "虚构策略 DEMO-01",
+          "alternative": "改用 demo.policy:approved-lib 或移除依赖"
+        }
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    },
+    {
+      "findingId": "finding-7d2304f4-1535-42b2-9b93-0d9ddf0ed66c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-03.mvc-path-suffix"
+      ],
+      "ruleId": "CR-03.mvc-path-suffix",
+      "ruleVersion": "1",
+      "detectorId": "java.mvc-path",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 7,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "评审确认手工指派",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "app-web/src/main/java/demo/web/VoucherController.java",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "MVC 路由使用 .do 后缀",
+      "description": "/api/vouchers/list.do",
+      "impact": "组合类级与方法级映射。支持字面量、数组和字面值拼接。配置表达式等未知路径记为未覆盖。",
+      "verification": "移除最终路径末段的 .do 后缀并复扫。",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "app-web/src/main/java/demo/web/VoucherController.java",
+          "startLine": 11,
+          "endLine": 11,
+          "symbol": "demo.web/VoucherController/list()",
+          "fileDigest": "4264aa687fe96f051d7d571db47655e76cb9bc86c9c384d6b98cc56b7bd834e8",
+          "anchorText": "    @GetMapping(\"/list.do\")",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "route": "/api/vouchers/list.do"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    },
+    {
+      "findingId": "finding-7e02a2d4-3b01-4325-8850-ad9e17dd326d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-11.committed-jar"
+      ],
+      "ruleId": "CR-11.committed-jar",
+      "ruleVersion": "1",
+      "detectorId": "git.jar",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 3,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997",
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "app-web/libs/legacy.jar",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "随仓库提交 JAR",
+      "description": "app-web/libs/legacy.jar ADDED",
+      "impact": "按 Git 对象识别内容变更，支持确切仓库相对路径例外。",
+      "verification": "从仓库移除该 JAR 并复扫。",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "app-web/libs/legacy.jar",
+          "startLine": null,
+          "endLine": null,
+          "symbol": "app-web/libs/legacy.jar",
+          "fileDigest": null,
+          "anchorText": null,
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "path": "app-web/libs/legacy.jar",
+        "changeType": "ADDED",
+        "commitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    },
+    {
+      "findingId": "finding-83e08735-a254-4b94-b5f6-7afed93f0738",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-08.java-empty-catch"
+      ],
+      "ruleId": "CR-08.java-empty-catch",
+      "ruleVersion": "1",
+      "detectorId": "java.empty-catch",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 3,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ce2ef5a73083761a1c1c1b1a15df251af7dfb997",
+      "assignmentCommitShas": [
+        "ce2ef5a73083761a1c1c1b1a15df251af7dfb997"
+      ],
+      "subjectPath": "app-web/src/main/java/demo/web/VoucherService.java",
+      "headSha": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+      "runId": "run-2563ff64-659d-476b-b081-f308cb6942ef",
+      "snapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5",
+      "title": "空 catch",
+      "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+      "impact": "只判断语句结构。只含空白、注释或空语句的 catch 是空块。",
+      "verification": "加入实际的异常处理语句并复扫。",
+      "evidence": [
+        {
+          "revision": "92c931ad8f4b42d520ffadeb7393f624650509e0",
+          "path": "app-web/src/main/java/demo/web/VoucherService.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "demo.web/VoucherService/parse()",
+          "fileDigest": "9ba65a260a722840655c5bb8ea6657cd160d597efd4f13960a6297fbe36e3de6",
+          "anchorText": "        catch (IllegalArgumentException error) { /* 保留原流程 */ ; }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "resolvedHeadSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "resolvedSnapshotId": "snapshot-5ffa6064-ca32-47d0-8ef8-19cbb562dce5"
+    }
+  ],
+  "nextCursor": null,
+  "mergeRequests": [
+    {
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "currentRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "lastCompletedRunId": "run-bc3a3a7f-b1ae-4dc5-b1d2-1360aeac598e",
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "active": true,
+      "sourceProjectId": 1,
+      "targetProjectId": 1,
+      "mrAssignee": null,
+      "baseSha": "3cba554b7e54ff3378927ed26043946ef0a97d4d",
+      "headSha": "c6438a841f48fd421a45ee7ad1a6dea50e85378a",
+      "status": "PARTIAL"
+    }
+  ]
+}

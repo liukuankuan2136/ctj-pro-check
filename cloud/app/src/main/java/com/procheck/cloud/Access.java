@@ -1,0 +1,145 @@
+package com.procheck.cloud;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.procheck.engine.Review.Module;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
+import org.springframework.stereotype.Component;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.regex.Pattern;
+
+import static com.procheck.cloud.Values.*;
+
+@Component
+final class Access {
+    static final String DEMO_REPO = "repo-demo";
+    static final String DEMO_REMOTE = "https://gitlab.example.test/pro-check/demo-fixture.git";
+    record User(String userId, String displayName, String token, Set<String> emails, Map<String, Set<String>> memberships) {
+        Set<String> roles(String repo) { return memberships.getOrDefault(repo, Set.of()); }
+        Map<String, Object> publicData() { return map("userId", userId, "displayName", displayName); }
+    }
+    record Repo(String repositoryId, String productName, String repositoryName, Set<String> targetBranches,
+                Set<String> aliases, Path git, List<Module> modules, String gitlabInstance, Long gitlabProject) {
+        Map<String, Object> publicData() {
+            return map("repositoryId", repositoryId, "productName", productName, "repositoryName", repositoryName);
+        }
+    }
+
+    final boolean demo;
+    private final Map<String, Repo> repos = new LinkedHashMap<>();
+    private final Map<String, User> users = new LinkedHashMap<>();
+
+    Access(Environment env, ObjectMapper json) {
+        demo = env.acceptsProfiles(Profiles.of("demo"));
+        if (demo) {
+            repos.put(DEMO_REPO, new Repo(DEMO_REPO, "Pro Check 演示产品", "demo-fixture", Set.of("main"),
+                    Set.of(normalize(DEMO_REMOTE)), Path.of(env.getProperty("PROCHECK_DEMO_REPO", "demo/fixture-repo")).toAbsolutePath(),
+                    List.of(new Module("app-web", "app-web", Set.of("SPRING_MVC")),
+                            new Module("ledger-mybatis", "ledger-mybatis", Set.of("MYBATIS_INTERFACE")),
+                            new Module("ledger-jdbc", "ledger-jdbc", Set.of("JDBC")),
+                            new Module("shared-util", "shared-util", Set.of("JAVA")),
+                            new Module("root", "", Set.of("INFRASTRUCTURE"))), "https://gitlab.example.test", 1L));
+            addDemo(env, "ADMIN", "admin", "演示管理员");
+            addDemo(env, "DEV", "dev", "演示开发者");
+            addDemo(env, "PRODUCT", "product", "演示产品人员");
+        } else {
+            String configuration = env.getProperty("PROCHECK_REGISTRY");
+            if (configuration == null) throw new IllegalStateException("需要 PROCHECK_REGISTRY 公司仓库与身份适配配置");
+            try {
+                Registry config = json.readValue(Files.readString(Path.of(configuration)), Registry.class);
+                for (RepoConfig entry : config.repositories()) {
+                    Set<String> aliases = new HashSet<>();
+                    for (String alias : entry.aliases()) aliases.add(normalize(alias));
+                    if (entry.modules().stream().map(Module::pathPrefix).distinct().count() != entry.modules().size()
+                            || entry.modules().stream().map(Module::moduleKey).distinct().count() != entry.modules().size()) {
+                        throw new IllegalArgumentException("仓库模块键或路径重复");
+                    }
+                    repos.put(entry.repositoryId(), new Repo(entry.repositoryId(), entry.productName(), entry.repositoryName(),
+                            entry.targetBranches(), aliases, Path.of(entry.git()).toAbsolutePath(), entry.modules(),
+                            entry.gitlabInstance(), entry.gitlabProject()));
+                }
+                for (User user : config.users()) users.put(user.userId(), user);
+                if (repos.isEmpty() || users.isEmpty()) throw new IllegalArgumentException("配置需要仓库与用户");
+            } catch (Exception e) {
+                throw new IllegalStateException("PROCHECK_REGISTRY 配置无效", e);
+            }
+        }
+        if (users.values().stream().anyMatch(u -> u.token() == null || u.token().isBlank())
+                || users.values().stream().map(User::token).distinct().count() != users.size()) {
+            throw new IllegalStateException("访问令牌必须非空且彼此不同");
+        }
+    }
+
+    private record RepoConfig(String repositoryId, String productName, String repositoryName, Set<String> targetBranches,
+                              List<String> aliases, String git, List<Module> modules, String gitlabInstance, Long gitlabProject) {}
+    private record Registry(List<RepoConfig> repositories, List<User> users) {}
+
+    private void addDemo(Environment env, String tokenKey, String name, String display) {
+        String id = "demo-" + name;
+        String role = tokenKey.equals("DEV") ? "DEVELOPER" : tokenKey;
+        users.put(id, new User(id, display, env.getProperty("PROCHECK_DEMO_" + tokenKey + "_TOKEN"),
+                Set.of(id + "@example.test"), Map.of(DEMO_REPO, Set.of(role))));
+    }
+
+    User authenticate(String header) {
+        if (header == null || !header.startsWith("Bearer ")) throw Problem.auth();
+        String token = header.substring(7);
+        return users.values().stream().filter(u -> equalSecret(u.token(), token)).findFirst().orElseThrow(Problem::auth);
+    }
+
+    static boolean equalSecret(String expected, String provided) {
+        return expected != null && provided != null && MessageDigest.isEqual(
+                expected.getBytes(StandardCharsets.UTF_8), provided.getBytes(StandardCharsets.UTF_8));
+    }
+
+    Repo repo(String id) {
+        Repo result = repos.get(id);
+        if (result == null) throw Problem.missing();
+        return result;
+    }
+
+    Repo require(User user, String id, String... roles) {
+        Repo repo = repo(id);
+        Set<String> current = user.roles(id);
+        if (current.isEmpty() || roles.length > 0 && Arrays.stream(roles).noneMatch(current::contains)) throw Problem.forbidden();
+        return repo;
+    }
+
+    boolean reviewer(User user, String repo) { return user.roles(repo).stream().anyMatch(Set.of("ADMIN", "REVIEWER")::contains); }
+    List<Repo> repos(User user) { return repos.values().stream().filter(r -> !user.roles(r.repositoryId()).isEmpty()).toList(); }
+    List<User> members(String repo, String role) { return users.values().stream().filter(u -> u.roles(repo).contains(role)).toList(); }
+    Repo gitlab(String instance, long project) {
+        return repos.values().stream().filter(r -> Objects.equals(r.gitlabInstance(), instance)
+                && Objects.equals(r.gitlabProject(), project)).findFirst().orElseThrow(Problem::missing);
+    }
+
+    Repo resolve(User user, String remote) {
+        String key = normalize(remote);
+        return repos(user).stream().filter(r -> r.aliases().contains(key)).findFirst().orElseThrow(Problem::missing);
+    }
+
+    private static final Pattern SCP = Pattern.compile("(?:[^@/:]+@)?([^/:]+):([^/].*)");
+    static String normalize(String remote) {
+        try {
+            String value = remote.strip();
+            if (!value.contains("://")) {
+                var match = SCP.matcher(value);
+                if (!match.matches()) throw Problem.bad("无效 Git remote");
+                value = "ssh://" + match.group(1) + "/" + match.group(2);
+            }
+            URI uri = URI.create(value);
+            if (uri.getHost() == null || !Set.of("http", "https", "ssh", "git").contains(uri.getScheme())) throw Problem.bad("无效 Git remote");
+            int port = uri.getPort();
+            boolean defaultPort = port < 0 || port == 443 && uri.getScheme().equals("https")
+                    || port == 22 && uri.getScheme().equals("ssh") || port == 80 && uri.getScheme().equals("http");
+            String path = uri.getPath().replaceFirst("/+$", "").replaceFirst("\\.git$", "");
+            return uri.getHost().toLowerCase(Locale.ROOT) + (defaultPort ? "" : ":" + port) + path;
+        } catch (IllegalArgumentException e) {
+            throw Problem.bad("无效 Git remote");
+        }
+    }
+}

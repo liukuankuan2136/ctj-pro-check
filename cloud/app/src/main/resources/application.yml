@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:${PROCHECK_DATA_DIR:./.procheck}/pro-check;WRITE_DELAY=0
+    username: sa
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  error:
+    include-message: never

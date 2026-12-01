@@ -1,0 +1,12 @@
+package com.procheck.engine;
+
+import java.util.List;
+
+public final class StaticDetectors {
+    private StaticDetectors() {}
+
+    public static List<Review.Detector> all() {
+        return List.of(new JavaRules.Mvc(), new MapperDetector(), new JavaRules.EmptyCatch(),
+                new JavaRules.UtilBoundary(), new PomDetector(), new JarDetector());
+    }
+}

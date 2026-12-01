@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Check</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="mark" aria-hidden="true">✓</span>Pro Check</div>
+  <form id="login"><label for="token">访问令牌</label> <input id="token" type="password" autocomplete="off" required><button>登录</button></form>
+  <span id="identity"></span><button id="logout" hidden>退出</button>
+</header>
+<main>
+  <div id="workspace" hidden>
+    <div class="switches"><label>仓库 <select id="repo"></select></label><label>目标分支 <select id="branch"></select></label></div>
+    <nav aria-label="审查管理">
+      <button data-view="rules">产品与规则</button>
+      <button data-view="runs">合并请求与运行</button>
+      <button data-view="queue">评审工作列表</button>
+      <button data-view="mine">我的待办</button>
+    </nav>
+  </div>
+  <p id="notice" role="status"></p>
+  <section id="content" aria-live="polite"><h1>代码审查</h1><p>使用仓库授权令牌查看规则、审查运行及待办。</p></section>
+</main>
+</body>
+</html>

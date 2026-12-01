@@ -1,0 +1,6 @@
+{
+  "rules": [
+    {"ruleId":"TEST-01.marker","ruleVersion":"4","title":"测试标记","category":"GENERAL","detectorId":"test.marker","detectorVersion":"3","severity":"INFO","triggerCondition":"marker.txt 改动","passCondition":"不含禁止标记","decision":"测试版静态规约","examples":["blocked"],"parameters":{"marker":{"type":"TEXT","required":true}}},
+    {"ruleId":"TEST-02.scenario","ruleVersion":"1","title":"测试业务场景","category":"PRODUCT","source":"BUSINESS","detectorId":"test.business","detectorVersion":"2","severity":"INFO","triggerCondition":"业务样例改动","passCondition":"有人工核验依据","decision":"测试待验证流程","examples":["marker.txt"],"business":{"scenarios":["业务例子"],"passCriteria":["确认结果"],"requiredEvidence":["观察结果"],"manualVerification":["没有执行记录"]},"parameters":{}}
+  ]
+}
