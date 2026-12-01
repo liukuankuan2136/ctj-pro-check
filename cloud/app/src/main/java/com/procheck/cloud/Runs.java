@@ -23,7 +23,8 @@ final class Runs {
     private final Datastore db;
     private final Access access;
     private final Rules rules;
-    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "procheck-scan"));
+    private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
+            new ArrayBlockingQueue<>(1), task -> new Thread(task, "procheck-scan"), new ThreadPoolExecutor.AbortPolicy());
     private final AtomicBoolean busy = new AtomicBoolean();
     private volatile boolean ready;
 
@@ -111,7 +112,9 @@ final class Runs {
             String head = GitSnapshot.requireSha(rev.head());
             String snapshot = rules.currentId(repo, rev.target());
             if (snapshot == null) throw Problem.bad("目标分支还没有规则发布");
-            String task = hash(db.encode(List.of(repoId, rev.iid(), rev.target(), base, head, snapshot, ENGINE)));
+            Instant assessedAt = Instant.now();
+            var planSignature = rules.executionSignature(rules.snapshot(snapshot), assessedAt);
+            String task = hash(db.encode(List.of(repoId, rev.iid(), rev.target(), base, head, snapshot, ENGINE, planSignature)));
             var existing = db.one("SELECT payload FROM runs WHERE task_key=? ORDER BY attempt DESC FETCH FIRST ROW ONLY", task);
             if (!retry && existing != null && Objects.equals(mr.get("currentRunId"), existing.get("runId"))) {
                 saveMr(mr);
@@ -121,7 +124,8 @@ final class Runs {
             long attempt = existing == null ? 1 : number(existing, "attempt") + 1;
             var run = map("runId", id, "repositoryId", repoId, "mrIid", rev.iid(), "targetBranch", rev.target(),
                     "sourceBranch", rev.source(), "mrUrl", rev.url(), "baseSha", base, "headSha", head, "engineVersion", ENGINE,
-                    "snapshotId", snapshot, "attempt", attempt, "status", "QUEUED", "createdAt", now(), "executedRuleCount", 0,
+                    "snapshotId", snapshot, "attempt", attempt, "status", "QUEUED", "createdAt", assessedAt.toString(),
+                    "executedRuleCount", 0, "createdFindingCount", 0,
                     "coverage", List.of(), "dependencyChanges", List.of(), "rawHits", List.of(), "newHits", List.of());
             db.update("INSERT INTO runs(id,repo,iid,task_key,attempt,status,payload) VALUES(?,?,?,?,?,?,?)",
                     id, repoId, rev.iid(), task, attempt, "QUEUED", db.encode(run));
@@ -252,15 +256,15 @@ final class Runs {
                 if (!rule.equals(finding.get("ruleId")) || !module.equals(finding.get("moduleKey")) || closed(finding)) continue;
                 if (path == null || !module.equals(owner(modules, path))) {
                     coverage.add(coverage(plan, path, "NOT_COVERED", path == null
-                            ? "无法确认原证据路径的连续性" : "证据路径已离开原模块范围"));
+                            ? "无法确认原证据路径的连续性" : "证据路径已离开原模块范围", false));
                     continue;
                 }
                 followUp.add(path);
             }
             paths.addAll(followUp);
-            if (!plan.status().equals("READY")) {
+            if (plan.activation() != Rules.Activation.READY) {
                 String status = paths.isEmpty() ? "NOT_TRIGGERED" : plan.status();
-                coverage.add(coverage(plan, null, status, plan.reason()));
+                coverage.add(coverage(plan, null, status, plan.reason(), false));
                 continue;
             }
             Result result;
@@ -273,7 +277,7 @@ final class Runs {
             String fingerprint = fingerprint(plan);
             for (Coverage row : result.coverage()) {
                 if (!row.status().equals("NOT_TRIGGERED")) executed.add(rule);
-                var entry = coverage(plan, row.path(), row.status(), row.reason());
+                var entry = coverage(plan, row.path(), row.status(), row.reason(), !"NOT_TRIGGERED".equals(row.status()));
                 entry.put("aspect", row.aspect());
                 coverage.add(entry);
             }
@@ -295,11 +299,13 @@ final class Runs {
         return new Scan(status, coverage, hits, summaries, executed, null);
     }
 
-    private Map<String, Object> coverage(Rules.Plan p, String path, String status, String reason) {
+    private Map<String, Object> coverage(Rules.Plan p, String path, String status, String reason, boolean detectorExecuted) {
         return map("ruleId", p.definition().get("ruleId"), "ruleVersion", p.definition().get("ruleVersion"),
                 "detectorId", p.definition().get("detectorId"), "detectorVersion", p.definition().get("detectorVersion"),
                 "moduleKey", p.module().moduleKey(), "path", path, "status", status, "reason", reason,
-                "detectorExecuted", p.status().equals("READY"), "fingerprint", p.binding() == null ? null : fingerprint(p));
+                "activationStatus", p.activation().name(),
+                "detectorExecuted", detectorExecuted,
+                "fingerprint", p.binding() == null ? null : fingerprint(p));
     }
     private String fingerprint(Rules.Plan p) {
         return hash(db.encode(List.of(p.definition(), p.module().moduleKey(), p.module().pathPrefix(),
@@ -358,13 +364,16 @@ final class Runs {
     private void complete(Map<String, Object> run, Scan scan, Map<String, Assignment> assignments, Map<String, String> followPaths) {
         db.atomic(() -> {
             boolean current = isCurrent(run);
-            var raw = scan.hits.stream().map(this::hitData).toList();
-            var additions = scan.hits.stream().filter(Observed::fresh).map(this::hitData).toList();
+            var dispatches = current && !scan.status.equals("FAILED")
+                    ? reconcile(run, scan, assignments, followPaths) : Map.<String, Dispatch>of();
+            var raw = scan.hits.stream().map(hit -> hitData(hit, dispatches.get(hit.identity))).toList();
+            var additions = scan.hits.stream().filter(Observed::fresh)
+                    .map(hit -> hitData(hit, dispatches.get(hit.identity))).toList();
             run.putAll(map("status", current ? scan.status : "SUPERSEDED", "executionStatus", scan.status, "finishedAt", now(),
                     "coverage", scan.coverage, "rawHits", raw, "newHits", additions, "executedRuleCount", scan.executed.size(),
+                    "createdFindingCount", dispatches.values().stream().filter(dispatch -> "CREATED".equals(dispatch.disposition)).count(),
                     "reason", scan.reason));
             run.putAll(scan.summaries);
-            if (current && !scan.status.equals("FAILED")) reconcile(run, scan, assignments, followPaths);
             saveRun(run);
             if (current) {
                 var mr = mr(str(run, "repositoryId"), number(run, "mrIid"));
@@ -376,15 +385,22 @@ final class Runs {
         });
     }
 
-    private Map<String, Object> hitData(Observed o) {
+    private record Dispatch(String findingId, String disposition) { }
+
+    private Map<String, Object> hitData(Observed o, Dispatch dispatch) {
         return map("ruleId", o.rule, "moduleKey", o.module, "subjectPath", o.path, "identity", o.identity,
                 "title", o.hit.title(), "description", o.hit.description(), "verification", o.hit.verification(),
                 "evidence", o.hit.evidence(), "causes", o.hit.causes(), "details", o.hit.details(),
+                "relatedRules", rules.relatedRules(o.rule, o.definition),
+                "findingId", dispatch == null ? null : dispatch.findingId,
+                "findingDisposition", dispatch == null ? "NOT_DISPATCHED" : dispatch.disposition,
                 "insufficientEvidenceReason", o.hit.insufficientEvidenceReason(), "commitSha", o.hit.commitSha());
     }
 
-    private void reconcile(Map<String, Object> run, Scan scan, Map<String, Assignment> assignments, Map<String, String> followPaths) {
+    private Map<String, Dispatch> reconcile(Map<String, Object> run, Scan scan, Map<String, Assignment> assignments,
+                                            Map<String, String> followPaths) {
         var byIdentity = new LinkedHashMap<String, Map<String, Object>>();
+        var dispatches = new HashMap<String, Dispatch>();
         for (var f : findings(str(run, "repositoryId"), number(run, "mrIid"))) byIdentity.put(str(f, "identityKey"), f);
         var observed = new HashSet<String>();
         var ordinals = new HashMap<List<String>, Integer>();
@@ -397,7 +413,9 @@ final class Runs {
                         && o.path.equals(followPaths.get(str(f, "findingId")))).findFirst().orElse(null);
             }
             if (existing != null) {
-                observed.add(str(existing, "findingId"));
+                String id = str(existing, "findingId");
+                observed.add(id);
+                dispatches.put(o.identity, new Dispatch(id, "EXISTING"));
                 if ("DISMISSED".equals(existing.get("status")) || !o.fingerprint.equals(existing.get("ruleFingerprint"))) continue;
                 if ("RESOLVED".equals(existing.get("status")) && (!o.fresh
                         || Objects.equals(existing.get("resolvedHeadSha"), run.get("headSha")))) continue;
@@ -408,8 +426,12 @@ final class Runs {
                 existing.put("version", number(existing, "version") + 1);
                 saveFinding(existing);
                 history(existing, "HIT_RECONFIRMED", "system", "当前提交仍命中", before, existing.get("assigneeId"), run);
+                if ("RESOLVED".equals(before)) {
+                    dispatches.put(o.identity, new Dispatch(id, "REOPENED"));
+                }
             } else if (o.fresh) {
-                createFinding(run, o, ordinal, assignments.get(o.identity));
+                String id = createFinding(run, o, ordinal, assignments.get(o.identity));
+                dispatches.put(o.identity, new Dispatch(id, "CREATED"));
             }
         }
         for (var finding : byIdentity.values()) {
@@ -430,9 +452,10 @@ final class Runs {
                 transition(finding, "RESOLVED", "RECHECK_RESOLVED", "system", "原规则和问题范围已覆盖，当前提交不再命中", run);
             }
         }
+        return dispatches;
     }
 
-    private void createFinding(Map<String, Object> run, Observed o, int ordinal, Assignment a) {
+    private String createFinding(Map<String, Object> run, Observed o, int ordinal, Assignment a) {
         String source = Objects.toString(o.definition.get("source"), "STATIC");
         String status = "STATIC".equals(source) ? "OPEN" : "NEEDS_VERIFICATION";
         var finding = map("findingId", id("finding"), "repositoryId", run.get("repositoryId"), "mrIid", run.get("mrIid"),
@@ -447,6 +470,7 @@ final class Runs {
         updateEvidence(finding, o, run);
         saveFinding(finding);
         history(finding, a.user == null ? "DISCOVERED" : "AUTO_ASSIGNED", "system", a.reason, null, null, run);
+        return str(finding, "findingId");
     }
     private void updateEvidence(Map<String, Object> finding, Observed o, Map<String, Object> run) {
         finding.putAll(map("subjectPath", o.path, "headSha", run.get("headSha"), "runId", run.get("runId"),

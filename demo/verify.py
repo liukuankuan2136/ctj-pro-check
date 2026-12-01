@@ -47,10 +47,11 @@ def java_executable():
 
 
 class Cloud:
-    def __init__(self, directory):
+    def __init__(self, directory, initializer=initialize, extra_environment=None):
         self.repo = directory / "fixture"
-        self.base, self.head = initialize(self.repo)
+        self.base, self.head = initializer(self.repo)
         self.directory = directory
+        self.extra_environment = extra_environment or {}
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             self.port = sock.getsockname()[1]
@@ -61,7 +62,8 @@ class Cloud:
     def start(self):
         env = {**os.environ, "PROCHECK_DEMO_REPO": str(self.repo), "PROCHECK_DATA_DIR": str(self.directory / "data"),
                "PROCHECK_DEMO_ADMIN_TOKEN": ADMIN, "PROCHECK_DEMO_DEV_TOKEN": DEV,
-               "PROCHECK_DEMO_PRODUCT_TOKEN": PRODUCT, "PROCHECK_GITLAB_WEBHOOK_TOKEN": HOOK}
+               "PROCHECK_DEMO_PRODUCT_TOKEN": PRODUCT, "PROCHECK_GITLAB_WEBHOOK_TOKEN": HOOK,
+               **self.extra_environment}
         self.process = subprocess.Popen([str(java_executable()), "-jar", str(JAR), "--spring.profiles.active=demo",
             "--server.port=" + str(self.port)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, cwd=ROOT,
             encoding="utf-8", errors="replace")
@@ -272,6 +274,8 @@ def separate_cases(app):
 
 
 if __name__ == "__main__":
+    from verify_songshan import run_songshan
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--examples", type=Path, help="Write real response samples to this directory")
     args = parser.parse_args()
@@ -283,3 +287,4 @@ if __name__ == "__main__":
             separate_cases(cloud)
         finally:
             cloud.stop()
+    run_songshan()

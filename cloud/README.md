@@ -26,6 +26,14 @@ Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持�
 
 `GET /api/v1/runs/{runId}` 返回运行的规则快照与 `dependencyChanges`。`GET /api/v1/runs/{runId}/dependency-changes` 单独返回依赖明细。`policyDecision` 为 `DENIED`、`APPROVED` 或 `REVIEW`，版本覆盖与坐标策略分别记录。变更口径包含项目顶层和命名 profile 的直接依赖，采用 Maven 默认 jar 和 compile。支持本 POM 属性和管理值，外部 BOM 与父级未解析的值保留缺口。依赖策略样本在 [demo-policy.json](app/src/main/resources/rules/demo-policy.json)，使用虚构坐标。实际发布绑定保存团队确认的策略值。
 
+## 嵩山版规则目录
+
+在「产品与规则 → 规则目录」按编号或标题检索，也可选章、节、原级别及检测能力。展开条款可查看原版 PDF 页、模块适用性、发版状态、所需材料和验证方法。管理员可将条款加入草稿。父条用于进入有独立级别的分项。
+
+`GET /api/v1/repositories/{repo}/rule-catalog?targetBranch=main` 按仓库鉴权。筛选参数为 `q`、`chapter`、`section`、`level`、`capability` 和 `handbookOnly`，分页参数为 `limit` 与 `cursor`。响应包含原版元数据 `handbook`、证据类型 `evidenceKinds`、模块判定 `moduleReadiness` 及当前 `snapshotId`。运行覆盖记录用 `activationStatus` 和 `detectorExecuted` 区分生效与实际检查，`newHits[].findingDisposition` 和 `createdFindingCount` 记录派发结果。
+
+新安装的演示种子继续启用六条项目规约。四条嵩山版规则可以通过独立发布绑定启用。预览显示当前模块可触发、技术栈不适用、例外生效、缺少检测能力和需补证据等原因。同一例外到期后，旧运行继续保留原报告，后续扫描按新的生效状态排队。[开发与验收说明](../docs/嵩山版扩展验收.md)
+
 ## 扩展检测器
 
 1. 在引擎中实现 `Review.Detector`，独立设置 `id()` 与 `version()`。在应用配置中将检测器注册为 Spring Bean，或在静态库的 `StaticDetectors` 中登记内置检测器。

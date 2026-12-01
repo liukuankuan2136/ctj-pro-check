@@ -1,0 +1,260 @@
+"""Cross-check the runtime catalog with the indexed Songshan 1.7.0 source.
+
+The standard verification path uses only the Python standard library.
+Regeneration also reads the tracked PDF and requires pypdf.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / "docs" / "嵩山版规则索引.md"
+PDF = ROOT / "docs" / "规范来源" / "p3c-1.7.0" / "Java开发手册（嵩山版）.pdf"
+CATALOG = ROOT / "cloud/app/src/main/resources/rules/songshan-1.7.0.json"
+PDF_DIGEST = "094d541cc2fe09137a4f44a2ca31fd9c4d732f25b62a61f3c2a499b29a41d587"
+VERSION = "1.7.0"
+CHAPTERS = ("编程规约", "异常日志", "单元测试", "安全规约", "MySQL 数据库", "工程结构", "设计规约")
+LEVEL = {"强制": "MANDATORY", "推荐": "RECOMMENDED", "参考": "REFERENCE", "分项": None}
+EVIDENCE = {"源码": "SOURCE", "评审": "REVIEW", "测试": "TEST", "环境": "ENVIRONMENT"}
+
+MATERIAL = {
+    "1.01": "标识符声明、命名上下文和团队术语",
+    "1.02": "常量声明、值的使用位置和业务含义",
+    "1.03": "Java 源码与格式配置",
+    "1.04": "Java 类型、调用点和对象契约",
+    "1.05": "日期时间 API、格式、时区与边界日期",
+    "1.06": "集合类型、访问方式、输入样例与顺序契约",
+    "1.07": "并发代码、线程池配置和负载场景",
+    "1.08": "控制流源码和目标分支场景",
+    "1.09": "公开声明、注释、变更前后的行为说明",
+    "1.10": "前后端接口定义、请求响应样本和客户端约定",
+    "1.11": "相关调用代码、配置及外部输入",
+    "2.01": "错误码定义、错误来源和调用方处理约定",
+    "2.02": "try/catch/finally 控制流、异常契约和失败场景",
+    "2.03": "日志调用、日志配置和脱敏后的样例",
+    "3.01": "被测单元、测试源码、断言与可复现结果",
+    "4.01": "接口、访问控制或输入处理代码与相关授权场景",
+    "5.01": "MySQL 版本、表 DDL 和迁移记录",
+    "5.02": "MySQL 索引 DDL、查询和 EXPLAIN 计划",
+    "5.03": "MySQL 查询、目标环境、样本数据与执行结果",
+    "5.04": "ORM 配置、映射定义、模型与数据库行为",
+    "6.01": "模块职责、依赖方向和入口调用链",
+    "6.02": "依赖声明、仲裁结果与发布产物",
+    "6.03": "目标服务实例、部署配置和运行数据",
+    "7.01": "设计说明、接口契约、状态迁移和取舍记录",
+}
+METHOD = {
+    "SOURCE": "定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+    "REVIEW": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+    "TEST": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+    "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+}
+AUTOMATION = {
+    "SS-01-08-03": {
+        "detectorId": "java.control-braces",
+        "triggerCondition": "本模块新增或修改包含控制语句的 Java 文件",
+        "coverageBoundary": "检查 if、else、for、增强 for、while、do 的 AST 语句体。else-if 作为链条继续逐个检查分支。",
+        "examples": ["if (ready) run(); 命中", "if (ready) { run(); } 通过",
+                     "else if 后的分支照常检查，注释中的关键字不参与判定"],
+        "verification": "核对定位到的控制语句，给相应语句体添加花括号后提交并复扫。",
+    },
+    "SS-01-04-12": {
+        "detectorId": "java.big-decimal-constructor",
+        "triggerCondition": "本模块新增或修改含 BigDecimal 构造调用的 Java 文件",
+        "coverageBoundary": "覆盖首参数为 double 的 JDK 构造器，包括能确定的拆箱或拓宽。符号仅来自本次固定模块源码和扫描器 JDK。",
+        "examples": ["new BigDecimal(0.1d) 命中", "Integer 或 int 构造、字符串构造和 valueOf 通过",
+                     "用户自定义同名类型通过，无法识别的类型或重载为未覆盖"],
+        "verification": "核对解析的构造器；按精度要求换成字符串构造或 valueOf 后复扫。",
+    },
+    "SS-01-07-04": {
+        "detectorId": "java.executors-factory",
+        "triggerCondition": "本模块新增或修改含线程池工厂调用的 Java 文件",
+        "coverageBoundary": "覆盖能够解析到 JDK Executors 的已知线程池工厂调用，包括静态导入。队列容量和饱和策略的运行效果须用独立负载证据。",
+        "examples": ["Executors.newSingleThreadExecutor() 命中", "显式有界 ThreadPoolExecutor 通过",
+                     "同名本地类型通过，工厂归属无法解析时未覆盖"],
+        "verification": "核对工厂方法归属，换成参数明确的线程池后复扫，再验证饱和场景。",
+    },
+    "SS-02-02-07": {
+        "detectorId": "java.finally-return",
+        "triggerCondition": "本模块新增或修改含 try/finally 的 Java 文件",
+        "coverageBoundary": "检查 finally 所属方法或 lambda 中直接控制该作用域返回的 return。局部类和 lambda 的独立控制流分别判断。",
+        "examples": ["finally { return result; } 命中", "try 返回且 finally 只执行清理通过",
+                     "外层 finally 中定义的 lambda 普通 return 属于独立作用域"],
+        "verification": "将返回移出相应 finally 并复扫，核对原传播结果和清理动作。",
+    },
+}
+MAPPINGS = {
+    "SS-02-02-04": [{
+        "ruleId": "CR-08.java-empty-catch", "relation": "PARTIAL",
+        "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。",
+    }],
+    "SS-05-04-03": [{
+        "ruleId": "CR-07.mybatis-mapper-statement", "relation": "RELATED_EVIDENCE",
+        "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。",
+    }],
+    "SS-06-01-01": [{
+        "ruleId": "CR-09.util-internal-import", "relation": "RELATED_EVIDENCE",
+        "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。",
+    }],
+    "SS-06-02-07": [{
+        "ruleId": "CR-10.maven-direct-dependency", "relation": "RELATED_EVIDENCE",
+        "gap": "直接依赖摘要可辅助查看声明；跨子项目去重和依赖仲裁仍需单独验证。",
+    }],
+}
+ROW = re.compile(r"^\| (SS-(\d+)-(\d+)-(\d+)(?:\.(\d+))?) \| (\S+) \| (.*?) \| (.*?) \| "
+                 r"\[(\d+)\].*#page=(\d+)\) \|$")
+SECTION = re.compile(r"^## (\d+[.]\d+) (.+)$")
+
+
+def index_rows():
+    rows = []
+    section = None
+    title = None
+    for line in INDEX.read_text(encoding="utf-8").splitlines():
+        if match := SECTION.fullmatch(line):
+            section, title = match.groups()
+        if match := ROW.fullmatch(line):
+            rule, chapter, group, number, sub, level, topic, evidence, page, physical = match.groups()
+            chapter = int(chapter)
+            assert section == f"{chapter}.{group}" and int(physical) == int(page) + 3, rule
+            rows.append({
+                "ruleId": rule, "title": topic, "levelName": level, "kinds": [EVIDENCE[k] for k in evidence.split("／")],
+                "number": int(number), "sub": sub,
+                "handbook": {"version": VERSION, "chapterNumber": chapter, "chapter": CHAPTERS[chapter - 1],
+                             "sectionCode": section, "section": title, "level": LEVEL[level],
+                             "page": int(page), "physicalPage": int(physical),
+                             "parentRuleId": rule.split(".")[0] if sub else None},
+            })
+    return rows
+
+
+def verify_catalog(records):
+    rows = index_rows()
+    assert len(rows) == len(records) == 315
+    assert len({row["ruleId"] for row in rows if row["sub"] is None}) == 310
+    assert len({row["handbook"]["sectionCode"] for row in rows}) == 24
+    assert len({row["handbook"]["chapter"] for row in rows}) == 7
+    assert Counter(r["handbook"]["level"] for r in records) == {
+        "MANDATORY": 184, "RECOMMENDED": 93, "REFERENCE": 36, None: 2,
+    }
+    for row, record in zip(rows, records, strict=True):
+        rule = row["ruleId"]
+        assert all(record[k] == row[k] for k in ("ruleId", "title", "handbook")), rule
+        assert record["ruleVersion"] == VERSION and record["evidenceKinds"] == row["kinds"], rule
+        assert all(record[k].strip() for k in ("decision", "applicability", "evidenceRequirement", "coverageBoundary", "verification")), rule
+        assert bool(record.get("detectorId")) == (rule in AUTOMATION), rule
+        assert record["capability"] == capability(row), rule
+        assert record.get("relatedRules", []) == MAPPINGS.get(rule, []), rule
+        if record.get("detectorId"):
+            assert record["detectorVersion"] and len(record["examples"]) >= 2, rule
+
+
+def capability(row):
+    if row["levelName"] == "分项":
+        return "NAVIGATION"
+    if row["ruleId"] in AUTOMATION:
+        return "AUTOMATED"
+    if any(mapping["relation"] == "PARTIAL" for mapping in MAPPINGS.get(row["ruleId"], [])):
+        return "PARTIAL_MAPPING"
+    return {"SOURCE": "PENDING_IMPLEMENTATION", "REVIEW": "MANUAL_REVIEW",
+            "TEST": "TEST_REQUIRED", "ENVIRONMENT": "ENVIRONMENT_REQUIRED"}[row["kinds"][0]]
+
+
+def statement(row, pages):
+    level = row["levelName"]
+    number = row["number"]
+    if row["sub"]:
+        lead = rf"^\s*{row['sub']}[）)]\s*【\s*{level}\s*】\s*"
+    elif level == "分项":
+        lead = rf"^\s*{number}\.\s*(?!\s*【)"
+    else:
+        lead = rf"^\s*{number}\.\s*【\s*{level}\s*】\s*"
+    page = row["handbook"]["physicalPage"]
+    start, = [i for i, line in enumerate(pages[page]) if re.match(lead, line)]
+    first = re.sub(lead, "", pages[page][start]).strip()
+    pieces = [first]
+    boundary = re.compile(r"^(说明|反例|正例|注意|示例|例如)\s*[：:]|^\d+\.\s+|^\d+[）)]\s*【"
+                          r"|^[（(][一二三四五六七八九十]+[）)]|^[一二三四五六七八九十]+、|^版本号\s|^[ABCDabcd][)）]")
+    tail = pages[page][start + 1:] + pages.get(page + 1, [])
+    for line in map(str.strip, tail):
+        if not line or line == "Java 开发手册" or re.fullmatch(r"\d+/\d+", line):
+            continue
+        if boundary.search(line) or len("".join(pieces)) >= 220:
+            break
+        pieces.append(line)
+    value = pieces[0]
+    for line in pieces[1:]:
+        separator = " " if re.search(r"[A-Za-z0-9]$", value) and re.match(r"[A-Za-z0-9]", line) else ""
+        value += separator + line
+    value = re.sub(r"\s+", " ", value).strip()
+    if len(value) > 230:
+        cut = max(value.rfind(p, 0, 230) for p in ("。", "；"))
+        value = value[:cut + 1] if cut > 65 else value[:227] + "…"
+    return value
+
+
+def generate():
+    from pypdf import PdfReader
+
+    assert hashlib.sha256(PDF.read_bytes()).hexdigest() == PDF_DIGEST
+    pages = {i: page.extract_text().splitlines() for i, page in enumerate(PdfReader(PDF).pages, 1)}
+    records = []
+    rows = index_rows()
+    for row in rows:
+        rule = row["ruleId"]
+        book = row["handbook"]
+        section = book["sectionCode"]
+        materials = MATERIAL[section]
+        decision = statement(row, pages)
+        modes = row["kinds"]
+        how = " ".join(METHOD[kind] for kind in modes)
+        state = capability(row)
+        stack = "MYSQL" if section in {"5.01", "5.02", "5.03"} else None
+        applicability = f"变更涉及{materials}中的「{row['title']}」场景。"
+        if stack:
+            applicability = "模块登记为 MySQL，且" + applicability
+        if section == "5.04":
+            applicability = "模块采用 ORM 或相关对象映射，且" + applicability
+        boundaries = {
+            "NAVIGATION": "父条用于定位分项。判定、原级别及证据按各子条记录。",
+            "PENDING_IMPLEMENTATION": "源码或配置可作为证据，当前缺少此条款的自动检测器。",
+            "MANUAL_REVIEW": "需要人工核对上下文和例外，本轮未采集评审结论。",
+            "TEST_REQUIRED": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "ENVIRONMENT_REQUIRED": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "PARTIAL_MAPPING": "关联项目规约覆盖部分范围，剩余要求需要独立证据。",
+        }
+        record = {
+            "ruleId": rule, "ruleVersion": VERSION, "title": row["title"], "category": "HANDBOOK",
+            "handbook": book, "capability": state, "evidenceKinds": modes,
+            "applicability": applicability, "decision": decision,
+            "evidenceRequirement": f"主要材料为{materials}。{how}",
+            "coverageBoundary": boundaries.get(state, ""), "verification": how,
+            "triggerCondition": applicability, "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+            "severity": "MAJOR" if book["level"] == "MANDATORY" else "MINOR", "examples": [], "parameters": {},
+        }
+        if stack:
+            record["stack"] = stack
+        if section == "5.04":
+            record["stackAlternatives"] = ["MYBATIS_INTERFACE", "MYBATIS", "ORM", "JPA", "HIBERNATE"]
+        if rule in MAPPINGS:
+            record["relatedRules"] = MAPPINGS[rule]
+        if rule in AUTOMATION:
+            record.update(AUTOMATION[rule], detectorVersion="1")
+        if state == "NAVIGATION":
+            record["childRuleIds"] = [child["ruleId"] for child in rows if child["handbook"]["parentRuleId"] == rule]
+        records.append(record)
+    verify_catalog(records)
+    serialized = ",\n".join("    " + json.dumps(record, ensure_ascii=False) for record in records)
+    CATALOG.write_text('{"rules":[\n' + serialized + '\n]}\n', encoding="utf-8")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--generate", action="store_true")
+    if cli.parse_args().generate:
+        generate()
+    verify_catalog(json.loads(CATALOG.read_text(encoding="utf-8"))["rules"])
+    print("Songshan catalog verified: 315 records, 313 rated, 24 groups, 7 chapters")

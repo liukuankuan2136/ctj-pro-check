@@ -1,0 +1,355 @@
+"""Verify the Songshan catalog and first four detectors against a real Git fixture."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import time
+from urllib.parse import quote, urlencode
+from urllib.request import urlopen
+
+from init import commit, git, write
+from songshan_catalog import PDF_DIGEST, verify_catalog
+from songshan_fixture import (AMOUNT, BRACES, EXTERNAL, EXTERNAL_POOL, FINALLY, JAVA, LOCAL_AMOUNT,
+                              LOCAL_POOL, POOL, initialize, repair)
+from verify import Cloud, DEV, PRODUCT, REPO, ROOT, require
+
+BRACE_RULE = "SS-01-08-03"
+DECIMAL_RULE = "SS-01-04-12"
+POOL_RULE = "SS-01-07-04"
+FINALLY_RULE = "SS-02-02-07"
+RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
+SOURCE_ONLY = "SS-01-01-01"
+ENVIRONMENT = "SS-06-03-03"
+MYSQL_RULE = "SS-05-02-01"
+PARENT = "SS-01-01-17"
+DEV_SECOND = "local-verification-second-developer"
+APP_WEB = "app-web"
+CATALOG = REPO + "/rule-catalog"
+
+
+def binding(rule, module=APP_WEB, role="DEVELOPER", exception=None):
+    result = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": module, "enabled": True,
+              "recipientRole": role, "parameters": {}}
+    if exception:
+        result["exception"] = exception
+    return result
+
+
+def catalog(app, **query):
+    return app.call(CATALOG + "?" + urlencode({"targetBranch": "main", **query}))
+
+
+def single(app, rule_id):
+    items = catalog(app, q=rule_id)["items"]
+    return next(row for row in items if row["ruleId"] == rule_id)
+
+
+def module(row, module_key):
+    return next(decision for decision in row["moduleReadiness"] if decision["moduleKey"] == module_key)
+
+
+def preview(app, snapshot, bindings):
+    return app.call(REPO + "/rule-releases/preview", method="POST", data={
+        "targetBranch": "main", "basedOnSnapshotId": snapshot["snapshotId"], "bindings": bindings,
+    })
+
+
+def verify_runtime_catalog(app):
+    app.call(CATALOG + "?targetBranch=main", None, expected=401)
+    first = catalog(app, handbookOnly="true", limit=100)
+    require(first["total"] == first["handbookCount"] == 315 and len(first["sections"]) == 24, "目录总数")
+    current = first
+    records = list(first["items"])
+    while current["nextCursor"]:
+        current = catalog(app, handbookOnly="true", limit=100, cursor=current["nextCursor"])
+        records.extend(current["items"])
+    verify_catalog(records)
+    require(catalog(app, q="控制体花括号", chapter=1, section="1.08", level="MANDATORY",
+                    capability="AUTOMATED")["total"] == 1, "编号、标题、章节、等级及能力筛选")
+    require(catalog(app, level="REFERENCE")["total"] == 36 and catalog(app, capability="AUTOMATED",
+            handbookOnly="true")["total"] == 4, "可自动执行目录")
+    require(catalog(app, q="不存在的规则")["total"] == 0, "空查询")
+    require(single(app, PARENT)["childRuleIds"] == [PARENT + ".1", PARENT + ".2"]
+            and single(app, PARENT + ".2")["handbook"]["parentRuleId"] == PARENT, "父子导航")
+    require(single(app, SOURCE_ONLY)["evidenceKinds"] == ["SOURCE"]
+            and module(single(app, SOURCE_ONLY), APP_WEB)["activationStatus"] == "NOT_ENABLED", "源码待实现")
+    require(single(app, "SS-01-01-02")["capability"] == "MANUAL_REVIEW"
+            and single(app, "SS-03-01-01")["capability"] == "TEST_REQUIRED"
+            and single(app, ENVIRONMENT)["capability"] == "ENVIRONMENT_REQUIRED", "评审、测试和环境证据")
+    require(module(single(app, MYSQL_RULE), "ledger-jdbc")["activationStatus"] == "NOT_APPLICABLE", "H2 上的 MySQL 规则")
+    require(single(app, "SS-02-02-04")["relatedRules"][0]["ruleId"] == "CR-08.java-empty-catch"
+            and single(app, "CR-08.java-empty-catch")["relatedRules"][0]["relation"] == "PARTIAL", "双向部分映射")
+    pdf_path = "/handbooks/songshan-1.7.0/" + quote("Java开发手册（嵩山版）.pdf")
+    with urlopen(f"http://127.0.0.1:{app.port}" + pdf_path, timeout=10) as source:
+        require(hashlib.sha256(source.read()).hexdigest() == PDF_DIGEST, "运行页面的原书与索引一致")
+    print("PASS live catalog: 315 records, 24 groups, filters, hierarchy, H2 and evidence states")
+
+
+def first_batch(app, example=None):
+    old = app.snapshot()
+    bindings = [binding(BRACE_RULE), binding(DECIMAL_RULE), binding(POOL_RULE), binding(FINALLY_RULE, role="PRODUCT"),
+                binding(SOURCE_ONLY), binding(ENVIRONMENT, "root"), binding(MYSQL_RULE, "ledger-jdbc")]
+    trial = preview(app, old, bindings + [binding(PARENT)])
+    require(any(item["ruleId"] == PARENT for item in trial["conflicts"]), "导航父条不能发布")
+    draft = preview(app, old, bindings)
+    require(not draft["conflicts"] and draft["triggerableRuleCount"] == 4, "预览区分可触发与缺少能力")
+    by_rule = {r["ruleId"]: r for r in draft["rules"]}
+    for rule, module_key, expected in [(SOURCE_ONLY, APP_WEB, "MISSING_DETECTOR"),
+                                        (ENVIRONMENT, "root", "EVIDENCE_REQUIRED"),
+                                        (MYSQL_RULE, "ledger-jdbc", "NOT_APPLICABLE")]:
+        require(module(by_rule[rule], module_key)["activationStatus"] == expected, (rule, expected))
+    release = app.publish(old, bindings)
+    require(module(single(app, BRACE_RULE), APP_WEB)["canTrigger"], "目录显示已发布可触发")
+    run = app.runtime(app.scan())
+    require(run["status"] == "PARTIAL" and run["executedRuleCount"] == 4
+            and run["createdFindingCount"] == 4 and run["snapshotId"] == release["snapshotId"], run)
+    require([(h["ruleId"], h["subjectPath"]) for h in run["newHits"]] ==
+            [(BRACE_RULE, BRACES), (DECIMAL_RULE, AMOUNT), (POOL_RULE, POOL), (FINALLY_RULE, FINALLY)], run["newHits"])
+    require(len(run["rawHits"]) == 8 and {h["ruleId"] for h in run["rawHits"]} == RULE_IDS, run["rawHits"])
+    require(all(hit["findingDisposition"] == "CREATED" and hit["findingId"] for hit in run["newHits"]), "命中对应真实待办")
+    require(sum(hit["findingDisposition"] == "NOT_DISPATCHED" for hit in run["rawHits"]) == 4, "四个存量不派发")
+    for path, rule, status in [(EXTERNAL, DECIMAL_RULE, "NOT_COVERED"), (EXTERNAL_POOL, POOL_RULE, "NOT_COVERED"),
+                               (LOCAL_AMOUNT, DECIMAL_RULE, "PASS"), (LOCAL_POOL, POOL_RULE, "PASS")]:
+        selected = [row for row in run["coverage"] if row["ruleId"] == rule and row["path"] == path]
+        require(len(selected) == 1 and selected[0]["status"] == status and selected[0]["detectorExecuted"], (path, selected))
+    for rule, status, activation in [(SOURCE_ONLY, "NOT_COVERED", "MISSING_DETECTOR"),
+                                      (ENVIRONMENT, "NOT_COVERED", "EVIDENCE_REQUIRED"),
+                                      (MYSQL_RULE, "NOT_TRIGGERED", "NOT_APPLICABLE")]:
+        require(any(c["ruleId"] == rule and c["status"] == status and c["activationStatus"] == activation
+                    and not c["detectorExecuted"] for c in run["coverage"]), (rule, run["coverage"]))
+
+    by_author = {"demo-dev": (DEV, {BRACE_RULE, DECIMAL_RULE}, git(app.repo, "rev-parse", "HEAD^")),
+                 "demo-dev-second": (DEV_SECOND, {POOL_RULE}, app.head)}
+    for user, (token, expect, author_sha) in by_author.items():
+        rows = app.mine(token)["items"]
+        require({row["ruleId"] for row in rows} == expect and all(
+            row["assigneeId"] == user and row["assignmentCommitSha"] == author_sha for row in rows), (user, rows))
+    require(app.mine(PRODUCT)["items"] == [], "产品分配前为空")
+    queue = app.call(REPO + "/findings?assignmentStatus=PENDING&recipientRole=PRODUCT")["items"]
+    product, = queue
+    require(product["ruleId"] == FINALLY_RULE and product["assignmentStatus"] == "PENDING", product)
+    url = "/findings/" + product["findingId"] + "/actions"
+    payload = {"action": "ASSIGN", "targetUserId": "demo-product", "expectedVersion": product["version"],
+               "note": "复核 finally 的清理和返回路径"}
+    assigned = app.call(url, method="POST", data=payload)
+    require(assigned["assigneeId"] == "demo-product", assigned)
+    app.call(url, method="POST", data=payload, expected=409)
+
+    duplicate = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(duplicate["createdFindingCount"] == 0 and all(h["findingDisposition"] == "EXISTING"
+            for h in duplicate["newHits"]), "同一固定快照重扫不重复派发")
+    fixed_sha = repair(app.repo)
+    fixed = app.runtime(app.scan())
+    require(fixed["headSha"] == fixed_sha and fixed["snapshotId"] == run["snapshotId"]
+            and not fixed["newHits"] and len(fixed["rawHits"]) == 4, fixed["newHits"])
+    after = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require(len(after) == 4 and all(row["status"] == "RESOLVED" and row["resolvedRunId"] == fixed["runId"]
+            for row in after), after)
+    require({h["findingId"] for h in run["newHits"]} == {row["findingId"] for row in after}, "保留四个原 findingId")
+    history = app.call("/findings/" + product["findingId"])["history"]
+    require(any(event["action"] == "ASSIGN" for event in history)
+            and any(event["action"] == "RECHECK_RESOLVED" for event in history), history)
+    if example:
+        common = ("runId", "baseSha", "headSha", "snapshotId", "status", "executedRuleCount", "createdFindingCount")
+        resolution = ("findingId", "ruleId", "status", "recipientRole", "assigneeId", "assignmentCommitSha", "resolvedRunId")
+        sample = {
+            "ruleSnapshot": run["ruleSnapshot"],
+            "firstRun": {**{field: run[field] for field in common}, "newHits": run["newHits"], "rawHitCount": len(run["rawHits"]),
+                         "coverage": [row for row in run["coverage"] if row["status"] == "NOT_COVERED"]},
+            "recheck": {**{field: fixed[field] for field in common}, "newHits": fixed["newHits"], "rawHitCount": len(fixed["rawHits"])},
+            "resolvedFindings": [{field: row[field] for field in resolution} for row in after],
+            "productFindingHistory": history,
+        }
+        example.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"songshanRunId": run["runId"], "baseSha": run["baseSha"], "headSha": run["headSha"],
+                      "snapshotId": run["snapshotId"], "findings": run["createdFindingCount"],
+                      "fixedHeadSha": fixed_sha, "fixedRunId": fixed["runId"], "resolved": len(after)}))
+
+
+def control_and_type_edges(app):
+    edge = JAVA + "EdgeCases.java"
+    write(app.repo, edge, """package example;
+import java.math.BigDecimal;
+import java.util.concurrent.Executors;
+class EdgeCases {
+    void run(boolean ready, String[] inputs) {
+        if (ready)
+            if (inputs.length > 0) action();
+        else action();
+        for (int i = 0; i < 2; i++) action();
+        for (String input : inputs) action();
+        while (ready) action();
+        do action(); while (ready);
+    }
+
+    void action() { }
+
+    BigDecimal widened(float value) {
+        return new BigDecimal(value);
+    }
+
+    BigDecimal cast(int value) {
+        return new BigDecimal((double) value);
+    }
+
+    BigDecimal rounded(double value) {
+        return new BigDecimal(value, java.math.MathContext.DECIMAL64);
+    }
+
+    Object pool() {
+        return Executors.newSingleThreadExecutor();
+    }
+
+    int outer() {
+        try {
+            return 4;
+        } finally {
+            class Local {
+                int ownFinally() {
+                    try {
+                        return 5;
+                    } finally {
+                        return 6;
+                    }
+                }
+            }
+            java.util.function.IntSupplier supplier = () -> {
+                try {
+                    return 1;
+                } finally {
+                    return 2;
+                }
+            };
+            System.out.println(new Local().ownFinally() + supplier.getAsInt());
+        }
+    }
+}
+""")
+    commit(app.repo, "Independent control and overload boundaries", 14)
+    run = app.runtime(app.scan())
+    hits = [hit for hit in run["newHits"] if hit["subjectPath"] == edge]
+    observed = {rule: sum(hit["ruleId"] == rule for hit in hits) for rule in RULE_IDS}
+    require(observed == {BRACE_RULE: 7, DECIMAL_RULE: 3, POOL_RULE: 1, FINALLY_RULE: 2}, observed)
+    print("PASS control forms, nested ownership, double overloads and qualified Executors")
+    typed = [hit["findingId"] for hit in hits if hit["ruleId"] in {DECIMAL_RULE, POOL_RULE}]
+    document = (app.repo / edge).read_text(encoding="utf-8")
+    write(app.repo, edge, document.replace("import java.math.BigDecimal;", "import absent.BigDecimal;")
+          .replace("import java.util.concurrent.Executors;", "import absent.Executors;"))
+    commit(app.repo, "Independent missing type evidence during recheck", 15)
+    partial = app.runtime(app.scan())
+    require(all(any(c["path"] == edge and c["ruleId"] == rule and c["status"] == "NOT_COVERED"
+                    for c in partial["coverage"]) for rule in {DECIMAL_RULE, POOL_RULE}), partial["coverage"])
+    require(all(app.call("/findings/" + finding)["status"] == "AWAITING_RESCAN" for finding in typed),
+            "缺少类型材料时保留原待办")
+    print("PASS incomplete recheck retains original typed findings")
+
+
+def expired_exception(app):
+    case = JAVA + "ExceptionWindow.java"
+    write(app.repo, case, """package example;
+class ExceptionWindow {
+    void run(boolean ready) {
+        if (ready) System.out.println("review");
+    }
+}
+""")
+    commit(app.repo, "Audit exception lifetime", 17)
+    expiry = datetime.now(timezone.utc) + timedelta(seconds=5)
+    binds = [binding(BRACE_RULE, exception={"reason": "短期例外验收", "expiresAt": expiry.isoformat()})]
+    old = app.snapshot()
+    require(module(preview(app, old, binds)["rules"][0], APP_WEB)["activationStatus"] == "EXCEPTED", "例外前预览")
+    release = app.publish(old, binds)
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == release["snapshotId"] and first["executedRuleCount"] == 0
+            and any(row["activationStatus"] == "EXCEPTED" for row in first["coverage"]), first)
+    time.sleep(max(0, (expiry - datetime.now(timezone.utc)).total_seconds()) + 0.15)
+    require(module(preview(app, app.snapshot(), binds)["rules"][0], APP_WEB)["activationStatus"] == "READY", "例外后预览")
+    second = app.runtime(app.scan())
+    require(second["runId"] != first["runId"] and second["snapshotId"] == first["snapshotId"]
+            and second["headSha"] == first["headSha"] and second["baseSha"] == first["baseSha"], "固定提交和快照重排队")
+    require(second["executedRuleCount"] == 1 and any(h["subjectPath"] == case
+            and h["findingDisposition"] == "CREATED" for h in second["newHits"]), second["newHits"])
+    require(app.scan()["runId"] == second["runId"], "到期后相同生效状态继续去重")
+    print("PASS expiry across preview, same-snapshot scan, and deduplication")
+
+
+def mapping_deduplication(app):
+    path = JAVA + "MappedCatch.java"
+    write(app.repo, path, """package example;
+class MappedCatch {
+    void run() {
+        try {
+            Integer.parseInt("value");
+        } catch (NumberFormatException ignored) {
+        }
+    }
+}
+""")
+    commit(app.repo, "Audit an issue with two catalog sources", 16)
+    legacy = {**binding("CR-08.java-empty-catch"), "ruleVersion": "1"}
+    app.publish(app.snapshot(), [legacy, binding("SS-02-02-04")])
+    run = app.runtime(app.scan())
+    require(run["createdFindingCount"] == 1 and len(run["newHits"]) == 1, run["newHits"])
+    hit = run["newHits"][0]
+    require(hit["ruleId"] == "CR-08.java-empty-catch" and hit["subjectPath"] == path
+            and hit["relatedRules"][0]["ruleId"] == "SS-02-02-04", hit)
+    require(any(row["ruleId"] == "SS-02-02-04" and row["status"] == "NOT_COVERED"
+                and row["activationStatus"] == "EVIDENCE_REQUIRED" for row in run["coverage"]), run["coverage"])
+    print("PASS partial mapping: one finding from the project detector and independent evidence gap")
+
+
+def run_songshan(example=None):
+    with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
+        app = Cloud(Path(directory), initializer=initialize,
+                    extra_environment={"PROCHECK_DEMO_SECOND_DEV_TOKEN": DEV_SECOND})
+        try:
+            app.start()
+            verify_runtime_catalog(app)
+            first_batch(app, example)
+            control_and_type_edges(app)
+            mapping_deduplication(app)
+            expired_exception(app)
+        finally:
+            app.stop()
+
+
+def self_review(base):
+    head = git(ROOT, "rev-parse", "HEAD")
+    base = git(ROOT, "rev-parse", base + "^{commit}")
+
+    def snapshot(repo):
+        git(ROOT, "clone", "-q", "--bare", "--no-local", str(ROOT), str(repo))
+        git(repo, "update-ref", "refs/heads/main", base)
+        git(repo, "update-ref", "refs/heads/demo/review", head)
+        return base, head
+
+    with tempfile.TemporaryDirectory(prefix="procheck-self-") as directory:
+        app = Cloud(Path(directory), initializer=snapshot)
+        try:
+            app.start()
+            app.publish(app.snapshot(), [binding(rule, None) for rule in sorted(RULE_IDS)])
+            run = app.runtime(app.scan())
+            print(json.dumps({"selfReviewRunId": run["runId"], "baseSha": run["baseSha"], "headSha": run["headSha"],
+                              "snapshotId": run["snapshotId"], "status": run["status"],
+                              "rawHits": len(run["rawHits"]), "newHits": len(run["newHits"]),
+                              "coverageGaps": sum(c["status"] == "NOT_COVERED" for c in run["coverage"])}))
+            require(run["executedRuleCount"] == 4 and not any(c["status"] == "ERROR" for c in run["coverage"]),
+                    [c for c in run["coverage"] if c["status"] == "ERROR"])
+            require(not run["newHits"], [{"rule": h["ruleId"], "path": h["subjectPath"],
+                    "line": h["evidence"][0]["startLine"], "anchor": h["evidence"][0]["anchorText"]} for h in run["newHits"]])
+        finally:
+            app.stop()
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--self-review", metavar="BASE_SHA", help="Review this repository's committed Java diff using the four rules")
+    modes.add_argument("--example", type=Path, help="Save the tested snapshot, findings and recheck as JSON")
+    options = cli.parse_args()
+    if options.self_review:
+        self_review(options.self_review)
+    else:
+        run_songshan(options.example)

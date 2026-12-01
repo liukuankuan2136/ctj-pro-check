@@ -39,3 +39,9 @@ python demo/verify.py --examples demo/api-examples
 ```
 
 脚本在临时目录建仓和启动打包后的 JAR，验证授权、草稿保存、规则发布、受控事件、去重、开发作者匹配、手工指派、IDEA DTO、问题复验和重启持久化。另测 profile、纯格式变化、旧路由移行、JDBC 范围、JAR 替换与删除、规则停用、动态路由和 XML 解析错误。输出包含首轮与复验的 SHA 和 runId。去掉 `--examples` 可只跑验证。
+
+## 嵩山版独立样例
+
+`python demo/verify.py` 同时运行嵩山版验收，单独执行使用 `python demo/verify_songshan.py`。如需在管理页手动展示，执行 `python demo/songshan_fixture.py --repo demo/.work/songshan-demo`，用这个仓库及独立数据目录启动演示实例。在「规则目录」检索并发布 `SS-01-08-03`、`SS-01-04-12`、`SS-01-07-04` 和 `SS-02-02-07`，模块选 `app-web`。可设置 `PROCHECK_DEMO_SECOND_DEV_TOKEN` 登记第二位样例开发者。
+
+第一次扫描后执行 `python demo/songshan_fixture.py --repo demo/.work/songshan-demo --fix`，在原规则快照上复扫。首轮四个原问题在复验后应显示已解决。真实规则快照、待办与复验记录见 [嵩山版验收响应](api-examples/songshan-acceptance.json)。

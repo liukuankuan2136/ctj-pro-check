@@ -8,7 +8,18 @@ const statusText = {
   AWAITING_RESCAN:"待复扫", RESOLVED:"已解决", DISMISSED:"已驳回", DEVELOPER:"开发", PRODUCT:"产品",
   APPROVED:"已登记批准", DENIED:"禁用", REVIEW:"需核对", ADDED:"新增", CHANGED:"变更", REMOVED:"退出"
 };
+const catalogLabels = {
+  MANDATORY:"强制", RECOMMENDED:"推荐", REFERENCE:"参考", NAVIGATION:"父条导航",
+  AUTOMATED:"可自动检查", PENDING_IMPLEMENTATION:"待实现检测器", PARTIAL_MAPPING:"已有部分映射",
+  MANUAL_REVIEW:"需人工评审", TEST_REQUIRED:"需测试证据", ENVIRONMENT_REQUIRED:"需环境证据",
+  DETECTOR_UNAVAILABLE:"检测能力缺失", SOURCE:"源码", REVIEW:"评审", TEST:"测试", ENVIRONMENT:"环境",
+  APPLICABLE:"适用", NOT_APPLICABLE:"不适用", UNKNOWN:"技术栈未确认", NOT_ENABLED:"未启用",
+  EXCEPTED:"例外生效", STACK_UNKNOWN:"技术栈未确认", INVALID_PARAMETERS:"参数无效",
+  MISSING_DETECTOR:"缺少检测器", EVIDENCE_REQUIRED:"需要补充证据", READY:"可触发",
+  CREATED:"新建待办", EXISTING:"已有待办", REOPENED:"重新打开原待办", NOT_DISPATCHED:"未产生待办"
+};
 const label = value => statusText[value] ?? value ?? "—";
+const catalogLabel = value => catalogLabels[value] ?? label(value);
 function el(tag, text, className) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -22,12 +33,18 @@ function button(name, action, primary = false) {
 }
 function select(values) {
   const node = el("select");
-  for (const [key, value] of values) {
+  setOptions(node, values);
+  return node;
+}
+function setOptions(node, values) {
+  const selected = node.value;
+  const options = values.map(([key, value]) => {
     const option = el("option", value);
     option.value = key;
-    node.append(option);
-  }
-  return node;
+    return option;
+  });
+  node.replaceChildren(...options);
+  if (options.some(option=>option.value===selected)) node.value=selected;
 }
 function field(name, node) { const wrapper = el("label", name); wrapper.append(node); return wrapper; }
 function section(title, node = $("content")) { const panel = el("div", null, "panel"); panel.append(el("h2", title)); node.append(panel); return panel; }
@@ -36,7 +53,12 @@ function proof(title, parent) {
 }
 function metadata(object) {
   const details = el("dl");
-  for (const [key, value] of Object.entries(object)) details.append(el("dt", key), el("dd", value ?? "—"));
+  for (const [key, value] of Object.entries(object)) {
+    const item = el("dd");
+    if (value instanceof Node) item.append(value);
+    else item.textContent = value ?? "—";
+    details.append(el("dt", key), item);
+  }
   return details;
 }
 function table(headers, rows) {
@@ -87,7 +109,7 @@ $("login").addEventListener("submit", event => {
     $("logout").hidden = false;
     $("workspace").hidden = state.repositories.length === 0;
     if (!state.repositories.length) { $("content").replaceChildren(el("p","当前账号没有可访问的仓库。")); return; }
-    $("repo").replaceChildren(...select(state.repositories.map(r => [r.repositoryId, r.productName + " / " + r.repositoryName])).children);
+    setOptions($("repo"),state.repositories.map(r => [r.repositoryId, r.productName + " / " + r.repositoryName]));
     await chooseRepo();
   });
 });
@@ -98,7 +120,7 @@ for (const link of document.querySelectorAll("nav button")) link.addEventListene
   state.view = link.dataset.view; await render();
 }));
 async function chooseRepo() {
-  $("branch").replaceChildren(...select(repository().targetBranches.map(b => [b,b])).children);
+  setOptions($("branch"),repository().targetBranches.map(b => [b,b]));
   if (!reviews() && ["rules","queue"].includes(state.view)) state.view = "mine";
   await render();
 }
@@ -114,23 +136,118 @@ async function render() {
   if (sequence === state.sequence) $("content").replaceChildren(next);
 }
 function readiness(rule, node) {
-  node.append(el("p", rule.decision), metadata({"触发条件":rule.triggerCondition,"通过条件":rule.passCondition,
-    "规则版本":rule.ruleVersion,"检测器":rule.detectorId + " @" + rule.detectorVersion,"样例":rule.examples.join(" · ")}));
+  const book = rule.handbook;
+  const fields = {"规则版本":rule.ruleVersion,"检测能力":catalogLabel(rule.capability),
+    "检测器":rule.detectorId ? rule.detectorId + " @" + rule.detectorVersion : null,
+    "触发条件":rule.triggerCondition,"通过条件":rule.passCondition};
+  if (book) {
+    const source = el("a",`嵩山版 ${book.version} · 原书第 ${book.page} 页`);
+    source.href = "/handbooks/songshan-1.7.0/Java开发手册（嵩山版）.pdf#page=" + book.physicalPage;
+    source.target = "_blank";
+    source.rel = "noopener";
+    Object.assign(fields,{"原书来源":source,"章节":book.chapter + " / " + book.section,
+      "原级别":catalogLabel(book.level ?? "NAVIGATION"),"主要取证":rule.evidenceKinds.map(catalogLabel).join("、"),
+      "适用前提":rule.applicability,"所需材料":rule.evidenceRequirement,"覆盖边界":rule.coverageBoundary,"验证方法":rule.verification});
+  }
+  if (rule.examples?.length) fields["样例"] = rule.examples.join(" · ");
+  node.append(el("p", rule.decision), metadata(fields));
+  for (const related of rule.relatedRules ?? []) node.append(el("p", related.ruleId + " · " + related.gap));
   if (rule.business) for (const [key, values] of Object.entries(rule.business)) {
     const fields = {scenarios:"业务场景",passCriteria:"通过标准",requiredEvidence:"证据要求",manualVerification:"人工验证条件"};
     node.append(el("p", (fields[key] || key) + " · " + values.join(" · ")));
   }
-  if (rule.moduleReadiness) node.append(table(["模块","可触发","接收角色","说明"],rule.moduleReadiness.map(r =>
-    [r.moduleKey, r.canTrigger ? "是" : "否", label(r.recipientRole), r.reason])));
+  if (rule.moduleReadiness) node.append(table(["模块","适用性","绑定","可触发","接收角色","判定原因"],rule.moduleReadiness.map(r =>
+    [r.moduleKey,catalogLabel(r.applicability),r.publishedBinding ? (r.enabled ? "已启用" : "已停用") : "未绑定",
+      r.canTrigger ? "是" : "否", label(r.recipientRole), r.reason])));
+}
+async function renderCatalog(panel, addBinding) {
+  const form = el("form",null,"toolbar");
+  const search = el("input"); search.type="search"; search.placeholder="编号或标题";
+  const chapter = select([["","全部章节"]]);
+  const group = select([["","全部小节"]]);
+  const level = select([["","全部原级别"], ...["MANDATORY","RECOMMENDED","REFERENCE","NAVIGATION"].map(key=>[key,catalogLabel(key)])]);
+  const capability = select([["","全部检测能力"], ...["AUTOMATED","PENDING_IMPLEMENTATION","PARTIAL_MAPPING",
+    "MANUAL_REVIEW","TEST_REQUIRED","ENVIRONMENT_REQUIRED","DETECTOR_UNAVAILABLE","NAVIGATION"].map(key=>[key,catalogLabel(key)])]);
+  const submit = el("button","检索"); submit.type="submit";
+  form.append(field("规则检索",search),field("章节",chapter),field("小节",group),field("原级别",level),
+    field("检测能力",capability),submit);
+  const count = el("p",null,"muted"), results = el("div"), pagination = el("div",null,"toolbar");
+  panel.append(form,count,results,pagination);
+  let sections = [], pageIndex = 0, cursors = [null], request = 0;
+  function fillGroups() {
+    setOptions(group,[["","全部小节"],...sections.filter(s=>!chapter.value || String(s.chapterNumber)===chapter.value)
+      .map(s=>[s.sectionCode,s.sectionCode+" "+s.section])]);
+  }
+  async function loadPage(reset) {
+    const current = ++request;
+    if (reset) {pageIndex=0; cursors=[null];}
+    const query = new URLSearchParams(branchQuery().slice(1));
+    query.set("limit","20");
+    for (const [key,value] of [["q",search.value.trim()],["chapter",chapter.value],["section",group.value],
+      ["level",level.value],["capability",capability.value],["cursor",cursors[pageIndex]]]) {
+      if (value) query.set(key,value);
+    }
+    const page = await api(prefix()+"/rule-catalog?"+query);
+    if (current!==request) return;
+    if (!sections.length) {
+      sections = page.sections;
+      const chapters = [...new Map(sections.map(s=>[s.chapterNumber,s.chapter]))];
+      setOptions(chapter,[["","全部章节"],...chapters]);
+      fillGroups();
+    }
+    count.textContent = `检索到 ${page.total} 条 · 嵩山版共 ${page.handbookCount} 条`;
+    results.replaceChildren();
+    pagination.replaceChildren();
+    if (!page.items.length) results.append(el("p","没有符合筛选条件的条款。"));
+    function lookup(ruleId) {
+      search.value=ruleId; chapter.value=""; fillGroups(); group.value=""; level.value=""; capability.value="";
+      return loadPage(true);
+    }
+    for (const rule of page.items) {
+      const title = [rule.ruleId,rule.title,rule.handbook?.level ? catalogLabel(rule.handbook.level) : null,
+        catalogLabel(rule.capability)].filter(Boolean).join(" · ");
+      const detail = proof(title,results);
+      detail.addEventListener("toggle",()=>{
+        if (!detail.open || detail.children.length>1) return;
+        readiness(rule,detail);
+        const navigation = el("div",null,"toolbar");
+        if (rule.handbook?.parentRuleId) {
+          navigation.append(button("查看父条 "+rule.handbook.parentRuleId,()=>lookup(rule.handbook.parentRuleId)));
+        }
+        for (const child of rule.childRuleIds ?? []) navigation.append(button("查看分项 "+child,()=>lookup(child)));
+        if (addBinding && rule.capability!=="NAVIGATION") {
+          navigation.append(button("加入发布草稿",()=>{
+            addBinding(rule);
+            $("notice").textContent="已加入当前编辑，请核对范围、启用状态后预览。";
+          }));
+        }
+        if (navigation.children.length) detail.append(navigation);
+      });
+    }
+    if (pageIndex>0) pagination.append(button("上一页",()=>{pageIndex--; return loadPage(false);}));
+    if (page.nextCursor) {
+      cursors[pageIndex+1]=page.nextCursor;
+      pagination.append(button("下一页",()=>{pageIndex++; return loadPage(false);}));
+    }
+  }
+  form.addEventListener("submit",event=>{event.preventDefault(); safely(()=>loadPage(true));});
+  chapter.addEventListener("change",()=>{fillGroups(); safely(()=>loadPage(true));});
+  for (const control of [group,level,capability]) control.addEventListener("change",()=>safely(()=>loadPage(true)));
+  await loadPage(true);
 }
 async function renderRules(root) {
   root.append(el("h1","产品与规则"));
   const published = await api(prefix() + "/effective-rules" + branchQuery());
   const overview = section("当前发布",root);
-  overview.append(metadata({"快照":published.snapshotId,"生效规则":published.effectiveRuleCount}));
+  overview.append(metadata({"快照":published.snapshotId,"适用的已启用规则":published.effectiveRuleCount,
+    "可触发规则":published.triggerableRuleCount}));
   overview.append(table(["模块","仓库路径","技术栈"],published.modules.map(m=>[m.moduleKey,m.pathPrefix || "/",m.stacks.join(" / ")])));
   for (const rule of published.rules) readiness(rule,proof(rule.title + " · " + rule.ruleId,overview));
-  if (!admin()) return;
+  const catalog = section("规则目录",root);
+  if (!admin()) {
+    await renderCatalog(catalog,null);
+    return;
+  }
   const draft = await api(prefix() + "/rule-draft" + branchQuery());
   const editor = section("发布草稿",root), rows = el("div"), preview = el("div");
   editor.append(metadata({"草稿版本":draft.draftVersion,"草稿基准":draft.basedOnSnapshotId}));
@@ -159,13 +276,12 @@ async function renderRules(root) {
       recipientRole:recipient.value,parameters:JSON.parse(params.value),...(reason.value || expiry.value ? {exception:{reason:reason.value,expiresAt:expiry.value}} : {})});
   }
   draft.bindings.forEach(bindingEditor);
-  const catalog = proof("规则目录",editor);
-  for (const rule of draft.catalog) readiness(rule,proof(rule.title + " · " + rule.ruleId + " @" + rule.ruleVersion,catalog));
-  const available = select(draft.catalog.map((rule,i)=>[i,rule.title + " @" + rule.ruleVersion]));
+  const selectable = draft.catalog.filter(rule=>rule.capability!=="NAVIGATION");
+  const available = select(selectable.map((rule,i)=>[i,rule.ruleId + " · " + rule.title + " @" + rule.ruleVersion]));
   const releaseRequest = () => ({targetBranch:$("branch").value,basedOnSnapshotId:draft.basedOnSnapshotId,
     bindings:[...rows.children].map(row=>row.collect())});
   const controls = el("div",null,"toolbar");
-  controls.append(available,button("添加绑定", () => bindingEditor({...draft.catalog[Number(available.value)],enabled:false})),
+  controls.append(available,button("添加绑定", () => bindingEditor({...selectable[Number(available.value)],enabled:false})),
     button("保存草稿", async () => {await api(prefix()+"/rule-draft"+branchQuery(),"PUT",{...releaseRequest(),draftVersion:draft.draftVersion}); await render();}),
     button("预览",async () => {
       const response=await api(prefix()+"/rule-releases/preview","POST",releaseRequest());
@@ -177,6 +293,7 @@ async function renderRules(root) {
       await render(); $("notice").textContent="已发布 "+released.snapshotId;
     },true));
   editor.append(rows,controls,preview);
+  await renderCatalog(catalog,rule=>bindingEditor({...rule,enabled:false}));
 }
 async function renderRuns(root) {
   root.append(el("h1","合并请求与运行"));
@@ -224,7 +341,8 @@ async function openRun(id) {
   target.replaceChildren();
   const panel=section("运行明细",target);
   panel.append(metadata({"运行":r.runId,"状态":label(r.status),"基准提交":r.baseSha,"待审提交":r.headSha,
-    "规则快照":r.snapshotId,"已执行规则":r.executedRuleCount,"新增发现":r.newHits.length,"原因":r.reason}));
+    "规则快照":r.snapshotId,"已执行规则":r.executedRuleCount,"新增命中":r.newHits.length,
+    "新建待办":r.createdFindingCount,"原因":r.reason}));
   if (["QUEUED","RUNNING"].includes(r.status)) {setTimeout(()=>{if(target.isConnected && target.dataset.run===id) safely(()=>openRun(id));},650);return;}
   panel.append(table(["规则","模块","路径","覆盖","原因"],r.coverage.map(c=>[c.ruleId,c.moduleKey,c.path,label(c.status),c.reason])));
   const deps=section("直接依赖变更",target);
@@ -241,6 +359,8 @@ async function openRun(id) {
   }
 }
 function showEvidence(f, panel) {
+  if (f.findingDisposition) panel.append(metadata({"派发状态":catalogLabel(f.findingDisposition),"待办":f.findingId}));
+  for (const related of f.relatedRules ?? []) panel.append(el("p", related.ruleId + " · " + related.gap));
   panel.append(el("p",f.description),el("p",f.verification),el("p",f.insufficientEvidenceReason));
   if(f.details?.changeType) panel.append(metadata({"路径":f.details.path,"变更":label(f.details.changeType),"提交":f.details.commitSha}));
   for (const evidence of f.evidence) {

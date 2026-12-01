@@ -40,12 +40,16 @@ final class Access {
                     Set.of(normalize(DEMO_REMOTE)), Path.of(env.getProperty("PROCHECK_DEMO_REPO", "demo/fixture-repo")).toAbsolutePath(),
                     List.of(new Module("app-web", "app-web", Set.of("SPRING_MVC")),
                             new Module("ledger-mybatis", "ledger-mybatis", Set.of("MYBATIS_INTERFACE")),
-                            new Module("ledger-jdbc", "ledger-jdbc", Set.of("JDBC")),
+                            new Module("ledger-jdbc", "ledger-jdbc", Set.of("JDBC", "H2")),
                             new Module("shared-util", "shared-util", Set.of("JAVA")),
                             new Module("root", "", Set.of("INFRASTRUCTURE"))), "https://gitlab.example.test", 1L));
-            addDemo(env, "ADMIN", "admin", "演示管理员");
-            addDemo(env, "DEV", "dev", "演示开发者");
-            addDemo(env, "PRODUCT", "product", "演示产品人员");
+            addDemo(env.getProperty("PROCHECK_DEMO_ADMIN_TOKEN"), "admin", "演示管理员", "ADMIN");
+            addDemo(env.getProperty("PROCHECK_DEMO_DEV_TOKEN"), "dev", "演示开发者", "DEVELOPER");
+            addDemo(env.getProperty("PROCHECK_DEMO_PRODUCT_TOKEN"), "product", "演示产品人员", "PRODUCT");
+            String secondDeveloper = env.getProperty("PROCHECK_DEMO_SECOND_DEV_TOKEN");
+            if (secondDeveloper != null) {
+                addDemo(secondDeveloper, "dev-second", "第二位演示开发者", "DEVELOPER");
+            }
         } else {
             String configuration = env.getProperty("PROCHECK_REGISTRY");
             if (configuration == null) throw new IllegalStateException("需要 PROCHECK_REGISTRY 公司仓库与身份适配配置");
@@ -78,10 +82,9 @@ final class Access {
                               List<String> aliases, String git, List<Module> modules, String gitlabInstance, Long gitlabProject) {}
     private record Registry(List<RepoConfig> repositories, List<User> users) {}
 
-    private void addDemo(Environment env, String tokenKey, String name, String display) {
+    private void addDemo(String token, String name, String display, String role) {
         String id = "demo-" + name;
-        String role = tokenKey.equals("DEV") ? "DEVELOPER" : tokenKey;
-        users.put(id, new User(id, display, env.getProperty("PROCHECK_DEMO_" + tokenKey + "_TOKEN"),
+        users.put(id, new User(id, display, token,
                 Set.of(id + "@example.test"), Map.of(DEMO_REPO, Set.of(role))));
     }
 

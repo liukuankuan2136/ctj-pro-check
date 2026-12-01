@@ -2,7 +2,7 @@ package com.procheck.engine;
 
 import com.procheck.engine.Review.*;
 import com.sun.source.tree.*;
-import com.sun.source.util.TreeScanner;
+import com.sun.source.util.TreePathScanner;
 import java.util.*;
 
 final class JavaRules {
@@ -15,13 +15,14 @@ final class JavaRules {
                 if (!path.endsWith(".java")) continue;
                 try {
                     String previous = input.previousPath(path);
-                    var base = input.git().read(input.git().base(), previous)
-                            .map(s -> check(input, new JavaSource(s), input.git().base(), previous)).orElseGet(Check::new);
-                    var head = input.git().read(input.git().head(), path)
-                            .map(s -> check(input, new JavaSource(s), input.git().head(), path)).orElseGet(Check::new);
-                    out.compare(path, base.hits, head.hits);
-                    if (base.unknown || head.unknown) {
-                        out.mark(path, "NOT_COVERED", "映射路径或映射声明无法静态确定");
+                    var base = checkRevision(input, input.git().base(), previous);
+                    var head = checkRevision(input, input.git().head(), path);
+                    boolean incomplete = base.unknown || head.unknown;
+                    if (!incomplete || !head.hits.isEmpty()) {
+                        out.compare(path, base.hits, head.hits);
+                    }
+                    if (incomplete) {
+                        out.mark(path, "NOT_COVERED", coverageGap());
                     }
                 } catch (RuntimeException e) {
                     out.mark(path, "ERROR", e.getMessage());
@@ -29,6 +30,17 @@ final class JavaRules {
             }
             return out.result();
         }
+
+        private Check checkRevision(Input input, String revision, String path) {
+            return input.git().read(revision, path).map(text -> {
+                JavaSource source = requiresSymbols() ? new JavaSource(text, path, input, revision) : new JavaSource(text);
+                return check(input, source, revision, path);
+            }).orElseGet(Check::new);
+        }
+
+        boolean requiresSymbols() { return false; }
+
+        String coverageGap() { return "映射路径或映射声明无法静态确定"; }
 
         abstract Check check(Input input, JavaSource source, String revision, String path);
     }
@@ -38,7 +50,7 @@ final class JavaRules {
         boolean unknown;
     }
 
-    static class Symbols extends TreeScanner<Void, Void> {
+    static class Symbols extends TreePathScanner<Void, Void> {
         final Deque<String> names = new ArrayDeque<>();
 
         Symbols(JavaSource source) { names.add(source.packageName()); }

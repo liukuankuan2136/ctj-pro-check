@@ -1,0 +1,709 @@
+{
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-08-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-04-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-07-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-02-02-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "PRODUCT",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-06-03-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-05-02-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-jdbc",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-08-03",
+        "ruleVersion": "1.7.0",
+        "title": "控制体花括号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.08",
+          "section": "控制语句",
+          "level": "MANDATORY",
+          "page": 21,
+          "physicalPage": 24,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及控制流源码和目标分支场景中的「控制体花括号」场景。",
+        "decision": "在 if/else/for/while/do 语句中必须使用大括号。",
+        "evidenceRequirement": "主要材料为控制流源码和目标分支场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 if、else、for、增强 for、while、do 的 AST 语句体。else-if 作为链条继续逐个检查分支。",
+        "verification": "核对定位到的控制语句，给相应语句体添加花括号后提交并复扫。",
+        "triggerCondition": "本模块新增或修改包含控制语句的 Java 文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "if (ready) run(); 命中",
+          "if (ready) { run(); } 通过",
+          "else if 后的分支照常检查，注释中的关键字不参与判定"
+        ],
+        "parameters": {},
+        "detectorId": "java.control-braces",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-04-12",
+        "ruleVersion": "1.7.0",
+        "title": "从浮点构造 BigDecimal",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 9,
+          "physicalPage": 12,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「从浮点构造 BigDecimal」场景。",
+        "decision": "禁止使用构造方法 BigDecimal(double)的方式把 double 值转化为 BigDecimal 对象。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "覆盖首参数为 double 的 JDK 构造器，包括能确定的拆箱或拓宽。符号仅来自本次固定模块源码和扫描器 JDK。",
+        "verification": "核对解析的构造器；按精度要求换成字符串构造或 valueOf 后复扫。",
+        "triggerCondition": "本模块新增或修改含 BigDecimal 构造调用的 Java 文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "new BigDecimal(0.1d) 命中",
+          "Integer 或 int 构造、字符串构造和 valueOf 通过",
+          "用户自定义同名类型通过，无法识别的类型或重载为未覆盖"
+        ],
+        "parameters": {},
+        "detectorId": "java.big-decimal-constructor",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-07-04",
+        "ruleVersion": "1.7.0",
+        "title": "显式线程池容量与策略",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.07",
+          "section": "并发处理",
+          "level": "MANDATORY",
+          "page": 17,
+          "physicalPage": 20,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及并发代码、线程池配置和负载场景中的「显式线程池容量与策略」场景。",
+        "decision": "线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式，这样的处理方式让写的同学更加明确线程池的运行规则，规避资源耗尽的风险。",
+        "evidenceRequirement": "主要材料为并发代码、线程池配置和负载场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "覆盖能够解析到 JDK Executors 的已知线程池工厂调用，包括静态导入。队列容量和饱和策略的运行效果须用独立负载证据。",
+        "verification": "核对工厂方法归属，换成参数明确的线程池后复扫，再验证饱和场景。",
+        "triggerCondition": "本模块新增或修改含线程池工厂调用的 Java 文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "Executors.newSingleThreadExecutor() 命中",
+          "显式有界 ThreadPoolExecutor 通过",
+          "同名本地类型通过，工厂归属无法解析时未覆盖"
+        ],
+        "parameters": {},
+        "detectorId": "java.executors-factory",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-02-02-07",
+        "ruleVersion": "1.7.0",
+        "title": "finally 中返回",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.02",
+          "section": "异常处理",
+          "level": "MANDATORY",
+          "page": 31,
+          "physicalPage": 34,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「finally 中返回」场景。",
+        "decision": "不要在 finally 块中使用 return。",
+        "evidenceRequirement": "主要材料为try/catch/finally 控制流、异常契约和失败场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 finally 所属方法或 lambda 中直接控制该作用域返回的 return。局部类和 lambda 的独立控制流分别判断。",
+        "verification": "将返回移出相应 finally 并复扫，核对原传播结果和清理动作。",
+        "triggerCondition": "本模块新增或修改含 try/finally 的 Java 文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "finally { return result; } 命中",
+          "try 返回且 finally 只执行清理通过",
+          "外层 finally 中定义的 lambda 普通 return 属于独立作用域"
+        ],
+        "parameters": {},
+        "detectorId": "java.finally-return",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "标识符首尾符号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "PENDING_IMPLEMENTATION",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「标识符首尾符号」场景。",
+        "decision": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "源码或配置可作为证据，当前缺少此条款的自动检测器。",
+        "verification": "定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "triggerCondition": "变更涉及标识符声明、命名上下文和团队术语中的「标识符首尾符号」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-06-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "内存溢出时的堆转储",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.03",
+          "section": "服务器",
+          "level": "RECOMMENDED",
+          "page": 47,
+          "physicalPage": 50,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及目标服务实例、部署配置和运行数据中的「内存溢出时的堆转储」场景。",
+        "decision": "给 JVM 环境参数设置-XX:+HeapDumpOnOutOfMemoryError 参数， 让JVM 碰到 OOM场景时输出 dump 信息。",
+        "evidenceRequirement": "主要材料为目标服务实例、部署配置和运行数据。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及目标服务实例、部署配置和运行数据中的「内存溢出时的堆转储」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-05-02-01",
+        "ruleVersion": "1.7.0",
+        "title": "业务唯一约束",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.02",
+          "section": "索引规约",
+          "level": "MANDATORY",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「业务唯一约束」场景。",
+        "decision": "业务上具有唯一特性的字段，即使是组合字段，也必须建成唯一索引。",
+        "evidenceRequirement": "主要材料为MySQL 索引 DDL、查询和 EXPLAIN 计划。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「业务唯一约束」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {},
+        "stack": "MYSQL"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-01T14:55:33.599780100Z"
+  },
+  "firstRun": {
+    "runId": "run-e7bae50a-ba28-4d50-bfff-42e45833d2a0",
+    "baseSha": "6ff603d61851c85a36b1f73b598cd1f900473a69",
+    "headSha": "ccf765de930cfbb60116c752efd64cfe2090d695",
+    "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+    "status": "PARTIAL",
+    "executedRuleCount": 4,
+    "createdFindingCount": 4,
+    "newHits": [
+      {
+        "ruleId": "SS-01-08-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Braces.java",
+        "identity": "e16bc504577460e986f5914fc0908b30b0cbda0a686e2cf4f9c8fbc158da36ab",
+        "title": "控制语句体缺少花括号",
+        "description": "if 的语句体未使用块结构。",
+        "verification": "用花括号包住对应分支或循环体后复扫。",
+        "evidence": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Braces.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Braces/review(boolean,boolean)",
+            "fileDigest": "1dbb7d07112c60cd7513162ae61962804fa1276cd372e1130dd488472a59983a",
+            "anchorText": "        } else if (second) work();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Braces.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Braces/review(boolean,boolean)",
+            "fileDigest": "1dbb7d07112c60cd7513162ae61962804fa1276cd372e1130dd488472a59983a",
+            "anchorText": "        } else if (second) work();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4683edcd-0533-4821-b33e-86618878c18e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-12",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Amount.java",
+        "identity": "ecb9d44a4b7b2ed44cd0a34dcf157fa6218e394685fac11a3dc610fa42673e44",
+        "title": "使用 double 构造 BigDecimal",
+        "description": "该调用解析到首参数为 double 的 java.math.BigDecimal 构造器。",
+        "verification": "使用精确的字符串构造，或按精度要求使用 BigDecimal.valueOf，再复扫。",
+        "evidence": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Amount.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/Amount/review(Double)",
+            "fileDigest": "fe5a79b0c76172c4628e52b51bbe33d7aa681cc90ff780f9ac52a5af6867b560",
+            "anchorText": "        return new BigDecimal(supplied);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Amount.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/Amount/review(Double)",
+            "fileDigest": "fe5a79b0c76172c4628e52b51bbe33d7aa681cc90ff780f9ac52a5af6867b560",
+            "anchorText": "        return new BigDecimal(supplied);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c463dbfa-3045-4b22-9552-9beb25d2eb6f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-07-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Pool.java",
+        "identity": "bf96a5f6f7f4b2771b877a647007f238dd306583a4b1b360370826ff63a34212",
+        "title": "由 Executors 工厂创建线程池",
+        "description": "调用已解析到 java.util.concurrent.Executors.newSingleThreadExecutor。",
+        "verification": "改用参数明确的线程池，并结合负载验证容量和拒绝策略。",
+        "evidence": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Pool.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/Pool/review()",
+            "fileDigest": "16aa0fbe65c249aadbe3a6a7efc5d4fe66e9a780f48ad4eecaebad6d46aab15e",
+            "anchorText": "        return newSingleThreadExecutor();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/Pool.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/Pool/review()",
+            "fileDigest": "16aa0fbe65c249aadbe3a6a7efc5d4fe66e9a780f48ad4eecaebad6d46aab15e",
+            "anchorText": "        return newSingleThreadExecutor();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4636839d-406b-482d-a9b7-f96f4eb18587",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-02-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FinallyCase.java",
+        "identity": "8dd3900542c48b14092d0db0fcc24e3ad9cab752239fd479ba6fba0a83958ce5",
+        "title": "在 finally 中返回",
+        "description": "该 return 会覆盖当前作用域先前的返回或异常传播。",
+        "verification": "在 finally 中只执行清理，将返回置于正常控制流后复扫。",
+        "evidence": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/FinallyCase.java",
+            "startLine": 20,
+            "endLine": 20,
+            "symbol": "example/FinallyCase/review()",
+            "fileDigest": "e5d0efe9b5726ac1fb178508dd99b5c214fdd3d78a25409c1b8c955ff757f692",
+            "anchorText": "            return other.getAsInt() + new Local().result();",
+            "sourceUrl": null
+          },
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/FinallyCase.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "example/FinallyCase/review()",
+            "fileDigest": "e5d0efe9b5726ac1fb178508dd99b5c214fdd3d78a25409c1b8c955ff757f692",
+            "anchorText": "        } finally {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/FinallyCase.java",
+            "startLine": 20,
+            "endLine": 20,
+            "symbol": "example/FinallyCase/review()",
+            "fileDigest": "e5d0efe9b5726ac1fb178508dd99b5c214fdd3d78a25409c1b8c955ff757f692",
+            "anchorText": "            return other.getAsInt() + new Local().result();",
+            "sourceUrl": null
+          },
+          {
+            "revision": "ccf765de930cfbb60116c752efd64cfe2090d695",
+            "path": "app-web/src/main/java/example/FinallyCase.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "example/FinallyCase/review()",
+            "fileDigest": "e5d0efe9b5726ac1fb178508dd99b5c214fdd3d78a25409c1b8c955ff757f692",
+            "anchorText": "        } finally {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ced10f45-174b-4083-9dac-50c8d4c55686",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "rawHitCount": 8,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.big-decimal-constructor",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/ExternalAmount.java",
+        "status": "NOT_COVERED",
+        "reason": "无法从固定 Java 源码和当前 JDK 确认 BigDecimal 类型、参数类型或构造器重载",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "ef0fb137c78973f816c062648916ecc506984e79f4723afe29ea563cc683f7e4",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-07-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.executors-factory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/ExternalPool.java",
+        "status": "NOT_COVERED",
+        "reason": "无法从固定 Java 源码和当前 JDK 确认线程池工厂调用的归属或重载",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f91d3200f510a083c54f5cf9cb5cd852af0b71dc62519fc391e015f408a77959",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_COVERED",
+        "reason": "源码或配置可作为证据，当前缺少此条款的自动检测器。",
+        "activationStatus": "MISSING_DETECTOR",
+        "detectorExecuted": false,
+        "fingerprint": "22947605e0663e8e99ce662f41bff38331df0c55336630d0cb2137d819a2e90e"
+      },
+      {
+        "ruleId": "SS-06-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_COVERED",
+        "reason": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "EVIDENCE_REQUIRED",
+        "detectorExecuted": false,
+        "fingerprint": "a3dc0f36dfada6ccf858e52ce4cba8a650be18e2f158f0541cbbcba8d79dd01d"
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0",
+    "baseSha": "6ff603d61851c85a36b1f73b598cd1f900473a69",
+    "headSha": "645e975872efc5a4ee2231ce2cb3f4f55d8052e2",
+    "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+    "status": "PARTIAL",
+    "executedRuleCount": 4,
+    "createdFindingCount": 0,
+    "newHits": [],
+    "rawHitCount": 4
+  },
+  "resolvedFindings": [
+    {
+      "findingId": "finding-4636839d-406b-482d-a9b7-f96f4eb18587",
+      "ruleId": "SS-01-07-04",
+      "status": "RESOLVED",
+      "recipientRole": "DEVELOPER",
+      "assigneeId": "demo-dev-second",
+      "assignmentCommitSha": "ccf765de930cfbb60116c752efd64cfe2090d695",
+      "resolvedRunId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0"
+    },
+    {
+      "findingId": "finding-4683edcd-0533-4821-b33e-86618878c18e",
+      "ruleId": "SS-01-08-03",
+      "status": "RESOLVED",
+      "recipientRole": "DEVELOPER",
+      "assigneeId": "demo-dev",
+      "assignmentCommitSha": "84fb91730a5ad9b542dd825c04441baac20191d2",
+      "resolvedRunId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0"
+    },
+    {
+      "findingId": "finding-c463dbfa-3045-4b22-9552-9beb25d2eb6f",
+      "ruleId": "SS-01-04-12",
+      "status": "RESOLVED",
+      "recipientRole": "DEVELOPER",
+      "assigneeId": "demo-dev",
+      "assignmentCommitSha": "84fb91730a5ad9b542dd825c04441baac20191d2",
+      "resolvedRunId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0"
+    },
+    {
+      "findingId": "finding-ced10f45-174b-4083-9dac-50c8d4c55686",
+      "ruleId": "SS-02-02-07",
+      "status": "RESOLVED",
+      "recipientRole": "PRODUCT",
+      "assigneeId": "demo-product",
+      "assignmentCommitSha": null,
+      "resolvedRunId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0"
+    }
+  ],
+  "productFindingHistory": [
+    {
+      "action": "DISCOVERED",
+      "actorName": "system",
+      "note": "等待仓库评审人工指派",
+      "fromStatus": null,
+      "toStatus": "OPEN",
+      "oldAssigneeId": null,
+      "newAssigneeId": null,
+      "runId": "run-e7bae50a-ba28-4d50-bfff-42e45833d2a0",
+      "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+      "headSha": "ccf765de930cfbb60116c752efd64cfe2090d695",
+      "changedAt": "2026-12-01T14:55:41.157300900Z"
+    },
+    {
+      "action": "ASSIGN",
+      "actorName": "演示管理员",
+      "note": "复核 finally 的清理和返回路径",
+      "fromStatus": "OPEN",
+      "toStatus": "OPEN",
+      "oldAssigneeId": null,
+      "newAssigneeId": "demo-product",
+      "runId": "run-e7bae50a-ba28-4d50-bfff-42e45833d2a0",
+      "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+      "headSha": "ccf765de930cfbb60116c752efd64cfe2090d695",
+      "changedAt": "2026-12-01T14:55:41.355771800Z"
+    },
+    {
+      "action": "HIT_RECONFIRMED",
+      "actorName": "system",
+      "note": "当前提交仍命中",
+      "fromStatus": "OPEN",
+      "toStatus": "OPEN",
+      "oldAssigneeId": "demo-product",
+      "newAssigneeId": "demo-product",
+      "runId": "run-c9fed13f-eedb-4cb1-98f5-efabcd6d2abf",
+      "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+      "headSha": "ccf765de930cfbb60116c752efd64cfe2090d695",
+      "changedAt": "2026-12-01T14:55:48.258590900Z"
+    },
+    {
+      "action": "HEAD_UPDATED",
+      "actorName": "system",
+      "note": "新的待审提交已进入检查",
+      "fromStatus": "OPEN",
+      "toStatus": "AWAITING_RESCAN",
+      "oldAssigneeId": "demo-product",
+      "newAssigneeId": "demo-product",
+      "runId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0",
+      "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+      "headSha": "645e975872efc5a4ee2231ce2cb3f4f55d8052e2",
+      "changedAt": "2026-12-01T14:55:48.655479100Z"
+    },
+    {
+      "action": "RECHECK_RESOLVED",
+      "actorName": "system",
+      "note": "原规则和问题范围已覆盖，当前提交不再命中",
+      "fromStatus": "AWAITING_RESCAN",
+      "toStatus": "RESOLVED",
+      "oldAssigneeId": "demo-product",
+      "newAssigneeId": "demo-product",
+      "runId": "run-09f0a45a-b167-402e-a649-dfe204dfc0e0",
+      "snapshotId": "snapshot-d06cfff9-3b2c-47c6-b51e-bd9a833206be",
+      "headSha": "645e975872efc5a4ee2231ce2cb3f4f55d8052e2",
+      "changedAt": "2026-12-01T14:55:55.318140500Z"
+    }
+  ]
+}

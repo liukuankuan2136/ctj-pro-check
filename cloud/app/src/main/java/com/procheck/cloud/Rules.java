@@ -23,7 +23,10 @@ final class Rules {
         }
         addCatalog("/rules/catalog.json");
         demoPolicies = resource("/rules/demo-policy.json");
-        if (access.demo) seed(access.repo(Access.DEMO_REPO));
+        if (access.demo) {
+            seed(access.repo(Access.DEMO_REPO));
+        }
+        addCatalog("/rules/songshan-1.7.0.json");
     }
 
     // Extension modules supply additional catalog documents and detector beans.
@@ -41,8 +44,28 @@ final class Rules {
         } catch (java.io.IOException e) { throw new IllegalStateException("规则资源读取失败", e); }
     }
 
+    enum Activation {
+        NAVIGATION("NOT_TRIGGERED"), NOT_APPLICABLE("NOT_TRIGGERED"), NOT_ENABLED("NOT_TRIGGERED"),
+        EXCEPTED("NOT_TRIGGERED"), STACK_UNKNOWN("NOT_COVERED"), INVALID_PARAMETERS("NOT_COVERED"),
+        MISSING_DETECTOR("NOT_COVERED"), EVIDENCE_REQUIRED("NOT_COVERED"), READY("READY");
+
+        final String coverage;
+
+        Activation(String coverage) { this.coverage = coverage; }
+    }
+
+    private enum Applicability { APPLICABLE, NOT_APPLICABLE, UNKNOWN }
+
     record Plan(Map<String, Object> definition, Map<String, Object> binding, Module module,
-                Detector detector, String status, String reason) {}
+                Detector detector, Activation activation, String reason) {
+        String status() { return activation.coverage; }
+    }
+
+    record CatalogQuery(String q, String chapter, String section, String level, String capability, boolean handbookOnly) { }
+
+    record CatalogSearch(List<Map<String, Object>> entries, List<Map<String, Object>> sections,
+                         long handbookCount, Object snapshotId) { }
+
     static String key(String id, String version) { return id + "@" + version; }
     static List<Module> modules(Map<String, Object> snapshot) {
         return objects(snapshot.get("modules")).stream()
@@ -118,6 +141,88 @@ final class Rules {
         result.put("bindings", current.get("bindings"));
         return result;
     }
+
+    CatalogSearch searchCatalog(Repo repo, String branch, CatalogQuery query) {
+        var current = current(repo, branch);
+        var bindings = objects(current.get("bindings"));
+        var publishedDefinitions = objects(current.get("definitions"));
+        var moduleList = modules(current);
+        var decisions = new ArrayList<Map<String, Object>>();
+        var sections = new LinkedHashMap<String, Map<String, Object>>();
+        long handbookCount = 0;
+        Instant at = Instant.now();
+        for (var catalogEntry : catalog.values()) {
+            Map<String, Object> handbook = handbook(catalogEntry);
+            if (!handbook.isEmpty()) {
+                handbookCount++;
+                String section = str(handbook, "sectionCode");
+                sections.putIfAbsent(section, map("sectionCode", section, "section", handbook.get("section"),
+                        "chapterNumber", handbook.get("chapterNumber"), "chapter", handbook.get("chapter")));
+            }
+            if (!matches(catalogEntry, handbook, query)) {
+                continue;
+            }
+            var entry = new LinkedHashMap<>(catalogEntry);
+            entry.put("capability", capability(catalogEntry));
+            entry.put("relatedRules", relatedRules(str(catalogEntry, "ruleId"), catalogEntry));
+            entry.put("moduleReadiness", moduleList.stream().map(module -> {
+                var selected = selectBinding(bindings, str(catalogEntry, "ruleId"), module);
+                boolean publishedVersion = selected != null
+                        && Objects.equals(selected.get("ruleVersion"), catalogEntry.get("ruleVersion"));
+                var definition = publishedVersion ? publishedDefinitions.stream()
+                        .filter(d -> sameVersion(d, catalogEntry)).findFirst().orElse(catalogEntry) : catalogEntry;
+                return readiness(plan(definition, publishedVersion ? selected : null, module, at));
+            }).toList());
+            decisions.add(entry);
+        }
+        return new CatalogSearch(decisions, List.copyOf(sections.values()), handbookCount, current.get("snapshotId"));
+    }
+
+    private boolean matches(Map<String, Object> d, Map<String, Object> handbook, CatalogQuery query) {
+        if (query.handbookOnly && handbook.isEmpty()) {
+            return false;
+        }
+        String search = query.q == null ? "" : query.q.strip().toLowerCase(Locale.ROOT);
+        String name = str(d, "ruleId") + " " + str(d, "title") + " "
+                + Objects.toString(handbook.get("chapter"), "") + " " + Objects.toString(handbook.get("section"), "");
+        String level = handbook.isEmpty() ? null : Objects.toString(handbook.get("level"), "NAVIGATION");
+        return name.toLowerCase(Locale.ROOT).contains(search)
+                && (query.level == null || query.level.equalsIgnoreCase(level))
+                && (query.section == null || query.section.equals(handbook.get("sectionCode")))
+                && (query.chapter == null || query.chapter.equals(Objects.toString(handbook.get("chapterNumber"), ""))
+                    || query.chapter.equals(handbook.get("chapter")))
+                && (query.capability == null || query.capability.equalsIgnoreCase(capability(d)));
+    }
+
+    private static Map<String, Object> handbook(Map<String, Object> d) {
+        return d.get("handbook") == null ? Map.of() : object(d.get("handbook"));
+    }
+
+    private static boolean sameVersion(Map<String, Object> left, Map<String, Object> right) {
+        return Objects.equals(left.get("ruleId"), right.get("ruleId"))
+                && Objects.equals(left.get("ruleVersion"), right.get("ruleVersion"));
+    }
+
+    private String capability(Map<String, Object> definition) {
+        String explicit = str(definition, "capability");
+        if (explicit != null) {
+            return "AUTOMATED".equals(explicit) && detector(definition) == null ? "DETECTOR_UNAVAILABLE" : explicit;
+        }
+        return detector(definition) == null ? "DETECTOR_UNAVAILABLE" : "AUTOMATED";
+    }
+
+    List<Map<String, Object>> relatedRules(String ruleId, Map<String, Object> definition) {
+        if (definition.get("relatedRules") != null) {
+            return objects(definition.get("relatedRules"));
+        }
+        return catalog.values().stream().filter(d -> d.get("relatedRules") != null)
+                .flatMap(d -> objects(d.get("relatedRules")).stream()
+                        .filter(relation -> ruleId.equals(relation.get("ruleId")))
+                        .map(relation -> map("ruleId", d.get("ruleId"), "relation", relation.get("relation"),
+                                "gap", relation.get("gap"))))
+                .toList();
+    }
+
     Map<String, Object> preview(Repo repo, Map<String, Object> request) {
         String branch = required(request, "targetBranch");
         String current = currentId(repo, branch);
@@ -171,9 +276,13 @@ final class Rules {
             String rule = str(b, "ruleId");
             var d = definition(b);
             String reason = null;
-            if (d == null) reason = "未知规则或版本";
-            else if (!seen.add(Arrays.asList(rule, module))) reason = "同一规则和范围存在重复绑定";
-            else if (b.get("moduleKey") != null && (module == null || repo.modules().stream().noneMatch(m -> m.moduleKey().equals(module)))) {
+            if (d == null) {
+                reason = "未知规则或版本";
+            } else if ("NAVIGATION".equals(d.get("capability"))) {
+                reason = "父条只用于导航，请绑定独立分项";
+            } else if (!seen.add(Arrays.asList(rule, module))) {
+                reason = "同一规则和范围存在重复绑定";
+            } else if (b.get("moduleKey") != null && (module == null || repo.modules().stream().noneMatch(m -> m.moduleKey().equals(module)))) {
                 reason = "未知模块";
             } else if (!(b.get("enabled") instanceof Boolean)) reason = "enabled 必须是布尔值";
             else if (Boolean.TRUE.equals(b.get("enabled")) && !Set.of("DEVELOPER", "PRODUCT").contains(Objects.toString(b.get("recipientRole"), ""))) {
@@ -239,37 +348,92 @@ final class Rules {
         var bindings = objects(snapshot.get("bindings"));
         var ruleIds = bindings.stream().map(b -> str(b, "ruleId")).filter(Objects::nonNull).distinct().toList();
         var definitions = objects(snapshot.get("definitions"));
-        for (String rule : ruleIds) for (Module module : modules(snapshot)) {
-            var selected = bindings.stream().filter(b -> rule.equals(str(b, "ruleId"))
-                    && (b.get("moduleKey") == null || module.moduleKey().equals(b.get("moduleKey"))))
-                    .min(Comparator.comparing(b -> b.get("moduleKey") == null)).orElse(null);
-            var definition = definitions.stream().filter(d -> rule.equals(str(d, "ruleId"))
-                    && (selected == null || Objects.equals(d.get("ruleVersion"), selected.get("ruleVersion")))).findFirst().orElse(null);
-            if (definition == null) continue;
-            plans.add(plan(definition, selected, module, at));
+        List<Module> moduleList = modules(snapshot);
+        for (String rule : ruleIds) {
+            for (Module module : moduleList) {
+                var selected = selectBinding(bindings, rule, module);
+                definitions.stream().filter(d -> rule.equals(str(d, "ruleId"))
+                                && (selected == null || sameVersion(d, selected))).findFirst()
+                        .ifPresent(definition -> plans.add(plan(definition, selected, module, at)));
+            }
         }
         return plans;
     }
 
+    private static Map<String, Object> selectBinding(List<Map<String, Object>> bindings, String rule, Module module) {
+        return bindings.stream().filter(b -> rule.equals(str(b, "ruleId"))
+                        && (b.get("moduleKey") == null || module.moduleKey().equals(b.get("moduleKey"))))
+                .min(Comparator.comparing(b -> b.get("moduleKey") == null)).orElse(null);
+    }
+
+    List<List<String>> executionSignature(Map<String, Object> snapshot, Instant at) {
+        return plans(snapshot, at).stream().map(p -> List.of(str(p.definition, "ruleId"),
+                p.module.moduleKey(), p.activation.name())).toList();
+    }
+
+    private Detector detector(Map<String, Object> definition) {
+        return detectors.get(key(str(definition, "detectorId"), str(definition, "detectorVersion")));
+    }
+
+    private static Applicability applicability(Map<String, Object> definition, Module module) {
+        String requiredStack = str(definition, "stack");
+        List<?> alternatives = (List<?>) definition.getOrDefault("stackAlternatives",
+                requiredStack == null ? List.of() : List.of(requiredStack));
+        if (alternatives.isEmpty() || alternatives.stream().anyMatch(module.stacks()::contains)) {
+            return Applicability.APPLICABLE;
+        }
+        return module.stacks().isEmpty() || module.stacks().contains("UNKNOWN")
+                ? Applicability.UNKNOWN : Applicability.NOT_APPLICABLE;
+    }
+
     private Plan plan(Map<String, Object> d, Map<String, Object> b, Module module, Instant at) {
-        Detector detector = detectors.get(key(str(d, "detectorId"), str(d, "detectorVersion")));
-        if (b == null || !Boolean.TRUE.equals(b.get("enabled"))) return new Plan(d, b, module, detector, "NOT_TRIGGERED", "未启用或未绑定到模块");
-        String requiredStack = str(d, "stack");
-        if (requiredStack != null && !module.stacks().contains(requiredStack)) {
-            boolean unknown = module.stacks().isEmpty() || module.stacks().contains("UNKNOWN");
-            return new Plan(d, b, module, detector, unknown ? "NOT_COVERED" : "NOT_TRIGGERED",
-                    unknown ? "模块技术栈未确认" : "模块技术栈不适用");
+        Detector detector = detector(d);
+        var scope = applicability(d, module);
+        if ("NAVIGATION".equals(d.get("capability"))) {
+            return new Plan(d, b, module, detector, Activation.NAVIGATION, "父条用于导航，请查看独立分项");
+        }
+        if (scope == Applicability.NOT_APPLICABLE) {
+            return new Plan(d, b, module, detector, Activation.NOT_APPLICABLE, "模块技术栈不适用");
+        }
+        if (b == null || !Boolean.TRUE.equals(b.get("enabled"))) {
+            String reason = detector == null ? "未启用或未绑定到模块。 " + missingReason(d) : "未启用或未绑定到模块";
+            return new Plan(d, b, module, detector, Activation.NOT_ENABLED, reason);
+        }
+        if (scope == Applicability.UNKNOWN) {
+            return new Plan(d, b, module, detector, Activation.STACK_UNKNOWN, "模块技术栈未确认");
         }
         if (b.get("exception") != null && validException(b.get("exception"))) {
             var exception = object(b.get("exception"));
             if (at.isBefore(Instant.parse(str(exception, "expiresAt")))) {
-                return new Plan(d, b, module, detector, "NOT_TRIGGERED", "规则例外：" + str(exception, "reason"));
+                return new Plan(d, b, module, detector, Activation.EXCEPTED, "规则例外：" + str(exception, "reason"));
             }
         }
         String params = validateParams(d, b);
-        if (params != null) return new Plan(d, b, module, detector, "NOT_COVERED", params);
-        if (detector == null) return new Plan(d, b, module, null, "NOT_COVERED", "缺少检测器 " + d.get("detectorId") + "@" + d.get("detectorVersion"));
-        return new Plan(d, b, module, detector, "READY", "已启用，符合模块适用条件");
+        if (params != null) {
+            return new Plan(d, b, module, detector, Activation.INVALID_PARAMETERS, params);
+        }
+        if (detector == null) {
+            Activation status = d.get("detectorId") == null && !"PENDING_IMPLEMENTATION".equals(d.get("capability"))
+                    ? Activation.EVIDENCE_REQUIRED : Activation.MISSING_DETECTOR;
+            return new Plan(d, b, module, null, status, missingReason(d));
+        }
+        return new Plan(d, b, module, detector, Activation.READY, "已启用，符合模块适用条件");
+    }
+
+    private static String missingReason(Map<String, Object> d) {
+        return d.get("detectorId") == null ? Objects.toString(d.get("coverageBoundary"), "缺少检测能力")
+                : "缺少检测器 " + d.get("detectorId") + "@" + d.get("detectorVersion");
+    }
+
+    private static Map<String, Object> readiness(Plan plan) {
+        var binding = plan.binding;
+        var d = plan.definition;
+        return map("moduleKey", plan.module.moduleKey(), "canTrigger", plan.activation == Activation.READY,
+                "applicability", applicability(d, plan.module).name(), "activationStatus", plan.activation.name(),
+                "publishedBinding", binding != null, "enabled", binding != null && Boolean.TRUE.equals(binding.get("enabled")),
+                "reason", plan.reason, "recipientRole", binding == null ? null : binding.get("recipientRole"),
+                "detectorAvailable", plan.detector != null,
+                "detectorId", d.get("detectorId"), "ruleVersion", d.get("ruleVersion"), "detectorVersion", d.get("detectorVersion"));
     }
 
     private Map<String, Object> view(Map<String, Object> snapshot) {
@@ -278,22 +442,28 @@ final class Rules {
         for (var p : plans(snapshot, Instant.now())) {
             String id = str(p.definition, "ruleId");
             if (p.binding != null && Boolean.TRUE.equals(p.binding.get("enabled"))
-                    && (p.definition.get("stack") == null || p.module.stacks().contains(p.definition.get("stack")))) effective.add(id);
+                    && applicability(p.definition, p.module) == Applicability.APPLICABLE) {
+                effective.add(id);
+            }
             var rule = groups.computeIfAbsent(id, ignored -> {
                 var info = new LinkedHashMap<>(p.definition);
                 info.put("moduleReadiness", new ArrayList<Map<String, Object>>());
                 info.put("activeModuleKeys", new ArrayList<String>());
+                info.put("capability", capability(p.definition));
+                info.put("relatedRules", relatedRules(id, p.definition));
                 return info;
             });
             var modules = (List<Object>) rule.get("moduleReadiness");
             String recipient = p.binding == null ? null : str(p.binding, "recipientRole");
-            modules.add(map("moduleKey", p.module.moduleKey(), "canTrigger", p.status.equals("READY"), "reason", p.reason,
-                    "recipientRole", recipient, "detectorId", p.definition.get("detectorId"), "ruleVersion", p.definition.get("ruleVersion"),
-                    "detectorVersion", p.definition.get("detectorVersion")));
-            if (p.status.equals("READY")) ((List<Object>) rule.get("activeModuleKeys")).add(p.module.moduleKey());
+            modules.add(readiness(p));
+            if (p.activation == Activation.READY) {
+                ((List<Object>) rule.get("activeModuleKeys")).add(p.module.moduleKey());
+            }
             if (p.binding != null && p.binding.get("moduleKey") == null) rule.put("recipientRole", recipient);
             rule.put("activationReason", ((List<?>) rule.get("activeModuleKeys")).isEmpty() ? "没有可触发模块" : "已配置可触发模块");
         }
-        return map("effectiveRuleCount", effective.size(), "modules", snapshot.get("modules"), "rules", List.copyOf(groups.values()));
+        long triggerable = groups.values().stream().filter(rule -> !((List<?>) rule.get("activeModuleKeys")).isEmpty()).count();
+        return map("effectiveRuleCount", effective.size(), "triggerableRuleCount", triggerable,
+                "modules", snapshot.get("modules"), "rules", List.copyOf(groups.values()));
     }
 }

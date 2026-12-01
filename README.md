@@ -4,12 +4,12 @@ Pro Check 在合并请求上运行代码规约检查，记录证据并分发待�
 
 ## 当前阶段 · 2026-12-01
 
-**v0.1 云端和规约扫描已完成本地验收，开发环境已部署演示实例。下一阶段是 IDEA 实机联调及公司 GitLab 试点。** 当前采用提示模式，命中进入待办。
+**v0.1 云端、六条项目规约和嵩山版首批四条规约已完成本地验收。开发环境已部署 v0.1 演示实例。** 当前采用提示模式。下一阶段是 IDEA 实机联调、公司 GitLab 试点和依据证据扩充检查能力。
 
 | 范围 | 现在的状态 |
 | --- | --- |
 | 云端 | 可运行的 Spring Boot 服务、管理页、H2 持久化、规则草稿与发布、MR 运行明细、权限、指派和复验已实现。 |
-| 规约扫描 | 已实现 Spring MVC 路由后缀、MyBatis Mapper 一致性、Java 空 catch、公共 Util 内部包导入、Maven 直接依赖变更和随仓库提交 JAR 六条检查。扫描只读固定 base/head 的 Git 对象与规则快照。 |
+| 规约扫描 | 六条项目规约继续可用。嵩山版 1.7.0 收录 315 条记录，首批实现控制体花括号、BigDecimal 构造、Executors 线程池工厂和 finally 返回。扫描只读固定 base/head 的 Git 对象与规则快照。 |
 | IDEA | HTTP DTO 和真实响应样例已可用。插件实现及目标 IDEA 沙箱验收由 IDEA 端继续。 |
 | 业务规则 | 统一接口、检测器注册、业务元数据和人工验证流程已通过测试适配器验收。默认演示启用六条规约。 |
 | 开发环境 | 演示实例由 systemd 的 `pro-check.service` 管理，部署目录为 `/home/pro-check`。已验证内网访问、远程扫描和重启后保留运行结果。实例地址、令牌和团队策略从开发环境配置获取。 |
@@ -17,6 +17,7 @@ Pro Check 在合并请求上运行代码规约检查，记录证据并分发待�
 ## 接手入口
 
 - **接手规则扩展**从[嵩山版规则扩展开发提示词](<docs/Pro Check 嵩山版规则扩展开发提示词.md>)开始。Java 开发与自审遵循[项目 Java 开发规约与设计模式](docs/Java开发规约与设计模式.md)，条款按[嵩山版逐条索引](docs/嵩山版规则索引.md)查阅。
+- 嵩山版的规则编号、既有功能映射、取证边界、浏览器和 HTTP 验收见[扩展验收](docs/嵩山版扩展验收.md)。
 - 核对当前六条规约和业务扩展接口的交付范围时，阅读[v0.1 开发提示词](docs/Pro%20Check%20v0.1%20开发提示词.txt)、[整体设计](docs/整体设计.md)、[云端详细设计](docs/云端详细设计.md)和[IDEA 端详细设计](docs/IDEA端详细设计.md)。
 - 云端构建和启动见 [cloud/README.md](cloud/README.md)。现场演示、API 命令和期望结果见 [demo/README.md](demo/README.md)。
 - 云端执行和复验从 [Runs.java](cloud/app/src/main/java/com/procheck/cloud/Runs.java) 入手，规则发布与模块适用判定位于 [Rules.java](cloud/app/src/main/java/com/procheck/cloud/Rules.java)，HTTP 接口位于 [Api.java](cloud/app/src/main/java/com/procheck/cloud/Api.java)。

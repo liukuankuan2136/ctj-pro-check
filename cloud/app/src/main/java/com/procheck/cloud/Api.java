@@ -43,6 +43,23 @@ final class Api {
     Object effective(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo, @RequestParam String targetBranch) {
         return db.atomic(() -> rules.effective(access.require(user(auth), repo), targetBranch));
     }
+    @GetMapping("/repositories/{repo}/rule-catalog")
+    Object ruleCatalog(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo,
+                       @RequestParam String targetBranch, @RequestParam(required = false) String q,
+                       @RequestParam(required = false) String chapter, @RequestParam(required = false) String section,
+                       @RequestParam(required = false) String level, @RequestParam(required = false) String capability,
+                       @RequestParam(defaultValue = "false") boolean handbookOnly,
+                       @RequestParam(required = false) String cursor, @RequestParam(defaultValue = "50") int limit) {
+        User actor = user(auth);
+        var query = new Rules.CatalogQuery(q, chapter, section, level, capability, handbookOnly);
+        return db.atomic(() -> {
+            var catalog = rules.searchCatalog(access.require(actor, repo), targetBranch, query);
+            var result = page(catalog.entries(), List.of(repo, targetBranch, query), cursor, limit);
+            result.putAll(map("total", catalog.entries().size(), "handbookCount", catalog.handbookCount(),
+                    "snapshotId", catalog.snapshotId(), "sections", catalog.sections()));
+            return result;
+        });
+    }
     @GetMapping("/repositories/{repo}/rule-draft")
     Object draft(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo, @RequestParam String targetBranch) {
         User actor = user(auth);
