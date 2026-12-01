@@ -1,10 +1,12 @@
 """Verify the Songshan catalog and first four detectors against a real Git fixture."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
 import tempfile
+from threading import Barrier
 import time
 from urllib.parse import quote, urlencode
 from urllib.request import urlopen
@@ -133,9 +135,21 @@ def first_batch(app, example=None):
     url = "/findings/" + product["findingId"] + "/actions"
     payload = {"action": "ASSIGN", "targetUserId": "demo-product", "expectedVersion": product["version"],
                "note": "复核 finally 的清理和返回路径"}
-    assigned = app.call(url, method="POST", data=payload)
-    require(assigned["assigneeId"] == "demo-product", assigned)
-    app.call(url, method="POST", data=payload, expected=409)
+    start = Barrier(2)
+
+    def contender(note):
+        start.wait(timeout=5)
+        return app.call(url, method="POST", data={**payload, "note": note}, expected=(200, 409))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(contender, (payload["note"], "独立会话核对同一条款")))
+    success = [result for result in results if result.get("assigneeId") == "demo-product"]
+    require(len(success) == 1 and sum(result.get("code") == "VERSION_CONFLICT" for result in results) == 1, results)
+    assigned, = success
+    require(assigned["version"] == product["version"] + 1 and
+            sum(event["action"] == "ASSIGN" for event in assigned["history"]) == 1, assigned)
+    require(app.mine(PRODUCT)["items"][0]["findingId"] == product["findingId"], "只有成功指派进入产品列表")
+    print("PASS concurrent assignment: one success, one version conflict, one history event")
 
     duplicate = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
     require(duplicate["createdFindingCount"] == 0 and all(h["findingDisposition"] == "EXISTING"

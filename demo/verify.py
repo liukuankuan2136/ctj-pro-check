@@ -102,7 +102,8 @@ class Cloud:
         except HTTPError as error:
             status = error.code
             result = json.load(error)
-        require(status == expected, (path, status, expected, result))
+        acceptable = (expected,) if isinstance(expected, int) else expected
+        require(status in acceptable, (path, status, expected, result))
         return result
 
     def scan(self):
