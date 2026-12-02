@@ -4,6 +4,7 @@ The standard verification path uses only the Python standard library.
 Regeneration also reads the tracked PDF and requires pypdf.
 """
 import argparse
+from songshan_code_review import CODE_REVIEW_CHECKLISTS
 from songshan_review_checklists import REVIEW_CHECKLISTS
 from songshan_naming_review import NAMING_REVIEW_CHECKLISTS
 from collections import Counter
@@ -240,7 +241,7 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "核验当前设计的评审记录、参与人、风险、遗留项和结论，未决评审保留未覆盖。",
     },
 }
-CHECKLISTS = REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS
+CHECKLISTS = REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。"}

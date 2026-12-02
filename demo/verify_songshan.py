@@ -12,6 +12,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
 from init import commit, git, write
+import code_checklist_fixture
 import review_checklist_fixture
 from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
 from songshan_fixture import (AMOUNT, BRACES, EXTERNAL, EXTERNAL_POOL, FINALLY, JAVA, LOCAL_AMOUNT,
@@ -1649,6 +1650,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             review_checklist_fixture.naming_checklists(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-code-review-") as directory:
+        app = Cloud(Path(directory), initializer=code_checklist_fixture.initialize)
+        try:
+            app.start()
+            code_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 
