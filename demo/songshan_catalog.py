@@ -101,6 +101,20 @@ AUTOMATION = {
         "verification": "将返回移出相应 finally 并复扫，核对原传播结果和清理动作。",
     },
 }
+EVIDENCE_PROFILES = {
+    "SS-03-01-03": {
+        "evidenceProfile": "ci-isolation@1",
+        "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+    },
+    "SS-06-03-04": {
+        "evidenceProfile": "effective-heap@1",
+        "coverageBoundary": "比较目标环境实际 JVM 的生效初始堆和最大堆字节数，启动模板只能提供线索。",
+    },
+    "SS-07-01-01": {
+        "evidenceProfile": "storage-decision@1",
+        "coverageBoundary": "核验当前设计的评审记录、参与人、风险、遗留项和结论，未决评审保留未覆盖。",
+    },
+}
 MAPPINGS = {
     "SS-02-02-04": [{
         "ruleId": "CR-08.java-empty-catch", "relation": "PARTIAL",
@@ -163,6 +177,7 @@ def verify_catalog(records):
         assert bool(record.get("detectorId")) == (rule in AUTOMATION), rule
         assert record["capability"] == capability(row), rule
         assert record.get("relatedRules", []) == MAPPINGS.get(rule, []), rule
+        assert record.get("evidenceProfile") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceProfile"), rule
         if record.get("detectorId"):
             assert record["detectorVersion"] and len(record["examples"]) >= 2, rule
 
@@ -258,6 +273,12 @@ def generate():
             record["relatedRules"] = MAPPINGS[rule]
         if rule in AUTOMATION:
             record.update(AUTOMATION[rule], detectorVersion="1")
+        if rule in EVIDENCE_PROFILES:
+            record.update(EVIDENCE_PROFILES[rule], parameters={
+                "evidenceEnvironment": {"type": "TEXT", "required": True},
+                "evidenceSubject": {"type": "TEXT", "required": True},
+                "evidenceTarget": {"type": "TEXT", "required": True},
+            })
         if state == "NAVIGATION":
             record["childRuleIds"] = [child["ruleId"] for child in rows if child["handbook"]["parentRuleId"] == rule]
         records.append(record)

@@ -23,12 +23,15 @@ final class Runs {
     private final Datastore db;
     private final Access access;
     private final Rules rules;
+    private final EvidenceReports evidence;
     private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(1), task -> new Thread(task, "procheck-scan"), new ThreadPoolExecutor.AbortPolicy());
     private final AtomicBoolean busy = new AtomicBoolean();
     private volatile boolean ready;
 
-    Runs(Datastore db, Access access, Rules rules) { this.db = db; this.access = access; this.rules = rules; }
+    Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence) {
+        this.db = db; this.access = access; this.rules = rules; this.evidence = evidence;
+    }
     @PreDestroy void close() { worker.shutdownNow(); }
 
     record Revision(long iid, String base, String head, String source, String target, String url,
@@ -113,8 +116,14 @@ final class Runs {
             String snapshot = rules.currentId(repo, rev.target());
             if (snapshot == null) throw Problem.bad("目标分支还没有规则发布");
             Instant assessedAt = Instant.now();
-            var planSignature = rules.executionSignature(rules.snapshot(snapshot), assessedAt);
-            String task = hash(db.encode(List.of(repoId, rev.iid(), rev.target(), base, head, snapshot, ENGINE, planSignature)));
+            var released = rules.snapshot(snapshot);
+            var planSignature = rules.executionSignature(released, assessedAt);
+            var evidenceInputs = evidence.freeze(repoId, base, head, rules.plans(released, assessedAt), assessedAt);
+            var inputs = new ArrayList<>(List.of(repoId, rev.iid(), rev.target(), base, head, snapshot, ENGINE, planSignature));
+            if (!evidenceInputs.isEmpty()) {
+                inputs.add(evidenceInputs);
+            }
+            String task = hash(db.encode(inputs));
             var existing = db.one("SELECT payload FROM runs WHERE task_key=? ORDER BY attempt DESC FETCH FIRST ROW ONLY", task);
             if (!retry && existing != null && Objects.equals(mr.get("currentRunId"), existing.get("runId"))) {
                 saveMr(mr);
@@ -127,6 +136,9 @@ final class Runs {
                     "snapshotId", snapshot, "attempt", attempt, "status", "QUEUED", "createdAt", assessedAt.toString(),
                     "executedRuleCount", 0, "createdFindingCount", 0,
                     "coverage", List.of(), "dependencyChanges", List.of(), "rawHits", List.of(), "newHits", List.of());
+            if (!evidenceInputs.isEmpty()) {
+                run.put("evidenceInputs", evidenceInputs);
+            }
             db.update("INSERT INTO runs(id,repo,iid,task_key,attempt,status,payload) VALUES(?,?,?,?,?,?,?)",
                     id, repoId, rev.iid(), task, attempt, "QUEUED", db.encode(run));
             mr.putAll(map("baseSha", base, "headSha", head, "currentRunId", id, "status", "QUEUED"));
@@ -239,6 +251,7 @@ final class Runs {
         var hits = new ArrayList<Observed>();
         var summaries = new LinkedHashMap<String, List<Map<String, Object>>>();
         var executed = new LinkedHashSet<String>();
+        var evidenceInputs = objects(run.getOrDefault("evidenceInputs", List.of()));
         List<Module> modules = Rules.modules(snapshot);
         for (var plan : rules.plans(snapshot, Instant.parse(str(run, "createdAt")))) {
             String rule = str(plan.definition(), "ruleId");
@@ -262,15 +275,16 @@ final class Runs {
                 followUp.add(path);
             }
             paths.addAll(followUp);
-            if (plan.activation() != Rules.Activation.READY) {
+            if (!plan.canTrigger()) {
                 String status = paths.isEmpty() ? "NOT_TRIGGERED" : plan.status();
                 coverage.add(coverage(plan, null, status, plan.reason(), false));
                 continue;
             }
             Result result;
             try {
-                result = plan.detector().scan(new Input(git, plan.module(), changes, List.copyOf(paths), followUp,
-                        Rules.params(plan.binding()), modules));
+                var input = new Input(git, plan.module(), changes, List.copyOf(paths), followUp, Rules.params(plan.binding()), modules);
+                result = plan.activation() == Rules.Activation.EVIDENCE_READY
+                        ? evidence.evaluate(plan, input, evidenceInputs) : plan.detector().scan(input);
             } catch (RuntimeException e) {
                 result = new Result(List.of(new Coverage(null, "ERROR", "检测器执行失败")), List.of(), List.of(), Map.of());
             }
@@ -320,7 +334,7 @@ final class Runs {
         if (value instanceof List<?> list) return list.stream().map(this::canonical).toList();
         return value;
     }
-    private static String owner(List<Module> modules, String path) {
+    static String owner(List<Module> modules, String path) {
         return modules.stream().filter(m -> m.contains(path)).max(Comparator.comparingInt(m -> m.pathPrefix().length()))
                 .map(Module::moduleKey).orElse("");
     }

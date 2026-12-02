@@ -1,0 +1,103 @@
+package com.procheck.cloud;
+
+import java.util.List;
+import java.util.Map;
+import static com.procheck.cloud.Values.str;
+
+/** 按已登记的规则口径解释结构化材料。 */
+final class EvidenceChecks {
+    record Verdict(String status, String reason) {}
+
+    @FunctionalInterface
+    interface Check {
+        Verdict assess(Map<String, Object> material);
+    }
+
+    record Profile(String kind, String submitRole, String targetField, Check check) {}
+
+    private static final Map<String, Profile> PROFILES = Map.of(
+            "ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation),
+            "effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap),
+            "storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview));
+
+    private EvidenceChecks() {}
+
+    static Profile find(Map<String, Object> definition) {
+        String id = str(definition, "evidenceProfile");
+        return id == null ? null : PROFILES.get(id);
+    }
+
+    private static Verdict testIsolation(Map<String, Object> m) {
+        for (String key : List.of("testCase", "jobId", "artifact", "frameworkVersion", "scenario", "inputBoundary", "assertion")) {
+            text(m, key);
+        }
+        boolean isolated = flag(m, "isolatedPassed");
+        boolean randomized = flag(m, "randomizedPassed");
+        boolean suite = flag(m, "suitePassed");
+        if (!suite) {
+            return new Verdict("NOT_COVERED", "基准批次未通过，材料无法区分用例耦合与其他失败");
+        }
+        return isolated && randomized ? new Verdict("PASS", "该用例独立、随机顺序及整批执行均通过")
+                : new Verdict("HIT", "整批通过，但同一用例独立或随机顺序执行失败");
+    }
+
+    private static Verdict effectiveHeap(Map<String, Object> m) {
+        for (String key : List.of("instance", "jvmVersion", "observationMethod", "sampleScope")) {
+            text(m, key);
+        }
+        if (!"LIVE_JVM".equals(m.get("observationMethod"))) {
+            return new Verdict("NOT_COVERED", "需要目标环境实际 JVM 的生效堆参数");
+        }
+        long start = positiveInteger(m, "effectiveInitialBytes");
+        long max = positiveInteger(m, "effectiveMaxBytes");
+        return start == max ? new Verdict("PASS", "实际 JVM 初始堆和最大堆相等")
+                : new Verdict("HIT", "实际 JVM 初始堆和最大堆不同：" + start + " / " + max + " 字节");
+    }
+
+    private static Verdict storageReview(Map<String, Object> m) {
+        for (String key : List.of("designRef", "decisionRef", "reason")) {
+            text(m, key);
+        }
+        strings(m, "participants", false);
+        strings(m, "risks", true);
+        strings(m, "openItems", true);
+        String decision = text(m, "decision");
+        return switch (decision) {
+            case "APPROVED" -> new Verdict("PASS", "当前存储设计有明确评审通过记录");
+            case "CHANGES_REQUIRED" -> new Verdict("HIT", "当前存储设计的评审要求修改：" + m.get("reason"));
+            case "PENDING" -> new Verdict("NOT_COVERED", "存储设计的评审结论待确认");
+            default -> throw Problem.bad("无效的存储设计评审结论");
+        };
+    }
+
+    static String text(Map<String, ?> data, String key) {
+        if (data.get(key) instanceof String value && !value.isBlank() && value.length() <= 2048) {
+            return value.strip();
+        }
+        throw Problem.bad("缺少或无效的证据字段 " + key);
+    }
+
+    private static void strings(Map<String, Object> data, String key, boolean mayBeEmpty) {
+        if (data.get(key) instanceof List<?> values && (mayBeEmpty || !values.isEmpty())
+                && values.size() <= 100 && values.stream().allMatch(item ->
+                    item instanceof String value && !value.isBlank() && value.length() <= 2048)) {
+            return;
+        }
+        throw Problem.bad("缺少或无效的证据列表 " + key);
+    }
+
+    private static boolean flag(Map<String, Object> data, String key) {
+        if (data.get(key) instanceof Boolean value) {
+            return value;
+        }
+        throw Problem.bad("证据字段必须是布尔值 " + key);
+    }
+
+    private static long positiveInteger(Map<String, Object> data, String key) {
+        Object value = data.get(key);
+        if ((value instanceof Integer || value instanceof Long) && ((Number) value).longValue() > 0) {
+            return ((Number) value).longValue();
+        }
+        throw Problem.bad("证据字段必须是正整数 " + key);
+    }
+}

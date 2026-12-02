@@ -47,7 +47,7 @@ final class Rules {
     enum Activation {
         NAVIGATION("NOT_TRIGGERED"), NOT_APPLICABLE("NOT_TRIGGERED"), NOT_ENABLED("NOT_TRIGGERED"),
         EXCEPTED("NOT_TRIGGERED"), STACK_UNKNOWN("NOT_COVERED"), INVALID_PARAMETERS("NOT_COVERED"),
-        MISSING_DETECTOR("NOT_COVERED"), EVIDENCE_REQUIRED("NOT_COVERED"), READY("READY");
+        MISSING_DETECTOR("NOT_COVERED"), EVIDENCE_REQUIRED("NOT_COVERED"), READY("READY"), EVIDENCE_READY("NOT_COVERED");
 
         final String coverage;
 
@@ -59,6 +59,7 @@ final class Rules {
     record Plan(Map<String, Object> definition, Map<String, Object> binding, Module module,
                 Detector detector, Activation activation, String reason) {
         String status() { return activation.coverage; }
+        boolean canTrigger() { return activation == Activation.READY || activation == Activation.EVIDENCE_READY; }
     }
 
     record CatalogQuery(String q, String chapter, String section, String level, String capability, boolean handbookOnly) { }
@@ -268,6 +269,14 @@ final class Rules {
         return catalog.get(key(str(binding, "ruleId"), str(binding, "ruleVersion")));
     }
 
+    Map<String, Object> evidenceDefinition(String ruleId, String version) {
+        var definition = catalog.get(key(ruleId, version));
+        if (definition == null || EvidenceChecks.find(definition) == null) {
+            throw Problem.bad("未登记该规则版本的证据验证入口");
+        }
+        return definition;
+    }
+
     private List<Map<String, Object>> validate(Repo repo, List<Map<String, Object>> bindings) {
         var conflicts = new ArrayList<Map<String, Object>>();
         var seen = new HashSet<List<String>>();
@@ -291,6 +300,10 @@ final class Rules {
                 reason = "例外需要填写原因和有效的 ISO 8601 到期时间";
             } else {
                 reason = validateParams(d, b);
+                if (reason == null && EvidenceChecks.find(d) != null && Boolean.TRUE.equals(b.get("enabled"))
+                        && !Objects.equals(module, Runs.owner(repo.modules(), str(params(b), "evidenceSubject")))) {
+                    reason = "证据规则需要绑定证据对象所属的具体模块";
+                }
             }
             if (reason != null) conflicts.add(map("ruleId", rule, "moduleKey", module, "reason", reason));
         }
@@ -326,7 +339,8 @@ final class Rules {
             };
             if (!valid) return "无效参数 " + entry.getKey();
         }
-        return null;
+        return EvidenceChecks.find(definition) != null && Boolean.TRUE.equals(binding.get("enabled"))
+                ? EvidenceReports.bindingError(parameters) : null;
     }
 
     private static boolean validPolicy(Object coordinate, Object data) {
@@ -334,8 +348,9 @@ final class Rules {
                 && data instanceof Map<?, ?> policy && Set.of("APPROVED", "DENIED").contains(Objects.toString(policy.get("decision"), ""))
                 && policy.get("reason") instanceof String s && !s.isBlank();
     }
-    private static boolean relativePath(Object data) {
+    static boolean relativePath(Object data) {
         return data instanceof String path && !path.contains("\\") && !path.contains(":") && !path.contains("*")
+                && path.chars().noneMatch(Character::isISOControl)
                 && Arrays.stream(path.split("/", -1)).noneMatch(p -> p.isBlank() || Set.of(".", "..").contains(p));
     }
 
@@ -412,6 +427,9 @@ final class Rules {
         if (params != null) {
             return new Plan(d, b, module, detector, Activation.INVALID_PARAMETERS, params);
         }
+        if (EvidenceChecks.find(d) != null) {
+            return new Plan(d, b, module, detector, Activation.EVIDENCE_READY, "已启用，按当前版本和环境验证结构化证据");
+        }
         if (detector == null) {
             Activation status = d.get("detectorId") == null && !"PENDING_IMPLEMENTATION".equals(d.get("capability"))
                     ? Activation.EVIDENCE_REQUIRED : Activation.MISSING_DETECTOR;
@@ -428,7 +446,7 @@ final class Rules {
     private static Map<String, Object> readiness(Plan plan) {
         var binding = plan.binding;
         var d = plan.definition;
-        return map("moduleKey", plan.module.moduleKey(), "canTrigger", plan.activation == Activation.READY,
+        return map("moduleKey", plan.module.moduleKey(), "canTrigger", plan.canTrigger(),
                 "applicability", applicability(d, plan.module).name(), "activationStatus", plan.activation.name(),
                 "publishedBinding", binding != null, "enabled", binding != null && Boolean.TRUE.equals(binding.get("enabled")),
                 "reason", plan.reason, "recipientRole", binding == null ? null : binding.get("recipientRole"),
@@ -456,7 +474,7 @@ final class Rules {
             var modules = (List<Object>) rule.get("moduleReadiness");
             String recipient = p.binding == null ? null : str(p.binding, "recipientRole");
             modules.add(readiness(p));
-            if (p.activation == Activation.READY) {
+            if (p.canTrigger()) {
                 ((List<Object>) rule.get("activeModuleKeys")).add(p.module.moduleKey());
             }
             if (p.binding != null && p.binding.get("moduleKey") == null) rule.put("recipientRole", recipient);

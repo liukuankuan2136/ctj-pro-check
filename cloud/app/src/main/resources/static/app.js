@@ -15,7 +15,7 @@ const catalogLabels = {
   DETECTOR_UNAVAILABLE:"检测能力缺失", SOURCE:"源码", REVIEW:"评审", TEST:"测试", ENVIRONMENT:"环境",
   APPLICABLE:"适用", NOT_APPLICABLE:"不适用", UNKNOWN:"技术栈未确认", NOT_ENABLED:"未启用",
   EXCEPTED:"例外生效", STACK_UNKNOWN:"技术栈未确认", INVALID_PARAMETERS:"参数无效",
-  MISSING_DETECTOR:"缺少检测器", EVIDENCE_REQUIRED:"需要补充证据", READY:"可触发",
+  MISSING_DETECTOR:"缺少检测器", EVIDENCE_REQUIRED:"需要补充证据", READY:"可触发", EVIDENCE_READY:"按证据验证",
   CREATED:"新建待办", EXISTING:"已有待办", REOPENED:"重新打开原待办", NOT_DISPATCHED:"未产生待办"
 };
 const label = value => statusText[value] ?? value ?? "—";
@@ -345,6 +345,12 @@ async function openRun(id) {
     "新建待办":r.createdFindingCount,"原因":r.reason}));
   if (["QUEUED","RUNNING"].includes(r.status)) {setTimeout(()=>{if(target.isConnected && target.dataset.run===id) safely(()=>openRun(id));},650);return;}
   panel.append(table(["规则","模块","路径","覆盖","原因"],r.coverage.map(c=>[c.ruleId,c.moduleKey,c.path,label(c.status),c.reason])));
+  if (r.evidenceReviews?.length) {
+    const evidence = section("证据验证",target);
+    evidence.append(table(["规则","模块","环境","对象","结论","基准证据","目标证据","原因"],
+      r.evidenceReviews.map(row=>[row.ruleId,row.moduleKey,row.environment,row.target,label(row.status),
+        row.baselineEvidenceIds.join("、"),row.headEvidenceIds.join("、"),row.reason])));
+  }
   const deps=section("直接依赖变更",target);
   if (!r.dependencyChanges.length) deps.append(el("p","本次没有直接依赖变更。"));
   else deps.append(table(["变更","模块与位置","坐标","版本 / scope","版本依据","策略"],r.dependencyChanges.map(d=>[

@@ -1,0 +1,210 @@
+package com.procheck.cloud;
+
+import com.procheck.cloud.Access.Repo;
+import com.procheck.cloud.Access.User;
+import com.procheck.engine.Review;
+import com.procheck.engine.Review.Hit;
+import com.procheck.engine.Review.Input;
+import com.procheck.engine.Review.Output;
+import com.procheck.engine.Review.Result;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import static com.procheck.cloud.EvidenceChecks.text;
+import static com.procheck.cloud.Values.*;
+
+/** 保存有权限的证据来源，并在运行入队时固定可复查的报告引用。 */
+@Component
+final class EvidenceReports {
+    private final Datastore db;
+    private final Access access;
+    private final Rules rules;
+
+    EvidenceReports(Datastore db, Access access, Rules rules) {
+        this.db = db;
+        this.access = access;
+        this.rules = rules;
+    }
+
+    Map<String, Object> submit(User actor, Repo repo, Map<String, Object> request) {
+        String ruleId = text(request, "ruleId");
+        String version = text(request, "ruleVersion");
+        var definition = rules.evidenceDefinition(ruleId, version);
+        var profile = EvidenceChecks.find(definition);
+        access.require(actor, repo.repositoryId(), "ADMIN", profile.submitRole());
+        String module = text(request, "moduleKey");
+        String head = text(request, "headSha");
+        try {
+            GitSnapshot.requireSha(head);
+        } catch (IllegalArgumentException e) {
+            throw Problem.bad("证据需要完整的目标提交 SHA");
+        }
+        String subject = text(request, "subjectPath");
+        String environment = text(request, "environment");
+        if (!module.equals(Runs.owner(repo.modules(), subject))) {
+            throw Problem.bad("证据路径不属于登记的模块");
+        }
+        if (!Rules.relativePath(subject)) {
+            throw Problem.bad("证据路径必须是仓库相对文件路径");
+        }
+        Instant collectedAt = instant(request, "collectedAt");
+        Instant validUntil = request.get("validUntil") == null ? null : instant(request, "validUntil");
+        if (collectedAt.isAfter(Instant.now()) || (validUntil != null && !validUntil.isAfter(collectedAt))) {
+            throw Problem.bad("证据采集时间或有效期限无效");
+        }
+        if ("ENVIRONMENT".equals(profile.kind()) && validUntil == null) {
+            throw Problem.bad("环境证据需要有效期限");
+        }
+        Map<String, Object> material = object(request.get("material"));
+        if (db.encode(material).length() > 32_768) {
+            throw Problem.bad("证据材料过长");
+        }
+        var assessment = profile.check().assess(material);
+        String target = text(material, profile.targetField());
+        String comparisonGroup = "TEST".equals(profile.kind()) ? Runs.hash(db.encode(
+                List.of(text(material, "scenario"), text(material, "inputBoundary"), text(material, "assertion")))) : target;
+        var record = map("evidenceId", id("evidence"), "repositoryId", repo.repositoryId(), "ruleId", ruleId,
+                "ruleVersion", version, "profile", definition.get("evidenceProfile"), "kind", profile.kind(),
+                "moduleKey", module, "headSha", head, "environment", environment, "subjectPath", subject,
+                "target", target, "comparisonGroup", comparisonGroup,
+                "sourceRef", text(request, "sourceRef"), "collectedAt", collectedAt.toString(),
+                "validUntil", validUntil == null ? null : validUntil.toString(),
+                "submittedBy", actor.userId(), "submittedAt", now(),
+                "status", assessment.status(), "reason", assessment.reason(), "material", material);
+        return db.atomic(() -> {
+            db.update("INSERT INTO review_evidence(id,repo,head_sha,payload) VALUES(?,?,?,?)",
+                    record.get("evidenceId"), repo.repositoryId(), head, db.encode(record));
+            return record;
+        });
+    }
+
+    Map<String, Object> read(User actor, Repo repo, String evidenceId) {
+        var record = db.one("SELECT payload FROM review_evidence WHERE repo=? AND id=?", repo.repositoryId(), evidenceId);
+        if (record == null) {
+            throw Problem.missing();
+        }
+        if (!actor.userId().equals(record.get("submittedBy")) && !access.reviewer(actor, repo.repositoryId())) {
+            throw Problem.forbidden();
+        }
+        return record;
+    }
+
+    static String bindingError(Map<String, Object> parameters) {
+        if (!Rules.relativePath(parameters.get("evidenceSubject"))) {
+            return "证据对象必须是仓库相对文件路径";
+        }
+        for (String field : List.of("evidenceSubject", "evidenceEnvironment", "evidenceTarget")) {
+            String value = str(parameters, field);
+            if (value == null || value.length() > 2048 || !value.equals(value.strip())) {
+                return "无效的证据参数 " + field;
+            }
+        }
+        return null;
+    }
+
+    private static Instant instant(Map<String, Object> request, String key) {
+        try {
+            return Instant.parse(text(request, key));
+        } catch (DateTimeParseException e) {
+            throw Problem.bad("证据时间字段必须使用 ISO-8601 时间 " + key);
+        }
+    }
+
+    List<Map<String, Object>> freeze(String repo, String base, String head, List<Rules.Plan> plans, Instant time) {
+        var evidencePlans = plans.stream().filter(p -> p.activation() == Rules.Activation.EVIDENCE_READY).toList();
+        if (evidencePlans.isEmpty()) {
+            return List.of();
+        }
+        return db.many("SELECT payload FROM review_evidence WHERE repo=? AND head_sha IN (?,?) ORDER BY seq", repo, base, head)
+                .stream().filter(report -> evidencePlans.stream().anyMatch(p -> matches(report, p))).map(report -> {
+                    report.remove("material");
+                    String until = str(report, "validUntil");
+                    report.put("validAtEnqueue", until == null || time.isBefore(Instant.parse(until)));
+                    return report;
+                }).toList();
+    }
+
+    private static boolean matches(Map<String, Object> report, Rules.Plan plan) {
+        var parameters = Rules.params(plan.binding());
+        return Objects.equals(report.get("ruleId"), plan.definition().get("ruleId"))
+                && Objects.equals(report.get("ruleVersion"), plan.definition().get("ruleVersion"))
+                && Objects.equals(report.get("profile"), plan.definition().get("evidenceProfile"))
+                && Objects.equals(report.get("moduleKey"), plan.module().moduleKey())
+                && Objects.equals(report.get("environment"), parameters.get("evidenceEnvironment"))
+                && Objects.equals(report.get("target"), parameters.get("evidenceTarget"))
+                && Objects.equals(report.get("subjectPath"), parameters.get("evidenceSubject"));
+    }
+
+    Result evaluate(Rules.Plan plan, Input input, List<Map<String, Object>> frozen) {
+        var out = new Output();
+        String subject = str(input.parameters(), "evidenceSubject");
+        var head = reports(frozen, plan, input.git().head());
+        if (input.paths().isEmpty() && head.isEmpty()) {
+            return out.result();
+        }
+        if (!input.owns(subject)) {
+            out.mark(subject, "NOT_COVERED", "证据对象不在已发布模块内");
+            return out.result();
+        }
+        var source = input.git().read(input.git().head(), subject);
+        if (source.isEmpty()) {
+            out.mark(subject, "NOT_COVERED", "待审提交中找不到证据对象");
+            return out.result();
+        }
+        var base = reports(frozen, plan, input.git().base());
+        var baseline = base.stream().filter(report -> head.stream().anyMatch(current -> Boolean.TRUE.equals(current.get("validAtEnqueue"))
+                && "HIT".equals(current.get("status")) && Objects.equals(current.get("comparisonGroup"), report.get("comparisonGroup")))).toList();
+        var before = assess(baseline);
+        var after = assess(head);
+        out.mark(subject, after.status(), after.reason(), "evidence");
+        out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>())
+                .add(map("ruleId", plan.definition().get("ruleId"), "moduleKey", input.module().moduleKey(),
+                        "path", subject, "environment", input.parameters().get("evidenceEnvironment"),
+                        "target", input.parameters().get("evidenceTarget"),
+                        "status", after.status(), "reason", after.reason(),
+                        "baselineEvidenceIds", evidenceIds(base), "headEvidenceIds", evidenceIds(head)));
+        if ("HIT".equals(after.status())) {
+            var location = Review.evidence(input.git().head(), subject, source.get(), 1, 1, null);
+            var hit = new Hit("evidence:" + plan.definition().get("evidenceProfile"),
+                    str(plan.definition(), "title"), after.reason(), str(plan.definition(), "verification"),
+                    List.of(location), List.of(), null, null,
+                    map("evidenceIds", evidenceIds(head), "coverageAspect", "evidence"));
+            out.raw.add(hit);
+            if ("PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
+                out.added.add(hit);
+            } else if (!"HIT".equals(before.status())) {
+                out.mark(subject, "NOT_COVERED", "缺少可比较的基准证据，无法确认是否新增", "evidenceBaseline");
+            }
+        }
+        return out.result();
+    }
+
+    private static List<Map<String, Object>> reports(List<Map<String, Object>> frozen, Rules.Plan plan, String revision) {
+        return frozen.stream().filter(report -> revision.equals(report.get("headSha")) && matches(report, plan)).toList();
+    }
+
+    private static List<String> evidenceIds(List<Map<String, Object>> reports) {
+        return reports.stream().map(report -> str(report, "evidenceId")).toList();
+    }
+
+    private static EvidenceChecks.Verdict assess(List<Map<String, Object>> reports) {
+        if (reports.isEmpty()) {
+            return new EvidenceChecks.Verdict("NOT_COVERED", "缺少与规则版本、目标提交、模块和环境一致的证据");
+        }
+        var current = reports.stream().filter(report -> Boolean.TRUE.equals(report.get("validAtEnqueue"))).toList();
+        if (current.isEmpty()) {
+            return new EvidenceChecks.Verdict("NOT_COVERED", "匹配的证据已失效");
+        }
+        var definitive = current.stream().filter(report -> !"NOT_COVERED".equals(report.get("status"))).toList();
+        if (definitive.stream().map(report -> str(report, "status")).distinct().count() > 1) {
+            return new EvidenceChecks.Verdict("NOT_COVERED", "多个有效证据的结论冲突，需要复核");
+        }
+        var latest = definitive.isEmpty() ? current.get(current.size() - 1) : definitive.get(definitive.size() - 1);
+        return new EvidenceChecks.Verdict(str(latest, "status"), str(latest, "reason"));
+    }
+}

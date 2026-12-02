@@ -43,6 +43,14 @@ Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持�
 
 样例见 [扩展集成测试](app/src/test/java/com/procheck/cloud/ExtensionTest.java) 和 [业务接入说明](../review-engine/business/README.md)。
 
+## 提交并验证证据
+
+在规则发布时绑定具体模块，并填入 `evidenceSubject`（仓库相对路径）、`evidenceEnvironment`（受控运行环境或评审范围标识）和 `evidenceTarget`（测试用例、JVM 实例或设计范围）。用 `POST /api/v1/repositories/{repositoryId}/evidence` 提交 `ruleId`、`ruleVersion`、`headSha`、`moduleKey`、`subjectPath`、`environment`、`sourceRef`、`collectedAt`、`validUntil` 和对应的 `material`。时间字段使用 ISO-8601。测试和人工证据可省略有效期，环境证据应提供有效期。
+
+管理员可以提交三类报告。CI、环境采集和人工评审账号在仓库权限登记中分别使用 `EVIDENCE_CI`、`EVIDENCE_ENVIRONMENT` 和 `REVIEWER`。系统记录认证后的提交人，依据已登记验证器解释结构化结果。报告引用由提交方保留，系统只读取已提交的字段和固定 Git 对象。原始报告可由提交人、仓库管理员或评审调用 `GET /api/v1/repositories/{repositoryId}/evidence/{evidenceId}` 查看。
+
+新的运行按实际提交、规则版本、模块、路径和环境取证。前端运行明细的「证据验证」表展示基准和目标报告 ID 及判定原因。证据缺失、过期、冲突或不足时记录未覆盖。样例请求和失败后复验用例见 [证据验收](../demo/verify_songshan.py)。
+
 ## 公司 GitLab 联调
 
 非演示启动使用 `PROCHECK_REGISTRY` 指向本地 JSON 授权登记文件。文件仅由管理员配置，`repositories` 数组提供 `repositoryId`、`productName`、`repositoryName`、`targetBranches`、`aliases`、`git`、`modules`、`gitlabInstance` 和数字 `gitlabProject`。每个模块提供 `moduleKey`、仓库相对目录 `pathPrefix` 和 `stacks`。根模块前缀为空字符串。技术栈选用 `SPRING_MVC`、`MYBATIS_INTERFACE`、`JDBC` 等实际值，未确认可使用 `UNKNOWN`。

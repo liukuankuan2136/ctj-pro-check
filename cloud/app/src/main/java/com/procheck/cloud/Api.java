@@ -16,11 +16,27 @@ final class Api {
     private final Runs runs;
     private final GitLab gitlab;
     private final Datastore db;
+    private final EvidenceReports evidence;
     private static final String AUTH = HttpHeaders.AUTHORIZATION;
     private static final String[] REVIEWERS = {"ADMIN", "REVIEWER"};
 
-    Api(Access access, Rules rules, Runs runs, GitLab gitlab, Datastore db) {
-        this.access = access; this.rules = rules; this.runs = runs; this.gitlab = gitlab; this.db = db;
+    Api(Access access, Rules rules, Runs runs, GitLab gitlab, Datastore db, EvidenceReports evidence) {
+        this.access = access; this.rules = rules; this.runs = runs; this.gitlab = gitlab; this.db = db; this.evidence = evidence;
+    }
+
+    @PostMapping("/repositories/{repo}/evidence")
+    @ResponseStatus(HttpStatus.CREATED)
+    Object submitEvidence(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo,
+                          @RequestBody Map<String, Object> request) {
+        User actor = user(auth);
+        return evidence.submit(actor, access.require(actor, repo), request);
+    }
+
+    @GetMapping("/repositories/{repo}/evidence/{id}")
+    Object readEvidence(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo,
+                        @PathVariable String id) {
+        User actor = user(auth);
+        return evidence.read(actor, access.require(actor, repo), id);
     }
 
     @GetMapping("/me")

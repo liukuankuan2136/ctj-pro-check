@@ -393,6 +393,107 @@ def declaration_rules(app):
                       "resolvedFindings": sorted(findings)}))
 
 
+def evidence_rules(app):
+    ci, heap, storage = "SS-03-01-03", "SS-06-03-04", "SS-07-01-01"
+    environment = "controlled-example"
+    subject = OLD_DECLARATIONS
+    targets = {ci: "IsolationTest.independent", heap: "example-jvm", storage: "order-storage"}
+    bindings = [dict(binding(rule), parameters={"evidenceSubject": subject, "evidenceEnvironment": environment,
+                                              "evidenceTarget": targets[rule]})
+                for rule in (ci, heap, storage)]
+    previous = app.snapshot()
+    draft = preview(app, previous, bindings)
+    require(not draft["conflicts"] and draft["triggerableRuleCount"] == 3, draft)
+    require(all(module(row, APP_WEB)["activationStatus"] == "EVIDENCE_READY" for row in draft["rules"]), draft)
+    release = app.publish(previous, bindings)
+    endpoint = REPO + "/evidence"
+    current = datetime.now(timezone.utc)
+    collected = current - timedelta(hours=2)
+    materials = {
+        ci: {"testCase": "IsolationTest.independent", "jobId": "ci-42", "artifact": "report-42",
+             "frameworkVersion": "JUnit fixture", "scenario": "isolation and random order",
+             "inputBoundary": "fixture dataset", "assertion": "identical results on the same fixture",
+             "isolatedPassed": True, "randomizedPassed": True, "suitePassed": True},
+        heap: {"instance": "example-jvm", "jvmVersion": "17", "observationMethod": "LIVE_JVM",
+               "sampleScope": "effective process flags", "effectiveInitialBytes": 1024, "effectiveMaxBytes": 1024},
+        storage: {"designScope": "order-storage", "designRef": "design-v1", "decisionRef": "review-v1", "reason": "migration and rollback reviewed",
+                  "participants": ["reviewer-a", "reviewer-b"], "risks": ["backfill duration"],
+                  "openItems": [], "decision": "APPROVED"},
+    }
+
+    def submit(rule, head=None, expected=201, token=None, **overrides):
+        report = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": APP_WEB, "headSha": head or app.head,
+                  "environment": environment, "subjectPath": subject, "sourceRef": "archive://fixture/" + rule,
+                  "collectedAt": collected.isoformat(), "validUntil": (current + timedelta(hours=1)).isoformat(),
+                  "material": materials[rule], **overrides}
+        options = {} if token is None else {"token": token}
+        return app.call(endpoint, method="POST", data=report, expected=expected, **options)
+
+    def results(run):
+        return {item["ruleId"]: item for item in run["evidenceReviews"]}
+
+    missing = app.runtime(app.scan())
+    require(missing["status"] == "PARTIAL" and all(row["status"] == "NOT_COVERED"
+            and not row["headEvidenceIds"] for row in results(missing).values()), results(missing))
+    for rule in materials:
+        submit(rule, expected=400, ruleVersion="1.6.0")
+        submit(rule, "0" * 40)
+    submit(ci, expected=403, token=DEV)
+    submit(ci, material=dict(materials[ci], testCase="DifferentTest.independent"))
+    submit(storage, environment="unmatched-environment")
+    duplicate_missing = app.runtime(app.scan())
+    require(duplicate_missing["runId"] == missing["runId"], duplicate_missing)
+
+    expired = submit(heap, validUntil=(current - timedelta(hours=1)).isoformat())
+    after_expiry = app.runtime(app.scan())
+    require(results(after_expiry)[heap]["status"] == "NOT_COVERED"
+            and results(after_expiry)[heap]["headEvidenceIds"] == [expired["evidenceId"]], results(after_expiry))
+
+    unrelated_baseline = submit(ci, app.base, material=dict(materials[ci], inputBoundary="different dataset"))
+    failed = submit(ci, material=dict(materials[ci], isolatedPassed=False))
+    incomparable = app.runtime(app.scan())
+    require(not incomparable["newHits"] and any(row["aspect"] == "evidenceBaseline"
+            and row["status"] == "NOT_COVERED" for row in incomparable["coverage"]), incomparable["coverage"])
+    baseline = submit(ci, app.base)
+    approved_heap = submit(heap)
+    approved_design = submit(storage)
+    original = app.runtime(app.scan())
+    verified = results(original)
+    require(original["snapshotId"] == release["snapshotId"] and original["status"] == "COMPLETE"
+            and {k: v["status"] for k, v in verified.items()} == {ci: "HIT", heap: "PASS", storage: "PASS"}, verified)
+    require(verified[ci]["baselineEvidenceIds"] == [unrelated_baseline["evidenceId"], baseline["evidenceId"]]
+            and verified[ci]["headEvidenceIds"] == [failed["evidenceId"]], verified[ci])
+    require(approved_heap["evidenceId"] in verified[heap]["headEvidenceIds"]
+            and verified[storage]["headEvidenceIds"] == [approved_design["evidenceId"]], verified)
+    hit, = original["newHits"]
+    finding = hit["findingId"]
+    require(hit["ruleId"] == ci and finding and hit["details"]["evidenceIds"] == [failed["evidenceId"]], hit)
+    require(app.call(endpoint + "/" + failed["evidenceId"])["material"]["testCase"] == materials[ci]["testCase"], failed)
+    app.call(endpoint + "/" + failed["evidenceId"], token=DEV, expected=403)
+    duplicate = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(duplicate["createdFindingCount"] == 0 and duplicate["newHits"][0]["findingId"] == finding, duplicate)
+
+    submit(heap, material=dict(materials[heap], effectiveMaxBytes=2048))
+    conflict = app.runtime(app.scan())
+    require(results(conflict)[heap]["status"] == "NOT_COVERED"
+            and "冲突" in results(conflict)[heap]["reason"], results(conflict)[heap])
+    require(results(app.runtime({"runId": original["runId"]}))[heap]["status"] == "PASS", original["runId"])
+
+    write(app.repo, subject, "// Added for evidence recheck\n" + (app.repo / subject).read_text(encoding="utf-8"))
+    fixed = commit(app.repo, "make isolated test repeatable", 23)
+    for rule in materials:
+        submit(rule, head=fixed)
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == original["snapshotId"] and repaired["status"] == "COMPLETE"
+            and all(row["status"] == "PASS" for row in results(repaired).values()), results(repaired))
+    resolved = app.call("/findings/" + finding)
+    require(resolved["status"] == "RESOLVED" and resolved["resolvedRunId"] == repaired["runId"], resolved)
+    print(json.dumps({"evidenceRunId": original["runId"], "snapshotId": original["snapshotId"],
+                      "baseSha": original["baseSha"], "headSha": original["headSha"], "missingRunId": missing["runId"],
+                      "failedEvidenceId": failed["evidenceId"], "findingId": finding, "fixedRunId": repaired["runId"],
+                      "fixedHeadSha": repaired["headSha"]}))
+
+
 def run_songshan(example=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -411,6 +512,13 @@ def run_songshan(example=None):
         try:
             app.start()
             declaration_rules(app)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_declarations)
+        try:
+            app.start()
+            evidence_rules(app)
         finally:
             app.stop()
 
