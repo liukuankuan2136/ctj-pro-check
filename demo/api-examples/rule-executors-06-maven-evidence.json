@@ -1,0 +1,2066 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "title": "发布版本与快照依赖",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「发布版本与快照依赖」场景。",
+        "decision": "线上应用不要依赖 SNAPSHOT 版本（安全包除外）；正式发布的类库必须先去中央仓库进行查证，使 RELEASE 版本号有延续性，且版本号不允许覆盖升级。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「发布版本与快照依赖」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "maven-release-lock@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "title": "升级后的依赖仲裁",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「升级后的依赖仲裁」场景。",
+        "decision": "二方库的新增或升级，保持除功能点之外的其它 jar 包仲裁结果不变。如果有改变，必须明确评估和验证。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「升级后的依赖仲裁」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "maven-resolution@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-376cb646-fb55-421f-b6ce-b1df89a93a8c",
+    "currentSnapshotId": "snapshot-376cb646-fb55-421f-b6ce-b1df89a93a8c",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceEnvironment": "production-build",
+          "evidenceTarget": "app-web-runtime",
+          "evidenceSubject": "app-web/pom.xml"
+        }
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceEnvironment": "production-build",
+          "evidenceTarget": "app-web-runtime",
+          "evidenceSubject": "app-web/pom.xml"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "title": "发布版本与快照依赖",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「发布版本与快照依赖」场景。",
+        "decision": "线上应用不要依赖 SNAPSHOT 版本（安全包除外）；正式发布的类库必须先去中央仓库进行查证，使 RELEASE 版本号有延续性，且版本号不允许覆盖升级。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「发布版本与快照依赖」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "maven-release-lock@1"
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "title": "升级后的依赖仲裁",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「升级后的依赖仲裁」场景。",
+        "decision": "二方库的新增或升级，保持除功能点之外的其它 jar 包仲裁结果不变。如果有改变，必须明确评估和验证。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「升级后的依赖仲裁」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "maven-resolution@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:02:02.447218100Z"
+  },
+  "firstRun": {
+    "runId": "run-bca89311-86f8-45f0-9052-855e80b66a66",
+    "baseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d",
+    "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+    "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a1fcf487b42c3b204c729f3abbd52fd28ea76fb1ac1d180beff7daa2b52ecbe2",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22ddeabea1fd0142f3387e7808cbcd99d0616edb5c56ccac93660dd1bab0cefe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "53e85468750c2d7a6e4b2361169c4b1242b06bdb0f26d564dce35dc8d103e67a",
+        "title": "发布版本与快照依赖",
+        "description": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+            "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+            "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b4978073-6928-4332-b361-02ea9f746f2d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "96c91679ed14274ed64b119fa696153eef6bebf2360f5e1c886589b75b6fa753",
+        "title": "升级后的依赖仲裁",
+        "description": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+            "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-280150c5-3669-482d-bbc7-94a83d5d389c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "53e85468750c2d7a6e4b2361169c4b1242b06bdb0f26d564dce35dc8d103e67a",
+        "title": "发布版本与快照依赖",
+        "description": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+            "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+            "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b4978073-6928-4332-b361-02ea9f746f2d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "96c91679ed14274ed64b119fa696153eef6bebf2360f5e1c886589b75b6fa753",
+        "title": "升级后的依赖仲裁",
+        "description": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+            "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-280150c5-3669-482d-bbc7-94a83d5d389c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "HIT",
+        "reason": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "baselineEvidenceIds": [
+          "evidence-684e449b-92af-453c-9b2c-e479f41b48ee"
+        ],
+        "headEvidenceIds": [
+          "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+          "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+          "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+        ]
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "HIT",
+        "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+          "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+        ],
+        "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-68773c10-e096-48cb-8e74-4b578a31bd4a",
+    "baseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d",
+    "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+    "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a1fcf487b42c3b204c729f3abbd52fd28ea76fb1ac1d180beff7daa2b52ecbe2",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22ddeabea1fd0142f3387e7808cbcd99d0616edb5c56ccac93660dd1bab0cefe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "53e85468750c2d7a6e4b2361169c4b1242b06bdb0f26d564dce35dc8d103e67a",
+        "title": "发布版本与快照依赖",
+        "description": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+            "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+            "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b4978073-6928-4332-b361-02ea9f746f2d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "96c91679ed14274ed64b119fa696153eef6bebf2360f5e1c886589b75b6fa753",
+        "title": "升级后的依赖仲裁",
+        "description": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+            "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-280150c5-3669-482d-bbc7-94a83d5d389c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "53e85468750c2d7a6e4b2361169c4b1242b06bdb0f26d564dce35dc8d103e67a",
+        "title": "发布版本与快照依赖",
+        "description": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+            "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+            "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b4978073-6928-4332-b361-02ea9f746f2d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "96c91679ed14274ed64b119fa696153eef6bebf2360f5e1c886589b75b6fa753",
+        "title": "升级后的依赖仲裁",
+        "description": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+            "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-280150c5-3669-482d-bbc7-94a83d5d389c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "HIT",
+        "reason": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+        "baselineEvidenceIds": [
+          "evidence-684e449b-92af-453c-9b2c-e479f41b48ee"
+        ],
+        "headEvidenceIds": [
+          "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+          "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+          "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+        ]
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "HIT",
+        "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+          "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+        ],
+        "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+    "baseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d",
+    "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+    "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "正式版本与唯一发布摘要一致，快照仅限本报告中经管理员确认的安全包",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a1fcf487b42c3b204c729f3abbd52fd28ea76fb1ac1d180beff7daa2b52ecbe2",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "功能范围外的有效版本和作用域未改变，或已完成评估与通过的回归",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22ddeabea1fd0142f3387e7808cbcd99d0616edb5c56ccac93660dd1bab0cefe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-03",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "PASS",
+        "reason": "正式版本与唯一发布摘要一致，快照仅限本报告中经管理员确认的安全包",
+        "baselineEvidenceIds": [
+          "evidence-684e449b-92af-453c-9b2c-e479f41b48ee"
+        ],
+        "headEvidenceIds": [
+          "evidence-f1b7019c-3bd8-4781-ad54-626cf6d43f24"
+        ]
+      },
+      {
+        "ruleId": "SS-06-02-04",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "production-build",
+        "target": "app-web-runtime",
+        "status": "PASS",
+        "reason": "功能范围外的有效版本和作用域未改变，或已完成评估与通过的回归",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-b690cb7c-8092-4174-853b-17c3146ac312"
+        ],
+        "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-280150c5-3669-482d-bbc7-94a83d5d389c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-04"
+      ],
+      "ruleId": "SS-06-02-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "runId": "run-68773c10-e096-48cb-8e74-4b578a31bd4a",
+      "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "title": "升级后的依赖仲裁",
+      "description": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+      "impact": "二方库的新增或升级，保持除功能点之外的其它 jar 包仲裁结果不变。如果有改变，必须明确评估和验证。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "path": "app-web/pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+          "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+          "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+      "resolvedHeadSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+      "resolvedSnapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-bca89311-86f8-45f0-9052-855e80b66a66",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "changedAt": "2026-12-02T23:02:03.830257100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-68773c10-e096-48cb-8e74-4b578a31bd4a",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "changedAt": "2026-12-02T23:02:04.261022900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+          "changedAt": "2026-12-02T23:02:04.597496900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+          "changedAt": "2026-12-02T23:02:04.897116700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b4978073-6928-4332-b361-02ea9f746f2d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-03"
+      ],
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "runId": "run-68773c10-e096-48cb-8e74-4b578a31bd4a",
+      "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "title": "发布版本与快照依赖",
+      "description": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+      "impact": "线上应用不要依赖 SNAPSHOT 版本（安全包除外）；正式发布的类库必须先去中央仓库进行查证，使 RELEASE 版本号有延续性，且版本号不允许覆盖升级。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "path": "app-web/pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "2ed90196176761d9c03bf6e41658ce6fa757c678fd09e9ec7f1b00450f03c1bf",
+          "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+          "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+          "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+      "resolvedHeadSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+      "resolvedSnapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-bca89311-86f8-45f0-9052-855e80b66a66",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "changedAt": "2026-12-02T23:02:03.830257100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-68773c10-e096-48cb-8e74-4b578a31bd4a",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+          "changedAt": "2026-12-02T23:02:04.261022900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+          "changedAt": "2026-12-02T23:02:04.597496900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b6921b56-b4a9-4316-907e-d9dee9633a9f",
+          "snapshotId": "snapshot-442c2917-c1ba-4eaf-9a28-84fa7721a2f4",
+          "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+          "changedAt": "2026-12-02T23:02:04.897116700Z"
+        }
+      ]
+    }
+  ],
+  "missingEvidenceRun": [
+    {
+      "ruleId": "SS-06-02-03",
+      "moduleKey": "app-web",
+      "path": "app-web/pom.xml",
+      "environment": "production-build",
+      "target": "app-web-runtime",
+      "status": "NOT_COVERED",
+      "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+      "baselineEvidenceIds": [],
+      "headEvidenceIds": []
+    },
+    {
+      "ruleId": "SS-06-02-04",
+      "moduleKey": "app-web",
+      "path": "app-web/pom.xml",
+      "environment": "production-build",
+      "target": "app-web-runtime",
+      "status": "NOT_COVERED",
+      "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+      "baselineEvidenceIds": [],
+      "headEvidenceIds": [],
+      "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+    }
+  ],
+  "staleEvidenceRun": [
+    {
+      "ruleId": "SS-06-02-03",
+      "moduleKey": "app-web",
+      "path": "app-web/pom.xml",
+      "environment": "production-build",
+      "target": "app-web-runtime",
+      "status": "NOT_COVERED",
+      "reason": "匹配的证据已失效",
+      "baselineEvidenceIds": [],
+      "headEvidenceIds": [
+        "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0"
+      ]
+    },
+    {
+      "ruleId": "SS-06-02-04",
+      "moduleKey": "app-web",
+      "path": "app-web/pom.xml",
+      "environment": "production-build",
+      "target": "app-web-runtime",
+      "status": "NOT_COVERED",
+      "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+      "baselineEvidenceIds": [],
+      "headEvidenceIds": [],
+      "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-bd11fdad-c82e-4c64-ad6f-3e141f3157c4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-resolution@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "c55f0eb5a30ae086c424ca8c0befc506ae40846e94b8bcbaf944dd13d5e907b6",
+      "sourceRef": "archive://fixture/maven/SS-06-02-04",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:02.891381100Z",
+      "status": "HIT",
+      "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "scenario": "upgrade effective dependency resolution",
+        "inputBoundary": "production runtime graph",
+        "assertion": "changed unrelated artifacts are assessed and pass regression",
+        "jobId": "fixture-maven-21",
+        "mavenVersion": "collector-version",
+        "scopeReviewRef": "review://fixture/feature-list",
+        "baselineTreeRef": "archive://fixture/tree/base",
+        "headTreeRef": "archive://fixture/tree/head",
+        "treesComplete": true,
+        "assessmentsComplete": true,
+        "featureCoordinates": [
+          "com.fixture:feature-lib"
+        ],
+        "baselineDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "version": "1.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "headDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib:jar",
+            "version": "1.1.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "runtime",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "assessments": []
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000"
+    },
+    {
+      "evidenceId": "evidence-b0d117ea-1bc8-4058-ab2f-a2b56b9744f0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-release-lock@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "app-web-runtime",
+      "sourceRef": "archive://fixture/maven/SS-06-02-03",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-02T22:33:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:02.907300700Z",
+      "status": "PASS",
+      "reason": "正式版本与唯一发布摘要一致，快照仅限本报告中经管理员确认的安全包",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "productionBuild": true,
+        "lockComplete": true,
+        "productionBuildRef": "build://fixture/production-120",
+        "dependencyLockRef": "build://fixture/lock",
+        "publicationHistoryRef": "registry://fixture/publications",
+        "locks": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "requestedVersion": "1.0.0",
+            "lockedVersion": "1.0.0",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          },
+          {
+            "coordinate": "com.fixture:security-lib",
+            "requestedVersion": "2.0.0-SNAPSHOT",
+            "lockedVersion": "2.0.0-20261201.120000-2",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "securityExceptionRef": "approval://security-package/fixture"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-52fa2043-53c1-41e0-b3d6-55776e7c4602",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-release-lock@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "app-web-runtime",
+      "sourceRef": "archive://fixture/maven/SS-06-02-03",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:03.338674500Z",
+      "status": "NOT_COVERED",
+      "reason": "生产锁定不完整，或正式版本缺少可查的发布摘要",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "productionBuild": true,
+        "lockComplete": true,
+        "productionBuildRef": "build://fixture/production-120",
+        "dependencyLockRef": "build://fixture/lock",
+        "publicationHistoryRef": "registry://fixture/publications",
+        "locks": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "requestedVersion": "1.1.0",
+            "lockedVersion": "1.1.0",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": []
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e2aa5231-449b-4a84-b631-72abcd7851fa",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-resolution@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "c55f0eb5a30ae086c424ca8c0befc506ae40846e94b8bcbaf944dd13d5e907b6",
+      "sourceRef": "archive://fixture/maven/SS-06-02-04",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:03.354728700Z",
+      "status": "NOT_COVERED",
+      "reason": "需要从同一构建条件采集两侧完整的有效依赖树",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "scenario": "upgrade effective dependency resolution",
+        "inputBoundary": "production runtime graph",
+        "assertion": "changed unrelated artifacts are assessed and pass regression",
+        "jobId": "fixture-maven-21",
+        "mavenVersion": "collector-version",
+        "scopeReviewRef": "review://fixture/feature-list",
+        "baselineTreeRef": "archive://fixture/tree/base",
+        "headTreeRef": "archive://fixture/tree/head",
+        "treesComplete": false,
+        "assessmentsComplete": true,
+        "featureCoordinates": [
+          "com.fixture:feature-lib"
+        ],
+        "baselineDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "version": "1.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "headDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib:jar",
+            "version": "1.1.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "runtime",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "assessments": []
+      },
+      "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+    },
+    {
+      "evidenceId": "evidence-684e449b-92af-453c-9b2c-e479f41b48ee",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-release-lock@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "app-web-runtime",
+      "sourceRef": "archive://fixture/maven/SS-06-02-03",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:03.370734800Z",
+      "status": "PASS",
+      "reason": "正式版本与唯一发布摘要一致，快照仅限本报告中经管理员确认的安全包",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "productionBuild": true,
+        "lockComplete": true,
+        "productionBuildRef": "build://fixture/production-120",
+        "dependencyLockRef": "build://fixture/lock",
+        "publicationHistoryRef": "registry://fixture/publications",
+        "locks": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "requestedVersion": "1.0.0",
+            "lockedVersion": "1.0.0",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          },
+          {
+            "coordinate": "com.fixture:security-lib",
+            "requestedVersion": "2.0.0-SNAPSHOT",
+            "lockedVersion": "2.0.0-20261201.120000-2",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "securityExceptionRef": "approval://security-package/fixture"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0a6e6ec6-0113-4711-862c-42377abb0e89",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-release-lock@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "app-web-runtime",
+      "sourceRef": "archive://fixture/maven/SS-06-02-03",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:03.386699200Z",
+      "status": "HIT",
+      "reason": "com.fixture:feature-lib:jar 请求或锁定了未批准的快照 1.1.0-SNAPSHOT → 1.1.0-20261201.120000-2。com.fixture:support-lib:jar:3.0.0 的锁定摘要与发布记录不唯一或不一致",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "productionBuild": true,
+        "lockComplete": true,
+        "productionBuildRef": "build://fixture/production-120",
+        "dependencyLockRef": "build://fixture/lock",
+        "publicationHistoryRef": "registry://fixture/publications",
+        "locks": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "requestedVersion": "1.1.0-SNAPSHOT",
+            "lockedVersion": "1.1.0-20261201.120000-2",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "requestedVersion": "3.0.0",
+            "lockedVersion": "3.0.0",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-89fc8e0f-afbe-4c94-b537-1033f011d3ab",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-resolution@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5d8ba9df487ef38513cae4ab8ddc3b52b0e433e2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "c55f0eb5a30ae086c424ca8c0befc506ae40846e94b8bcbaf944dd13d5e907b6",
+      "sourceRef": "archive://fixture/maven/SS-06-02-04",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:03.402650600Z",
+      "status": "HIT",
+      "reason": "com.fixture:support-lib:jar：3.0.0/compile（app-web > feature > support） → 3.0.0/runtime（app-web > feature > support），没有评估及回归记录",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "scenario": "upgrade effective dependency resolution",
+        "inputBoundary": "production runtime graph",
+        "assertion": "changed unrelated artifacts are assessed and pass regression",
+        "jobId": "fixture-maven-21",
+        "mavenVersion": "collector-version",
+        "scopeReviewRef": "review://fixture/feature-list",
+        "baselineTreeRef": "archive://fixture/tree/base",
+        "headTreeRef": "archive://fixture/tree/head",
+        "treesComplete": true,
+        "assessmentsComplete": true,
+        "featureCoordinates": [
+          "com.fixture:feature-lib"
+        ],
+        "baselineDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "version": "1.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "headDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib:jar",
+            "version": "1.1.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "runtime",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "assessments": []
+      },
+      "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+    },
+    {
+      "evidenceId": "evidence-f1b7019c-3bd8-4781-ad54-626cf6d43f24",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-release-lock@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "app-web-runtime",
+      "sourceRef": "archive://fixture/maven/SS-06-02-03",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:04.529207800Z",
+      "status": "PASS",
+      "reason": "正式版本与唯一发布摘要一致，快照仅限本报告中经管理员确认的安全包",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "productionBuild": true,
+        "lockComplete": true,
+        "productionBuildRef": "build://fixture/production-120",
+        "dependencyLockRef": "build://fixture/lock",
+        "publicationHistoryRef": "registry://fixture/publications",
+        "locks": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "requestedVersion": "1.1.0",
+            "lockedVersion": "1.1.0",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          },
+          {
+            "coordinate": "com.fixture:security-lib",
+            "requestedVersion": "2.0.0-SNAPSHOT",
+            "lockedVersion": "2.0.0-20261201.120000-2",
+            "artifactSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "publicationDigests": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ],
+            "securityExceptionRef": "approval://security-package/fixture"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-b690cb7c-8092-4174-853b-17c3146ac312",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-resolution@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "3280a777adefb6cd0eea80630b93bdeb70f57ba2",
+      "environment": "production-build",
+      "subjectPath": "app-web/pom.xml",
+      "target": "app-web-runtime",
+      "comparisonGroup": "c55f0eb5a30ae086c424ca8c0befc506ae40846e94b8bcbaf944dd13d5e907b6",
+      "sourceRef": "archive://fixture/maven/SS-06-02-04",
+      "collectedAt": "2026-12-02T22:32:02.447218Z",
+      "validUntil": "2026-12-03T00:02:02.447218Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:02:04.544043400Z",
+      "status": "PASS",
+      "reason": "功能范围外的有效版本和作用域未改变，或已完成评估与通过的回归",
+      "material": {
+        "buildTarget": "app-web-runtime",
+        "scenario": "upgrade effective dependency resolution",
+        "inputBoundary": "production runtime graph",
+        "assertion": "changed unrelated artifacts are assessed and pass regression",
+        "jobId": "fixture-maven-21",
+        "mavenVersion": "collector-version",
+        "scopeReviewRef": "review://fixture/feature-list",
+        "baselineTreeRef": "archive://fixture/tree/base",
+        "headTreeRef": "archive://fixture/tree/head",
+        "treesComplete": true,
+        "assessmentsComplete": true,
+        "featureCoordinates": [
+          "com.fixture:feature-lib"
+        ],
+        "baselineDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib",
+            "version": "1.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "headDependencies": [
+          {
+            "coordinate": "com.fixture:feature-lib:jar",
+            "version": "1.1.0",
+            "scope": "compile",
+            "resolutionPath": "app-web > feature > support"
+          },
+          {
+            "coordinate": "com.fixture:support-lib",
+            "version": "3.0.0",
+            "scope": "runtime",
+            "resolutionPath": "app-web > feature > support"
+          }
+        ],
+        "assessments": [
+          {
+            "coordinate": "com.fixture:support-lib",
+            "impactReviewRef": "review://fixture/transitive-scope",
+            "regressionReportRef": "archive://fixture/compatibility-tests",
+            "regressionPassed": true
+          }
+        ]
+      },
+      "comparisonBaseSha": "05b9a5e2b37c34fd89995668abafb1dcb9a1bf0d"
+    }
+  ]
+}

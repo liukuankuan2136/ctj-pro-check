@@ -38,12 +38,8 @@ final class EvidenceReports {
         var profile = EvidenceChecks.find(definition);
         access.require(actor, repo.repositoryId(), "ADMIN", profile.submitRole());
         String module = text(request, "moduleKey");
-        String head = text(request, "headSha");
-        try {
-            GitSnapshot.requireSha(head);
-        } catch (IllegalArgumentException e) {
-            throw Problem.bad("证据需要完整的目标提交 SHA");
-        }
+        String head = commit(request, "headSha");
+        String comparisonBase = profile.paired() ? commit(request, "comparisonBaseSha") : null;
         String subject = text(request, "subjectPath");
         String environment = text(request, "environment");
         if (!module.equals(Runs.owner(repo.modules(), subject))) {
@@ -65,6 +61,9 @@ final class EvidenceReports {
             throw Problem.bad("证据材料过长");
         }
         var assessment = profile.check().assess(material);
+        if (assessment.needsAdmin()) {
+            access.require(actor, repo.repositoryId(), "ADMIN");
+        }
         String target = text(material, profile.targetField());
         String comparisonGroup = "TEST".equals(profile.kind()) ? Runs.hash(db.encode(
                 List.of(text(material, "scenario"), text(material, "inputBoundary"), text(material, "assertion")))) : target;
@@ -76,6 +75,9 @@ final class EvidenceReports {
                 "validUntil", validUntil == null ? null : validUntil.toString(),
                 "submittedBy", actor.userId(), "submittedAt", now(),
                 "status", assessment.status(), "reason", assessment.reason(), "material", material);
+        if (comparisonBase != null) {
+            record.put("comparisonBaseSha", comparisonBase);
+        }
         return db.atomic(() -> {
             db.update("INSERT INTO review_evidence(id,repo,head_sha,payload) VALUES(?,?,?,?)",
                     record.get("evidenceId"), repo.repositoryId(), head, db.encode(record));
@@ -115,13 +117,24 @@ final class EvidenceReports {
         }
     }
 
+    private static String commit(Map<String, Object> request, String key) {
+        try {
+            return GitSnapshot.requireSha(text(request, key));
+        } catch (IllegalArgumentException e) {
+            throw Problem.bad("证据字段需要完整的提交 SHA " + key);
+        }
+    }
+
     List<Map<String, Object>> freeze(String repo, String base, String head, List<Rules.Plan> plans, Instant time) {
         var evidencePlans = plans.stream().filter(p -> p.activation() == Rules.Activation.EVIDENCE_READY).toList();
         if (evidencePlans.isEmpty()) {
             return List.of();
         }
         return db.many("SELECT payload FROM review_evidence WHERE repo=? AND head_sha IN (?,?) ORDER BY seq", repo, base, head)
-                .stream().filter(report -> evidencePlans.stream().anyMatch(p -> matches(report, p))).map(report -> {
+                .stream().filter(report -> evidencePlans.stream().anyMatch(p -> matches(report, p))
+                        && (report.get("comparisonBaseSha") == null
+                            || Objects.equals(report.get("headSha"), head) && Objects.equals(report.get("comparisonBaseSha"), base)))
+                .map(report -> {
                     report.remove("material");
                     String until = str(report, "validUntil");
                     report.put("validAtEnqueue", until == null || time.isBefore(Instant.parse(until)));
@@ -158,17 +171,21 @@ final class EvidenceReports {
             return out.result();
         }
         var base = reports(frozen, plan, input.git().base());
+        boolean paired = EvidenceChecks.find(plan.definition()).paired();
         var baseline = base.stream().filter(report -> head.stream().anyMatch(current -> Boolean.TRUE.equals(current.get("validAtEnqueue"))
                 && "HIT".equals(current.get("status")) && Objects.equals(current.get("comparisonGroup"), report.get("comparisonGroup")))).toList();
         var before = assess(baseline);
         var after = assess(head);
         out.mark(subject, after.status(), after.reason(), "evidence");
-        out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>())
-                .add(map("ruleId", plan.definition().get("ruleId"), "moduleKey", input.module().moduleKey(),
+        var summary = map("ruleId", plan.definition().get("ruleId"), "moduleKey", input.module().moduleKey(),
                         "path", subject, "environment", input.parameters().get("evidenceEnvironment"),
                         "target", input.parameters().get("evidenceTarget"),
                         "status", after.status(), "reason", after.reason(),
-                        "baselineEvidenceIds", evidenceIds(base), "headEvidenceIds", evidenceIds(head)));
+                        "baselineEvidenceIds", evidenceIds(base), "headEvidenceIds", evidenceIds(head));
+        if (paired) {
+            summary.put("comparisonBaseSha", input.git().base());
+        }
+        out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>()).add(summary);
         if ("HIT".equals(after.status())) {
             var location = Review.evidence(input.git().head(), subject, source.get(), 1, 1, null);
             var hit = new Hit("evidence:" + plan.definition().get("evidenceProfile"),
@@ -176,7 +193,7 @@ final class EvidenceReports {
                     List.of(location), List.of(), null, null,
                     map("evidenceIds", evidenceIds(head), "coverageAspect", "evidence"));
             out.raw.add(hit);
-            if ("PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
+            if (paired || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
                 out.added.add(hit);
             } else if (!"HIT".equals(before.status())) {
                 out.mark(subject, "NOT_COVERED", "缺少可比较的基准证据，无法确认是否新增", "evidenceBaseline");

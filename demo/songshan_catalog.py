@@ -142,6 +142,14 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-06-02-03": {
+        "evidenceProfile": "maven-release-lock@1",
+        "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
+    },
+    "SS-06-02-04": {
+        "evidenceProfile": "maven-resolution@1",
+        "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
+    },
     "SS-01-01-10": {"evidenceProfile": "package-vocabulary@1"},
     "SS-03-01-03": {
         "evidenceProfile": "ci-isolation@1",

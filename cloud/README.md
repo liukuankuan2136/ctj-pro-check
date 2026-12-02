@@ -37,7 +37,7 @@ Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持�
 ## 扩展检测器
 
 1. 在引擎中实现 `Review.Detector`，独立设置 `id()` 与 `version()`。在应用配置中将检测器注册为 Spring Bean，或在静态库的 `StaticDetectors` 中登记内置检测器。
-2. 提供含稳定 ID、规则版本、检测器版本、适用范围、参数定义、判定说明和正反样例的 JSON 目录。扩展模块可注册 `RuleCatalog` Bean 提供 classpath 资源路径。参数定义支持 `TEXT`、`PACKAGE_PREFIXES`、`PATHS` 与 `POLICY_SET`。
+2. 提供含稳定 ID、规则版本、检测器版本、适用范围、参数定义、判定说明和正反样例的 JSON 目录。扩展模块可注册 `RuleCatalog` Bean 提供 classpath 资源路径。参数定义支持 `TEXT`、`PACKAGE_PREFIXES`、`PATHS`、`POLICY_SET`、`LIBRARY_GROUPS` 与 `DIRECT_DEPENDENCIES_BY_POM`。
 3. 通过同一草稿、预览和发布流程选用新规则。检测器输入由固定 Git 对象、Git 变更、模块和参数组成。用 `Review.Output` 保存路径级覆盖、原始及新增命中。需要随运行保存的结构化明细通过 `summaries` 返回。
 4. 业务侧实现 `BusinessDetector`，在目录标注 `source: BUSINESS`，并提供业务场景、通过标准、证据要求和人工验证条件。证据不足的风险填写 `insufficientEvidenceReason`，缺少材料无法得出风险判断时返回 `NOT_COVERED`。产品待验证问题由评审在当前提交上记录依据后确认。
 
@@ -46,6 +46,8 @@ Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持�
 ## 提交并验证证据
 
 在规则发布时绑定具体模块，并填入 `evidenceSubject`（仓库相对路径）、`evidenceEnvironment`（受控运行环境或评审范围标识）和 `evidenceTarget`（测试用例、JVM 实例或设计范围）。用 `POST /api/v1/repositories/{repositoryId}/evidence` 提交 `ruleId`、`ruleVersion`、`headSha`、`moduleKey`、`subjectPath`、`environment`、`sourceRef`、`collectedAt`、`validUntil` 和对应的 `material`。时间字段使用 ISO-8601。测试和人工证据可省略有效期，环境证据应提供有效期。
+
+Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为材料。记录有效版本、请求版本、SHA-256 和已登记发布摘要。安全包快照例外应随同确切锁定项提供审批引用，由仓库管理员提交，并受证据有效期约束。仲裁证据 `SS-06-02-04` 还需顶层字段 `comparisonBaseSha`，两侧提交须与运行快照一致。CI 报告中的功能范围记录、有效依赖、影响评估和回归引用可用于复核，预览与运行使用发布绑定的环境和构建目标。
 
 管理员可以提交三类报告。CI、环境采集和人工评审账号在仓库权限登记中分别使用 `EVIDENCE_CI`、`EVIDENCE_ENVIRONMENT` 和 `REVIEWER`。系统记录认证后的提交人，依据已登记验证器解释结构化结果。报告引用由提交方保留，系统只读取已提交的字段和固定 Git 对象。原始报告可由提交人、仓库管理员或评审调用 `GET /api/v1/repositories/{repositoryId}/evidence/{evidenceId}` 查看。
 

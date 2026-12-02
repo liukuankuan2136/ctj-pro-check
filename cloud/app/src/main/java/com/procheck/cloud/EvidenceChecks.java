@@ -6,17 +6,25 @@ import static com.procheck.cloud.Values.str;
 
 /** 按已登记的规则口径解释结构化材料。 */
 final class EvidenceChecks {
-    record Verdict(String status, String reason) {}
+    record Verdict(String status, String reason, boolean needsAdmin) {
+        Verdict(String status, String reason) { this(status, reason, false); }
+    }
 
     @FunctionalInterface
     interface Check {
         Verdict assess(Map<String, Object> material);
     }
 
-    record Profile(String kind, String submitRole, String targetField, Check check) {}
+    record Profile(String kind, String submitRole, String targetField, boolean paired, Check check) {
+        Profile(String kind, String submitRole, String targetField, Check check) {
+            this(kind, submitRole, targetField, false, check);
+        }
+    }
 
     private static final Map<String, Profile> PROFILES = Map.of(
             "ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation),
+            "maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock),
+            "maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution),
             "effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap),
             "storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview),
             "package-vocabulary@1", new Profile("REVIEW", "REVIEWER", "packageScope", EvidenceChecks::packageVocabulary));
@@ -100,7 +108,7 @@ final class EvidenceChecks {
         throw Problem.bad("缺少或无效的证据列表 " + key);
     }
 
-    private static boolean flag(Map<String, Object> data, String key) {
+    static boolean flag(Map<String, Object> data, String key) {
         if (data.get(key) instanceof Boolean value) {
             return value;
         }

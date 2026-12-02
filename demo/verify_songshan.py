@@ -822,6 +822,135 @@ def maven_rules(app, examples=None):
                       "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
 
 
+RELEASE_LOCK_RULE = "SS-06-02-03"
+ARBITRATION_RULE = "SS-06-02-04"
+MAVEN_FEATURE = "com.fixture:feature-lib"
+MAVEN_SUPPORT = "com.fixture:support-lib"
+MAVEN_SECURITY = "com.fixture:security-lib"
+
+
+def initialize_maven_evidence(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    pom = maven_families(True)
+    write(repo, MAVEN_POM, pom)
+    base = commit(repo, "record the original Maven deployment", 34)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, MAVEN_POM, pom.replace("<artifactId>test-lib</artifactId><version>1.0.0</version>",
+                                      "<artifactId>test-lib</artifactId><version>1.1.0</version>"))
+    return base, commit(repo, "upgrade Maven production artifacts", 35)
+
+
+def maven_evidence_rules(app, examples=None):
+    environment = "production-build"
+    target = "app-web-runtime"
+    rules = {RELEASE_LOCK_RULE, ARBITRATION_RULE}
+    bindings = [dict(binding(rule), parameters={"evidenceEnvironment": environment, "evidenceTarget": target,
+                                              "evidenceSubject": MAVEN_POM}) for rule in sorted(rules)]
+    before = app.snapshot()
+    trial = preview(app, before, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
+    release = app.publish(before, bindings)
+    start = datetime.now(timezone.utc) - timedelta(minutes=30)
+    expires = datetime.now(timezone.utc) + timedelta(hours=1)
+
+    def submit(rule, material, head=None, expected=201, **changes):
+        data = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": APP_WEB, "headSha": head or app.head,
+                "subjectPath": MAVEN_POM, "environment": environment, "sourceRef": "archive://fixture/maven/" + rule,
+                "collectedAt": start.isoformat(), "validUntil": expires.isoformat(), "material": material}
+        if rule == ARBITRATION_RULE:
+            data["comparisonBaseSha"] = app.base
+        return app.call(REPO + "/evidence", method="POST", expected=expected, data={**data, **changes})
+
+    def decisions(run):
+        return {row["ruleId"]: row["status"] for row in run["evidenceReviews"]}
+
+    def locked(coordinate, version, **extra):
+        return {"coordinate": coordinate, "requestedVersion": version, "lockedVersion": version,
+                "artifactSha256": "a" * 64, "publicationDigests": ["a" * 64], **extra}
+
+    security = locked(MAVEN_SECURITY, "2.0.0-SNAPSHOT", lockedVersion="2.0.0-20261201.120000-2",
+                      securityExceptionRef="approval://security-package/fixture")
+    baseline_lock = {"buildTarget": target, "productionBuild": True, "lockComplete": True,
+                     "productionBuildRef": "build://fixture/production-120", "dependencyLockRef": "build://fixture/lock",
+                     "publicationHistoryRef": "registry://fixture/publications",
+                     "locks": [locked(MAVEN_FEATURE, "1.0.0"), security]}
+    bad_lock = dict(baseline_lock, locks=[
+        locked(MAVEN_FEATURE, "1.1.0-SNAPSHOT", lockedVersion="1.1.0-20261201.120000-2"),
+        locked(MAVEN_SUPPORT, "3.0.0", publicationDigests=["a" * 64, "b" * 64]),
+    ])
+    fixed_lock = dict(baseline_lock, locks=[locked(MAVEN_FEATURE, "1.1.0"), security])
+
+    def resolved(coordinate, version, scope="compile", path="app-web > feature > support"):
+        return {"coordinate": coordinate, "version": version, "scope": scope, "resolutionPath": path}
+
+    arbitration = {"buildTarget": target, "scenario": "upgrade effective dependency resolution", "inputBoundary": "production runtime graph",
+                   "assertion": "changed unrelated artifacts are assessed and pass regression", "jobId": "fixture-maven-21",
+                   "mavenVersion": "collector-version", "scopeReviewRef": "review://fixture/feature-list",
+                   "baselineTreeRef": "archive://fixture/tree/base", "headTreeRef": "archive://fixture/tree/head",
+                   "treesComplete": True, "assessmentsComplete": True, "featureCoordinates": [MAVEN_FEATURE],
+                   "baselineDependencies": [resolved(MAVEN_FEATURE, "1.0.0"), resolved(MAVEN_SUPPORT, "3.0.0")],
+                   "headDependencies": [resolved(MAVEN_FEATURE + ":jar", "1.1.0"), resolved(MAVEN_SUPPORT, "3.0.0", "runtime")],
+                   "assessments": []}
+
+    missing = app.runtime(app.scan())
+    require(decisions(missing) == dict.fromkeys(rules, "NOT_COVERED"), missing["coverage"])
+    submit(RELEASE_LOCK_RULE, bad_lock, expected=400, ruleVersion="1.6.0")
+    submit(ARBITRATION_RULE, arbitration, expected=400, ruleVersion="1.6.0")
+    wrong_comparison = submit(ARBITRATION_RULE, arbitration, comparisonBaseSha="0" * 40)
+    require(wrong_comparison["status"] == "HIT", wrong_comparison)
+    expired = submit(RELEASE_LOCK_RULE, baseline_lock, validUntil=(start + timedelta(minutes=1)).isoformat())
+    stale = app.runtime(app.scan())
+    require(decisions(stale) == dict.fromkeys(rules, "NOT_COVERED"), stale["coverage"])
+    require(any("失效" in row["reason"] for row in stale["evidenceReviews"] if row["ruleId"] == RELEASE_LOCK_RULE)
+            and all(not row["headEvidenceIds"] for row in stale["evidenceReviews"] if row["ruleId"] == ARBITRATION_RULE),
+            stale["evidenceReviews"])
+
+    incomplete_lock = submit(RELEASE_LOCK_RULE, dict(baseline_lock, locks=[
+        locked(MAVEN_FEATURE, "1.1.0", publicationDigests=[]),
+    ]))
+    incomplete_arbitration = submit(ARBITRATION_RULE, dict(arbitration, treesComplete=False))
+    require(incomplete_lock["status"] == incomplete_arbitration["status"] == "NOT_COVERED",
+            (incomplete_lock, incomplete_arbitration))
+    baseline = submit(RELEASE_LOCK_RULE, baseline_lock, head=app.base)
+    require(baseline["status"] == "PASS", baseline)
+    lock = submit(RELEASE_LOCK_RULE, bad_lock)
+    comparison = submit(ARBITRATION_RULE, arbitration)
+    run = app.runtime(app.scan())
+    require(run["snapshotId"] == release["snapshotId"] and run["createdFindingCount"] == 2
+            and decisions(run) == dict.fromkeys(rules, "HIT"), run["newHits"])
+    require("未批准的快照" in lock["reason"] and "锁定摘要" in lock["reason"], lock)
+    require(MAVEN_SUPPORT in comparison["reason"] and "3.0.0/runtime" in comparison["reason"]
+            and "3.0.0/compile" in comparison["reason"], comparison)
+    paired_result = next(row for row in run["evidenceReviews"] if row["ruleId"] == ARBITRATION_RULE)
+    require(paired_result["comparisonBaseSha"] == app.base and wrong_comparison["evidenceId"] not in paired_result["headEvidenceIds"],
+            paired_result)
+    ids = {hit["findingId"] for hit in run["newHits"]}
+    repeat = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(repeat["createdFindingCount"] == 0 and {hit["findingId"] for hit in repeat["newHits"]} == ids,
+            repeat["newHits"])
+
+    write(app.repo, MAVEN_POM, "<!-- Validated production dependency changes -->\n" +
+          (app.repo / MAVEN_POM).read_text(encoding="utf-8"))
+    fixed = commit(app.repo, "verify release identity and unrelated dependency regression", 36)
+    good_lock = submit(RELEASE_LOCK_RULE, fixed_lock, head=fixed)
+    good_comparison = submit(ARBITRATION_RULE, dict(arbitration, assessments=[
+        {"coordinate": MAVEN_SUPPORT, "impactReviewRef": "review://fixture/transitive-scope",
+         "regressionReportRef": "archive://fixture/compatibility-tests", "regressionPassed": True},
+    ]), head=fixed)
+    repaired = app.runtime(app.scan())
+    require(decisions(repaired) == dict.fromkeys(rules, "PASS") and not repaired["newHits"], repaired["coverage"])
+    findings = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in findings), findings)
+    record_batch(examples, "rule-executors-06-maven-evidence.json", trial, run, repeat, repaired, findings,
+                 missingEvidenceRun=missing["evidenceReviews"], staleEvidenceRun=stale["evidenceReviews"],
+                 reports=[wrong_comparison, expired, incomplete_lock, incomplete_arbitration,
+                          baseline, lock, comparison, good_lock, good_comparison])
+    print(json.dumps({"mavenEvidenceRunId": run["runId"], "snapshotId": run["snapshotId"], "baseSha": run["baseSha"],
+                      "headSha": run["headSha"], "rescanRunId": repeat["runId"], "fixedRunId": repaired["runId"],
+                      "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -868,6 +997,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             maven_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-maven-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_maven_evidence)
+        try:
+            app.start()
+            maven_evidence_rules(app, batch_examples)
         finally:
             app.stop()
 
