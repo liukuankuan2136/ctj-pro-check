@@ -53,6 +53,13 @@ METHOD = {
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
 AUTOMATION = {
+    "SS-01-01-10": {
+        "detectorId": "java.package-case",
+        "triggerCondition": "本模块 Java 包声明发生变更，或有对应版本的用词评审证据",
+        "coverageBoundary": "独立检查包名段的小写形式。评审证据核对指定包名的词义、英语分段、单数和批准术语。",
+        "examples": ["package com.example.Order 命中大写段", "package com.example.order 通过自动部分"],
+        "verification": "修复大写段后复扫。用词子项须附当前提交的团队术语或评审记录。",
+    },
     "SS-01-01-18": {
         "detectorId": "java.enum-names",
         "triggerCondition": "本模块新增或修改 Java 源码，含枚举类型或枚举常量声明",
@@ -116,6 +123,7 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-01-01-10": {"evidenceProfile": "package-vocabulary@1"},
     "SS-03-01-03": {
         "evidenceProfile": "ci-isolation@1",
         "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",

@@ -1,0 +1,1254 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "包名层级与词义",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 2,
+          "physicalPage": 5,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "REVIEW"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「包名层级与词义」场景。",
+        "decision": "包名统一使用小写，点分隔符之间有且仅有一个自然语义的英语单词。包名统一使用单数形式，但是类名如果有复数含义，类名可以使用复数形式。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "coverageBoundary": "独立检查包名段的小写形式。评审证据核对指定包名的词义、英语分段、单数和批准术语。",
+        "verification": "修复大写段后复扫。用词子项须附当前提交的团队术语或评审记录。",
+        "triggerCondition": "本模块 Java 包声明发生变更，或有对应版本的用词评审证据",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "package com.example.Order 命中大写段",
+          "package com.example.order 通过自动部分"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "evidenceProfile": "package-vocabulary@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.package-case",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.package-case",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.package-case",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.package-case",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.package-case",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-4ba5eede-4d17-4578-8064-9264b3b75cfb",
+    "currentSnapshotId": "snapshot-4ba5eede-4d17-4578-8064-9264b3b75cfb",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceEnvironment": "team-design-review",
+          "evidenceSubject": "app-web/src/main/java/example/PackageSubject.java",
+          "evidenceTarget": "report-package"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "包名层级与词义",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 2,
+          "physicalPage": 5,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "REVIEW"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「包名层级与词义」场景。",
+        "decision": "包名统一使用小写，点分隔符之间有且仅有一个自然语义的英语单词。包名统一使用单数形式，但是类名如果有复数含义，类名可以使用复数形式。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "coverageBoundary": "独立检查包名段的小写形式。评审证据核对指定包名的词义、英语分段、单数和批准术语。",
+        "verification": "修复大写段后复扫。用词子项须附当前提交的团队术语或评审记录。",
+        "triggerCondition": "本模块 Java 包声明发生变更，或有对应版本的用词评审证据",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "package com.example.Order 命中大写段",
+          "package com.example.order 通过自动部分"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "evidenceProfile": "package-vocabulary@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T13:24:50.541793700Z"
+  },
+  "firstRun": {
+    "runId": "run-7472b24b-5fc3-4c05-9cd3-f032c10b5a0a",
+    "baseSha": "c70801fd37ed21f07001a361a3aacfd84d7e4ee8",
+    "headSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+    "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPackage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PriorPackage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+        "identity": "dd3697454d7fccd6a0220d0172d7fcd14c6b759fc4b127ef677000a119c18a33",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Report 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1e00c763-ec57-4bd7-811c-d36c9d87fff8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PriorPackage.java",
+        "identity": "302af053f3fd7c6356263076a861d36e72f2bb774ee3c9b73551591e84ea2f27",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Legacy 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+        "identity": "dd3697454d7fccd6a0220d0172d7fcd14c6b759fc4b127ef677000a119c18a33",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Report 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1e00c763-ec57-4bd7-811c-d36c9d87fff8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "environment": "team-design-review",
+        "target": "report-package",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-5357b62b-1858-42ab-9536-f287217b2269",
+    "baseSha": "c70801fd37ed21f07001a361a3aacfd84d7e4ee8",
+    "headSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+    "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPackage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PriorPackage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+        "identity": "dd3697454d7fccd6a0220d0172d7fcd14c6b759fc4b127ef677000a119c18a33",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Report 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1e00c763-ec57-4bd7-811c-d36c9d87fff8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PriorPackage.java",
+        "identity": "302af053f3fd7c6356263076a861d36e72f2bb774ee3c9b73551591e84ea2f27",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Legacy 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+        "identity": "dd3697454d7fccd6a0220d0172d7fcd14c6b759fc4b127ef677000a119c18a33",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Report 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+            "path": "app-web/src/main/java/example/PackageSubject.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Report",
+            "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+            "anchorText": "Report;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1e00c763-ec57-4bd7-811c-d36c9d87fff8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "environment": "team-design-review",
+        "target": "report-package",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-7deddb63-5f07-4ee6-9e5e-93cdc89bf472",
+    "baseSha": "c70801fd37ed21f07001a361a3aacfd84d7e4ee8",
+    "headSha": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+    "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPackage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PriorPackage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/PriorPackage.java",
+        "identity": "302af053f3fd7c6356263076a861d36e72f2bb774ee3c9b73551591e84ea2f27",
+        "title": "包名段包含大写字母",
+        "description": "包名段 Legacy 应使用小写。",
+        "verification": "改为小写并同步包目录及引用。",
+        "evidence": [
+          {
+            "revision": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+            "path": "app-web/src/main/java/example/PriorPackage.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.Legacy",
+            "fileDigest": "5b0d3b2f93c888dc9e2bb99d29ae8c2cff01144e2bd6b4ee94ae3761e9c35243",
+            "anchorText": "package example.Legacy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "environment": "team-design-review",
+        "target": "report-package",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-1e00c763-ec57-4bd7-811c-d36c9d87fff8",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-10"
+      ],
+      "ruleId": "SS-01-01-10",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.package-case",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+      "assignmentCommitShas": [
+        "fab168fea5706877d4965441d30abbdbe0c6f516"
+      ],
+      "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+      "headSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+      "runId": "run-5357b62b-1858-42ab-9536-f287217b2269",
+      "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+      "title": "包名段包含大写字母",
+      "description": "包名段 Report 应使用小写。",
+      "impact": "包名统一使用小写，点分隔符之间有且仅有一个自然语义的英语单词。包名统一使用单数形式，但是类名如果有复数含义，类名可以使用复数形式。",
+      "verification": "改为小写并同步包目录及引用。",
+      "evidence": [
+        {
+          "revision": "fab168fea5706877d4965441d30abbdbe0c6f516",
+          "path": "app-web/src/main/java/example/PackageSubject.java",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "example.Report",
+          "fileDigest": "6fec2b8dd33e64e7ccd9e12d9551713fa04d8c0302c278db359679c533c15804",
+          "anchorText": "Report;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7deddb63-5f07-4ee6-9e5e-93cdc89bf472",
+      "resolvedHeadSha": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+      "resolvedSnapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7472b24b-5fc3-4c05-9cd3-f032c10b5a0a",
+          "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+          "headSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+          "changedAt": "2026-12-02T13:24:51.455452400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5357b62b-1858-42ab-9536-f287217b2269",
+          "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+          "headSha": "fab168fea5706877d4965441d30abbdbe0c6f516",
+          "changedAt": "2026-12-02T13:24:52.267815100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7deddb63-5f07-4ee6-9e5e-93cdc89bf472",
+          "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+          "headSha": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+          "changedAt": "2026-12-02T13:24:52.518021100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7deddb63-5f07-4ee6-9e5e-93cdc89bf472",
+          "snapshotId": "snapshot-284e4baf-7ba0-4501-99f2-ca440a0fd714",
+          "headSha": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+          "changedAt": "2026-12-02T13:24:53.034695400Z"
+        }
+      ]
+    }
+  ],
+  "approvedEvidence": {
+    "evidenceId": "evidence-8ef8bd29-546d-47d0-9260-6aaeb3d9f648",
+    "repositoryId": "repo-demo",
+    "ruleId": "SS-01-01-10",
+    "ruleVersion": "1.7.0",
+    "profile": "package-vocabulary@1",
+    "kind": "REVIEW",
+    "moduleKey": "app-web",
+    "headSha": "6247883b3676051f165dcc9e555b6ebaa458e40a",
+    "environment": "team-design-review",
+    "subjectPath": "app-web/src/main/java/example/PackageSubject.java",
+    "target": "report-package",
+    "comparisonGroup": "report-package",
+    "sourceRef": "archive://fixture/package-words",
+    "collectedAt": "2026-12-02T13:24:53.061361Z",
+    "validUntil": null,
+    "submittedBy": "demo-admin",
+    "submittedAt": "2026-12-02T13:24:53.080425200Z",
+    "status": "PASS",
+    "reason": "包名的英语单词、单数形式和批准术语已评审",
+    "material": {
+      "packageScope": "report-package",
+      "reviewedPackage": "example.report",
+      "policyRef": "approved-names-v1",
+      "decisionRef": "package-review-1",
+      "approvedTerms": [],
+      "decision": "APPROVED",
+      "reason": "词义明确且按单数分段"
+    }
+  },
+  "verifiedRun": {
+    "runId": "run-c95efc4d-84ea-45a7-9315-4eca77d85397",
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPackage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PriorPackage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "status": "PASS",
+        "reason": "包名的英语单词、单数形式和批准术语已评审",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "7e2d9f90f453d0463ea8ff4c359a4c22d10648e12a057aed19c7336b8fb6e243",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.package-case",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/PackageSubject.java",
+        "environment": "team-design-review",
+        "target": "report-package",
+        "status": "PASS",
+        "reason": "包名的英语单词、单数形式和批准术语已评审",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-8ef8bd29-546d-47d0-9260-6aaeb3d9f648"
+        ]
+      }
+    ]
+  }
+}

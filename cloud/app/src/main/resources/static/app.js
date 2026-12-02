@@ -344,7 +344,9 @@ async function openRun(id) {
     "规则快照":r.snapshotId,"已执行规则":r.executedRuleCount,"新增命中":r.newHits.length,
     "新建待办":r.createdFindingCount,"原因":r.reason}));
   if (["QUEUED","RUNNING"].includes(r.status)) {setTimeout(()=>{if(target.isConnected && target.dataset.run===id) safely(()=>openRun(id));},650);return;}
-  panel.append(table(["规则","模块","路径","覆盖","原因"],r.coverage.map(c=>[c.ruleId,c.moduleKey,c.path,label(c.status),c.reason])));
+  const aspects = {source:"自动检查",evidence:"证据验证",evidenceBaseline:"基准证据"};
+  panel.append(table(["规则","模块","路径","分项","覆盖","原因"],r.coverage.map(c=>
+    [c.ruleId,c.moduleKey,c.path,aspects[c.aspect] ?? c.aspect,label(c.status),c.reason])));
   if (r.evidenceReviews?.length) {
     const evidence = section("证据验证",target);
     evidence.append(table(["规则","模块","环境","对象","结论","基准证据","目标证据","原因"],

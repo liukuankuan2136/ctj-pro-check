@@ -615,6 +615,75 @@ class DateAccess {
                       "fixedHeadSha": fixed, "resolvedFindings": sorted(ids)}))
 
 
+PACKAGE_RULE = "SS-01-01-10"
+PACKAGE_SUBJECT = JAVA + "PackageSubject.java"
+OLD_PACKAGE = JAVA + "PriorPackage.java"
+GOOD_PACKAGE = JAVA + "GoodPackage.java"
+
+
+def initialize_package_review(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = "package example.Legacy;\nclass PriorPackage {}\n"
+    write(repo, OLD_PACKAGE, old)
+    base = commit(repo, "baseline with existing upper-case package segment", 28)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_PACKAGE, "\n" + old)
+    write(repo, PACKAGE_SUBJECT, "package example.\nReport;\nclass PackageSubject {}\n")
+    write(repo, GOOD_PACKAGE, "package example.order;\nclass GoodPackage {}\n")
+    return base, commit(repo, "add package naming changes", 29)
+
+
+def package_review(app, examples=None):
+    current = app.snapshot()
+    parameters = {"evidenceEnvironment": "team-design-review", "evidenceSubject": PACKAGE_SUBJECT,
+                  "evidenceTarget": "report-package"}
+    bindings = [dict(binding(PACKAGE_RULE), parameters=parameters)]
+    trial = preview(app, current, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 1 and
+            module(trial["rules"][0], APP_WEB)["detectorAvailable"], trial)
+    release = app.publish(current, bindings)
+    first = app.runtime(app.scan())
+    hit, = first["newHits"]
+    finding = hit["findingId"]
+    require(first["status"] == "PARTIAL" and first["snapshotId"] == release["snapshotId"]
+            and hit["subjectPath"] == PACKAGE_SUBJECT and hit["evidence"][0]["startLine"] == 2
+            and hit["details"]["coverageAspect"] == "source" and finding, hit)
+    require({(row["aspect"], row["status"]) for row in first["coverage"] if row["path"] == PACKAGE_SUBJECT}
+            == {("source", "HIT"), ("evidence", "NOT_COVERED")}, first["coverage"])
+    require(any(row["path"] == GOOD_PACKAGE and row["aspect"] == "source" and row["status"] == "PASS"
+                for row in first["coverage"]), first["coverage"])
+    require(any(row["subjectPath"] == OLD_PACKAGE and row["findingDisposition"] == "NOT_DISPATCHED"
+                for row in first["rawHits"]), first["rawHits"])
+    repeat = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(repeat["createdFindingCount"] == 0 and repeat["newHits"][0]["findingId"] == finding, repeat["newHits"])
+    write(app.repo, PACKAGE_SUBJECT, "package example.report;\nclass PackageSubject {}\n")
+    fixed = commit(app.repo, "lower-case the new package segment", 30)
+    recheck = app.runtime(app.scan())
+    resolved = app.call("/findings/" + finding)
+    require(recheck["status"] == "PARTIAL" and not recheck["newHits"] and recheck["headSha"] == fixed
+            and resolved["status"] == "RESOLVED" and resolved["resolvedRunId"] == recheck["runId"], resolved)
+    review = app.call(REPO + "/evidence", method="POST", expected=201, data={
+        "ruleId": PACKAGE_RULE, "ruleVersion": "1.7.0", "moduleKey": APP_WEB, "headSha": fixed,
+        "subjectPath": PACKAGE_SUBJECT, "environment": parameters["evidenceEnvironment"],
+        "sourceRef": "archive://fixture/package-words", "collectedAt": datetime.now(timezone.utc).isoformat(),
+        "material": {"packageScope": parameters["evidenceTarget"], "reviewedPackage": "example.report",
+                     "policyRef": "approved-names-v1", "decisionRef": "package-review-1",
+                     "approvedTerms": [], "decision": "APPROVED", "reason": "词义明确且按单数分段"},
+    })
+    verified = app.runtime(app.scan())
+    require(verified["status"] == "COMPLETE" and verified["createdFindingCount"] == 0
+            and {(row["aspect"], row["status"]) for row in verified["coverage"] if row["path"] == PACKAGE_SUBJECT}
+            == {("source", "PASS"), ("evidence", "PASS")}, verified["coverage"])
+    record_batch(examples, "rule-executors-04-package.json", trial, first, repeat, recheck, [resolved],
+                 approvedEvidence=review, verifiedRun={"runId": verified["runId"], "coverage": verified["coverage"],
+                                                       "evidenceReviews": verified["evidenceReviews"]})
+    print(json.dumps({"packageReviewRunId": first["runId"], "snapshotId": first["snapshotId"], "baseSha": first["baseSha"],
+                      "headSha": first["headSha"], "rescanRunId": repeat["runId"], "fixedRunId": recheck["runId"],
+                      "findingId": finding, "fixedHeadSha": fixed, "verifiedRunId": verified["runId"],
+                      "approvedEvidenceId": review["evidenceId"]}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -647,6 +716,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             date_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-packages-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_package_review)
+        try:
+            app.start()
+            package_review(app, batch_examples)
         finally:
             app.stop()
 

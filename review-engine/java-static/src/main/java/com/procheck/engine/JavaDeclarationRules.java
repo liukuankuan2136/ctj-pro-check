@@ -6,7 +6,9 @@ import com.procheck.engine.JavaRules.Symbols;
 import com.procheck.engine.Review.Hit;
 import com.procheck.engine.Review.Input;
 import com.sun.source.tree.ClassTree;
+import com.sun.source.tree.IdentifierTree;
 import com.sun.source.tree.LiteralTree;
+import com.sun.source.tree.MemberSelectTree;
 import com.sun.source.tree.NewClassTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
@@ -15,6 +17,33 @@ import java.util.regex.Pattern;
 
 final class JavaDeclarationRules {
     private JavaDeclarationRules() {}
+
+    static final class PackageCase extends JavaDetector {
+        @Override public String id() { return "java.package-case"; }
+
+        @Override Check check(Input input, JavaSource source, String revision, String path) {
+            var result = new Check();
+            Tree part = source.unit.getPackageName();
+            while (part instanceof MemberSelectTree selection) {
+                inspect(result, source, revision, path, part, selection.getIdentifier().toString());
+                part = selection.getExpression();
+            }
+            if (part instanceof IdentifierTree first) {
+                inspect(result, source, revision, path, first, first.getName().toString());
+            }
+            return result;
+        }
+
+        private void inspect(Check result, JavaSource source, String revision, String path, Tree part, String segment) {
+            if (segment.codePoints().noneMatch(code -> Character.toLowerCase(code) != code)) {
+                return;
+            }
+            int line = source.end(part);
+            result.hits.add(new Hit("package-case:" + segment, "包名段包含大写字母",
+                    "包名段 " + segment + " 应使用小写。", "改为小写并同步包目录及引用。",
+                    Review.evidence(revision, path, source.text, line, line, source.packageName())));
+        }
+    }
 
     static final class EnumNames extends JavaDetector {
         private static final Pattern CONSTANT = Pattern.compile("[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*");

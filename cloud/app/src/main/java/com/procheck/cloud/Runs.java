@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import static com.procheck.cloud.Values.*;
 
 @Service
@@ -280,14 +281,8 @@ final class Runs {
                 coverage.add(coverage(plan, null, status, plan.reason(), false));
                 continue;
             }
-            Result result;
-            try {
-                var input = new Input(git, plan.module(), changes, List.copyOf(paths), followUp, Rules.params(plan.binding()), modules);
-                result = plan.activation() == Rules.Activation.EVIDENCE_READY
-                        ? evidence.evaluate(plan, input, evidenceInputs) : plan.detector().scan(input);
-            } catch (RuntimeException e) {
-                result = new Result(List.of(new Coverage(null, "ERROR", "检测器执行失败")), List.of(), List.of(), Map.of());
-            }
+            var input = new Input(git, plan.module(), changes, List.copyOf(paths), followUp, Rules.params(plan.binding()), modules);
+            Result result = evaluate(plan, input, evidenceInputs);
             String fingerprint = fingerprint(plan);
             for (Coverage row : result.coverage()) {
                 if (!row.status().equals("NOT_TRIGGERED")) executed.add(rule);
@@ -311,6 +306,56 @@ final class Runs {
         boolean actual = coverage.stream().anyMatch(c -> Boolean.TRUE.equals(c.get("detectorExecuted")) && "NOT_COVERED".equals(c.get("status")));
         String status = error && !covered && !actual ? "FAILED" : error || gap ? "PARTIAL" : "COMPLETE";
         return new Scan(status, coverage, hits, summaries, executed, null);
+    }
+
+    private Result evaluate(Rules.Plan plan, Input input, List<Map<String, Object>> reports) {
+        if (plan.activation() == Rules.Activation.READY) {
+            return safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", null);
+        }
+        var evidenceResult = safelyEvaluate(() -> evidence.evaluate(plan, input, reports), "证据验证执行失败", "evidence");
+        if (plan.definition().get("detectorId") == null) {
+            return evidenceResult;
+        }
+        if (plan.detector() == null) {
+            var source = new Coverage(null, input.paths().isEmpty() ? "NOT_TRIGGERED" : "NOT_COVERED",
+                    "缺少自动部分指定的检测器版本", "source");
+            return merge(new Result(List.of(source), List.of(), List.of(), Map.of()), evidenceResult);
+        }
+        var source = safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", "source");
+        var scoped = new Result(source.coverage().stream().map(row -> row.aspect() == null
+                ? new Coverage(row.path(), row.status(), row.reason(), "source") : row).toList(),
+                source.rawHits().stream().map(Runs::sourceAspect).toList(),
+                source.newHits().stream().map(Runs::sourceAspect).toList(), source.summaries());
+        return merge(scoped, evidenceResult);
+    }
+
+    private static Result safelyEvaluate(Supplier<Result> evaluation, String message, String aspect) {
+        try {
+            return evaluation.get();
+        } catch (RuntimeException e) {
+            return new Result(List.of(new Coverage(null, "ERROR", message, aspect)), List.of(), List.of(), Map.of());
+        }
+    }
+
+    private static Hit sourceAspect(Hit hit) {
+        var details = new LinkedHashMap<>(hit.details());
+        details.putIfAbsent("coverageAspect", "source");
+        return new Hit(hit.key(), hit.title(), hit.description(), hit.verification(), hit.evidence(), hit.causes(),
+                hit.commitSha(), hit.insufficientEvidenceReason(), details);
+    }
+
+    private static Result merge(Result source, Result evidence) {
+        var coverage = new ArrayList<>(source.coverage());
+        coverage.addAll(evidence.coverage());
+        var raw = new ArrayList<>(source.rawHits());
+        raw.addAll(evidence.rawHits());
+        var added = new ArrayList<>(source.newHits());
+        added.addAll(evidence.newHits());
+        var summaries = new LinkedHashMap<String, List<Map<String, Object>>>();
+        for (Result result : List.of(source, evidence)) {
+            result.summaries().forEach((key, rows) -> summaries.computeIfAbsent(key, ignored -> new ArrayList<>()).addAll(rows));
+        }
+        return new Result(coverage, raw, added, summaries);
     }
 
     private Map<String, Object> coverage(Rules.Plan p, String path, String status, String reason, boolean detectorExecuted) {

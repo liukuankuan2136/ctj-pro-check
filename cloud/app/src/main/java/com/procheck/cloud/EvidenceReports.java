@@ -145,15 +145,16 @@ final class EvidenceReports {
         String subject = str(input.parameters(), "evidenceSubject");
         var head = reports(frozen, plan, input.git().head());
         if (input.paths().isEmpty() && head.isEmpty()) {
+            out.mark(subject, "NOT_TRIGGERED", "关联范围没有改动或证据", "evidence");
             return out.result();
         }
         if (!input.owns(subject)) {
-            out.mark(subject, "NOT_COVERED", "证据对象不在已发布模块内");
+            out.mark(subject, "NOT_COVERED", "证据对象不在已发布模块内", "evidence");
             return out.result();
         }
         var source = input.git().read(input.git().head(), subject);
         if (source.isEmpty()) {
-            out.mark(subject, "NOT_COVERED", "待审提交中找不到证据对象");
+            out.mark(subject, "NOT_COVERED", "待审提交中找不到证据对象", "evidence");
             return out.result();
         }
         var base = reports(frozen, plan, input.git().base());

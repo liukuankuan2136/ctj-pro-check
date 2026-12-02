@@ -428,7 +428,8 @@ final class Rules {
             return new Plan(d, b, module, detector, Activation.INVALID_PARAMETERS, params);
         }
         if (EvidenceChecks.find(d) != null) {
-            return new Plan(d, b, module, detector, Activation.EVIDENCE_READY, "已启用，按当前版本和环境验证结构化证据");
+            String reason = detector == null ? "已启用，按当前版本和环境验证结构化证据" : "已启用，分别执行源码检查和证据验证";
+            return new Plan(d, b, module, detector, Activation.EVIDENCE_READY, reason);
         }
         if (detector == null) {
             Activation status = d.get("detectorId") == null && !"PENDING_IMPLEMENTATION".equals(d.get("capability"))

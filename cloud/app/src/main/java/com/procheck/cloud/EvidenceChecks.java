@@ -18,7 +18,8 @@ final class EvidenceChecks {
     private static final Map<String, Profile> PROFILES = Map.of(
             "ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation),
             "effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap),
-            "storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview));
+            "storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview),
+            "package-vocabulary@1", new Profile("REVIEW", "REVIEWER", "packageScope", EvidenceChecks::packageVocabulary));
 
     private EvidenceChecks() {}
 
@@ -67,6 +68,19 @@ final class EvidenceChecks {
             case "CHANGES_REQUIRED" -> new Verdict("HIT", "当前存储设计的评审要求修改：" + m.get("reason"));
             case "PENDING" -> new Verdict("NOT_COVERED", "存储设计的评审结论待确认");
             default -> throw Problem.bad("无效的存储设计评审结论");
+        };
+    }
+
+    private static Verdict packageVocabulary(Map<String, Object> m) {
+        for (String key : List.of("reviewedPackage", "policyRef", "decisionRef", "reason")) {
+            text(m, key);
+        }
+        strings(m, "approvedTerms", true);
+        return switch (text(m, "decision")) {
+            case "APPROVED" -> new Verdict("PASS", "包名的英语单词、单数形式和批准术语已评审");
+            case "CHANGES_REQUIRED" -> new Verdict("HIT", "包名词义或分段需要调整：" + m.get("reason"));
+            case "PENDING" -> new Verdict("NOT_COVERED", "包名词义或团队术语仍待评审");
+            default -> throw Problem.bad("无效的包名用词评审结论");
         };
     }
 
