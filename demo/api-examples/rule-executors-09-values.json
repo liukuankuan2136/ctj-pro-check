@@ -1,0 +1,2930 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "title": "日历年与周年的格式符",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「日历年与周年的格式符」场景。",
+        "decision": "日期格式化时，传入 pattern 中表示年份统一使用小写的 y。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按符号识别 SimpleDateFormat、DateTimeFormatter 和 DateTimeFormatterBuilder 的已知格式入口。支持字面量、字符串拼接和可解析的编译期常量。动态配置和本地化格式符未覆盖。",
+        "verification": "确认格式串中未转义的年份字段；日历年用小写 y，验证跨年日期并复扫。",
+        "triggerCondition": "本模块变更的 Java 源码调用已知日期格式 API 并提供格式串",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "DateTimeFormatter.ofPattern(\"YYYY-MM-dd\") 命中",
+          "yyyy-MM-dd 和单引号内的 Y 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.date-year-pattern",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-year-pattern",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-year-pattern",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-year-pattern",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-year-pattern",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "title": "空集合判断",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 12,
+          "physicalPage": 15,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「空集合判断」场景。",
+        "decision": "判断所有集合内部的元素是否为空， 使用isEmpty()方法， 而不是size()==0 的方式。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析 Collection 和 Map 类型，覆盖双侧操作数位置、判空及判非空的比较。String 和自定义非集合的 size 方法不触发，接收者或方法不可解析时保留未覆盖。",
+        "verification": "由 isEmpty() 或其取反表达原条件，检查接收者保持一致并复扫。",
+        "triggerCondition": "本模块变更的 Java 源码用 size() 与零比较以判断集合是否为空",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "list.size() == 0 和 0 < map.size() 命中",
+          "list.isEmpty() 及 custom.size() == 0 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.collection-is-empty",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-is-empty",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-is-empty",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-is-empty",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-is-empty",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-0e0bdaa9-8815-4328-84a5-89a1e996814c",
+    "currentSnapshotId": "snapshot-0e0bdaa9-8815-4328-84a5-89a1e996814c",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "title": "日历年与周年的格式符",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「日历年与周年的格式符」场景。",
+        "decision": "日期格式化时，传入 pattern 中表示年份统一使用小写的 y。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按符号识别 SimpleDateFormat、DateTimeFormatter 和 DateTimeFormatterBuilder 的已知格式入口。支持字面量、字符串拼接和可解析的编译期常量。动态配置和本地化格式符未覆盖。",
+        "verification": "确认格式串中未转义的年份字段；日历年用小写 y，验证跨年日期并复扫。",
+        "triggerCondition": "本模块变更的 Java 源码调用已知日期格式 API 并提供格式串",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "DateTimeFormatter.ofPattern(\"YYYY-MM-dd\") 命中",
+          "yyyy-MM-dd 和单引号内的 Y 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "title": "空集合判断",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 12,
+          "physicalPage": 15,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「空集合判断」场景。",
+        "decision": "判断所有集合内部的元素是否为空， 使用isEmpty()方法， 而不是size()==0 的方式。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析 Collection 和 Map 类型，覆盖双侧操作数位置、判空及判非空的比较。String 和自定义非集合的 size 方法不触发，接收者或方法不可解析时保留未覆盖。",
+        "verification": "由 isEmpty() 或其取反表达原条件，检查接收者保持一致并复扫。",
+        "triggerCondition": "本模块变更的 Java 源码用 size() 与零比较以判断集合是否为空",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "list.size() == 0 和 0 < map.size() 命中",
+          "list.isEmpty() 及 custom.size() == 0 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:19:08.892557900Z"
+  },
+  "firstRun": {
+    "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+    "baseSha": "7764386eba8cc69240be0df33396f0c480cd2c41",
+    "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+    "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 6,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "日期格式器归属、动态格式串或本地化格式符无法从固定源码确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析与零比较的 size() 方法或确认接收者的集合类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "2e3af5586dc59653b21e78e66f9d8983df0e525778572cbdc4077769974aa219",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-83dc24cc-914a-4e5b-a14a-79b789aecce4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "7486bdecd3a2e6843e8753ec9674b6ba37db293c98a7229a2bb27eee55a0ed95",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6c31471-475d-4224-960d-1368847e56bf",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9f25bc3b3207818da1799e607bd71b46bc6d23a8fc71fb27d3b2e3888c7d2080",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ff0b7576-75dd-4e60-abe8-9b095f63d1a5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "bbaa3af81137c77d12e814f877e13efebd449c549bd4736100b2c9f5a7147265",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9ad2c2c022c210d5bf415c0d9014f37ee7c3255e47d2f83e4373ae31812b03fd",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d1332480-0f07-47b7-99e6-770419375c6b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "e88379bb8568c93ae70e8ad1f83a5b13432324d3182658fcd044f7fc17234818",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ecad0cdf-2688-419d-841f-9d378d53eb41",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "350bc6b08f4e328dfcab1c7c807b8d5a19727d97eb0fdb256efee16510486cbc",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-87bca21d-71cb-47ed-b3d3-6ec36aff58ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "57b53566a0460794025fb042d6a9c0f6a481e955b3b89284a3f354964343a68a",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "2e3af5586dc59653b21e78e66f9d8983df0e525778572cbdc4077769974aa219",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-83dc24cc-914a-4e5b-a14a-79b789aecce4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "7486bdecd3a2e6843e8753ec9674b6ba37db293c98a7229a2bb27eee55a0ed95",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6c31471-475d-4224-960d-1368847e56bf",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9f25bc3b3207818da1799e607bd71b46bc6d23a8fc71fb27d3b2e3888c7d2080",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ff0b7576-75dd-4e60-abe8-9b095f63d1a5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9ad2c2c022c210d5bf415c0d9014f37ee7c3255e47d2f83e4373ae31812b03fd",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d1332480-0f07-47b7-99e6-770419375c6b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "e88379bb8568c93ae70e8ad1f83a5b13432324d3182658fcd044f7fc17234818",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ecad0cdf-2688-419d-841f-9d378d53eb41",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "350bc6b08f4e328dfcab1c7c807b8d5a19727d97eb0fdb256efee16510486cbc",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-87bca21d-71cb-47ed-b3d3-6ec36aff58ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+    "baseSha": "7764386eba8cc69240be0df33396f0c480cd2c41",
+    "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+    "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "日期格式器归属、动态格式串或本地化格式符无法从固定源码确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析与零比较的 size() 方法或确认接收者的集合类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "2e3af5586dc59653b21e78e66f9d8983df0e525778572cbdc4077769974aa219",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-83dc24cc-914a-4e5b-a14a-79b789aecce4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "7486bdecd3a2e6843e8753ec9674b6ba37db293c98a7229a2bb27eee55a0ed95",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6c31471-475d-4224-960d-1368847e56bf",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9f25bc3b3207818da1799e607bd71b46bc6d23a8fc71fb27d3b2e3888c7d2080",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ff0b7576-75dd-4e60-abe8-9b095f63d1a5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "bbaa3af81137c77d12e814f877e13efebd449c549bd4736100b2c9f5a7147265",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9ad2c2c022c210d5bf415c0d9014f37ee7c3255e47d2f83e4373ae31812b03fd",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d1332480-0f07-47b7-99e6-770419375c6b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "e88379bb8568c93ae70e8ad1f83a5b13432324d3182658fcd044f7fc17234818",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ecad0cdf-2688-419d-841f-9d378d53eb41",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "350bc6b08f4e328dfcab1c7c807b8d5a19727d97eb0fdb256efee16510486cbc",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-87bca21d-71cb-47ed-b3d3-6ec36aff58ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "57b53566a0460794025fb042d6a9c0f6a481e955b3b89284a3f354964343a68a",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "2e3af5586dc59653b21e78e66f9d8983df0e525778572cbdc4077769974aa219",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-83dc24cc-914a-4e5b-a14a-79b789aecce4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "7486bdecd3a2e6843e8753ec9674b6ba37db293c98a7229a2bb27eee55a0ed95",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6c31471-475d-4224-960d-1368847e56bf",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9f25bc3b3207818da1799e607bd71b46bc6d23a8fc71fb27d3b2e3888c7d2080",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewValues/patterns()",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ff0b7576-75dd-4e60-abe8-9b095f63d1a5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "9ad2c2c022c210d5bf415c0d9014f37ee7c3255e47d2f83e4373ae31812b03fd",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d1332480-0f07-47b7-99e6-770419375c6b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "e88379bb8568c93ae70e8ad1f83a5b13432324d3182658fcd044f7fc17234818",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ecad0cdf-2688-419d-841f-9d378d53eb41",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewValues.java",
+        "identity": "350bc6b08f4e328dfcab1c7c807b8d5a19727d97eb0fdb256efee16510486cbc",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+            "path": "app-web/src/main/java/example/NewValues.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "example/NewValues/check(L,Map<String, Long>)",
+            "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+            "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-87bca21d-71cb-47ed-b3d3-6ec36aff58ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+    "baseSha": "7764386eba8cc69240be0df33396f0c480cd2c41",
+    "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+    "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "日期格式器归属、动态格式串或本地化格式符无法从固定源码确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c0381a1ae3099e62e3be140cd1852e52dce044e703f596e8a7d3ee1d4dcee28a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-year-pattern",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewValues.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldValues.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownValues.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析与零比较的 size() 方法或确认接收者的集合类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "7a82ae83620d4caa468d21d2c2efcc33df4c76a64f55cdf703ecc27fda9475ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-is-empty",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "bbaa3af81137c77d12e814f877e13efebd449c549bd4736100b2c9f5a7147265",
+        "title": "日期格式使用周年字段 Y",
+        "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+        "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+        "evidence": [
+          {
+            "revision": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldValues/oldDate()",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    Object oldDate() { return new SimpleDateFormat(\"YYYY-MM-dd\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldValues.java",
+        "identity": "57b53566a0460794025fb042d6a9c0f6a481e955b3b89284a3f354964343a68a",
+        "title": "集合判空使用 size()",
+        "description": "与零的比较用于判断集合或 Map 是否为空。",
+        "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+        "evidence": [
+          {
+            "revision": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+            "path": "app-web/src/main/java/example/OldValues.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldValues/oldEmpty(Collection<?>)",
+            "fileDigest": "8f918a91a2ee4963d0266e1eaed8609ff3ccddbb1af4e2d8d5c12b1f919dde64",
+            "anchorText": "    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-83dc24cc-914a-4e5b-a14a-79b789aecce4",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-01"
+      ],
+      "ruleId": "SS-01-05-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.date-year-pattern",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "日期格式使用周年字段 Y",
+      "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+      "impact": "日期格式化时，传入 pattern 中表示年份统一使用小写的 y。",
+      "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 11,
+          "endLine": 11,
+          "symbol": "example/NewValues/patterns()",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "        return new Object[]{DateTimeFormatter.ofPattern(YEAR + \"-MM-dd\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.309622300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.120023600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-87bca21d-71cb-47ed-b3d3-6ec36aff58ce",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-02"
+      ],
+      "ruleId": "SS-01-06-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.collection-is-empty",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "集合判空使用 size()",
+      "description": "与零的比较用于判断集合或 Map 是否为空。",
+      "impact": "判断所有集合内部的元素是否为空， 使用isEmpty()方法， 而不是size()==0 的方式。",
+      "verification": "使用接收者的 isEmpty() 表达相同条件。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "example/NewValues/check(L,Map<String, Long>)",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.315141300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.135930300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b6c31471-475d-4224-960d-1368847e56bf",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-01"
+      ],
+      "ruleId": "SS-01-05-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.date-year-pattern",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "日期格式使用周年字段 Y",
+      "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+      "impact": "日期格式化时，传入 pattern 中表示年份统一使用小写的 y。",
+      "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "example/NewValues/patterns()",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "                new DateTimeFormatterBuilder().appendPattern(\"''YYYY\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.309622300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.120023600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-d1332480-0f07-47b7-99e6-770419375c6b",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-02"
+      ],
+      "ruleId": "SS-01-06-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.collection-is-empty",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "集合判空使用 size()",
+      "description": "与零的比较用于判断集合或 Map 是否为空。",
+      "impact": "判断所有集合内部的元素是否为空， 使用isEmpty()方法， 而不是size()==0 的方式。",
+      "verification": "使用接收者的 isEmpty() 表达相同条件。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "example/NewValues/check(L,Map<String, Long>)",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.315141300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.120023600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ecad0cdf-2688-419d-841f-9d378d53eb41",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-02"
+      ],
+      "ruleId": "SS-01-06-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.collection-is-empty",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "集合判空使用 size()",
+      "description": "与零的比较用于判断集合或 Map 是否为空。",
+      "impact": "判断所有集合内部的元素是否为空， 使用isEmpty()方法， 而不是size()==0 的方式。",
+      "verification": "使用接收者的 !isEmpty() 表达相同条件。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "example/NewValues/check(L,Map<String, Long>)",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.315141300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.120023600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ff0b7576-75dd-4e60-abe8-9b095f63d1a5",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-01"
+      ],
+      "ruleId": "SS-01-05-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.date-year-pattern",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "assignmentCommitShas": [
+        "4a028c28e217ce4b202d9d0a6013605c8f64b9e3"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewValues.java",
+      "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+      "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+      "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "title": "日期格式使用周年字段 Y",
+      "description": "日期格式中的未加引号的大写 Y 表示基于周的年份。",
+      "impact": "日期格式化时，传入 pattern 中表示年份统一使用小写的 y。",
+      "verification": "日历年使用小写 y。跨年周的行为应加入回归测试。",
+      "evidence": [
+        {
+          "revision": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "path": "app-web/src/main/java/example/NewValues.java",
+          "startLine": 13,
+          "endLine": 13,
+          "symbol": "example/NewValues/patterns()",
+          "fileDigest": "31f4f30c73a30c4f758a0e3e295acf0e65d419b575fc7ae761897fefa2f7a4da",
+          "anchorText": "                new SimpleDateFormat(\"YYYY-MM-dd\")};",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+      "resolvedHeadSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+      "resolvedSnapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-79defa42-b9e9-443a-8184-bb470c3ae8c3",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:11.315141300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ec9903b2-e517-4099-bbb8-6ffb30537d2f",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "4a028c28e217ce4b202d9d0a6013605c8f64b9e3",
+          "changedAt": "2026-12-02T23:19:13.120023600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:13.480840800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0947aa22-97e8-4564-8e67-ce05327ebe5a",
+          "snapshotId": "snapshot-2c274f89-991f-47ca-9999-d82a35b0eb96",
+          "headSha": "5065cae5a91b17e10ee690bbda1bed49d26a3f41",
+          "changedAt": "2026-12-02T23:19:14.871157600Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 package com.procheck.engine;
 
+import com.procheck.engine.JavaRules.AttributedDetector;
 import com.procheck.engine.JavaRules.Check;
-import com.procheck.engine.JavaRules.JavaDetector;
 import com.procheck.engine.JavaRules.Symbols;
 import com.procheck.engine.Review.Hit;
 import com.procheck.engine.Review.Input;
@@ -27,11 +27,7 @@ import java.util.HashSet;
 final class JavaMemberRules {
     private JavaMemberRules() {}
 
-    abstract static class Attributed extends JavaDetector {
-        @Override boolean requiresSymbols() { return true; }
-    }
-
-    static final class StaticOwner extends Attributed {
+    static final class StaticOwner extends AttributedDetector {
         @Override public String id() { return "java.static-member-owner"; }
         @Override String coverageGap() { return "无法确认成员声明或限定表达式对应的类型"; }
 
@@ -74,7 +70,7 @@ final class JavaMemberRules {
         }
     }
 
-    static final class OverrideAnnotation extends Attributed {
+    static final class OverrideAnnotation extends AttributedDetector {
         @Override public String id() { return "java.override-annotation"; }
         @Override String coverageGap() { return "缺少可解析的父类型、继承方法或覆写注解声明"; }
 

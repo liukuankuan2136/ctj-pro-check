@@ -1180,6 +1180,116 @@ def member_rules(app, examples=None):
                       "resolvedFindings": sorted(ids)}))
 
 
+VALUE_RULES = ("SS-01-05-01", "SS-01-06-02")
+OLD_VALUES = JAVA + "OldValues.java"
+NEW_VALUES = JAVA + "NewValues.java"
+GOOD_VALUES = JAVA + "GoodValues.java"
+UNKNOWN_VALUES = JAVA + "UnknownValues.java"
+BAD_VALUES = """package example;
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.util.List;
+import java.util.Map;
+
+class NewValues {
+    static final String YEAR = "YYYY";
+    Object[] patterns() {
+        return new Object[]{DateTimeFormatter.ofPattern(YEAR + "-MM-dd"),
+                new DateTimeFormatterBuilder().appendPattern("''YYYY"),
+                new SimpleDateFormat("YYYY-MM-dd")};
+    }
+    <L extends List<Integer>> boolean check(L list, Map<String, Long> scores) {
+        return list.size() == 0 || 0 < scores.size() || scores.size() <= 0L;
+    }
+}
+"""
+
+
+def initialize_values(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = """package example;
+import java.text.SimpleDateFormat;
+import java.util.Collection;
+class OldValues {
+    Object oldDate() { return new SimpleDateFormat("YYYY-MM-dd"); }
+    boolean oldEmpty(Collection<?> values) { return values.size() != 0; }
+}
+"""
+    write(repo, OLD_VALUES, old)
+    base = commit(repo, "baseline date pattern and collection issues", 55)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_VALUES, "\n" + old)
+    write(repo, NEW_VALUES, BAD_VALUES)
+    write(repo, GOOD_VALUES, """package example;
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+class GoodValues {
+    int size() { return 1; }
+    static Object ofPattern(String ignored) { return new Object(); }
+    Object[] formats() {
+        return new Object[]{new SimpleDateFormat("yyyy-MM-dd"),
+                DateTimeFormatter.ofPattern("yyyy 'YYYY'"), ofPattern("YYYY")};
+    }
+    boolean emptiness(List<String> list, String name, String[] names) {
+        return list.isEmpty() || size() == 0 || name.length() == 0 || names.length == 0;
+    }
+}
+""")
+    write(repo, UNKNOWN_VALUES, """package example;
+import java.time.format.DateTimeFormatter;
+class UnknownValues {
+    Object format(String pattern) { return DateTimeFormatter.ofPattern(pattern); }
+    boolean empty(external.Missing values) { return values.size() == 0; }
+}
+""")
+    return base, commit(repo, "introduce pattern and emptiness findings", 56)
+
+
+def value_rules(app, examples=None):
+    initial = app.snapshot()
+    bindings = [binding(rule) for rule in VALUE_RULES]
+    trial = preview(app, initial, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
+    released = app.publish(initial, bindings)
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == released["snapshotId"] and first["executedRuleCount"] == 2, first)
+    fresh = first["newHits"]
+    require(first["createdFindingCount"] == 6 and all(hit["subjectPath"] == NEW_VALUES for hit in fresh),
+            {"coverage": first["coverage"], "hits": fresh})
+    for rule, lines in zip(VALUE_RULES, ([11, 12, 13], [16, 16, 16])):
+        require(sorted(hit["evidence"][0]["startLine"] for hit in fresh if hit["ruleId"] == rule) == lines, fresh)
+    require({hit["ruleId"] for hit in first["rawHits"] if hit["subjectPath"] == OLD_VALUES
+             and hit["findingDisposition"] == "NOT_DISPATCHED"} == set(VALUE_RULES), first["rawHits"])
+    for path, status in ((GOOD_VALUES, "PASS"), (UNKNOWN_VALUES, "NOT_COVERED")):
+        require({row["ruleId"] for row in first["coverage"] if row["path"] == path and row["status"] == status}
+                == set(VALUE_RULES), first["coverage"])
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and len(rescan["newHits"]) == 6
+            and all(hit["findingDisposition"] == "EXISTING" for hit in rescan["newHits"]), rescan)
+    fixed = BAD_VALUES.replace("YYYY", "yyyy").replace("list.size() == 0 || 0 < scores.size() || scores.size() <= 0L",
+                                                       "list.isEmpty() || !scores.isEmpty() || scores.isEmpty()")
+    write(app.repo, NEW_VALUES, fixed)
+    commit(app.repo, "fix date year patterns and collection checks", 57)
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and not repaired["newHits"]
+            and len(repaired["rawHits"]) == 2, repaired)
+    ids = {hit["findingId"] for hit in fresh}
+    resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require({row["findingId"] for row in resolved} == ids and all(
+        row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in resolved), resolved)
+    histories = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
+                    for row in item["history"]) for item in histories), histories)
+    record_batch(examples, "rule-executors-09-values.json", trial, first, rescan, repaired, histories)
+    print(json.dumps({"valueRunId": first["runId"], "snapshotId": first["snapshotId"],
+                      "baseSha": first["baseSha"], "headSha": first["headSha"], "rescanRunId": rescan["runId"],
+                      "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"],
+                      "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -1249,6 +1359,13 @@ def run_songshan(example=None, batch_examples=None):
             member_rules(app, batch_examples)
         finally:
             app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-values-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_values)
+        try:
+            app.start()
+            value_rules(app, batch_examples)
+        finally:
+            app.stop()
 
 
 def self_review(base):
@@ -1266,7 +1383,7 @@ def self_review(base):
         try:
             app.start()
             app.publish(app.snapshot(), [binding(rule, None) for rule in sorted(RULE_IDS)])
-            run = app.runtime(app.scan())
+            run = app.runtime(app.scan(), timeout=120)
             print(json.dumps({"selfReviewRunId": run["runId"], "baseSha": run["baseSha"], "headSha": run["headSha"],
                               "snapshotId": run["snapshotId"], "status": run["status"],
                               "rawHits": len(run["rawHits"]), "newHits": len(run["newHits"]),

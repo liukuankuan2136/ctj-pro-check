@@ -45,6 +45,10 @@ final class JavaRules {
         abstract Check check(Input input, JavaSource source, String revision, String path);
     }
 
+    abstract static class AttributedDetector extends JavaDetector {
+        @Override boolean requiresSymbols() { return true; }
+    }
+
     static final class Check {
         final List<Hit> hits = new ArrayList<>();
         boolean unknown;

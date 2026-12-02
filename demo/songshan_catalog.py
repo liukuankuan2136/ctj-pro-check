@@ -129,6 +129,20 @@ AUTOMATION = {
         "examples": ["实现接口方法却漏标注解时命中", "附 java.lang.Override 的覆写和独立重载通过"],
         "verification": "核对证据里的覆写声明，添加 java.lang.Override 并复扫。",
     },
+    "SS-01-05-01": {
+        "detectorId": "java.date-year-pattern",
+        "triggerCondition": "本模块变更的 Java 源码调用已知日期格式 API 并提供格式串",
+        "coverageBoundary": "按符号识别 SimpleDateFormat、DateTimeFormatter 和 DateTimeFormatterBuilder 的已知格式入口。支持字面量、字符串拼接和可解析的编译期常量。动态配置和本地化格式符未覆盖。",
+        "examples": ["DateTimeFormatter.ofPattern(\"YYYY-MM-dd\") 命中", "yyyy-MM-dd 和单引号内的 Y 通过"],
+        "verification": "确认格式串中未转义的年份字段；日历年用小写 y，验证跨年日期并复扫。",
+    },
+    "SS-01-06-02": {
+        "detectorId": "java.collection-is-empty",
+        "triggerCondition": "本模块变更的 Java 源码用 size() 与零比较以判断集合是否为空",
+        "coverageBoundary": "解析 Collection 和 Map 类型，覆盖双侧操作数位置、判空及判非空的比较。String 和自定义非集合的 size 方法不触发，接收者或方法不可解析时保留未覆盖。",
+        "examples": ["list.size() == 0 和 0 < map.size() 命中", "list.isEmpty() 及 custom.size() == 0 通过"],
+        "verification": "由 isEmpty() 或其取反表达原条件，检查接收者保持一致并复扫。",
+    },
     "SS-01-05-03": {
         "detectorId": "java.date-current-millis",
         "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",

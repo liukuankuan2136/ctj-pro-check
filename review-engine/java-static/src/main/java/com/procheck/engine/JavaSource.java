@@ -5,6 +5,7 @@ import com.sun.source.util.*;
 import com.procheck.engine.Review.Input;
 import javax.lang.model.element.Element;
 import javax.lang.model.util.Elements;
+import javax.lang.model.util.Types;
 import java.util.*;
 import javax.tools.*;
 
@@ -14,6 +15,7 @@ final class JavaSource {
     final SourcePositions positions;
     private final Trees trees;
     final Elements elements;
+    final Types types;
 
     JavaSource(String source) {
         this(source, "Source.java", null, null);
@@ -40,6 +42,7 @@ final class JavaSource {
             }
             trees = Trees.instance(task);
             elements = task.getElements();
+            types = task.getTypes();
             positions = trees.getSourcePositions();
             if (snapshotFiles != null) {
                 snapshotFiles.setPrimaryPackage(packageName());

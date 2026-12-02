@@ -109,9 +109,9 @@ class Cloud:
     def scan(self):
         return self.call("/demo/scan", method="POST", expected=202)
 
-    def runtime(self, accepted):
+    def runtime(self, accepted, timeout=35):
         path = "/runs/" + accepted["runId"]
-        deadline = time.monotonic() + 35
+        deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             run = self.call(path)
             if run["status"] not in {"QUEUED", "RUNNING"}:

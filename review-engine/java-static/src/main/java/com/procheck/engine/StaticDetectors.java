@@ -15,6 +15,7 @@ public final class StaticDetectors {
                 new MavenDependencyRules.FamilyVersions(), new MavenDependencyRules.DeclarationPlacement(),
                 new JavaExpressionRules.CastSpacing(), new JavaExpressionRules.ParameterSpacing(),
                 new JavaExpressionRules.NestedAssignment(),
-                new JavaMemberRules.StaticOwner(), new JavaMemberRules.OverrideAnnotation());
+                new JavaMemberRules.StaticOwner(), new JavaMemberRules.OverrideAnnotation(),
+                new JavaValueRules.WeekYearPattern(), new JavaValueRules.EmptyCollection());
     }
 }
