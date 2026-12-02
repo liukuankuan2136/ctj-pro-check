@@ -13,12 +13,12 @@ LEDGER = DOCS / "规则执行进度.md"
 SPEC = DOCS / "规则执行器开发手册"
 SAMPLES = ROOT / "demo" / "api-examples"
 RULE_ROW = re.compile(r"^\| `(\S+?)`<br>[^|]+\|[^|]+\|\s*([^|]+?)\s*\|", re.M)
-LEDGER_ROW = re.compile(r"^\| `(\S+?)` \|[^|]+\|[^|]+\| ([^|]+?) \|", re.M)
+LEDGER_ROW = re.compile(r"^\| `(\S+?)` \|[^|\n]+\|[^|\n]+\| ([^|\n]+?) \|$", re.M)
 
 
 def verify():
     text = LEDGER.read_text(encoding="utf-8")
-    ledger_rows = LEDGER_ROW.findall(text)
+    ledger_rows = LEDGER_ROW.findall(text.split("\n## 逐条状态\n", 1)[1])
     ledger = dict(ledger_rows)
     assert len(ledger_rows) == len(ledger), "Duplicate delivery ledger rows"
     spec_rows = [row for path in SPEC.glob("*.md") if path.name != "待裁定规则.md"

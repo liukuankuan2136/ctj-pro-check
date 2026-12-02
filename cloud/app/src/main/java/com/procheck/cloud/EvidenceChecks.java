@@ -39,6 +39,9 @@ final class EvidenceChecks {
 
     static Profile find(Map<String, Object> definition) {
         String id = str(definition, "evidenceProfile");
+        if ("review-checklist@1".equals(id)) {
+            return ReviewChecklistEvidence.profile(definition);
+        }
         return id == null ? null : PROFILES.get(id);
     }
 
