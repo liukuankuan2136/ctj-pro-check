@@ -16,6 +16,8 @@ public final class StaticDetectors {
                 new JavaExpressionRules.CastSpacing(), new JavaExpressionRules.ParameterSpacing(),
                 new JavaExpressionRules.NestedAssignment(),
                 new JavaMemberRules.StaticOwner(), new JavaMemberRules.OverrideAnnotation(),
-                new JavaValueRules.WeekYearPattern(), new JavaValueRules.EmptyCollection());
+                new JavaValueRules.WeekYearPattern(), new JavaValueRules.EmptyCollection(),
+                new JavaLayoutRules.ControlKeywordSpacing(), new JavaLayoutRules.LineCommentSpacing(),
+                new JavaLayoutRules.MethodLength());
     }
 }

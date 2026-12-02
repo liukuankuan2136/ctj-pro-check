@@ -1,0 +1,4682 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "控制关键字后空格",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「控制关键字后空格」场景。",
+        "decision": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "用 AST 定位 if、for、while、switch、catch、synchronized、try 资源及 do 关键字。do 后的语句体和尾部 while 独立核对。无法静态确认原始 token 边界的 Unicode 转义文件未覆盖。",
+        "verification": "在对应关键字与后续括号或语句体之间加入空格并复扫。",
+        "triggerCondition": "本模块新增或修改包含 Java 控制结构的源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "if(ok) 和 do{...} while(ok) 命中",
+          "if (ok) 和 do {...} while (ok) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.control-keyword-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.control-keyword-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.control-keyword-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.control-keyword-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.control-keyword-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "title": "行注释起始间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「行注释起始间距」场景。",
+        "decision": "注释的双斜线与注释内容之间有且仅有一个空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "对有内容的行注释检查双斜线后恰好一个普通空格。支持登记的工具指令前缀；字符串、文本块、块注释及空行注释不触发。",
+        "verification": "检查对应源码行，调整注释内容前的空格并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 行注释",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "//说明 和 //  说明 命中",
+          "// 说明 通过，字符串中的双斜线保留其字面含义"
+        ],
+        "parameters": {
+          "commentDirectivePrefixes": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.line-comment-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.line-comment-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.line-comment-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.line-comment-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.line-comment-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "title": "方法长度",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "RECOMMENDED",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「方法长度」场景。",
+        "decision": "单个方法的总行数不超过 80 行。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "读取方法签名至闭合花括号的物理行。排除纯注释行，代码同行注释、签名、括号、空行和多行字面量计入。",
+        "verification": "查看证据中的声明范围和有效行数，按职责提取方法后复扫。",
+        "triggerCondition": "本模块新增或修改含源码方法体的 Java 声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "有效 81 行命中",
+          "有效 80 行通过，独立注释行不计"
+        ],
+        "parameters": {},
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.method-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-625189bd-15e7-4498-ba03-df3f721c14e4",
+    "currentSnapshotId": "snapshot-625189bd-15e7-4498-ba03-df3f721c14e4",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "commentDirectivePrefixes": [
+            "tool:",
+            "help:"
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "控制关键字后空格",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「控制关键字后空格」场景。",
+        "decision": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "用 AST 定位 if、for、while、switch、catch、synchronized、try 资源及 do 关键字。do 后的语句体和尾部 while 独立核对。无法静态确认原始 token 边界的 Unicode 转义文件未覆盖。",
+        "verification": "在对应关键字与后续括号或语句体之间加入空格并复扫。",
+        "triggerCondition": "本模块新增或修改包含 Java 控制结构的源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "if(ok) 和 do{...} while(ok) 命中",
+          "if (ok) 和 do {...} while (ok) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "title": "行注释起始间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「行注释起始间距」场景。",
+        "decision": "注释的双斜线与注释内容之间有且仅有一个空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "对有内容的行注释检查双斜线后恰好一个普通空格。支持登记的工具指令前缀；字符串、文本块、块注释及空行注释不触发。",
+        "verification": "检查对应源码行，调整注释内容前的空格并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 行注释",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "//说明 和 //  说明 命中",
+          "// 说明 通过，字符串中的双斜线保留其字面含义"
+        ],
+        "parameters": {
+          "commentDirectivePrefixes": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "title": "方法长度",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "RECOMMENDED",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「方法长度」场景。",
+        "decision": "单个方法的总行数不超过 80 行。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "读取方法签名至闭合花括号的物理行。排除纯注释行，代码同行注释、签名、括号、空行和多行字面量计入。",
+        "verification": "查看证据中的声明范围和有效行数，按职责提取方法后复扫。",
+        "triggerCondition": "本模块新增或修改含源码方法体的 Java 声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "有效 81 行命中",
+          "有效 80 行通过，独立注释行不计"
+        ],
+        "parameters": {},
+        "detectorId": "java.method-length",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:52:40.851364300Z"
+  },
+  "firstRun": {
+    "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+    "baseSha": "aae65568c05dd6243e1f85908eeb1e356cb884f0",
+    "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+    "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 8,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "57d7d28fabb5aa8dbee40f9754766089a1f7cab477c8d1005e59e806216a45d5",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-82e0bd20-bbc3-461c-a650-7bf8c7c7ccfe",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "590ad5654cb85869c55b302266ca56a1c724b7e177a9e46c77f6a4ff445676ce",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-61ca2d91-9de1-4da5-90e0-46e69af94c67",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "3d43c433373ac9520b0ae381e58bd0fe4d720965eb03cdea1c106e5315636207",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8898e803-c17b-43d6-8e47-f5a16e117d8f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "e6acfc3a2e85467b5853c55f12c0061f0db8e8354cbd156f30b821c278a74740",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-beae134b-e715-4bf9-9eed-06f2cebf1e78",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "89c41400b1f5bb805066d062f86f2ed712299044ddb54ea3f86269218ae22d0a",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c019b2f5ddb692a02be6ce0012700ad437125471be7158c72415278eb055cd56",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "a336d60f9e281c05a516f88d6fbc6ac29e71a8b06680af03fb6ef5c204d345a0",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "aecbdc79d61b4980c66a58aa48b534ff7a837cecc6e01f7cac34b4486d7a0ff7",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "ff4ee089fd3b72b74167a97fb43984b4c3e3c3a8695ddfcdd0b0fdecf67b7d8b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-f692ab44-1a3c-4eb8-952a-318fe7b942a0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "8faba41aab913d56834428c98a44d9cbc16fbb28bbe95ca3b764b92b4128f07e",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-94d8170f-aea2-4823-a459-3ef27303049e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "f6c7e71218aba9679e7e40c8218ca4820e8bbb0f6bdc1a15cd5f40d9f8a1d6fc",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa10122d-352c-4762-a30e-e25883d69975",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "ac7b6825896d559b2e4d8c60fdef44569f47e28a945c7de9081e7a2f8d5758ab",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "609d2f2c53db6f36759674fb296339fb314b6ba467821c97e9f6072e3ce80ff7",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c131a534e033a11ab1207e4b60005ddfc320fba84d4872ded1254605e1321e1b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "312a7e4f1ee1965ec228512f6a2a667e40423303c20924a33aee32957000228c",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": "finding-1d254674-63ac-49bf-8489-efcc6e749463",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "225e5a5bb05109d7d8bd995ea21f9075dbac03c7dd6b3df0abe571ede2e5ca8b",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "57d7d28fabb5aa8dbee40f9754766089a1f7cab477c8d1005e59e806216a45d5",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-82e0bd20-bbc3-461c-a650-7bf8c7c7ccfe",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "590ad5654cb85869c55b302266ca56a1c724b7e177a9e46c77f6a4ff445676ce",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-61ca2d91-9de1-4da5-90e0-46e69af94c67",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "3d43c433373ac9520b0ae381e58bd0fe4d720965eb03cdea1c106e5315636207",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8898e803-c17b-43d6-8e47-f5a16e117d8f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "e6acfc3a2e85467b5853c55f12c0061f0db8e8354cbd156f30b821c278a74740",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-beae134b-e715-4bf9-9eed-06f2cebf1e78",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "ff4ee089fd3b72b74167a97fb43984b4c3e3c3a8695ddfcdd0b0fdecf67b7d8b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-f692ab44-1a3c-4eb8-952a-318fe7b942a0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "8faba41aab913d56834428c98a44d9cbc16fbb28bbe95ca3b764b92b4128f07e",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-94d8170f-aea2-4823-a459-3ef27303049e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "f6c7e71218aba9679e7e40c8218ca4820e8bbb0f6bdc1a15cd5f40d9f8a1d6fc",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa10122d-352c-4762-a30e-e25883d69975",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "312a7e4f1ee1965ec228512f6a2a667e40423303c20924a33aee32957000228c",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": "finding-1d254674-63ac-49bf-8489-efcc6e749463",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+    "baseSha": "aae65568c05dd6243e1f85908eeb1e356cb884f0",
+    "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+    "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "57d7d28fabb5aa8dbee40f9754766089a1f7cab477c8d1005e59e806216a45d5",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-82e0bd20-bbc3-461c-a650-7bf8c7c7ccfe",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "590ad5654cb85869c55b302266ca56a1c724b7e177a9e46c77f6a4ff445676ce",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-61ca2d91-9de1-4da5-90e0-46e69af94c67",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "3d43c433373ac9520b0ae381e58bd0fe4d720965eb03cdea1c106e5315636207",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8898e803-c17b-43d6-8e47-f5a16e117d8f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "e6acfc3a2e85467b5853c55f12c0061f0db8e8354cbd156f30b821c278a74740",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-beae134b-e715-4bf9-9eed-06f2cebf1e78",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "89c41400b1f5bb805066d062f86f2ed712299044ddb54ea3f86269218ae22d0a",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c019b2f5ddb692a02be6ce0012700ad437125471be7158c72415278eb055cd56",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "a336d60f9e281c05a516f88d6fbc6ac29e71a8b06680af03fb6ef5c204d345a0",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "aecbdc79d61b4980c66a58aa48b534ff7a837cecc6e01f7cac34b4486d7a0ff7",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "ff4ee089fd3b72b74167a97fb43984b4c3e3c3a8695ddfcdd0b0fdecf67b7d8b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-f692ab44-1a3c-4eb8-952a-318fe7b942a0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "8faba41aab913d56834428c98a44d9cbc16fbb28bbe95ca3b764b92b4128f07e",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-94d8170f-aea2-4823-a459-3ef27303049e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "f6c7e71218aba9679e7e40c8218ca4820e8bbb0f6bdc1a15cd5f40d9f8a1d6fc",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa10122d-352c-4762-a30e-e25883d69975",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "ac7b6825896d559b2e4d8c60fdef44569f47e28a945c7de9081e7a2f8d5758ab",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "609d2f2c53db6f36759674fb296339fb314b6ba467821c97e9f6072e3ce80ff7",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c131a534e033a11ab1207e4b60005ddfc320fba84d4872ded1254605e1321e1b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "312a7e4f1ee1965ec228512f6a2a667e40423303c20924a33aee32957000228c",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": "finding-1d254674-63ac-49bf-8489-efcc6e749463",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "225e5a5bb05109d7d8bd995ea21f9075dbac03c7dd6b3df0abe571ede2e5ca8b",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "57d7d28fabb5aa8dbee40f9754766089a1f7cab477c8d1005e59e806216a45d5",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-82e0bd20-bbc3-461c-a650-7bf8c7c7ccfe",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "590ad5654cb85869c55b302266ca56a1c724b7e177a9e46c77f6a4ff445676ce",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-61ca2d91-9de1-4da5-90e0-46e69af94c67",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "3d43c433373ac9520b0ae381e58bd0fe4d720965eb03cdea1c106e5315636207",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8898e803-c17b-43d6-8e47-f5a16e117d8f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "e6acfc3a2e85467b5853c55f12c0061f0db8e8354cbd156f30b821c278a74740",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewLayout/controls(boolean,int[])",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-beae134b-e715-4bf9-9eed-06f2cebf1e78",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "ff4ee089fd3b72b74167a97fb43984b4c3e3c3a8695ddfcdd0b0fdecf67b7d8b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-f692ab44-1a3c-4eb8-952a-318fe7b942a0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "8faba41aab913d56834428c98a44d9cbc16fbb28bbe95ca3b764b92b4128f07e",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-94d8170f-aea2-4823-a459-3ef27303049e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "f6c7e71218aba9679e7e40c8218ca4820e8bbb0f6bdc1a15cd5f40d9f8a1d6fc",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa10122d-352c-4762-a30e-e25883d69975",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+        "identity": "312a7e4f1ee1965ec228512f6a2a667e40423303c20924a33aee32957000228c",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+            "path": "app-web/src/main/java/example/NewLayout.java",
+            "startLine": 12,
+            "endLine": 94,
+            "symbol": "example/NewLayout/longMethod()",
+            "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+            "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": "finding-1d254674-63ac-49bf-8489-efcc6e749463",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+    "baseSha": "aae65568c05dd6243e1f85908eeb1e356cb884f0",
+    "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+    "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "b8b61691490be1bca4540b70c62983bd721047eb5563cc166242c968dfd8f5c3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.control-keyword-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8a4952d91f159855fdb835af498c63522717761d3e1870893e9a2b91a5346c6a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.line-comment-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewLayout.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldLayout.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownLayout.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc64a495e5b78d32c5f9d4cfd3a1dfdd5b26874f4fd01198cf42ec1f6257e7f3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "89c41400b1f5bb805066d062f86f2ed712299044ddb54ea3f86269218ae22d0a",
+        "title": "控制关键字后缺少空格",
+        "description": "if 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        if(active) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c019b2f5ddb692a02be6ce0012700ad437125471be7158c72415278eb055cd56",
+        "title": "控制关键字后缺少空格",
+        "description": "do 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "a336d60f9e281c05a516f88d6fbc6ac29e71a8b06680af03fb6ef5c204d345a0",
+        "title": "控制关键字后缺少空格",
+        "description": "while 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        do{} while(active);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "aecbdc79d61b4980c66a58aa48b534ff7a837cecc6e01f7cac34b4486d7a0ff7",
+        "title": "控制关键字后缺少空格",
+        "description": "for 与后续括号或语句体需要以空白分隔。",
+        "verification": "在控制关键字后保留空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldLayout/controls(boolean,int[])",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        for(int value : values) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "ac7b6825896d559b2e4d8c60fdef44569f47e28a945c7de9081e7a2f8d5758ab",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //tight",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "609d2f2c53db6f36759674fb296339fb314b6ba467821c97e9f6072e3ce80ff7",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //  extra",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "c131a534e033a11ab1207e4b60005ddfc320fba84d4872ded1254605e1321e1b",
+        "title": "双斜线后注释间距不规范",
+        "description": "有内容的行注释在双斜线后应保留一个空格。",
+        "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": null,
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "        //\ttab",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldLayout.java",
+        "identity": "225e5a5bb05109d7d8bd995ea21f9075dbac03c7dd6b3df0abe571ede2e5ca8b",
+        "title": "方法长度超过 80 行",
+        "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+        "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+        "evidence": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+            "path": "app-web/src/main/java/example/OldLayout.java",
+            "startLine": 13,
+            "endLine": 95,
+            "symbol": "example/OldLayout/oldLength()",
+            "fileDigest": "bfcd781ce8bfb3e7fc916944efa50fe948c8f6648007e6fe8a7f2ae4fe1b5371",
+            "anchorText": "    void oldLength() {\n\n\n\n\n\n\n",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "effectiveLines": 81,
+          "maxLines": 80
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-1d254674-63ac-49bf-8489-efcc6e749463",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-11"
+      ],
+      "ruleId": "SS-01-03-11",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.method-length",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "方法长度超过 80 行",
+      "description": "从方法声明到结束括号共计 81 行，排除纯注释行。",
+      "impact": "单个方法的总行数不超过 80 行。",
+      "verification": "按职责提取独立方法，并复核边界、资源释放及异常传播。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 12,
+          "endLine": 94,
+          "symbol": "example/NewLayout/longMethod()",
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "    void longMethod() {\n\n\n\n\n\n\n",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "effectiveLines": 81,
+        "maxLines": 80
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.764151500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-61ca2d91-9de1-4da5-90e0-46e69af94c67",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-03"
+      ],
+      "ruleId": "SS-01-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.control-keyword-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "控制关键字后缺少空格",
+      "description": "do 与后续括号或语句体需要以空白分隔。",
+      "impact": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+      "verification": "在控制关键字后保留空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example/NewLayout/controls(boolean,int[])",
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        do{} while(active);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.764151500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-82e0bd20-bbc3-461c-a650-7bf8c7c7ccfe",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-03"
+      ],
+      "ruleId": "SS-01-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.control-keyword-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "控制关键字后缺少空格",
+      "description": "if 与后续括号或语句体需要以空白分隔。",
+      "impact": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+      "verification": "在控制关键字后保留空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "example/NewLayout/controls(boolean,int[])",
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        if(active) {}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.764151500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-8898e803-c17b-43d6-8e47-f5a16e117d8f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-03"
+      ],
+      "ruleId": "SS-01-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.control-keyword-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "控制关键字后缺少空格",
+      "description": "while 与后续括号或语句体需要以空白分隔。",
+      "impact": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+      "verification": "在控制关键字后保留空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example/NewLayout/controls(boolean,int[])",
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        do{} while(active);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.765151Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-94d8170f-aea2-4823-a459-3ef27303049e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-06"
+      ],
+      "ruleId": "SS-01-03-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.line-comment-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "双斜线后注释间距不规范",
+      "description": "有内容的行注释在双斜线后应保留一个空格。",
+      "impact": "注释的双斜线与注释内容之间有且仅有一个空格。",
+      "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": null,
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        //  extra",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.765151Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-beae134b-e715-4bf9-9eed-06f2cebf1e78",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-03"
+      ],
+      "ruleId": "SS-01-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.control-keyword-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "控制关键字后缺少空格",
+      "description": "for 与后续括号或语句体需要以空白分隔。",
+      "impact": "if/for/while/switch/do 等保留字与括号之间都必须加空格。",
+      "verification": "在控制关键字后保留空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/NewLayout/controls(boolean,int[])",
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        for(int value : values) {}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.765151Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-f692ab44-1a3c-4eb8-952a-318fe7b942a0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-06"
+      ],
+      "ruleId": "SS-01-03-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.line-comment-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "双斜线后注释间距不规范",
+      "description": "有内容的行注释在双斜线后应保留一个空格。",
+      "impact": "注释的双斜线与注释内容之间有且仅有一个空格。",
+      "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": null,
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        //tight",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.765151Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fa10122d-352c-4762-a30e-e25883d69975",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-06"
+      ],
+      "ruleId": "SS-01-03-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.line-comment-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "assignmentCommitShas": [
+        "5ab60852d01d27b0473ef9fdae16d2a5da51d978"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewLayout.java",
+      "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+      "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+      "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "title": "双斜线后注释间距不规范",
+      "description": "有内容的行注释在双斜线后应保留一个空格。",
+      "impact": "注释的双斜线与注释内容之间有且仅有一个空格。",
+      "verification": "将双斜线和注释内容之间规范为恰好一个普通空格。",
+      "evidence": [
+        {
+          "revision": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "path": "app-web/src/main/java/example/NewLayout.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": null,
+          "fileDigest": "70e681468fd39f5c94a0a0a34b8d7002aebd053fe686482fa20875568b16cf51",
+          "anchorText": "        //\ttab",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+      "resolvedHeadSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+      "resolvedSnapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-514588ce-8c01-4f7e-a727-2f18f54ee486",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:44.763674600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f0aac5f3-4482-492c-9350-ec052333e49b",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "5ab60852d01d27b0473ef9fdae16d2a5da51d978",
+          "changedAt": "2026-12-02T23:52:48.478763200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:48.766151300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7586f12a-0b61-4b8f-a56d-ff924dadbd5d",
+          "snapshotId": "snapshot-647137a9-e972-4d0c-b3d1-3da2dca8fcc1",
+          "headSha": "a6ff6f33b0cce1e1896918c37bf91b2109a7cf8b",
+          "changedAt": "2026-12-02T23:52:49.532316100Z"
+        }
+      ]
+    }
+  ]
+}

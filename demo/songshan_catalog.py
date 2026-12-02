@@ -97,6 +97,21 @@ AUTOMATION = {
         "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
         "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
     },
+    "SS-01-03-03": {
+        "detectorId": "java.control-keyword-spacing",
+        "triggerCondition": "本模块新增或修改包含 Java 控制结构的源码",
+        "coverageBoundary": "用 AST 定位 if、for、while、switch、catch、synchronized、try 资源及 do 关键字。do 后的语句体和尾部 while 独立核对。无法静态确认原始 token 边界的 Unicode 转义文件未覆盖。",
+        "examples": ["if(ok) 和 do{...} while(ok) 命中", "if (ok) 和 do {...} while (ok) 通过"],
+        "verification": "在对应关键字与后续括号或语句体之间加入空格并复扫。",
+    },
+    "SS-01-03-06": {
+        "detectorId": "java.line-comment-spacing",
+        "triggerCondition": "本模块新增或修改 Java 行注释",
+        "coverageBoundary": "对有内容的行注释检查双斜线后恰好一个普通空格。支持登记的工具指令前缀；字符串、文本块、块注释及空行注释不触发。",
+        "examples": ["//说明 和 //  说明 命中", "// 说明 通过，字符串中的双斜线保留其字面含义"],
+        "verification": "检查对应源码行，调整注释内容前的空格并复扫。",
+        "parameters": {"commentDirectivePrefixes": {"type": "TEXTS", "required": False}},
+    },
     "SS-01-03-07": {
         "detectorId": "java.cast-spacing",
         "triggerCondition": "本模块新增或修改 Java 源码中的强转表达式",
@@ -110,6 +125,13 @@ AUTOMATION = {
         "coverageBoundary": "检查 Java 方法和构造器相邻参数的逗号后空格。逗号后的合法换行由折行规则核对，字符串、注释和类型参数中的逗号不充当分隔符。",
         "examples": ["call(left,right) 命中", "call(left, right) 与逗号后换行通过"],
         "verification": "在逗号后保留一个空格，或在逗号后换行，然后复扫。",
+    },
+    "SS-01-03-11": {
+        "detectorId": "java.method-length",
+        "triggerCondition": "本模块新增或修改含源码方法体的 Java 声明",
+        "coverageBoundary": "读取方法签名至闭合花括号的物理行。排除纯注释行，代码同行注释、签名、括号、空行和多行字面量计入。",
+        "examples": ["有效 81 行命中", "有效 80 行通过，独立注释行不计"],
+        "verification": "查看证据中的声明范围和有效行数，按职责提取方法后复扫。",
     },
     "SS-01-08-09": {
         "detectorId": "java.nested-assignment",

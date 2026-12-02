@@ -332,6 +332,8 @@ final class Rules {
             boolean valid = switch (str(spec, "type")) {
                 case "TEXT" -> value instanceof String s && !s.isBlank()
                         && (!(spec.get("allowedValues") instanceof List<?> allowed) || allowed.contains(s));
+                case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
+                        item instanceof String s && !s.isBlank() && s.equals(s.strip()));
                 case "PATHS" -> value instanceof List<?> l && l.stream().allMatch(Rules::relativePath);
                 case "LIBRARY_GROUPS" -> value instanceof Map<?, ?> groups && !groups.isEmpty()
                         && groups.entrySet().stream().allMatch(group -> group.getKey() instanceof String s && !s.isBlank()
