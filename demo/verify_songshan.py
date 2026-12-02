@@ -1644,6 +1644,13 @@ def run_songshan(example=None, batch_examples=None):
             review_checklist_fixture.review_checklists(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-naming-review-") as directory:
+        app = Cloud(Path(directory), initializer=review_checklist_fixture.initialize_naming)
+        try:
+            app.start()
+            review_checklist_fixture.naming_checklists(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
 
 
 def self_review(base):

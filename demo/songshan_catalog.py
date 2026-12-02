@@ -5,6 +5,7 @@ Regeneration also reads the tracked PDF and requires pypdf.
 """
 import argparse
 from songshan_review_checklists import REVIEW_CHECKLISTS
+from songshan_naming_review import NAMING_REVIEW_CHECKLISTS
 from collections import Counter
 import hashlib
 import json
@@ -239,10 +240,11 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "核验当前设计的评审记录、参与人、风险、遗留项和结论，未决评审保留未覆盖。",
     },
 }
+CHECKLISTS = REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。"}
-    for rule, criteria in REVIEW_CHECKLISTS.items()
+    for rule, criteria in CHECKLISTS.items()
 })
 MAPPINGS = {
     "SS-02-02-04": [{
@@ -307,7 +309,7 @@ def verify_catalog(records):
         assert record["capability"] == capability(row), rule
         assert record.get("relatedRules", []) == MAPPINGS.get(rule, []), rule
         assert record.get("evidenceProfile") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceProfile"), rule
-        assert record.get("reviewChecklist") == REVIEW_CHECKLISTS.get(rule), rule
+        assert record.get("reviewChecklist") == CHECKLISTS.get(rule), rule
         if record.get("detectorId"):
             assert record["detectorVersion"] and len(record["examples"]) >= 2, rule
 
@@ -411,8 +413,8 @@ def generate():
                 "evidenceTarget": {"type": "TEXT", "required": True},
                 **evidence.get("parameters", {}),
             })
-            if rule in REVIEW_CHECKLISTS:
-                record["evidenceRequirement"] += " 明确核对 " + " ".join(item["fact"] for item in REVIEW_CHECKLISTS[rule])
+            if rule in CHECKLISTS:
+                record["evidenceRequirement"] += " 明确核对 " + " ".join(item["fact"] for item in CHECKLISTS[rule])
         if state == "NAVIGATION":
             record["childRuleIds"] = [child["ruleId"] for child in rows if child["handbook"]["parentRuleId"] == rule]
         records.append(record)

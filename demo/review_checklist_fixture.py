@@ -4,11 +4,20 @@ from datetime import datetime, timedelta, timezone
 import json
 
 from init import commit, git, write
+from songshan_naming_review import NAMING_REVIEW_CHECKLISTS
 from songshan_review_checklists import REVIEW_CHECKLISTS
 from verify import DEV, REPO, require
 
 TEST_REVIEW = "app-web/src/test/java/example/ReviewSubject.java"
 LIBRARY_REVIEW = "app-web/release/library-review.md"
+NAMING_REVIEW = "app-web/src/main/java/example/OrderService.java"
+NAMING_SOURCE = """package example;
+class OrderService {
+    int calculateRetry(int attempts) {
+        return attempts + 7;
+    }
+}
+"""
 
 
 def initialize(repo):
@@ -23,11 +32,32 @@ def initialize(repo):
     return base, commit(repo, "change test design and library evidence", 8)
 
 
-def review_checklists(app, binding, preview, record_batch, examples=None):
-    rules = list(REVIEW_CHECKLISTS)
+def initialize_naming(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-qb", "main")
+    write(repo, NAMING_REVIEW, "package example; class OrderService {}\n")
+    base = commit(repo, "baseline naming example", 10)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, NAMING_REVIEW, NAMING_SOURCE)
+    return base, commit(repo, "add reviewed naming and constants", 11)
+
+
+def repair_naming(repo):
+    fixed = NAMING_SOURCE.replace("    int calculateRetry", "    static final int MAX_RETRY_COUNT = 7;\n    int calculateRetry")
+    write(repo, NAMING_REVIEW, fixed.replace("attempts + 7", "attempts + MAX_RETRY_COUNT"))
+    return commit(repo, "apply human naming review", 12)
+
+
+def repair_testing_and_library(repo):
+    write(repo, TEST_REVIEW, "package example; class ReviewSubject { int verified = 3; }\n")
+    write(repo, LIBRARY_REVIEW, "# Library dependency review\n\nApproved release scope.\n")
+    return commit(repo, "fix review criteria", 9)
+
+
+def exercise(app, binding, preview, record_batch, checklists, subjects, repair, sample, examples):
+    rules = list(checklists)
     environment = "review-design"
     scope = "reviewed-change"
-    subjects = {rule: TEST_REVIEW if rule.startswith("SS-03") else LIBRARY_REVIEW for rule in rules}
     original = app.snapshot()
     bindings = [dict(binding(rule), parameters={"evidenceSubject": subjects[rule], "evidenceEnvironment": environment,
                                                "evidenceTarget": scope}) for rule in rules]
@@ -35,7 +65,7 @@ def review_checklists(app, binding, preview, record_batch, examples=None):
     require(not trial["conflicts"] and trial["triggerableRuleCount"] == len(rules), trial)
     for definition in trial["rules"]:
         rule = definition["ruleId"]
-        require(definition["reviewChecklist"] == REVIEW_CHECKLISTS[rule], definition)
+        require(definition["reviewChecklist"] == checklists[rule], definition)
     release = app.publish(original, bindings)
     stamp = datetime.now(timezone.utc)
 
@@ -52,7 +82,7 @@ def review_checklists(app, binding, preview, record_batch, examples=None):
     def valid_observations(rule):
         return [{"criterionId": criterion["criterionId"], "decision": "SATISFIED",
                  "reference": "archive://fixture/" + criterion["criterionId"],
-                 "observedFact": "评审记录已对应具体材料。"} for criterion in REVIEW_CHECKLISTS[rule]]
+                 "observedFact": "模拟观察已覆盖该事实。"} for criterion in checklists[rule]]
 
     def decisions(run):
         return {row["ruleId"]: row["status"] for row in run["evidenceReviews"]}
@@ -94,18 +124,17 @@ def review_checklists(app, binding, preview, record_batch, examples=None):
     rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
     require(rescan["createdFindingCount"] == 0 and {hit["findingId"] for hit in rescan["newHits"]} == ids, rescan)
 
-    write(app.repo, TEST_REVIEW, "package example; class ReviewSubject { int verified = 3; }\n")
-    write(app.repo, LIBRARY_REVIEW, "# Library dependency review\n\nApproved release scope.\n")
-    fixed = commit(app.repo, "fix review criteria", 9)
+    fixed = repair(app.repo)
     missing_recheck = app.runtime(app.scan())
     require(decisions(missing_recheck) == dict.fromkeys(rules, "NOT_COVERED")
             and all(app.call("/findings/" + finding)["status"] != "RESOLVED" for finding in ids), missing_recheck["coverage"])
     fixed_reports = []
     for rule in rules:
         observations = valid_observations(rule)
-        if rule == "SS-03-01-13":
-            observations[1] = dict(observations[1], decision="APPROVED_EXCEPTION",
-                                   observedFact="研发及测试批准由专项验收覆盖场景。", approvalRef="review://scope-exception")
+        for index, criterion in enumerate(checklists[rule]):
+            if "exceptionCondition" in criterion:
+                observations[index] = dict(observations[index], decision="APPROVED_EXCEPTION",
+                                           observedFact=criterion["exceptionCondition"], approvalRef="review://scope-exception")
         fixed_reports.append(submit(rule, observations, fixed))
     repaired = app.runtime(app.scan())
     require(repaired["snapshotId"] == first["snapshotId"] and repaired["status"] == "COMPLETE"
@@ -114,10 +143,22 @@ def review_checklists(app, binding, preview, record_batch, examples=None):
     require(all(item["status"] == "RESOLVED" and item["resolvedRunId"] == repaired["runId"]
                 and any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
                         for row in item["history"]) for item in histories), histories)
-    record_batch(examples, "rule-executors-12-review-checklists.json", trial, first, rescan, repaired, histories,
+    record_batch(examples, sample, trial, first, rescan, repaired, histories,
                  incompleteRun={k: uncovered[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
                  missingRecheckRun={k: missing_recheck[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
                  reports=[expired, *incomplete, *baseline, *failures, *fixed_reports])
     print(json.dumps({"reviewChecklistRunId": first["runId"], "snapshotId": first["snapshotId"],
                       "baseSha": first["baseSha"], "headSha": first["headSha"], "rescanRunId": rescan["runId"],
                       "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
+
+
+def review_checklists(app, binding, preview, record_batch, examples=None):
+    subjects = {rule: TEST_REVIEW if rule.startswith("SS-03") else LIBRARY_REVIEW for rule in REVIEW_CHECKLISTS}
+    exercise(app, binding, preview, record_batch, REVIEW_CHECKLISTS, subjects, repair_testing_and_library,
+             "rule-executors-12-review-checklists.json", examples)
+
+
+def naming_checklists(app, binding, preview, record_batch, examples=None):
+    subjects = dict.fromkeys(NAMING_REVIEW_CHECKLISTS, NAMING_REVIEW)
+    exercise(app, binding, preview, record_batch, NAMING_REVIEW_CHECKLISTS, subjects, repair_naming,
+             "rule-executors-13-naming-review.json", examples)
