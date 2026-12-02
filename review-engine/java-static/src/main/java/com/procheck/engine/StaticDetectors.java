@@ -10,6 +10,7 @@ public final class StaticDetectors {
                 new JavaRules.UtilBoundary(), new PomDetector(), new JarDetector(),
                 new HandbookJavaRules.ControlBracesDetector(), new HandbookJavaRules.BigDecimalConstructorDetector(),
                 new HandbookJavaRules.ExecutorsFactoryDetector(), new HandbookJavaRules.FinallyReturnDetector(),
-                new JavaDeclarationRules.EnumNames(), new JavaDeclarationRules.LongSuffix());
+                new JavaDeclarationRules.EnumNames(), new JavaDeclarationRules.LongSuffix(),
+                new JavaDateRules.CurrentMillis(), new JavaDateRules.JdbcDateTypes());
     }
 }

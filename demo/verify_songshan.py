@@ -321,6 +321,21 @@ OLD_DECLARATIONS = JAVA + "OldDeclarations.java"
 GOOD_DECLARATIONS = JAVA + "GoodDeclarations.java"
 
 
+def record_batch(directory, name, preview_result, first, rescan, repaired, findings, **details):
+    if directory is None:
+        return
+    run_fields = ("runId", "baseSha", "headSha", "snapshotId", "status", "executedRuleCount", "createdFindingCount",
+                  "coverage", "rawHits", "newHits", "evidenceReviews")
+
+    def run_detail(run):
+        return {key: run[key] for key in run_fields if key in run}
+
+    result = {"releasePreview": preview_result, "ruleSnapshot": first["ruleSnapshot"], "firstRun": run_detail(first),
+              "rescan": run_detail(rescan), "recheck": run_detail(repaired), "findings": findings, **details}
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / name).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def initialize_declarations(repo):
     repo.mkdir(parents=True)
     git(repo, "init", "-q", "-b", "main")
@@ -352,7 +367,7 @@ class GoodAmounts { long widened = 42, explicit = 42L; }
     return base, commit(repo, "introduce declarations and move existing ones", 21)
 
 
-def declaration_rules(app):
+def declaration_rules(app, examples=None):
     base_release = app.snapshot()
     bindings = [binding(ENUM_RULE), binding(LONG_RULE)]
     trial = preview(app, base_release, bindings)
@@ -383,17 +398,19 @@ def declaration_rules(app):
     resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
     require({row["findingId"] for row in resolved} == findings and all(
         row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in resolved), resolved)
-    for finding in sorted(findings):
-        history = app.call("/findings/" + finding)["history"]
+    resolved_details = [app.call("/findings/" + finding) for finding in sorted(findings)]
+    for finding in resolved_details:
+        history = finding["history"]
         require(any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
                     for row in history), history)
+    record_batch(examples, "rule-executors-01-declarations.json", trial, first, rescan, repaired, resolved_details)
     print(json.dumps({"declarationRunId": first["runId"], "baseSha": first["baseSha"], "headSha": first["headSha"],
                       "snapshotId": first["snapshotId"], "rescanRunId": rescan["runId"],
                       "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"],
                       "resolvedFindings": sorted(findings)}))
 
 
-def evidence_rules(app):
+def evidence_rules(app, examples=None):
     ci, heap, storage = "SS-03-01-03", "SS-06-03-04", "SS-07-01-01"
     environment = "controlled-example"
     subject = OLD_DECLARATIONS
@@ -473,7 +490,7 @@ def evidence_rules(app):
     duplicate = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
     require(duplicate["createdFindingCount"] == 0 and duplicate["newHits"][0]["findingId"] == finding, duplicate)
 
-    submit(heap, material=dict(materials[heap], effectiveMaxBytes=2048))
+    conflicting = submit(heap, material=dict(materials[heap], effectiveMaxBytes=2048))
     conflict = app.runtime(app.scan())
     require(results(conflict)[heap]["status"] == "NOT_COVERED"
             and "冲突" in results(conflict)[heap]["reason"], results(conflict)[heap])
@@ -481,20 +498,124 @@ def evidence_rules(app):
 
     write(app.repo, subject, "// Added for evidence recheck\n" + (app.repo / subject).read_text(encoding="utf-8"))
     fixed = commit(app.repo, "make isolated test repeatable", 23)
-    for rule in materials:
-        submit(rule, head=fixed)
+    fixed_reports = [submit(rule, head=fixed) for rule in materials]
     repaired = app.runtime(app.scan())
     require(repaired["snapshotId"] == original["snapshotId"] and repaired["status"] == "COMPLETE"
             and all(row["status"] == "PASS" for row in results(repaired).values()), results(repaired))
     resolved = app.call("/findings/" + finding)
     require(resolved["status"] == "RESOLVED" and resolved["resolvedRunId"] == repaired["runId"], resolved)
+    record_batch(examples, "rule-executors-02-evidence.json", draft, original, duplicate, repaired, [resolved],
+                 missingEvidenceRun={k: missing[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 conflictRun={k: conflict[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 reports=[expired, unrelated_baseline, baseline, failed, approved_heap, approved_design, conflicting, *fixed_reports])
     print(json.dumps({"evidenceRunId": original["runId"], "snapshotId": original["snapshotId"],
                       "baseSha": original["baseSha"], "headSha": original["headSha"], "missingRunId": missing["runId"],
                       "failedEvidenceId": failed["evidenceId"], "findingId": finding, "fixedRunId": repaired["runId"],
                       "fixedHeadSha": repaired["headSha"]}))
 
 
-def run_songshan(example=None):
+DATE_MILLIS_RULE = "SS-01-05-03"
+DATE_JDBC_RULE = "SS-01-05-04"
+DATES = JAVA + "DateAccess.java"
+OLD_DATES = JAVA + "EarlierDateUse.java"
+GOOD_DATES = JAVA + "SupportedDates.java"
+UNKNOWN_DATES = JAVA + "UnavailableDates.java"
+
+
+def initialize_dates(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = """package example;
+class EarlierDateUse {
+    long millis() { return new java.util.Date().getTime(); }
+    java.sql.Time existing;
+}
+"""
+    write(repo, OLD_DATES, old)
+    base = commit(repo, "baseline with existing Date API references", 25)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_DATES, "\n" + old)
+    write(repo, DATES, """package example;
+import java.util.Date;
+import static java.sql.Timestamp.valueOf;
+class DateAccess {
+    long millis() { return (new Date()).getTime(); }
+    Object timestamp() { return valueOf("2020-01-01 00:00:00"); }
+    java.sql.Date stored;
+    Object sqlDate() { return new java.sql.Date(10L); }
+}
+""")
+    write(repo, GOOD_DATES, """package example;
+class SupportedDates {
+    static class Timestamp {
+        static Object valueOf(String value) { return value; }
+    }
+    static class Date {
+        long getTime() { return 1L; }
+    }
+    long current() { return System.currentTimeMillis(); }
+    long historical() { return new java.util.Date(10L).getTime(); }
+    long existing(java.util.Date value) { return value.getTime(); }
+    long customDate() { return new Date().getTime(); }
+    Object customTimestamp() { return Timestamp.valueOf("value"); }
+    java.time.Instant instant;
+}
+""")
+    write(repo, UNKNOWN_DATES, """package example;
+import absent.Date;
+import absent.Timestamp;
+class UnavailableDates {
+    long value() { return new Date().getTime(); }
+    Timestamp unknown;
+}
+""")
+    return base, commit(repo, "add confirmed and unresolved Date references", 26)
+
+
+def date_rules(app, examples=None):
+    rules = {DATE_MILLIS_RULE, DATE_JDBC_RULE}
+    current = app.snapshot()
+    bindings = [binding(rule) for rule in sorted(rules)]
+    trial = preview(app, current, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
+    release = app.publish(current, bindings)
+    first = app.runtime(app.scan())
+    require(first["status"] == "PARTIAL" and first["snapshotId"] == release["snapshotId"]
+            and first["createdFindingCount"] == 4, first["newHits"])
+    require({(hit["ruleId"], hit["evidence"][0]["startLine"]) for hit in first["newHits"]} ==
+            {(DATE_MILLIS_RULE, 5), (DATE_JDBC_RULE, 6), (DATE_JDBC_RULE, 7), (DATE_JDBC_RULE, 8)}, first["newHits"])
+    require(all(hit["subjectPath"] == DATES and hit["findingDisposition"] == "CREATED"
+                for hit in first["newHits"]), first["newHits"])
+    require({hit["ruleId"] for hit in first["rawHits"] if hit["subjectPath"] == OLD_DATES
+             and hit["findingDisposition"] == "NOT_DISPATCHED"} == rules, first["rawHits"])
+    for path, status in ((GOOD_DATES, "PASS"), (UNKNOWN_DATES, "NOT_COVERED")):
+        require({row["ruleId"] for row in first["coverage"] if row["path"] == path and row["status"] == status} == rules,
+                first["coverage"])
+    ids = {hit["findingId"] for hit in first["newHits"]}
+    again = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(again["createdFindingCount"] == 0 and {hit["findingId"] for hit in again["newHits"]} == ids, again["newHits"])
+    write(app.repo, DATES, """package example;
+class DateAccess {
+    long millis() { return System.currentTimeMillis(); }
+    java.time.Instant stored;
+    Object sqlDate() { return java.time.Instant.ofEpochMilli(10L); }
+}
+""")
+    fixed = commit(app.repo, "replace confirmed legacy Date references", 27)
+    repaired = app.runtime(app.scan())
+    require(repaired["status"] == "PARTIAL" and repaired["snapshotId"] == first["snapshotId"] and not repaired["newHits"],
+            repaired["coverage"])
+    resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require({item["findingId"] for item in resolved} == ids and all(
+        item["status"] == "RESOLVED" and item["resolvedRunId"] == repaired["runId"] for item in resolved), resolved)
+    record_batch(examples, "rule-executors-03-dates.json", trial, first, again, repaired,
+                 [app.call("/findings/" + finding) for finding in sorted(ids)])
+    print(json.dumps({"dateRunId": first["runId"], "snapshotId": first["snapshotId"], "baseSha": first["baseSha"],
+                      "headSha": first["headSha"], "rescanRunId": again["runId"], "fixedRunId": repaired["runId"],
+                      "fixedHeadSha": fixed, "resolvedFindings": sorted(ids)}))
+
+
+def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
                     extra_environment={"PROCHECK_DEMO_SECOND_DEV_TOKEN": DEV_SECOND})
@@ -511,14 +632,21 @@ def run_songshan(example=None):
         app = Cloud(Path(directory), initializer=initialize_declarations)
         try:
             app.start()
-            declaration_rules(app)
+            declaration_rules(app, batch_examples)
         finally:
             app.stop()
     with tempfile.TemporaryDirectory(prefix="procheck-evidence-") as directory:
         app = Cloud(Path(directory), initializer=initialize_declarations)
         try:
             app.start()
-            evidence_rules(app)
+            evidence_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-dates-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_dates)
+        try:
+            app.start()
+            date_rules(app, batch_examples)
         finally:
             app.stop()
 
@@ -556,8 +684,9 @@ if __name__ == "__main__":
     modes = cli.add_mutually_exclusive_group()
     modes.add_argument("--self-review", metavar="BASE_SHA", help="Review this repository's committed Java diff using the four rules")
     modes.add_argument("--example", type=Path, help="Save the tested snapshot, findings and recheck as JSON")
+    cli.add_argument("--batch-examples", type=Path, help="Save the rule executor batch acceptance responses in a directory")
     options = cli.parse_args()
     if options.self_review:
         self_review(options.self_review)
     else:
-        run_songshan(options.example)
+        run_songshan(options.example, options.batch_examples)

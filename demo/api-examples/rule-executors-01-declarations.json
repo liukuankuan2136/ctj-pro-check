@@ -1,0 +1,3228 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "title": "枚举及成员命名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "REFERENCE",
+          "page": 3,
+          "physicalPage": 6,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「枚举及成员命名」场景。",
+        "decision": "枚举类名带上 Enum 后缀，枚举成员名称需要全大写，单词间用下划线隔开。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查枚举类型的 Enum 后缀和枚举常量的大写下划线分词。枚举的普通字段和方法按对应声明规则检查。",
+        "verification": "核对枚举类型或常量声明，调整名称后复扫，并核对外部序列化契约。",
+        "triggerCondition": "本模块新增或修改 Java 源码，含枚举类型或枚举常量声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "enum Status { notStarted } 的类型和成员分别命中",
+          "enum StatusEnum { NOT_STARTED } 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.enum-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.enum-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.enum-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.enum-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.enum-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "title": "长整数字面量后缀",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.02",
+          "section": "常量定义",
+          "level": "MANDATORY",
+          "page": 4,
+          "physicalPage": 7,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及常量声明、值的使用位置和业务含义中的「长整数字面量后缀」场景。",
+        "decision": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+        "evidenceRequirement": "主要材料为常量声明、值的使用位置和业务含义。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java AST 中长整数字面量的原始后缀，支持不同进制、下划线分隔和 Unicode 转义。合法的整数拓宽不要求后缀。",
+        "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
+        "triggerCondition": "本模块新增或修改含长整数字面量的 Java 源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "42l、0x1l 和 0b10_00l 命中",
+          "42L 和 long n = 42 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.long-literal-suffix",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.long-literal-suffix",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.long-literal-suffix",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.long-literal-suffix",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.long-literal-suffix",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-c6b86402-2e4e-4d4c-9ca1-bb52632603bb",
+    "currentSnapshotId": "snapshot-c6b86402-2e4e-4d4c-9ca1-bb52632603bb",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "title": "枚举及成员命名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "REFERENCE",
+          "page": 3,
+          "physicalPage": 6,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「枚举及成员命名」场景。",
+        "decision": "枚举类名带上 Enum 后缀，枚举成员名称需要全大写，单词间用下划线隔开。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查枚举类型的 Enum 后缀和枚举常量的大写下划线分词。枚举的普通字段和方法按对应声明规则检查。",
+        "verification": "核对枚举类型或常量声明，调整名称后复扫，并核对外部序列化契约。",
+        "triggerCondition": "本模块新增或修改 Java 源码，含枚举类型或枚举常量声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "enum Status { notStarted } 的类型和成员分别命中",
+          "enum StatusEnum { NOT_STARTED } 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "title": "长整数字面量后缀",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.02",
+          "section": "常量定义",
+          "level": "MANDATORY",
+          "page": 4,
+          "physicalPage": 7,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及常量声明、值的使用位置和业务含义中的「长整数字面量后缀」场景。",
+        "decision": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+        "evidenceRequirement": "主要材料为常量声明、值的使用位置和业务含义。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java AST 中长整数字面量的原始后缀，支持不同进制、下划线分隔和 Unicode 转义。合法的整数拓宽不要求后缀。",
+        "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
+        "triggerCondition": "本模块新增或修改含长整数字面量的 Java 源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "42l、0x1l 和 0b10_00l 命中",
+          "42L 和 long n = 42 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T13:17:48.112084300Z"
+  },
+  "firstRun": {
+    "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+    "baseSha": "823e8c508ab31ac1ecb4c9c80ee7a14b63764e36",
+    "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+    "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 7,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "1085e2538012e10e9b5d86c48c6d160d866b742d4cbd077d41ebb57161c4031b",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 Status 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-02bb4548-1d84-435c-830b-6b25b66f419a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6f2a62839505611a6ab5bd2b0e280c4ba60f15d66c949a84517e3a9efcc9ebc2",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 notStarted 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b9a6d08e-af28-498a-a050-b6c16e61c706",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "6893ce8584a958fe2dbe8a98d499d57deee3c3be2b2eb3270dbf2b824850abf1",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 OldStatus 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "64359637b9b75132de965d9fa21b8c84af0e08b79fe23d895a1bbd12238698b5",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 oldName 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "e4e705b1542c99f1db46acafe65748a6aa4880513c7d2bf97d93307a99fb8464",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad0dbaf-3d8e-4201-abaf-7eef121fcf6c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "53c68b8f93e0cc0d3b942bd84a6d97e7cf01db6a7cb36feb5daa34b9f301f1ab",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e154739a-97c0-4830-8d5a-78ff295024ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d5482e39487a45537a7c95a2346f16a7a83cf08cc07c2ea34714fadb40c19583",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1651229-de94-471a-aa70-102b29f79fab",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d68f205e2d8d2fa787c13e50821cdb6b3fb4f5d71d375afbf8b220c8d74b76ee",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-84bc0a4e-0264-4951-b91d-fc6a0ef41567",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6c3680e8fafffa90b88ac277fd837da5cd38fd42bf80db959b9738546cf49adc",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad674ef-921b-4f27-9b51-c5af8e1de18c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "289dfae1d5c134df706a727912e04a230884a279149587077da3d82be98edcf8",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "1085e2538012e10e9b5d86c48c6d160d866b742d4cbd077d41ebb57161c4031b",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 Status 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-02bb4548-1d84-435c-830b-6b25b66f419a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6f2a62839505611a6ab5bd2b0e280c4ba60f15d66c949a84517e3a9efcc9ebc2",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 notStarted 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b9a6d08e-af28-498a-a050-b6c16e61c706",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "e4e705b1542c99f1db46acafe65748a6aa4880513c7d2bf97d93307a99fb8464",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad0dbaf-3d8e-4201-abaf-7eef121fcf6c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "53c68b8f93e0cc0d3b942bd84a6d97e7cf01db6a7cb36feb5daa34b9f301f1ab",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e154739a-97c0-4830-8d5a-78ff295024ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d5482e39487a45537a7c95a2346f16a7a83cf08cc07c2ea34714fadb40c19583",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1651229-de94-471a-aa70-102b29f79fab",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d68f205e2d8d2fa787c13e50821cdb6b3fb4f5d71d375afbf8b220c8d74b76ee",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-84bc0a4e-0264-4951-b91d-fc6a0ef41567",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6c3680e8fafffa90b88ac277fd837da5cd38fd42bf80db959b9738546cf49adc",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad674ef-921b-4f27-9b51-c5af8e1de18c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+    "baseSha": "823e8c508ab31ac1ecb4c9c80ee7a14b63764e36",
+    "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+    "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "1085e2538012e10e9b5d86c48c6d160d866b742d4cbd077d41ebb57161c4031b",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 Status 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-02bb4548-1d84-435c-830b-6b25b66f419a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6f2a62839505611a6ab5bd2b0e280c4ba60f15d66c949a84517e3a9efcc9ebc2",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 notStarted 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b9a6d08e-af28-498a-a050-b6c16e61c706",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "6893ce8584a958fe2dbe8a98d499d57deee3c3be2b2eb3270dbf2b824850abf1",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 OldStatus 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "64359637b9b75132de965d9fa21b8c84af0e08b79fe23d895a1bbd12238698b5",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 oldName 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "e4e705b1542c99f1db46acafe65748a6aa4880513c7d2bf97d93307a99fb8464",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad0dbaf-3d8e-4201-abaf-7eef121fcf6c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "53c68b8f93e0cc0d3b942bd84a6d97e7cf01db6a7cb36feb5daa34b9f301f1ab",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e154739a-97c0-4830-8d5a-78ff295024ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d5482e39487a45537a7c95a2346f16a7a83cf08cc07c2ea34714fadb40c19583",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1651229-de94-471a-aa70-102b29f79fab",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d68f205e2d8d2fa787c13e50821cdb6b3fb4f5d71d375afbf8b220c8d74b76ee",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-84bc0a4e-0264-4951-b91d-fc6a0ef41567",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6c3680e8fafffa90b88ac277fd837da5cd38fd42bf80db959b9738546cf49adc",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad674ef-921b-4f27-9b51-c5af8e1de18c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "289dfae1d5c134df706a727912e04a230884a279149587077da3d82be98edcf8",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "1085e2538012e10e9b5d86c48c6d160d866b742d4cbd077d41ebb57161c4031b",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 Status 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/Status",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "Status {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-02bb4548-1d84-435c-830b-6b25b66f419a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6f2a62839505611a6ab5bd2b0e280c4ba60f15d66c949a84517e3a9efcc9ebc2",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 notStarted 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/Status/notStarted",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    notStarted,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b9a6d08e-af28-498a-a050-b6c16e61c706",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "e4e705b1542c99f1db46acafe65748a6aa4880513c7d2bf97d93307a99fb8464",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/decimal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad0dbaf-3d8e-4201-abaf-7eef121fcf6c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "53c68b8f93e0cc0d3b942bd84a6d97e7cf01db6a7cb36feb5daa34b9f301f1ab",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/hex",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e154739a-97c0-4830-8d5a-78ff295024ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d5482e39487a45537a7c95a2346f16a7a83cf08cc07c2ea34714fadb40c19583",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/binary",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1651229-de94-471a-aa70-102b29f79fab",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "d68f205e2d8d2fa787c13e50821cdb6b3fb4f5d71d375afbf8b220c8d74b76ee",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/Amounts/octal",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-84bc0a4e-0264-4951-b91d-fc6a0ef41567",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Declarations.java",
+        "identity": "6c3680e8fafffa90b88ac277fd837da5cd38fd42bf80db959b9738546cf49adc",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+            "path": "app-web/src/main/java/example/Declarations.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/Amounts/escaped",
+            "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+            "anchorText": "    long escaped = 42\\u006c;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9ad674ef-921b-4f27-9b51-c5af8e1de18c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+    "baseSha": "823e8c508ab31ac1ecb4c9c80ee7a14b63764e36",
+    "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+    "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5436e7f1794ee4c03df5f08711e15c124befc8c72e5bedd3bc08a57a9a7d60df",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.enum-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Declarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodDeclarations.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldDeclarations.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e6528455eab9c8d316de5e92105c42dcb4e834171463604adaa16d4a98b3ed7c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.long-literal-suffix",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "6893ce8584a958fe2dbe8a98d499d57deee3c3be2b2eb3270dbf2b824850abf1",
+        "title": "枚举类型缺少 Enum 后缀",
+        "description": "枚举 OldStatus 的类型名应以 Enum 结尾。",
+        "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+        "evidence": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "64359637b9b75132de965d9fa21b8c84af0e08b79fe23d895a1bbd12238698b5",
+        "title": "枚举成员名称未按大写下划线分词",
+        "description": "枚举成员 oldName 应使用大写单词，单词间以下划线分隔。",
+        "verification": "重命名成员并同步核对引用与外部序列化契约。",
+        "evidence": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/OldStatus/oldName",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "enum OldStatus { oldName }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldDeclarations.java",
+        "identity": "289dfae1d5c134df706a727912e04a230884a279149587077da3d82be98edcf8",
+        "title": "长整数字面量使用小写 l 后缀",
+        "description": "长整数字面量的后缀应使用大写 L。",
+        "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+        "evidence": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+            "path": "app-web/src/main/java/example/OldDeclarations.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldAmounts/previous",
+            "fileDigest": "8f2755d94e31cabf602a0c609100b7c40d1683d975d03501551d5407cea6d953",
+            "anchorText": "class OldAmounts { long previous = 9l; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-02bb4548-1d84-435c-830b-6b25b66f419a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-18"
+      ],
+      "ruleId": "SS-01-01-18",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.enum-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "枚举类型缺少 Enum 后缀",
+      "description": "枚举 Status 的类型名应以 Enum 结尾。",
+      "impact": "枚举类名带上 Enum 后缀，枚举成员名称需要全大写，单词间用下划线隔开。",
+      "verification": "给枚举类型追加 Enum 后缀并同步修改引用。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "example/Status",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "Status {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.428407400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.677707700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-84bc0a4e-0264-4951-b91d-fc6a0ef41567",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-02-02"
+      ],
+      "ruleId": "SS-01-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.long-literal-suffix",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "长整数字面量使用小写 l 后缀",
+      "description": "长整数字面量的后缀应使用大写 L。",
+      "impact": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+      "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "example/Amounts/octal",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.433072300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.683602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9ad0dbaf-3d8e-4201-abaf-7eef121fcf6c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-02-02"
+      ],
+      "ruleId": "SS-01-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.long-literal-suffix",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "长整数字面量使用小写 l 后缀",
+      "description": "长整数字面量的后缀应使用大写 L。",
+      "impact": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+      "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "example/Amounts/decimal",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.431065900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.677707700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9ad674ef-921b-4f27-9b51-c5af8e1de18c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-02-02"
+      ],
+      "ruleId": "SS-01-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.long-literal-suffix",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "长整数字面量使用小写 l 后缀",
+      "description": "长整数字面量的后缀应使用大写 L。",
+      "impact": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+      "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 13,
+          "endLine": 13,
+          "symbol": "example/Amounts/escaped",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    long escaped = 42\\u006c;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.433072300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.683602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a1651229-de94-471a-aa70-102b29f79fab",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-02-02"
+      ],
+      "ruleId": "SS-01-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.long-literal-suffix",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "长整数字面量使用小写 l 后缀",
+      "description": "长整数字面量的后缀应使用大写 L。",
+      "impact": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+      "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "example/Amounts/binary",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.433072300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.683602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b9a6d08e-af28-498a-a050-b6c16e61c706",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-18"
+      ],
+      "ruleId": "SS-01-01-18",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.enum-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "枚举成员名称未按大写下划线分词",
+      "description": "枚举成员 notStarted 应使用大写单词，单词间以下划线分隔。",
+      "impact": "枚举类名带上 Enum 后缀，枚举成员名称需要全大写，单词间用下划线隔开。",
+      "verification": "重命名成员并同步核对引用与外部序列化契约。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/Status/notStarted",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    notStarted,",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.431065900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.677707700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-e154739a-97c0-4830-8d5a-78ff295024ce",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-02-02"
+      ],
+      "ruleId": "SS-01-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.long-literal-suffix",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "assignmentCommitShas": [
+        "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Declarations.java",
+      "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+      "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+      "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "title": "长整数字面量使用小写 l 后缀",
+      "description": "长整数字面量的后缀应使用大写 L。",
+      "impact": "在 long 或者 Long 赋值时，数值后使用大写字母 L，不能是小写字母 l，小写容易跟数字混淆，造成误解。",
+      "verification": "把小写 l 换成大写 L，保留原进制和数值。",
+      "evidence": [
+        {
+          "revision": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "path": "app-web/src/main/java/example/Declarations.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "example/Amounts/hex",
+          "fileDigest": "db94ad85b6c23814abaf548fd1f3206e0f324907a7c40213c690cad178f8525e",
+          "anchorText": "    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+      "resolvedHeadSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+      "resolvedSnapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f96dafdf-2135-4c3f-9bc0-0ccf626250ae",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:49.431065900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-85a999ec-17a5-4679-a44b-46c19b1ad158",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "8c4c8bd591dd48943ef2a8c47b4ba81c707b67cf",
+          "changedAt": "2026-12-02T13:17:50.683602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:50.904719100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-db805abe-785f-46df-80c3-77a625a8938d",
+          "snapshotId": "snapshot-18ba24c7-e200-410d-82be-6943de7f94f3",
+          "headSha": "c0ff265a4184f515a7e0c3d92423f9888e39945e",
+          "changedAt": "2026-12-02T13:17:51.565221800Z"
+        }
+      ]
+    }
+  ]
+}

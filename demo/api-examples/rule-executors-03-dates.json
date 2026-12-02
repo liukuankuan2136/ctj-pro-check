@@ -1,0 +1,2400 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "title": "读取毫秒时间",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「读取毫秒时间」场景。",
+        "decision": "获取当前毫秒数：System.currentTimeMillis(); 而不是 new Date().getTime()。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按类型检查无参 java.util.Date 构造后直接 getTime() 的表达式。已有对象或指定历史时间的构造独立处理，候选类型缺失时未覆盖。",
+        "verification": "核对 Date 实际类型。仅取当前毫秒时改用 System.currentTimeMillis() 并复扫。",
+        "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "new java.util.Date().getTime() 命中",
+          "System.currentTimeMillis() 和历史 Date.getTime() 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.date-current-millis",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-current-millis",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-current-millis",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-current-millis",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.date-current-millis",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "title": "受限日期类型与 API",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「受限日期类型与 API」场景。",
+        "decision": "不允许在程序任何地方中使用：1）java.sql.Date。 2）java.sql.Time。3）java.sql.Timestamp。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "识别已解析的 java.sql.Date、Time、Timestamp 类型引用、构造和静态调用，包括可确认的静态导入。未使用的 import 没有调用证据。",
+        "verification": "按业务含义选择 java.time 类型并复扫，同时核对数据库和序列化映射。",
+        "triggerCondition": "本模块新增或修改 Java 源码，且涉及日期类型引用或静态调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "java.sql.Timestamp.valueOf 和静态导入后的调用命中",
+          "java.time.Instant 与自定义 Timestamp 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.jdbc-legacy-date",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.jdbc-legacy-date",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.jdbc-legacy-date",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.jdbc-legacy-date",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.jdbc-legacy-date",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-ec5ded9a-6907-4928-bff2-615a287d0031",
+    "currentSnapshotId": "snapshot-ec5ded9a-6907-4928-bff2-615a287d0031",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "title": "读取毫秒时间",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「读取毫秒时间」场景。",
+        "decision": "获取当前毫秒数：System.currentTimeMillis(); 而不是 new Date().getTime()。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按类型检查无参 java.util.Date 构造后直接 getTime() 的表达式。已有对象或指定历史时间的构造独立处理，候选类型缺失时未覆盖。",
+        "verification": "核对 Date 实际类型。仅取当前毫秒时改用 System.currentTimeMillis() 并复扫。",
+        "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "new java.util.Date().getTime() 命中",
+          "System.currentTimeMillis() 和历史 Date.getTime() 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "title": "受限日期类型与 API",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「受限日期类型与 API」场景。",
+        "decision": "不允许在程序任何地方中使用：1）java.sql.Date。 2）java.sql.Time。3）java.sql.Timestamp。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "识别已解析的 java.sql.Date、Time、Timestamp 类型引用、构造和静态调用，包括可确认的静态导入。未使用的 import 没有调用证据。",
+        "verification": "按业务含义选择 java.time 类型并复扫，同时核对数据库和序列化映射。",
+        "triggerCondition": "本模块新增或修改 Java 源码，且涉及日期类型引用或静态调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "java.sql.Timestamp.valueOf 和静态导入后的调用命中",
+          "java.time.Instant 与自定义 Timestamp 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T13:18:04.580960100Z"
+  },
+  "firstRun": {
+    "runId": "run-80205b1b-5779-44e3-ac6d-8f843687397d",
+    "baseSha": "66dd7971c04597db1d1afe0816ab9121e7601282",
+    "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+    "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析无参 Date 构造器对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认日期类型或静态调用是否属于 java.sql 日期 API",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "db6dd3e37733bd834c1a42d35dca8949bd722381b12baeaa6f72f676de66ee54",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af054ef4-d3fb-436b-abbc-ade4d1b395bb",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "106c445c0ce0901c62bd4e8d901fff4a6c02ef26dc37ba5ba74f780e04b4437a",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c6d388d7dcc24e035c1ee17a2dc9b9ed51a9f593533633b311211abaf9a32842",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Timestamp。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f40605a-7807-42f0-8369-bd5310add169",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "17bfe64b7dc1e5b40b0cd791a816954bd9ae7ef1735165dfad73eacbb96be3ab",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1cf15ce-e33d-4147-b731-fce5be958ed7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c7d98ee43d5ec8b77d7d0583f42fe804a823d2e528f75088e7b2e4ef25de4482",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2a3e8787-c809-4cca-a0d3-b5750c51bb43",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "c758cf9e4624fe70b14e1b110cbc0be54359b6c75e1e87706f40438c50db86d4",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Time。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "db6dd3e37733bd834c1a42d35dca8949bd722381b12baeaa6f72f676de66ee54",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af054ef4-d3fb-436b-abbc-ade4d1b395bb",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c6d388d7dcc24e035c1ee17a2dc9b9ed51a9f593533633b311211abaf9a32842",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Timestamp。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f40605a-7807-42f0-8369-bd5310add169",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "17bfe64b7dc1e5b40b0cd791a816954bd9ae7ef1735165dfad73eacbb96be3ab",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1cf15ce-e33d-4147-b731-fce5be958ed7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c7d98ee43d5ec8b77d7d0583f42fe804a823d2e528f75088e7b2e4ef25de4482",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2a3e8787-c809-4cca-a0d3-b5750c51bb43",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+    "baseSha": "66dd7971c04597db1d1afe0816ab9121e7601282",
+    "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+    "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析无参 Date 构造器对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认日期类型或静态调用是否属于 java.sql 日期 API",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "db6dd3e37733bd834c1a42d35dca8949bd722381b12baeaa6f72f676de66ee54",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af054ef4-d3fb-436b-abbc-ade4d1b395bb",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "106c445c0ce0901c62bd4e8d901fff4a6c02ef26dc37ba5ba74f780e04b4437a",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c6d388d7dcc24e035c1ee17a2dc9b9ed51a9f593533633b311211abaf9a32842",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Timestamp。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f40605a-7807-42f0-8369-bd5310add169",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "17bfe64b7dc1e5b40b0cd791a816954bd9ae7ef1735165dfad73eacbb96be3ab",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1cf15ce-e33d-4147-b731-fce5be958ed7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c7d98ee43d5ec8b77d7d0583f42fe804a823d2e528f75088e7b2e4ef25de4482",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2a3e8787-c809-4cca-a0d3-b5750c51bb43",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "c758cf9e4624fe70b14e1b110cbc0be54359b6c75e1e87706f40438c50db86d4",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Time。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "db6dd3e37733bd834c1a42d35dca8949bd722381b12baeaa6f72f676de66ee54",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/DateAccess/millis()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    long millis() { return (new Date()).getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af054ef4-d3fb-436b-abbc-ade4d1b395bb",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c6d388d7dcc24e035c1ee17a2dc9b9ed51a9f593533633b311211abaf9a32842",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Timestamp。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/DateAccess/timestamp()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f40605a-7807-42f0-8369-bd5310add169",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "17bfe64b7dc1e5b40b0cd791a816954bd9ae7ef1735165dfad73eacbb96be3ab",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/DateAccess",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    java.sql.Date stored;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-a1cf15ce-e33d-4147-b731-fce5be958ed7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+        "identity": "c7d98ee43d5ec8b77d7d0583f42fe804a823d2e528f75088e7b2e4ef25de4482",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Date。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+            "path": "app-web/src/main/java/example/DateAccess.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/DateAccess/sqlDate()",
+            "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+            "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2a3e8787-c809-4cca-a0d3-b5750c51bb43",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+    "baseSha": "66dd7971c04597db1d1afe0816ab9121e7601282",
+    "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+    "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法解析无参 Date 构造器对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "c5b0a4e56ec451dc13418f8c170ce682aefd62ab03ca955ac980161fec0956ec",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.date-current-millis",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/DateAccess.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EarlierDateUse.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/SupportedDates.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnavailableDates.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认日期类型或静态调用是否属于 java.sql 日期 API",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6a1f59de60e8868d25ba5c11a54c10af1f2052c4717a49b61efb6f7ecd691fca",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.jdbc-legacy-date",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "106c445c0ce0901c62bd4e8d901fff4a6c02ef26dc37ba5ba74f780e04b4437a",
+        "title": "直接构造 Date 读取当前毫秒",
+        "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+        "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+        "evidence": [
+          {
+            "revision": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/EarlierDateUse/millis()",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    long millis() { return new java.util.Date().getTime(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/EarlierDateUse.java",
+        "identity": "c758cf9e4624fe70b14e1b110cbc0be54359b6c75e1e87706f40438c50db86d4",
+        "title": "使用受限的 JDBC 日期类型",
+        "description": "源码引用 java.sql.Time。",
+        "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+        "evidence": [
+          {
+            "revision": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+            "path": "app-web/src/main/java/example/EarlierDateUse.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/EarlierDateUse",
+            "fileDigest": "0c8099d988195603db5e7af706fa39b46694534ec4d76d13cdbdc2e40f8decf2",
+            "anchorText": "    java.sql.Time existing;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-2a3e8787-c809-4cca-a0d3-b5750c51bb43",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-04"
+      ],
+      "ruleId": "SS-01-05-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.jdbc-legacy-date",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "assignmentCommitShas": [
+        "5bece5d2c973649bb29ca47a712815a1d2671dcc"
+      ],
+      "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+      "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+      "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "title": "使用受限的 JDBC 日期类型",
+      "description": "源码引用 java.sql.Date。",
+      "impact": "不允许在程序任何地方中使用：1）java.sql.Date。 2）java.sql.Time。3）java.sql.Timestamp。",
+      "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+      "evidence": [
+        {
+          "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "path": "app-web/src/main/java/example/DateAccess.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "example/DateAccess/sqlDate()",
+          "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+          "anchorText": "    Object sqlDate() { return new java.sql.Date(10L); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+      "resolvedHeadSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+      "resolvedSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-80205b1b-5779-44e3-ac6d-8f843687397d",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:07.408541900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:09.550025400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:09.754116400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:11.221486300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-4f40605a-7807-42f0-8369-bd5310add169",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-04"
+      ],
+      "ruleId": "SS-01-05-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.jdbc-legacy-date",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "assignmentCommitShas": [
+        "5bece5d2c973649bb29ca47a712815a1d2671dcc"
+      ],
+      "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+      "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+      "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "title": "使用受限的 JDBC 日期类型",
+      "description": "源码引用 java.sql.Timestamp。",
+      "impact": "不允许在程序任何地方中使用：1）java.sql.Date。 2）java.sql.Time。3）java.sql.Timestamp。",
+      "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+      "evidence": [
+        {
+          "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "path": "app-web/src/main/java/example/DateAccess.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/DateAccess/timestamp()",
+          "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+          "anchorText": "    Object timestamp() { return valueOf(\"2020-01-01 00:00:00\"); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+      "resolvedHeadSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+      "resolvedSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-80205b1b-5779-44e3-ac6d-8f843687397d",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:07.408541900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:09.550025400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:09.754116400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:11.221486300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a1cf15ce-e33d-4147-b731-fce5be958ed7",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-04"
+      ],
+      "ruleId": "SS-01-05-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.jdbc-legacy-date",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "assignmentCommitShas": [
+        "5bece5d2c973649bb29ca47a712815a1d2671dcc"
+      ],
+      "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+      "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+      "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "title": "使用受限的 JDBC 日期类型",
+      "description": "源码引用 java.sql.Date。",
+      "impact": "不允许在程序任何地方中使用：1）java.sql.Date。 2）java.sql.Time。3）java.sql.Timestamp。",
+      "verification": "按日期、时间或时间点语义选择 java.time 类型，并核对映射契约。",
+      "evidence": [
+        {
+          "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "path": "app-web/src/main/java/example/DateAccess.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example/DateAccess",
+          "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+          "anchorText": "    java.sql.Date stored;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+      "resolvedHeadSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+      "resolvedSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-80205b1b-5779-44e3-ac6d-8f843687397d",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:07.408541900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:09.550025400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:09.755116300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:11.221486300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-af054ef4-d3fb-436b-abbc-ade4d1b395bb",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-03"
+      ],
+      "ruleId": "SS-01-05-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.date-current-millis",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "assignmentCommitShas": [
+        "5bece5d2c973649bb29ca47a712815a1d2671dcc"
+      ],
+      "subjectPath": "app-web/src/main/java/example/DateAccess.java",
+      "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+      "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+      "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "title": "直接构造 Date 读取当前毫秒",
+      "description": "无参 java.util.Date 构造后直接读取 getTime() 只是取得当前毫秒。",
+      "impact": "获取当前毫秒数：System.currentTimeMillis(); 而不是 new Date().getTime()。",
+      "verification": "使用 System.currentTimeMillis() 直接读取当前毫秒。",
+      "evidence": [
+        {
+          "revision": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "path": "app-web/src/main/java/example/DateAccess.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example/DateAccess/millis()",
+          "fileDigest": "845ac3e3f550b21ac1741d62b0779f357c2cdf9bff0f83e8a5bc9a44ad15bd7a",
+          "anchorText": "    long millis() { return (new Date()).getTime(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+      "resolvedHeadSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+      "resolvedSnapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-80205b1b-5779-44e3-ac6d-8f843687397d",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:07.408541900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a4a434ff-83bc-4a5f-9694-52df56feb624",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "5bece5d2c973649bb29ca47a712815a1d2671dcc",
+          "changedAt": "2026-12-02T13:18:09.550025400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:09.755116300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e6c67f42-4c62-47ef-b811-a56ddb41c6cd",
+          "snapshotId": "snapshot-9075a3f0-1999-4b23-8b0b-dea98104bd3e",
+          "headSha": "86271b031a25f4bd4165db4572d6eb7ed18d72bc",
+          "changedAt": "2026-12-02T13:18:11.221486300Z"
+        }
+      ]
+    }
+  ]
+}

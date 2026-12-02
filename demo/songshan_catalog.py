@@ -68,6 +68,20 @@ AUTOMATION = {
         "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
         "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
     },
+    "SS-01-05-03": {
+        "detectorId": "java.date-current-millis",
+        "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",
+        "coverageBoundary": "按类型检查无参 java.util.Date 构造后直接 getTime() 的表达式。已有对象或指定历史时间的构造独立处理，候选类型缺失时未覆盖。",
+        "examples": ["new java.util.Date().getTime() 命中", "System.currentTimeMillis() 和历史 Date.getTime() 通过"],
+        "verification": "核对 Date 实际类型。仅取当前毫秒时改用 System.currentTimeMillis() 并复扫。",
+    },
+    "SS-01-05-04": {
+        "detectorId": "java.jdbc-legacy-date",
+        "triggerCondition": "本模块新增或修改 Java 源码，且涉及日期类型引用或静态调用",
+        "coverageBoundary": "识别已解析的 java.sql.Date、Time、Timestamp 类型引用、构造和静态调用，包括可确认的静态导入。未使用的 import 没有调用证据。",
+        "examples": ["java.sql.Timestamp.valueOf 和静态导入后的调用命中", "java.time.Instant 与自定义 Timestamp 通过"],
+        "verification": "按业务含义选择 java.time 类型并复扫，同时核对数据库和序列化映射。",
+    },
     "SS-01-08-03": {
         "detectorId": "java.control-braces",
         "triggerCondition": "本模块新增或修改包含控制语句的 Java 文件",
