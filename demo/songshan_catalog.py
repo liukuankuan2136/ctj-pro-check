@@ -208,6 +208,11 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "ci-repeatability@1",
         "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
     },
+    "SS-03-01-08": {
+        "evidenceProfile": "ci-coverage@1",
+        "coverageBoundary": "使用适用模块的语句和分支原始计数。普通范围要求语句 70%，核心范围要求语句和分支均为 100%。只有行覆盖时需经核验的语句映射。",
+        "parameters": {"evidenceTarget": {"type": "TEXT", "required": True, "allowedValues": ["GENERAL", "CORE"]}},
+    },
     "SS-03-01-10": {
         "evidenceProfile": "ci-db-preparation@1",
         "coverageBoundary": "校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
@@ -215,6 +220,14 @@ EVIDENCE_PROFILES = {
     "SS-03-01-11": {
         "evidenceProfile": "ci-db-cleanup@1",
         "coverageBoundary": "按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+    },
+    "SS-03-01-14": {
+        "evidenceProfile": "unit-test-handoff@1",
+        "coverageBoundary": "比较当前候选提交的提测门禁时间与单测记录。只有晚到记录且缺少完整任务历史时保留未覆盖。",
+    },
+    "SS-06-03-03": {
+        "evidenceProfile": "effective-heap-dump@1",
+        "coverageBoundary": "核对实际 JVM 的堆转储开关及转储目录写入、容量和访问权限。启动模板仅用于追查配置。",
     },
     "SS-06-03-04": {
         "evidenceProfile": "effective-heap@1",
@@ -384,10 +397,12 @@ def generate():
         if rule in AUTOMATION:
             record.update(AUTOMATION[rule], detectorVersion="1")
         if rule in EVIDENCE_PROFILES:
-            record.update(EVIDENCE_PROFILES[rule], parameters={
+            evidence = EVIDENCE_PROFILES[rule]
+            record.update(evidence, parameters={
                 "evidenceEnvironment": {"type": "TEXT", "required": True},
                 "evidenceSubject": {"type": "TEXT", "required": True},
                 "evidenceTarget": {"type": "TEXT", "required": True},
+                **evidence.get("parameters", {}),
             })
         if state == "NAVIGATION":
             record["childRuleIds"] = [child["ruleId"] for child in rows if child["handbook"]["parentRuleId"] == rule]

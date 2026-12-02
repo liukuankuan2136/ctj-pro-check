@@ -330,7 +330,8 @@ final class Rules {
             var spec = object(entry.getValue());
             if (value == null && (!Boolean.TRUE.equals(spec.get("required")) || !Boolean.TRUE.equals(binding.get("enabled")))) continue;
             boolean valid = switch (str(spec, "type")) {
-                case "TEXT" -> value instanceof String s && !s.isBlank();
+                case "TEXT" -> value instanceof String s && !s.isBlank()
+                        && (!(spec.get("allowedValues") instanceof List<?> allowed) || allowed.contains(s));
                 case "PATHS" -> value instanceof List<?> l && l.stream().allMatch(Rules::relativePath);
                 case "LIBRARY_GROUPS" -> value instanceof Map<?, ?> groups && !groups.isEmpty()
                         && groups.entrySet().stream().allMatch(group -> group.getKey() instanceof String s && !s.isBlank()

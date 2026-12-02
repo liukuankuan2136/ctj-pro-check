@@ -25,7 +25,7 @@ RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
 ENUM_RULE = "SS-01-01-18"
 LONG_RULE = "SS-01-02-02"
 SOURCE_ONLY = "SS-01-01-01"
-ENVIRONMENT = "SS-06-03-03"
+ENVIRONMENT = "SS-02-03-02"
 MYSQL_RULE = "SS-05-02-01"
 PARENT = "SS-01-01-17"
 DEV_SECOND = "local-verification-second-developer"
@@ -1416,6 +1416,136 @@ def ci_evidence_rules(app, examples=None):
                       "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
 
 
+OPERATIONAL_RULES = ("SS-03-01-08", "SS-03-01-14", "SS-06-03-03")
+OPERATIONAL_SUBJECTS = ("app-web/src/test/java/example/QualityTest.java", "app-web/ci/handoff.yml",
+                        "app-web/deploy/java-options.txt")
+
+
+def initialize_operational_evidence(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    baseline = ("package example; class QualityTest {}\n", "stage: review\n", "-XX:+HeapDumpOnOutOfMemoryError\n")
+    changed = ("package example; class QualityTest { int candidate = 2; }\n",
+               "stage: candidate\n", "-XX:-HeapDumpOnOutOfMemoryError\n")
+    for path, content in zip(OPERATIONAL_SUBJECTS, baseline):
+        write(repo, path, content)
+    base = commit(repo, "baseline operational evidence subjects", 4)
+    git(repo, "switch", "-qc", "demo/review")
+    for path, content in zip(OPERATIONAL_SUBJECTS, changed):
+        write(repo, path, content)
+    return base, commit(repo, "change quality and runtime subjects", 5)
+
+
+def operational_evidence_rules(app, examples=None):
+    coverage_id, handoff_id, heap_id = OPERATIONAL_RULES
+    environment = "controlled-quality"
+    targets = dict(zip(OPERATIONAL_RULES, ("CORE", "qa-intake", "example-process")))
+    subjects = dict(zip(OPERATIONAL_RULES, OPERATIONAL_SUBJECTS))
+    bindings = [dict(binding(rule), parameters={"evidenceSubject": subjects[rule], "evidenceEnvironment": environment,
+                                               "evidenceTarget": targets[rule]}) for rule in OPERATIONAL_RULES]
+    initial = app.snapshot()
+    invalid = dict(bindings[0], parameters=dict(bindings[0]["parameters"], evidenceTarget="WRONG"))
+    require(preview(app, initial, [invalid])["conflicts"], "预览必须校验覆盖率范围")
+    trial = preview(app, initial, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 3, trial)
+    released = app.publish(initial, bindings)
+    now = datetime.now(timezone.utc)
+    earlier = now - timedelta(hours=3)
+    window = now - timedelta(hours=2)
+    late = now - timedelta(hours=1)
+    core = {"coverageScope": "CORE", "scenario": "module coverage threshold", "inputBoundary": "registered module",
+            "assertion": "enough statement and branch coverage", "jobId": "coverage-13", "artifact": "archive://fixture/cov",
+            "inventoryRef": "quality://fixture/module-set", "measurementTool": "fixture coverage", "inventoryComplete": True,
+            "statementMeasurement": "STATEMENT", "statements": {"covered": 100, "total": 100},
+            "branches": {"covered": 100, "total": 100}}
+    handoff = {"releaseGate": targets[handoff_id], "handoffRef": "qa://fixture/handoff", "handoffAt": window.isoformat(),
+               "pipelineHistoryRef": "archive://fixture/pipeline-history", "historyCompleteThroughHandoff": True,
+               "successfulUnitTest": {"jobId": "unit-12", "artifact": "archive://fixture/test",
+                                      "completedAt": earlier.isoformat()}}
+    directory = {"path": "/fixture/dump", "inspectionRef": "archive://fixture/directory",
+                 "capacityPolicyRef": "ops://fixture/required-dump-capacity", "writableByProcess": True,
+                 "restrictedToAuthorizedReaders": True, "availableBytes": 4096, "requiredBytes": 4096}
+    heap = {"instance": targets[heap_id], "jvmVersion": "17", "observationMethod": "LIVE_JVM",
+            "observationRef": "archive://fixture/runtime-parameters", "heapDumpOnOutOfMemoryError": True,
+            "targetDirectory": directory}
+    passing = dict(zip(OPERATIONAL_RULES, (core, handoff, heap)))
+    failing = {
+        coverage_id: dict(core, branches={"covered": 99, "total": 100}),
+        handoff_id: dict(handoff, successfulUnitTest=dict(handoff["successfulUnitTest"], completedAt=late.isoformat())),
+        heap_id: dict(heap, heapDumpOnOutOfMemoryError=False),
+    }
+    incomplete = {
+        coverage_id: dict(core, statementMeasurement="LINE"),
+        handoff_id: dict(failing[handoff_id], historyCompleteThroughHandoff=False),
+        heap_id: dict(heap, observationMethod="STARTUP_TEMPLATE"),
+    }
+
+    def submit(rule, material, head=None, expected=201, **changes):
+        report = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": APP_WEB, "headSha": head or app.head,
+                  "subjectPath": subjects[rule], "environment": environment, "sourceRef": "archive://fixture/" + rule,
+                  "collectedAt": now.isoformat(), "validUntil": (now + timedelta(hours=1)).isoformat(), "material": material}
+        return app.call(REPO + "/evidence", method="POST", expected=expected, data={**report, **changes})
+
+    def decisions(run):
+        return {row["ruleId"]: row["status"] for row in run["evidenceReviews"]}
+
+    missing = app.runtime(app.scan())
+    require(decisions(missing) == dict.fromkeys(OPERATIONAL_RULES, "NOT_COVERED"), missing["coverage"])
+    for rule in OPERATIONAL_RULES:
+        submit(rule, passing[rule], expected=400, ruleVersion="1.6.0")
+
+    variants = []
+    for percentage, status in ((69, "HIT"), (70, "PASS")):
+        general = dict(core, coverageScope="GENERAL", statements={"covered": percentage, "total": 100})
+        variant = submit(coverage_id, general)
+        require(variant["status"] == status, variant)
+        variants.append(variant)
+    require(app.runtime(app.scan())["runId"] == missing["runId"], "普通范围的覆盖率不能关闭核心模块问题")
+
+    insufficient = [submit(rule, incomplete[rule]) for rule in OPERATIONAL_RULES]
+    unknown = app.runtime(app.scan())
+    require(decisions(unknown) == dict.fromkeys(OPERATIONAL_RULES, "NOT_COVERED") and not unknown["newHits"],
+            unknown["coverage"])
+    baselines = [submit(rule, passing[rule], app.base) for rule in OPERATIONAL_RULES]
+    failures = [submit(rule, failing[rule]) for rule in OPERATIONAL_RULES]
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == released["snapshotId"] and first["createdFindingCount"] == 3
+            and decisions(first) == dict.fromkeys(OPERATIONAL_RULES, "HIT"), first)
+    fresh = {hit["ruleId"]: hit for hit in first["newHits"]}
+    require(set(fresh) == set(OPERATIONAL_RULES), fresh)
+    for rule, report in zip(OPERATIONAL_RULES, failures):
+        require(fresh[rule]["subjectPath"] == subjects[rule] and report["evidenceId"] in fresh[rule]["details"]["evidenceIds"], fresh[rule])
+    ids = {hit["findingId"] for hit in fresh.values()}
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and {hit["findingId"] for hit in rescan["newHits"]} == ids, rescan)
+
+    for path in OPERATIONAL_SUBJECTS:
+        write(app.repo, path, (app.repo / path).read_text(encoding="utf-8").replace("candidate", "approved")
+              .replace("-XX:-Heap", "-XX:+Heap") + "\n")
+    fixed = commit(app.repo, "apply quality and runtime fixes", 6)
+    missing_recheck = app.runtime(app.scan())
+    require(decisions(missing_recheck) == dict.fromkeys(OPERATIONAL_RULES, "NOT_COVERED")
+            and all(app.call("/findings/" + finding)["status"] != "RESOLVED" for finding in ids), missing_recheck["coverage"])
+    mapped = dict(core, statementMeasurement="LINE",
+                  statementMapping={"covered": 100, "total": 100, "mappingRef": "quality://line-statement-map",
+                                    "verified": True})
+    fixed_reports = [submit(coverage_id, mapped, fixed), submit(handoff_id, handoff, fixed), submit(heap_id, heap, fixed)]
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and repaired["status"] == "COMPLETE"
+            and decisions(repaired) == dict.fromkeys(OPERATIONAL_RULES, "PASS"), repaired["coverage"])
+    history = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(item["status"] == "RESOLVED" and item["resolvedRunId"] == repaired["runId"]
+                and any(event["action"] == "RECHECK_RESOLVED" and event["runId"] == repaired["runId"]
+                        for event in item["history"]) for item in history), history)
+    record_batch(examples, "rule-executors-11-operational-evidence.json", trial, first, rescan, repaired, history,
+                 incompleteRun={k: unknown[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 missingRecheckRun={k: missing_recheck[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 reports=[*variants, *insufficient, *baselines, *failures, *fixed_reports])
+    print(json.dumps({"operationalRunId": first["runId"], "snapshotId": first["snapshotId"], "baseSha": first["baseSha"],
+                      "headSha": first["headSha"], "rescanRunId": rescan["runId"], "fixedRunId": repaired["runId"],
+                      "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -1497,6 +1627,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             ci_evidence_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-operational-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_operational_evidence)
+        try:
+            app.start()
+            operational_evidence_rules(app, batch_examples)
         finally:
             app.stop()
 

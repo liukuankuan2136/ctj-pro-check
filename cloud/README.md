@@ -57,6 +57,12 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 | `SS-03-01-10` | `cleanExecution` 提供初始目标行计数及查证、数据准备程序或导入引用、任务、受控输入和结论。若以空库失败证明依赖预存数据，还需缺失记录的引用与输入一致的 `prepopulatedExecution`。 |
 | `SS-03-01-11` | `executions` 分别提供正常及异常退出、同一清单范围、隔离和清单完整性。每项 `before`、`after` 都按表和键记录行摘要。允许保留的新增记录须以 `testDataMarker` 为前缀或后缀，并提供 `cleanupPlanRef`。 |
 
+| 规则 | 质量或环境材料 |
+| --- | --- |
+| `SS-03-01-08` | 发布模块的 `evidenceTarget` 选 `GENERAL` 或 `CORE`。CI 报告以 `coverageScope` 声明相同口径，随任务、测量器及完整清单提供语句和分支的 `covered`、`total`。按行测量时另给经核验的 `statementMapping` 和映射引用。 |
+| `SS-03-01-14` | 以候选提交的 `releaseGate` 匹配发布目标，提供 `handoffAt`、提测记录、任务历史和 `successfulUnitTest.completedAt`。晚到样本若想确认违规，需要完整的提测前任务历史。 |
+| `SS-06-03-03` | 提供目标实例、实际 JVM 或受控演练引用、生效的堆转储开关，以及 `targetDirectory` 的写入、授权和可用容量。容量判定使用报告引用的运维策略。 |
+
 管理员可以提交三类报告。CI、环境采集和人工评审账号在仓库权限登记中分别使用 `EVIDENCE_CI`、`EVIDENCE_ENVIRONMENT` 和 `REVIEWER`。系统记录认证后的提交人，依据已登记验证器解释结构化结果。报告引用由提交方保留，系统只读取已提交的字段和固定 Git 对象。原始报告可由提交人、仓库管理员或评审调用 `GET /api/v1/repositories/{repositoryId}/evidence/{evidenceId}` 查看。
 
 新的运行按实际提交、规则版本、模块、路径和环境取证。前端运行明细的「证据验证」表展示基准和目标报告 ID 及判定原因。证据缺失、过期、冲突或不足时记录未覆盖。样例请求和失败后复验用例见 [证据验收](../demo/verify_songshan.py)。

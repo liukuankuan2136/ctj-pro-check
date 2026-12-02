@@ -21,16 +21,19 @@ final class EvidenceChecks {
         }
     }
 
-    private static final Map<String, Profile> PROFILES = Map.of(
-            "ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation),
-            "ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability),
-            "ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation),
-            "ci-db-cleanup@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databaseCleanup),
-            "maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock),
-            "maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution),
-            "effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap),
-            "storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview),
-            "package-vocabulary@1", new Profile("REVIEW", "REVIEWER", "packageScope", EvidenceChecks::packageVocabulary));
+    private static final Map<String, Profile> PROFILES = Map.ofEntries(
+            Map.entry("ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation)),
+            Map.entry("ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability)),
+            Map.entry("ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation)),
+            Map.entry("ci-db-cleanup@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databaseCleanup)),
+            Map.entry("ci-coverage@1", new Profile("TEST", "EVIDENCE_CI", "coverageScope", OperationalEvidence::coverage)),
+            Map.entry("unit-test-handoff@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "releaseGate", OperationalEvidence::unitTestHandoff)),
+            Map.entry("effective-heap-dump@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", OperationalEvidence::heapDump)),
+            Map.entry("maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock)),
+            Map.entry("maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution)),
+            Map.entry("effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap)),
+            Map.entry("storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview)),
+            Map.entry("package-vocabulary@1", new Profile("REVIEW", "REVIEWER", "packageScope", EvidenceChecks::packageVocabulary)));
 
     private EvidenceChecks() {}
 
