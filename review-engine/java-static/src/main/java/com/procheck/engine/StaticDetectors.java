@@ -9,6 +9,7 @@ public final class StaticDetectors {
         return List.of(new JavaRules.Mvc(), new MapperDetector(), new JavaRules.EmptyCatch(),
                 new JavaRules.UtilBoundary(), new PomDetector(), new JarDetector(),
                 new HandbookJavaRules.ControlBracesDetector(), new HandbookJavaRules.BigDecimalConstructorDetector(),
-                new HandbookJavaRules.ExecutorsFactoryDetector(), new HandbookJavaRules.FinallyReturnDetector());
+                new HandbookJavaRules.ExecutorsFactoryDetector(), new HandbookJavaRules.FinallyReturnDetector(),
+                new JavaDeclarationRules.EnumNames(), new JavaDeclarationRules.LongSuffix());
     }
 }

@@ -12,7 +12,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
 from init import commit, git, write
-from songshan_catalog import PDF_DIGEST, verify_catalog
+from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
 from songshan_fixture import (AMOUNT, BRACES, EXTERNAL, EXTERNAL_POOL, FINALLY, JAVA, LOCAL_AMOUNT,
                               LOCAL_POOL, POOL, initialize, repair)
 from verify import Cloud, DEV, PRODUCT, REPO, ROOT, require
@@ -22,6 +22,8 @@ DECIMAL_RULE = "SS-01-04-12"
 POOL_RULE = "SS-01-07-04"
 FINALLY_RULE = "SS-02-02-07"
 RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
+ENUM_RULE = "SS-01-01-18"
+LONG_RULE = "SS-01-02-02"
 SOURCE_ONLY = "SS-01-01-01"
 ENVIRONMENT = "SS-06-03-03"
 MYSQL_RULE = "SS-05-02-01"
@@ -71,7 +73,7 @@ def verify_runtime_catalog(app):
     require(catalog(app, q="控制体花括号", chapter=1, section="1.08", level="MANDATORY",
                     capability="AUTOMATED")["total"] == 1, "编号、标题、章节、等级及能力筛选")
     require(catalog(app, level="REFERENCE")["total"] == 36 and catalog(app, capability="AUTOMATED",
-            handbookOnly="true")["total"] == 4, "可自动执行目录")
+            handbookOnly="true")["total"] == len(AUTOMATION), "可自动执行目录")
     require(catalog(app, q="不存在的规则")["total"] == 0, "空查询")
     require(single(app, PARENT)["childRuleIds"] == [PARENT + ".1", PARENT + ".2"]
             and single(app, PARENT + ".2")["handbook"]["parentRuleId"] == PARENT, "父子导航")
@@ -314,6 +316,83 @@ class MappedCatch {
     print("PASS partial mapping: one finding from the project detector and independent evidence gap")
 
 
+DECLARATIONS = JAVA + "Declarations.java"
+OLD_DECLARATIONS = JAVA + "OldDeclarations.java"
+GOOD_DECLARATIONS = JAVA + "GoodDeclarations.java"
+
+
+def initialize_declarations(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = "package example;\nenum OldStatus { oldName }\nclass OldAmounts { long previous = 9l; }\n"
+    write(repo, OLD_DECLARATIONS, old)
+    base = commit(repo, "baseline with existing declarations", 20)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_DECLARATIONS, "\n" + old)
+    write(repo, DECLARATIONS, r"""package example;
+@Deprecated
+enum /* declaration */
+Status {
+    @Deprecated
+    notStarted,
+    DONE { void work() {} };
+    static final Status lowerField = DONE;
+    void helper() {}
+}
+class Amounts {
+    long decimal = 42l, hex = 0x1l, binary = 0b10_00l, octal = 07l;
+    long escaped = 42\u006c;
+    String sample = "2l and enum Example";
+}
+""")
+    write(repo, GOOD_DECLARATIONS, """package example;
+enum GoodStatusEnum { NOT_STARTED, OK2; int fieldName; }
+class GoodAmounts { long widened = 42, explicit = 42L; }
+""")
+    return base, commit(repo, "introduce declarations and move existing ones", 21)
+
+
+def declaration_rules(app):
+    base_release = app.snapshot()
+    bindings = [binding(ENUM_RULE), binding(LONG_RULE)]
+    trial = preview(app, base_release, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == len(bindings), trial)
+    release = app.publish(base_release, bindings)
+    first = app.runtime(app.scan())
+    require(first["status"] == "COMPLETE" and first["snapshotId"] == release["snapshotId"]
+            and first["executedRuleCount"] == 2 and first["createdFindingCount"] == 7, first)
+    fresh = first["newHits"]
+    require({hit["ruleId"] for hit in fresh} == {ENUM_RULE, LONG_RULE}
+            and all(hit["subjectPath"] == DECLARATIONS and hit["findingDisposition"] == "CREATED" for hit in fresh), fresh)
+    require(sorted(hit["evidence"][0]["startLine"] for hit in fresh if hit["ruleId"] == ENUM_RULE) == [4, 6], fresh)
+    require([hit["ruleId"] for hit in fresh].count(LONG_RULE) == 5, fresh)
+    require(sum(hit["subjectPath"] == OLD_DECLARATIONS and hit["findingDisposition"] == "NOT_DISPATCHED"
+                for hit in first["rawHits"]) == 3, first["rawHits"])
+    require({row["ruleId"] for row in first["coverage"] if row["path"] == GOOD_DECLARATIONS
+             and row["status"] == "PASS"} == {ENUM_RULE, LONG_RULE}, first["coverage"])
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and len(rescan["newHits"]) == len(fresh)
+            and all(hit["findingDisposition"] == "EXISTING" for hit in rescan["newHits"]), rescan)
+    findings = {hit["findingId"] for hit in fresh}
+    fixed_source = "package example;\nenum StatusEnum { NOT_STARTED, DONE }\nclass Amounts { long value = 42L; }\n"
+    write(app.repo, DECLARATIONS, fixed_source)
+    commit(app.repo, "correct enum names and long suffixes", 22)
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and not repaired["newHits"]
+            and len(repaired["rawHits"]) == 3, repaired)
+    resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require({row["findingId"] for row in resolved} == findings and all(
+        row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in resolved), resolved)
+    for finding in sorted(findings):
+        history = app.call("/findings/" + finding)["history"]
+        require(any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
+                    for row in history), history)
+    print(json.dumps({"declarationRunId": first["runId"], "baseSha": first["baseSha"], "headSha": first["headSha"],
+                      "snapshotId": first["snapshotId"], "rescanRunId": rescan["runId"],
+                      "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"],
+                      "resolvedFindings": sorted(findings)}))
+
+
 def run_songshan(example=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -325,6 +404,13 @@ def run_songshan(example=None):
             control_and_type_edges(app)
             mapping_deduplication(app)
             expired_exception(app)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-declarations-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_declarations)
+        try:
+            app.start()
+            declaration_rules(app)
         finally:
             app.stop()
 

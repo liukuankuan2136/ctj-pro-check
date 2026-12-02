@@ -53,6 +53,21 @@ METHOD = {
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
 AUTOMATION = {
+    "SS-01-01-18": {
+        "detectorId": "java.enum-names",
+        "triggerCondition": "本模块新增或修改 Java 源码，含枚举类型或枚举常量声明",
+        "coverageBoundary": "检查枚举类型的 Enum 后缀和枚举常量的大写下划线分词。枚举的普通字段和方法按对应声明规则检查。",
+        "examples": ["enum Status { notStarted } 的类型和成员分别命中",
+                     "enum StatusEnum { NOT_STARTED } 通过"],
+        "verification": "核对枚举类型或常量声明，调整名称后复扫，并核对外部序列化契约。",
+    },
+    "SS-01-02-02": {
+        "detectorId": "java.long-literal-suffix",
+        "triggerCondition": "本模块新增或修改含长整数字面量的 Java 源码",
+        "coverageBoundary": "检查 Java AST 中长整数字面量的原始后缀，支持不同进制、下划线分隔和 Unicode 转义。合法的整数拓宽不要求后缀。",
+        "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
+        "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
+    },
     "SS-01-08-03": {
         "detectorId": "java.control-braces",
         "triggerCondition": "本模块新增或修改包含控制语句的 Java 文件",
