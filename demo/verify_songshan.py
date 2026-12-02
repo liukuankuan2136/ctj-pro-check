@@ -1290,6 +1290,132 @@ def value_rules(app, examples=None):
                       "resolvedFindings": sorted(ids)}))
 
 
+CI_RULES = ("SS-03-01-04", "SS-03-01-10", "SS-03-01-11")
+CI_SUBJECT = "app-web/src/test/java/example/ContractTest.java"
+
+
+def initialize_ci_evidence(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    write(repo, CI_SUBJECT, "package example; class ContractTest { int revision = 1; }\n")
+    base = commit(repo, "baseline CI test subject", 1)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, CI_SUBJECT, "package example; class ContractTest { int revision = 2; }\n")
+    return base, commit(repo, "change CI test subject", 2)
+
+
+def ci_reports(case):
+    repeat, prepare, cleanup = CI_RULES
+
+    def run(job, outcome="PASSED", **extra):
+        return {"jobId": job, "artifact": "archive://fixture/ci/" + job, "isolated": True, "outcome": outcome,
+                "controlledInputSha256": "a" * 64, "assertionResultSha256": "b" * 64, **extra}
+
+    def record(key, digest="e"):
+        return {"table": "fixture.orders", "key": key, "rowSha256": digest * 64}
+
+    def inventory(job, exit, after):
+        return {"jobId": job, "artifact": "archive://fixture/ci/" + job, "isolated": True, "exit": exit,
+                "inventoryScopeRef": "fixture://orders", "inventoryComplete": True, "before": [record("seed")],
+                "after": after}
+
+    report = {"testCase": case, "scenario": "controlled unit test", "inputBoundary": "known seed and external state",
+              "assertion": "compare stable, attributable test results"}
+    supported = {
+        repeat: dict(report, isolationManifestRef="archive://fixture/controls",
+                     executions=[run("repeat-1"), run("repeat-2")]),
+        prepare: dict(report, cleanExecution=run("fixture-clean", initialTargetRows=0, initialTargetRowsVerified=True,
+                                                 fixturePreparation="PROGRAM", fixtureRef="ci://fixture-loader")),
+        cleanup: dict(report, testDataMarker="ORDER_TEST_", cleanupPlanRef="ci://cleanup-contract",
+                      executions=[inventory("cleanup-normal", "NORMAL", [record("seed")]),
+                                  inventory("cleanup-failure", "FAILURE", [record("seed"), record("ORDER_TEST_41")])]),
+    }
+    violations = {
+        repeat: dict(supported[repeat], executions=[run("repeat-3"), run("repeat-4", outcome="ASSERTION_FAILURE")]),
+        prepare: dict(supported[prepare], cleanExecution=run("fixture-empty", outcome="ASSERTION_FAILURE",
+                      initialTargetRows=0, initialTargetRowsVerified=True, fixturePreparation="PROGRAM",
+                      fixtureRef="ci://fixture-loader", missingFixtureRef="ci://absent-row"),
+                      prepopulatedExecution=run("fixture-full", initialTargetRows=1, initialTargetRowsVerified=True)),
+        cleanup: dict(supported[cleanup], executions=[inventory("cleanup-normal", "NORMAL", [record("seed")]),
+                      inventory("cleanup-failure", "FAILURE", [record("seed", "f"), record("unmarked-order")])]),
+    }
+    unconfirmed = {
+        repeat: dict(supported[repeat], executions=[run("repeat-4", outcome="INFRASTRUCTURE_FAILURE"), run("repeat-5")]),
+        prepare: dict(violations[prepare], cleanExecution=dict(violations[prepare]["cleanExecution"],
+                                                              initialTargetRowsVerified=False)),
+        cleanup: dict(supported[cleanup], executions=supported[cleanup]["executions"][:1]),
+    }
+    return supported, violations, unconfirmed
+
+
+def ci_evidence_rules(app, examples=None):
+    case = "ContractTest.createsOrder"
+    environment = "controlled-ci"
+    original = app.snapshot()
+    bindings = [dict(binding(rule), parameters={"evidenceSubject": CI_SUBJECT, "evidenceEnvironment": environment,
+                                               "evidenceTarget": case}) for rule in CI_RULES]
+    trial = preview(app, original, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 3, trial)
+    release = app.publish(original, bindings)
+    supported, violations, unconfirmed = ci_reports(case)
+    collected_at = datetime.now(timezone.utc).isoformat()
+
+    def submit(rule, material, head=None, expected=201, token=None, **changes):
+        body = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": APP_WEB, "headSha": head or app.head,
+                "subjectPath": CI_SUBJECT, "environment": environment, "sourceRef": "archive://fixture/ci/" + rule,
+                "collectedAt": collected_at, "material": material, **changes}
+        options = {} if token is None else {"token": token}
+        return app.call(REPO + "/evidence", method="POST", expected=expected, data=body, **options)
+
+    def decisions(run):
+        return {row["ruleId"]: row["status"] for row in run["evidenceReviews"]}
+
+    missing = app.runtime(app.scan())
+    require(decisions(missing) == dict.fromkeys(CI_RULES, "NOT_COVERED"), missing["coverage"])
+    for rule in CI_RULES:
+        submit(rule, supported[rule], expected=400, ruleVersion="1.6.0")
+        submit(rule, supported[rule], expected=403, token=DEV)
+        submit(rule, supported[rule], environment="another-ci")
+    require(app.runtime(app.scan())["runId"] == missing["runId"], "错误环境的报告不能影响运行")
+
+    insufficient_reports = [submit(rule, unconfirmed[rule]) for rule in CI_RULES]
+    unknown = app.runtime(app.scan())
+    require(decisions(unknown) == dict.fromkeys(CI_RULES, "NOT_COVERED") and not unknown["newHits"], unknown["coverage"])
+    baselines = [submit(rule, supported[rule], app.base) for rule in CI_RULES]
+    failures = [submit(rule, violations[rule]) for rule in CI_RULES]
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == release["snapshotId"] and first["createdFindingCount"] == 3
+            and decisions(first) == dict.fromkeys(CI_RULES, "HIT"), first)
+    ids = {hit["findingId"] for hit in first["newHits"]}
+    require({hit["ruleId"] for hit in first["newHits"]} == set(CI_RULES), first["newHits"])
+    for rule, report in zip(CI_RULES, failures):
+        hit = next(hit for hit in first["newHits"] if hit["ruleId"] == rule)
+        require(report["evidenceId"] in hit["details"]["evidenceIds"] and hit["subjectPath"] == CI_SUBJECT, hit)
+        require(app.call(REPO + "/evidence/" + report["evidenceId"])["material"] == violations[rule], report)
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and {hit["findingId"] for hit in rescan["newHits"]} == ids, rescan)
+    write(app.repo, CI_SUBJECT, "package example; class ContractTest { int revision = 3; }\n")
+    fixed = commit(app.repo, "fix the tested contracts", 3)
+    missing_recheck = app.runtime(app.scan())
+    require(decisions(missing_recheck) == dict.fromkeys(CI_RULES, "NOT_COVERED"), missing_recheck["coverage"])
+    require(all(app.call("/findings/" + finding)["status"] != "RESOLVED" for finding in ids), missing_recheck["runId"])
+    fixed_reports = [submit(rule, supported[rule], fixed) for rule in CI_RULES]
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and repaired["status"] == "COMPLETE"
+            and decisions(repaired) == dict.fromkeys(CI_RULES, "PASS"), repaired["coverage"])
+    histories = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(item["status"] == "RESOLVED" and item["resolvedRunId"] == repaired["runId"]
+                and any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
+                        for row in item["history"]) for item in histories), histories)
+    record_batch(examples, "rule-executors-10-ci-evidence.json", trial, first, rescan, repaired, histories,
+                 insufficientEvidenceRun={k: unknown[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 missingRecheckRun={k: missing_recheck[k] for k in ("runId", "headSha", "status", "evidenceReviews")},
+                 reports=[*insufficient_reports, *baselines, *failures, *fixed_reports])
+    print(json.dumps({"ciEvidenceRunId": first["runId"], "snapshotId": first["snapshotId"], "baseSha": first["baseSha"],
+                      "headSha": first["headSha"], "rescanRunId": rescan["runId"], "fixedRunId": repaired["runId"],
+                      "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -1364,6 +1490,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             value_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-ci-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_ci_evidence)
+        try:
+            app.start()
+            ci_evidence_rules(app, batch_examples)
         finally:
             app.stop()
 

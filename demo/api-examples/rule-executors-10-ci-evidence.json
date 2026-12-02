@@ -1,0 +1,2917 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部环境可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "decision": "单元测试是可以重复执行的，不能受到外界环境的影响。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-repeatability@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "数据库测试准备数据",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "RECOMMENDED",
+          "page": 36,
+          "physicalPage": 39,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试准备数据」场景。",
+        "decision": "对于数据库相关的查询，更新，删除等操作，不能假设数据库里的数据是存在的，或者直接操作数据库把数据插入进去，请使用程序插入或者导入数据的方式来准备数据。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试准备数据」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-db-preparation@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "title": "数据库测试清理",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "RECOMMENDED",
+          "page": 36,
+          "physicalPage": 39,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试清理」场景。",
+        "decision": "和数据库相关的单元测试，可以设定自动回滚机制，不给数据库造成脏数据。或者对单元测试产生的数据有明确的前后缀标识。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试清理」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-db-cleanup@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-d307bad5-0e6f-46a0-9354-a69c258c0412",
+    "currentSnapshotId": "snapshot-d307bad5-0e6f-46a0-9354-a69c258c0412",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/ContractTest.java",
+          "evidenceEnvironment": "controlled-ci",
+          "evidenceTarget": "ContractTest.createsOrder"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/ContractTest.java",
+          "evidenceEnvironment": "controlled-ci",
+          "evidenceTarget": "ContractTest.createsOrder"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/ContractTest.java",
+          "evidenceEnvironment": "controlled-ci",
+          "evidenceTarget": "ContractTest.createsOrder"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部环境可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "decision": "单元测试是可以重复执行的，不能受到外界环境的影响。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-repeatability@1"
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "数据库测试准备数据",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "RECOMMENDED",
+          "page": 36,
+          "physicalPage": 39,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试准备数据」场景。",
+        "decision": "对于数据库相关的查询，更新，删除等操作，不能假设数据库里的数据是存在的，或者直接操作数据库把数据插入进去，请使用程序插入或者导入数据的方式来准备数据。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试准备数据」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-db-preparation@1"
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "title": "数据库测试清理",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "RECOMMENDED",
+          "page": 36,
+          "physicalPage": 39,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试清理」场景。",
+        "decision": "和数据库相关的单元测试，可以设定自动回滚机制，不给数据库造成脏数据。或者对单元测试产生的数据有明确的前后缀标识。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「数据库测试清理」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-db-cleanup@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:26:03.708391400Z"
+  },
+  "firstRun": {
+    "runId": "run-73a58ae5-c08b-4600-9f74-e5dab99d465b",
+    "baseSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+    "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+    "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1b92f2800b4569b29ca1be621e9a950a00cd2342f6bb544f9ca170c8d27ca466",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9e9dce5b4cd9bafc149feebe6ed6886f7f69a3a9a9ffae00101e45e440c24531",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8ddf02e977d1b4830203bd4d3aa85b6afc3b3599a51d9aa9eaf781e520f7c705",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "b8612123c77ddd66b198f4628a9b87e6acb8e537196edebd7f576dda21b9be08",
+        "title": "外部环境可重复",
+        "description": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+            "evidence-0629b528-d599-413e-be13-729cb6401df6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4186cec8-1ac3-4a9a-afd4-d5dddb1b5174",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "81af911dc8fc9f0962c16e215726274f2793a92708967ac41504b6f025e0c8f8",
+        "title": "数据库测试准备数据",
+        "description": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+            "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a67f89f4-03e1-4fc7-9f42-30f939f9624d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "33096d47996b603cce84c4d23295fe5024ca2f434ad1c4c40a9df1a985437c02",
+        "title": "数据库测试清理",
+        "description": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+            "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-362c17e3-68a7-4d2b-acda-f4248ccf3316",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "b8612123c77ddd66b198f4628a9b87e6acb8e537196edebd7f576dda21b9be08",
+        "title": "外部环境可重复",
+        "description": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+            "evidence-0629b528-d599-413e-be13-729cb6401df6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4186cec8-1ac3-4a9a-afd4-d5dddb1b5174",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "81af911dc8fc9f0962c16e215726274f2793a92708967ac41504b6f025e0c8f8",
+        "title": "数据库测试准备数据",
+        "description": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+            "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a67f89f4-03e1-4fc7-9f42-30f939f9624d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "33096d47996b603cce84c4d23295fe5024ca2f434ad1c4c40a9df1a985437c02",
+        "title": "数据库测试清理",
+        "description": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+            "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-362c17e3-68a7-4d2b-acda-f4248ccf3316",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "baselineEvidenceIds": [
+          "evidence-de38bef3-d00b-4c4f-b4a1-1134a26010c7"
+        ],
+        "headEvidenceIds": [
+          "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+          "evidence-0629b528-d599-413e-be13-729cb6401df6"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "baselineEvidenceIds": [
+          "evidence-92caa5b3-c33d-4ed6-9def-a90b127f5e48"
+        ],
+        "headEvidenceIds": [
+          "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+          "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "baselineEvidenceIds": [
+          "evidence-ad592987-339f-40e3-8c4e-6b44bbb14b1e"
+        ],
+        "headEvidenceIds": [
+          "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+          "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+    "baseSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+    "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+    "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1b92f2800b4569b29ca1be621e9a950a00cd2342f6bb544f9ca170c8d27ca466",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9e9dce5b4cd9bafc149feebe6ed6886f7f69a3a9a9ffae00101e45e440c24531",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "HIT",
+        "reason": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8ddf02e977d1b4830203bd4d3aa85b6afc3b3599a51d9aa9eaf781e520f7c705",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "b8612123c77ddd66b198f4628a9b87e6acb8e537196edebd7f576dda21b9be08",
+        "title": "外部环境可重复",
+        "description": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+            "evidence-0629b528-d599-413e-be13-729cb6401df6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4186cec8-1ac3-4a9a-afd4-d5dddb1b5174",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "81af911dc8fc9f0962c16e215726274f2793a92708967ac41504b6f025e0c8f8",
+        "title": "数据库测试准备数据",
+        "description": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+            "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a67f89f4-03e1-4fc7-9f42-30f939f9624d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "33096d47996b603cce84c4d23295fe5024ca2f434ad1c4c40a9df1a985437c02",
+        "title": "数据库测试清理",
+        "description": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+            "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-362c17e3-68a7-4d2b-acda-f4248ccf3316",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "b8612123c77ddd66b198f4628a9b87e6acb8e537196edebd7f576dda21b9be08",
+        "title": "外部环境可重复",
+        "description": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+            "evidence-0629b528-d599-413e-be13-729cb6401df6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4186cec8-1ac3-4a9a-afd4-d5dddb1b5174",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "81af911dc8fc9f0962c16e215726274f2793a92708967ac41504b6f025e0c8f8",
+        "title": "数据库测试准备数据",
+        "description": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+            "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a67f89f4-03e1-4fc7-9f42-30f939f9624d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+        "identity": "33096d47996b603cce84c4d23295fe5024ca2f434ad1c4c40a9df1a985437c02",
+        "title": "数据库测试清理",
+        "description": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+            "path": "app-web/src/test/java/example/ContractTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+            "anchorText": "package example; class ContractTest { int revision = 2; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+            "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-362c17e3-68a7-4d2b-acda-f4248ccf3316",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+        "baselineEvidenceIds": [
+          "evidence-de38bef3-d00b-4c4f-b4a1-1134a26010c7"
+        ],
+        "headEvidenceIds": [
+          "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+          "evidence-0629b528-d599-413e-be13-729cb6401df6"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+        "baselineEvidenceIds": [
+          "evidence-92caa5b3-c33d-4ed6-9def-a90b127f5e48"
+        ],
+        "headEvidenceIds": [
+          "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+          "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "HIT",
+        "reason": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+        "baselineEvidenceIds": [
+          "evidence-ad592987-339f-40e3-8c4e-6b44bbb14b1e"
+        ],
+        "headEvidenceIds": [
+          "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+          "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+    "baseSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+    "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+    "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1b92f2800b4569b29ca1be621e9a950a00cd2342f6bb544f9ca170c8d27ca466",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "PASS",
+        "reason": "测试在没有预存目标记录的隔离库中自行准备数据并通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9e9dce5b4cd9bafc149feebe6ed6886f7f69a3a9a9ffae00101e45e440c24531",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "status": "PASS",
+        "reason": "正常及失败退出均未改动原记录，新增记录已清理或有明确标记与清理方案",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8ddf02e977d1b4830203bd4d3aa85b6afc3b3599a51d9aa9eaf781e520f7c705",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "baselineEvidenceIds": [
+          "evidence-de38bef3-d00b-4c4f-b4a1-1134a26010c7"
+        ],
+        "headEvidenceIds": [
+          "evidence-945daeeb-c3dd-441b-b62d-557831acaf5a"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "PASS",
+        "reason": "测试在没有预存目标记录的隔离库中自行准备数据并通过",
+        "baselineEvidenceIds": [
+          "evidence-92caa5b3-c33d-4ed6-9def-a90b127f5e48"
+        ],
+        "headEvidenceIds": [
+          "evidence-e97ee7a3-ab48-40a7-a14b-cb7fc9f8b7f3"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "PASS",
+        "reason": "正常及失败退出均未改动原记录，新增记录已清理或有明确标记与清理方案",
+        "baselineEvidenceIds": [
+          "evidence-ad592987-339f-40e3-8c4e-6b44bbb14b1e"
+        ],
+        "headEvidenceIds": [
+          "evidence-8babd3b5-6ac5-4fba-8244-703ec5ebfc88"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-362c17e3-68a7-4d2b-acda-f4248ccf3316",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-11"
+      ],
+      "ruleId": "SS-03-01-11",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+      "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "title": "数据库测试清理",
+      "description": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+      "impact": "和数据库相关的单元测试，可以设定自动回滚机制，不给数据库造成脏数据。或者对单元测试产生的数据有明确的前后缀标识。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "path": "app-web/src/test/java/example/ContractTest.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+          "anchorText": "package example; class ContractTest { int revision = 2; }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+          "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+      "resolvedHeadSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "resolvedSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-73a58ae5-c08b-4600-9f74-e5dab99d465b",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:05.571705800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:06.191713900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f0e04233-6239-4bf6-916f-ec810d51c299",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:06.576563700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:07.639456900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-4186cec8-1ac3-4a9a-afd4-d5dddb1b5174",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-04"
+      ],
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+      "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "title": "外部环境可重复",
+      "description": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+      "impact": "单元测试是可以重复执行的，不能受到外界环境的影响。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "path": "app-web/src/test/java/example/ContractTest.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+          "anchorText": "package example; class ContractTest { int revision = 2; }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+          "evidence-0629b528-d599-413e-be13-729cb6401df6"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+      "resolvedHeadSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "resolvedSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-73a58ae5-c08b-4600-9f74-e5dab99d465b",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:05.555974900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:06.187244700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f0e04233-6239-4bf6-916f-ec810d51c299",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:06.576563700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:07.639456900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a67f89f4-03e1-4fc7-9f42-30f939f9624d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-10"
+      ],
+      "ruleId": "SS-03-01-10",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+      "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "title": "数据库测试准备数据",
+      "description": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+      "impact": "对于数据库相关的查询，更新，删除等操作，不能假设数据库里的数据是存在的，或者直接操作数据库把数据插入进去，请使用程序插入或者导入数据的方式来准备数据。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "path": "app-web/src/test/java/example/ContractTest.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "6d9ed654dd9e999681745ab6d5f416bcd06f121ba7ca3c59f6547ef1892a030c",
+          "anchorText": "package example; class ContractTest { int revision = 2; }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+          "evidence-c1921679-47ee-4cb6-af52-8633f74d7187"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+      "resolvedHeadSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "resolvedSnapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-73a58ae5-c08b-4600-9f74-e5dab99d465b",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:05.571705800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-42dda7de-4ebf-430a-82f7-5de106925cd3",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+          "changedAt": "2026-12-02T23:26:06.187244700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f0e04233-6239-4bf6-916f-ec810d51c299",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:06.576563700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e7b01d8f-3164-483e-ba22-ded89ab905a8",
+          "snapshotId": "snapshot-dcce536a-f0d7-4f2e-9252-c7079413a529",
+          "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+          "changedAt": "2026-12-02T23:26:07.639456900Z"
+        }
+      ]
+    }
+  ],
+  "insufficientEvidenceRun": {
+    "runId": "run-1b2f7380-c722-464b-8e27-bf7be2a8c1a3",
+    "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "执行样本的受控输入、外部环境隔离或基础设施状态不可比较",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-29c38b89-ee55-4547-a87e-ced3040ec856"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "需要独立数据库及测试启动前目标数据为空的可核实记录",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "缺少同一清单范围内正常及异常退出后的完整数据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7"
+        ]
+      }
+    ]
+  },
+  "missingRecheckRun": {
+    "runId": "run-f0e04233-6239-4bf6-916f-ec810d51c299",
+    "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-de38bef3-d00b-4c4f-b4a1-1134a26010c7"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-10",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-92caa5b3-c33d-4ed6-9def-a90b127f5e48"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/ContractTest.java",
+        "environment": "controlled-ci",
+        "target": "ContractTest.createsOrder",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-ad592987-339f-40e3-8c4e-6b44bbb14b1e"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "reports": [
+    {
+      "evidenceId": "evidence-29c38b89-ee55-4547-a87e-ced3040ec856",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-04",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:04.490749500Z",
+      "status": "NOT_COVERED",
+      "reason": "执行样本的受控输入、外部环境隔离或基础设施状态不可比较",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "isolationManifestRef": "archive://fixture/controls",
+        "executions": [
+          {
+            "jobId": "repeat-4",
+            "artifact": "archive://fixture/ci/repeat-4",
+            "isolated": true,
+            "outcome": "INFRASTRUCTURE_FAILURE",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "jobId": "repeat-5",
+            "artifact": "archive://fixture/ci/repeat-5",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0803cdf6-c4f2-4483-ac3b-2a45e0c9d2dc",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-preparation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-10",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:04.506816800Z",
+      "status": "NOT_COVERED",
+      "reason": "需要独立数据库及测试启动前目标数据为空的可核实记录",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "cleanExecution": {
+          "jobId": "fixture-empty",
+          "artifact": "archive://fixture/ci/fixture-empty",
+          "isolated": true,
+          "outcome": "ASSERTION_FAILURE",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 0,
+          "initialTargetRowsVerified": false,
+          "fixturePreparation": "PROGRAM",
+          "fixtureRef": "ci://fixture-loader",
+          "missingFixtureRef": "ci://absent-row"
+        },
+        "prepopulatedExecution": {
+          "jobId": "fixture-full",
+          "artifact": "archive://fixture/ci/fixture-full",
+          "isolated": true,
+          "outcome": "PASSED",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 1,
+          "initialTargetRowsVerified": true
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-d788fbfe-9e25-45b4-82b0-ad67b3b77ff7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-cleanup@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-11",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:04.522216Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少同一清单范围内正常及异常退出后的完整数据",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "testDataMarker": "ORDER_TEST_",
+        "cleanupPlanRef": "ci://cleanup-contract",
+        "executions": [
+          {
+            "jobId": "cleanup-normal",
+            "artifact": "archive://fixture/ci/cleanup-normal",
+            "isolated": true,
+            "exit": "NORMAL",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-de38bef3-d00b-4c4f-b4a1-1134a26010c7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-04",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.079476100Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "isolationManifestRef": "archive://fixture/controls",
+        "executions": [
+          {
+            "jobId": "repeat-1",
+            "artifact": "archive://fixture/ci/repeat-1",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "jobId": "repeat-2",
+            "artifact": "archive://fixture/ci/repeat-2",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-92caa5b3-c33d-4ed6-9def-a90b127f5e48",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-preparation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-10",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.111192200Z",
+      "status": "PASS",
+      "reason": "测试在没有预存目标记录的隔离库中自行准备数据并通过",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "cleanExecution": {
+          "jobId": "fixture-clean",
+          "artifact": "archive://fixture/ci/fixture-clean",
+          "isolated": true,
+          "outcome": "PASSED",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 0,
+          "initialTargetRowsVerified": true,
+          "fixturePreparation": "PROGRAM",
+          "fixtureRef": "ci://fixture-loader"
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-ad592987-339f-40e3-8c4e-6b44bbb14b1e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-cleanup@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "29477cf03fc3466bc2ed946e5e449b12851d2d63",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-11",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.127425400Z",
+      "status": "PASS",
+      "reason": "正常及失败退出均未改动原记录，新增记录已清理或有明确标记与清理方案",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "testDataMarker": "ORDER_TEST_",
+        "cleanupPlanRef": "ci://cleanup-contract",
+        "executions": [
+          {
+            "jobId": "cleanup-normal",
+            "artifact": "archive://fixture/ci/cleanup-normal",
+            "isolated": true,
+            "exit": "NORMAL",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          },
+          {
+            "jobId": "cleanup-failure",
+            "artifact": "archive://fixture/ci/cleanup-failure",
+            "isolated": true,
+            "exit": "FAILURE",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              },
+              {
+                "table": "fixture.orders",
+                "key": "ORDER_TEST_41",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0629b528-d599-413e-be13-729cb6401df6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-04",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.143161200Z",
+      "status": "HIT",
+      "reason": "等价隔离条件下，测试结果或断言摘要不一致：archive://fixture/controls",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "isolationManifestRef": "archive://fixture/controls",
+        "executions": [
+          {
+            "jobId": "repeat-3",
+            "artifact": "archive://fixture/ci/repeat-3",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "jobId": "repeat-4",
+            "artifact": "archive://fixture/ci/repeat-4",
+            "isolated": true,
+            "outcome": "ASSERTION_FAILURE",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-c1921679-47ee-4cb6-af52-8633f74d7187",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-preparation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-10",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.159241500Z",
+      "status": "HIT",
+      "reason": "空库因缺少目标数据失败，同一测试仅在预存目标记录时通过",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "cleanExecution": {
+          "jobId": "fixture-empty",
+          "artifact": "archive://fixture/ci/fixture-empty",
+          "isolated": true,
+          "outcome": "ASSERTION_FAILURE",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 0,
+          "initialTargetRowsVerified": true,
+          "fixturePreparation": "PROGRAM",
+          "fixtureRef": "ci://fixture-loader",
+          "missingFixtureRef": "ci://absent-row"
+        },
+        "prepopulatedExecution": {
+          "jobId": "fixture-full",
+          "artifact": "archive://fixture/ci/fixture-full",
+          "isolated": true,
+          "outcome": "PASSED",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 1,
+          "initialTargetRowsVerified": true
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-7e0a73e3-463c-4293-81d7-7fcba3a1c8a2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-cleanup@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f7a47a23b0fbb6efe62d142f3d36eaab1cdcc2f1",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-11",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:05.175425500Z",
+      "status": "HIT",
+      "reason": "发现已有记录变更或未标记残留：fixture.orders/seed、fixture.orders/unmarked-order",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "testDataMarker": "ORDER_TEST_",
+        "cleanupPlanRef": "ci://cleanup-contract",
+        "executions": [
+          {
+            "jobId": "cleanup-normal",
+            "artifact": "archive://fixture/ci/cleanup-normal",
+            "isolated": true,
+            "exit": "NORMAL",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          },
+          {
+            "jobId": "cleanup-failure",
+            "artifact": "archive://fixture/ci/cleanup-failure",
+            "isolated": true,
+            "exit": "FAILURE",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+              },
+              {
+                "table": "fixture.orders",
+                "key": "unmarked-order",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-945daeeb-c3dd-441b-b62d-557831acaf5a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-04",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:07.146963400Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "isolationManifestRef": "archive://fixture/controls",
+        "executions": [
+          {
+            "jobId": "repeat-1",
+            "artifact": "archive://fixture/ci/repeat-1",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "jobId": "repeat-2",
+            "artifact": "archive://fixture/ci/repeat-2",
+            "isolated": true,
+            "outcome": "PASSED",
+            "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e97ee7a3-ab48-40a7-a14b-cb7fc9f8b7f3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-preparation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-10",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:07.162951900Z",
+      "status": "PASS",
+      "reason": "测试在没有预存目标记录的隔离库中自行准备数据并通过",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "cleanExecution": {
+          "jobId": "fixture-clean",
+          "artifact": "archive://fixture/ci/fixture-clean",
+          "isolated": true,
+          "outcome": "PASSED",
+          "controlledInputSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assertionResultSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "initialTargetRows": 0,
+          "initialTargetRowsVerified": true,
+          "fixturePreparation": "PROGRAM",
+          "fixtureRef": "ci://fixture-loader"
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-8babd3b5-6ac5-4fba-8244-703ec5ebfc88",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-db-cleanup@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "bfed5c2ff60e20681a3d678670c4782fb4dc9be8",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/test/java/example/ContractTest.java",
+      "target": "ContractTest.createsOrder",
+      "comparisonGroup": "02f135ef43f389dd280045907cad978e99c82b8db81c8edb044afb14dd801be7",
+      "sourceRef": "archive://fixture/ci/SS-03-01-11",
+      "collectedAt": "2026-12-02T23:26:03.708391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-02T23:26:07.178759900Z",
+      "status": "PASS",
+      "reason": "正常及失败退出均未改动原记录，新增记录已清理或有明确标记与清理方案",
+      "material": {
+        "testCase": "ContractTest.createsOrder",
+        "scenario": "controlled unit test",
+        "inputBoundary": "known seed and external state",
+        "assertion": "compare stable, attributable test results",
+        "testDataMarker": "ORDER_TEST_",
+        "cleanupPlanRef": "ci://cleanup-contract",
+        "executions": [
+          {
+            "jobId": "cleanup-normal",
+            "artifact": "archive://fixture/ci/cleanup-normal",
+            "isolated": true,
+            "exit": "NORMAL",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          },
+          {
+            "jobId": "cleanup-failure",
+            "artifact": "archive://fixture/ci/cleanup-failure",
+            "isolated": true,
+            "exit": "FAILURE",
+            "inventoryScopeRef": "fixture://orders",
+            "inventoryComplete": true,
+            "before": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ],
+            "after": [
+              {
+                "table": "fixture.orders",
+                "key": "seed",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              },
+              {
+                "table": "fixture.orders",
+                "key": "ORDER_TEST_41",
+                "rowSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

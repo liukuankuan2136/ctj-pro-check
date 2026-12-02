@@ -204,6 +204,18 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "ci-isolation@1",
         "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
     },
+    "SS-03-01-04": {
+        "evidenceProfile": "ci-repeatability@1",
+        "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+    },
+    "SS-03-01-10": {
+        "evidenceProfile": "ci-db-preparation@1",
+        "coverageBoundary": "校验测试在隔离空库中程序化准备数据的结果。用相同输入的空库与预存数据样本定位对历史记录的依赖。",
+    },
+    "SS-03-01-11": {
+        "evidenceProfile": "ci-db-cleanup@1",
+        "coverageBoundary": "按测试正常与异常退出前后的指定范围数据清单校验，保留数据行摘要、标识及清理计划的报告引用。",
+    },
     "SS-06-03-04": {
         "evidenceProfile": "effective-heap@1",
         "coverageBoundary": "比较目标环境实际 JVM 的生效初始堆和最大堆字节数，启动模板只能提供线索。",

@@ -23,6 +23,9 @@ final class EvidenceChecks {
 
     private static final Map<String, Profile> PROFILES = Map.of(
             "ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation),
+            "ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability),
+            "ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation),
+            "ci-db-cleanup@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databaseCleanup),
             "maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock),
             "maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution),
             "effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap),
