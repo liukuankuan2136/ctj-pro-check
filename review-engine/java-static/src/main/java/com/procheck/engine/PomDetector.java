@@ -83,7 +83,9 @@ final class PomDetector implements Detector {
 
     static Document parse(String document) {
         Xml.Node root = Xml.parse(document);
-        if (!root.name.equals("project")) throw new IllegalArgumentException("POM 缺少 project 根节点");
+        if (!root.name.equals("project")) {
+            throw new IllegalArgumentException("POM 缺少 project 根节点");
+        }
         Map<String, Xml.Node> properties = properties(root);
         List<Xml.Node> globalManagement = managed(root);
         var sections = new ArrayList<Section>();

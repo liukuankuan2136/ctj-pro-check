@@ -12,6 +12,8 @@ public final class StaticDetectors {
                 new HandbookJavaRules.ExecutorsFactoryDetector(), new HandbookJavaRules.FinallyReturnDetector(),
                 new JavaDeclarationRules.EnumNames(), new JavaDeclarationRules.LongSuffix(),
                 new JavaDateRules.CurrentMillis(), new JavaDateRules.JdbcDateTypes(), new JavaDeclarationRules.PackageCase(),
-                new MavenDependencyRules.FamilyVersions(), new MavenDependencyRules.DeclarationPlacement());
+                new MavenDependencyRules.FamilyVersions(), new MavenDependencyRules.DeclarationPlacement(),
+                new JavaExpressionRules.CastSpacing(), new JavaExpressionRules.ParameterSpacing(),
+                new JavaExpressionRules.NestedAssignment());
     }
 }

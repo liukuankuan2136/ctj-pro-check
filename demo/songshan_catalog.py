@@ -94,6 +94,27 @@ AUTOMATION = {
         "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
         "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
     },
+    "SS-01-03-07": {
+        "detectorId": "java.cast-spacing",
+        "triggerCondition": "本模块新增或修改 Java 源码中的强转表达式",
+        "coverageBoundary": "检查 Java 强转闭括号和操作数之间的源码间隔，括号表达式与方法调用独立处理。标点间使用 Unicode 转义且无法确认原始间隔时显示未覆盖。",
+        "examples": ["(String) value 命中", "(String)value 和 call(value) 通过"],
+        "verification": "调整闭括号与强转操作数使其紧接，然后复扫。",
+    },
+    "SS-01-03-09": {
+        "detectorId": "java.parameter-spacing",
+        "triggerCondition": "本模块新增或修改多参数 Java 方法或构造器声明及调用",
+        "coverageBoundary": "检查 Java 方法和构造器相邻参数的逗号后空格。逗号后的合法换行由折行规则核对，字符串、注释和类型参数中的逗号不充当分隔符。",
+        "examples": ["call(left,right) 命中", "call(left, right) 与逗号后换行通过"],
+        "verification": "在逗号后保留一个空格，或在逗号后换行，然后复扫。",
+    },
+    "SS-01-08-09": {
+        "detectorId": "java.nested-assignment",
+        "triggerCondition": "本模块新增或修改 Java 赋值表达式",
+        "coverageBoundary": "检查作为条件、实参或其他子表达式的普通赋值和复合赋值。独立语句、独立的 for 更新项和注解键值对不触发。经批准的协议惯用写法可登记发布例外。",
+        "examples": ["if ((count = read()) > 0) 命中", "先写独立的 count = read(); 再判断时通过"],
+        "verification": "保留所有求值先后和短路逻辑，提取赋值成为独立语句后复扫。",
+    },
     "SS-01-05-03": {
         "detectorId": "java.date-current-millis",
         "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",

@@ -951,6 +951,117 @@ def maven_evidence_rules(app, examples=None):
                       "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
 
 
+EXPRESSION_RULES = ("SS-01-03-07", "SS-01-03-09", "SS-01-08-09")
+OLD_EXPRESSIONS = JAVA + "OldExpressions.java"
+NEW_EXPRESSIONS = JAVA + "NewExpressions.java"
+GOOD_EXPRESSIONS = JAVA + "GoodExpressions.java"
+ESCAPED_SEPARATOR = JAVA + "EscapedSeparator.java"
+BAD_EXPRESSIONS = """package example;
+class NewExpressions {
+    void bad(int number,int delta) {
+        Object value = "example";
+        String cast = (String) value;
+        Object view = (java.io.Serializable & CharSequence)/* note */value;
+        print("left,right",/* punctuation , ) */cast);
+        new Point(1,  2);
+        if ((number = delta) > 0) {
+            print("number", (number += delta));
+        }
+    }
+    void print(Object left, Object right) {}
+    record Point(int x, int y) {}
+}
+"""
+
+
+def initialize_expressions(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = """package example;
+class OldExpressions {
+    int old(int left,int right) {
+        return (Integer) (left = right);
+    }
+}
+"""
+    write(repo, OLD_EXPRESSIONS, old)
+    base = commit(repo, "baseline expression issues", 90)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_EXPRESSIONS, "\n" + old)
+    write(repo, NEW_EXPRESSIONS, BAD_EXPRESSIONS)
+    write(repo, GOOD_EXPRESSIONS, """package example;
+@Deprecated(since = "17")
+class GoodExpressions {
+    void good(int value, int step) {
+        Object boxed = 1;
+        Integer cast = (/* comment ) */Integer)boxed;
+        var point = new java.awt.Point(value,
+                step);
+        for (int i = 0; i < 1; i += step) {
+            point.setLocation(value, /* comment , ) */step);
+        }
+        value = step;
+    }
+}
+""")
+    write(repo, ESCAPED_SEPARATOR, r"""package example;
+class EscapedSeparator {
+    void check(int a, int b) {
+        check(a\u002c b);
+    }
+}
+""")
+    return base, commit(repo, "add expression and spacing findings", 91)
+
+
+def expression_rules(app, examples=None):
+    base_release = app.snapshot()
+    bindings = [binding(rule) for rule in EXPRESSION_RULES]
+    trial = preview(app, base_release, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == len(bindings), trial)
+    published = app.publish(base_release, bindings)
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == published["snapshotId"] and first["executedRuleCount"] == 3, first)
+    fresh = first["newHits"]
+    expected_lines = dict(zip(EXPRESSION_RULES, ([5, 6], [3, 7, 8], [9, 10])))
+    for rule, lines in expected_lines.items():
+        require(sorted(hit["evidence"][0]["startLine"] for hit in fresh if hit["ruleId"] == rule) == lines, fresh)
+    require(first["createdFindingCount"] == 7 and all(hit["subjectPath"] == NEW_EXPRESSIONS for hit in fresh), first)
+    require({hit["ruleId"] for hit in first["rawHits"] if hit["subjectPath"] == OLD_EXPRESSIONS
+             and hit["findingDisposition"] == "NOT_DISPATCHED"} == set(EXPRESSION_RULES), first["rawHits"])
+    require({row["ruleId"] for row in first["coverage"] if row["path"] == GOOD_EXPRESSIONS
+             and row["status"] == "PASS"} == set(EXPRESSION_RULES), first["coverage"])
+    require(any(row["path"] == ESCAPED_SEPARATOR and row["ruleId"] == EXPRESSION_RULES[1]
+                and row["status"] == "NOT_COVERED" for row in first["coverage"]), first["coverage"])
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and len(rescan["newHits"]) == len(fresh)
+            and all(hit["findingDisposition"] == "EXISTING" for hit in rescan["newHits"]), rescan)
+    fixed = (BAD_EXPRESSIONS.replace("number,int", "number, int").replace("(String) value", "(String)value")
+             .replace("(java.io.Serializable & CharSequence)/* note */value",
+                      "/* note */(java.io.Serializable & CharSequence)value")
+             .replace('",/* punctuation', '", /* punctuation').replace("(1,  2)", "(1, 2)")
+             .replace("        if ((number = delta) > 0) {", "        number = delta;\n        if (number > 0) {")
+             .replace('            print("number", (number += delta));',
+                      '            number += delta;\n            print("number", number);'))
+    write(app.repo, NEW_EXPRESSIONS, fixed)
+    commit(app.repo, "correct expression structure and spacing", 92)
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and not repaired["newHits"]
+            and len(repaired["rawHits"]) == len(EXPRESSION_RULES), repaired)
+    ids = {hit["findingId"] for hit in fresh}
+    resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require({row["findingId"] for row in resolved} == ids and all(
+        row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in resolved), resolved)
+    histories = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
+                    for row in item["history"]) for item in histories), histories)
+    record_batch(examples, "rule-executors-07-expressions.json", trial, first, rescan, repaired, histories)
+    print(json.dumps({"expressionRunId": first["runId"], "snapshotId": first["snapshotId"],
+                      "baseSha": first["baseSha"], "headSha": first["headSha"], "rescanRunId": rescan["runId"],
+                      "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"],
+                      "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -1004,6 +1115,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             maven_evidence_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-expressions-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_expressions)
+        try:
+            app.start()
+            expression_rules(app, batch_examples)
         finally:
             app.stop()
 

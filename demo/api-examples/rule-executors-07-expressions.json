@@ -1,0 +1,3793 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "title": "强转表达式间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「强转表达式间距」场景。",
+        "decision": "在进行类型强制转换时，右括号与强制转换值之间不需要任何空格隔开。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 强转闭括号和操作数之间的源码间隔，括号表达式与方法调用独立处理。标点间使用 Unicode 转义且无法确认原始间隔时显示未覆盖。",
+        "verification": "调整闭括号与强转操作数使其紧接，然后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 源码中的强转表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "(String) value 命中",
+          "(String)value 和 call(value) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.cast-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.cast-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.cast-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.cast-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.cast-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "title": "参数分隔符间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「参数分隔符间距」场景。",
+        "decision": "方法参数在定义和传入时，多个参数逗号后面必须加空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 方法和构造器相邻参数的逗号后空格。逗号后的合法换行由折行规则核对，字符串、注释和类型参数中的逗号不充当分隔符。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行，然后复扫。",
+        "triggerCondition": "本模块新增或修改多参数 Java 方法或构造器声明及调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "call(left,right) 命中",
+          "call(left, right) 与逗号后换行通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.parameter-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parameter-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parameter-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parameter-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parameter-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "title": "表达式内赋值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.08",
+          "section": "控制语句",
+          "level": "RECOMMENDED",
+          "page": 23,
+          "physicalPage": 26,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及控制流源码和目标分支场景中的「表达式内赋值」场景。",
+        "decision": "不要在其它表达式（尤其是条件表达式）中，插入赋值语句。",
+        "evidenceRequirement": "主要材料为控制流源码和目标分支场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查作为条件、实参或其他子表达式的普通赋值和复合赋值。独立语句、独立的 for 更新项和注解键值对不触发。经批准的协议惯用写法可登记发布例外。",
+        "verification": "保留所有求值先后和短路逻辑，提取赋值成为独立语句后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 赋值表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "if ((count = read()) > 0) 命中",
+          "先写独立的 count = read(); 再判断时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.nested-assignment",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.nested-assignment",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.nested-assignment",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.nested-assignment",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.nested-assignment",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-4f1edc29-71ee-4889-9b2f-44632006697d",
+    "currentSnapshotId": "snapshot-4f1edc29-71ee-4889-9b2f-44632006697d",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "title": "强转表达式间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「强转表达式间距」场景。",
+        "decision": "在进行类型强制转换时，右括号与强制转换值之间不需要任何空格隔开。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 强转闭括号和操作数之间的源码间隔，括号表达式与方法调用独立处理。标点间使用 Unicode 转义且无法确认原始间隔时显示未覆盖。",
+        "verification": "调整闭括号与强转操作数使其紧接，然后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 源码中的强转表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "(String) value 命中",
+          "(String)value 和 call(value) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "title": "参数分隔符间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 6,
+          "physicalPage": 9,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「参数分隔符间距」场景。",
+        "decision": "方法参数在定义和传入时，多个参数逗号后面必须加空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 方法和构造器相邻参数的逗号后空格。逗号后的合法换行由折行规则核对，字符串、注释和类型参数中的逗号不充当分隔符。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行，然后复扫。",
+        "triggerCondition": "本模块新增或修改多参数 Java 方法或构造器声明及调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "call(left,right) 命中",
+          "call(left, right) 与逗号后换行通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "title": "表达式内赋值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.08",
+          "section": "控制语句",
+          "level": "RECOMMENDED",
+          "page": 23,
+          "physicalPage": 26,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及控制流源码和目标分支场景中的「表达式内赋值」场景。",
+        "decision": "不要在其它表达式（尤其是条件表达式）中，插入赋值语句。",
+        "evidenceRequirement": "主要材料为控制流源码和目标分支场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查作为条件、实参或其他子表达式的普通赋值和复合赋值。独立语句、独立的 for 更新项和注解键值对不触发。经批准的协议惯用写法可登记发布例外。",
+        "verification": "保留所有求值先后和短路逻辑，提取赋值成为独立语句后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 赋值表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "if ((count = read()) > 0) 命中",
+          "先写独立的 count = read(); 再判断时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:08:45.798904100Z"
+  },
+  "firstRun": {
+    "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+    "baseSha": "b90f0e726e7a17acb312059d928a9c37239098e1",
+    "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+    "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 7,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "NOT_COVERED",
+        "reason": "无法从原始 Java 源码确定相邻标点和空白的位置",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "43758a1cae8bc26fc6ffda540e6dd6af057c8abd1de4e344cf40d7afb0a240d7",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bc875a4f-8745-4b88-8ecf-7df4c07dd074",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "08b3c055f1696505511733dad9d4afc6a1213c608b2badda9a5112ceba81e023",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ac5c55aa-9be6-4dfd-9c86-8ee170cb9dfa",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "72b27de4846bb3d2648096db2d14184aa703d2b7878ea6e103f064597f1234dc",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "ab68de5effcf40ba34d614d7e224485ff4d3f4752617e0f9b4e11d5612045445",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-637627c9-a720-4f6a-822f-d26be2dcd127",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "b0affe5dbceed4f0682f02dc111b5bb46a6086ce6833a6dd38baf739c8d9eb13",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-85242bfe-459c-4650-af7a-3564208f0b39",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "4d13ae82bd13af1fcbd75054903383a5e364bf29ccfcb55d7e31993f6a0b5039",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-784692f6-b277-4478-b03d-154cd86f8ec9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "185b740cb3ef8aa228586b00b3bf7ab71864e83e46304799b0802cc954aff4fd",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "6133cf7c2632438ba5ef3e1eb33430486cf5fc5ef113bb16adb37b58d6ba23d1",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af7d64b5-279c-4865-ab9e-acbd692c7965",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "c86d6fdaa4b47caf2a03f8525b3c68e1f378bf8196a983fad617afb3af0d6c43",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cbd5dbae-2b89-463f-b405-fd457a6e2dda",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "3a12252b4bc52f1450f354d78621280e03ca03172656852c87753f51e7500a8a",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "43758a1cae8bc26fc6ffda540e6dd6af057c8abd1de4e344cf40d7afb0a240d7",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bc875a4f-8745-4b88-8ecf-7df4c07dd074",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "08b3c055f1696505511733dad9d4afc6a1213c608b2badda9a5112ceba81e023",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ac5c55aa-9be6-4dfd-9c86-8ee170cb9dfa",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "ab68de5effcf40ba34d614d7e224485ff4d3f4752617e0f9b4e11d5612045445",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-637627c9-a720-4f6a-822f-d26be2dcd127",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "b0affe5dbceed4f0682f02dc111b5bb46a6086ce6833a6dd38baf739c8d9eb13",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-85242bfe-459c-4650-af7a-3564208f0b39",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "4d13ae82bd13af1fcbd75054903383a5e364bf29ccfcb55d7e31993f6a0b5039",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-784692f6-b277-4478-b03d-154cd86f8ec9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "6133cf7c2632438ba5ef3e1eb33430486cf5fc5ef113bb16adb37b58d6ba23d1",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af7d64b5-279c-4865-ab9e-acbd692c7965",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "c86d6fdaa4b47caf2a03f8525b3c68e1f378bf8196a983fad617afb3af0d6c43",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cbd5dbae-2b89-463f-b405-fd457a6e2dda",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+    "baseSha": "b90f0e726e7a17acb312059d928a9c37239098e1",
+    "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+    "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "NOT_COVERED",
+        "reason": "无法从原始 Java 源码确定相邻标点和空白的位置",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "43758a1cae8bc26fc6ffda540e6dd6af057c8abd1de4e344cf40d7afb0a240d7",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bc875a4f-8745-4b88-8ecf-7df4c07dd074",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "08b3c055f1696505511733dad9d4afc6a1213c608b2badda9a5112ceba81e023",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ac5c55aa-9be6-4dfd-9c86-8ee170cb9dfa",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "72b27de4846bb3d2648096db2d14184aa703d2b7878ea6e103f064597f1234dc",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "ab68de5effcf40ba34d614d7e224485ff4d3f4752617e0f9b4e11d5612045445",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-637627c9-a720-4f6a-822f-d26be2dcd127",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "b0affe5dbceed4f0682f02dc111b5bb46a6086ce6833a6dd38baf739c8d9eb13",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-85242bfe-459c-4650-af7a-3564208f0b39",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "4d13ae82bd13af1fcbd75054903383a5e364bf29ccfcb55d7e31993f6a0b5039",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-784692f6-b277-4478-b03d-154cd86f8ec9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "185b740cb3ef8aa228586b00b3bf7ab71864e83e46304799b0802cc954aff4fd",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "6133cf7c2632438ba5ef3e1eb33430486cf5fc5ef113bb16adb37b58d6ba23d1",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af7d64b5-279c-4865-ab9e-acbd692c7965",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "c86d6fdaa4b47caf2a03f8525b3c68e1f378bf8196a983fad617afb3af0d6c43",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cbd5dbae-2b89-463f-b405-fd457a6e2dda",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "3a12252b4bc52f1450f354d78621280e03ca03172656852c87753f51e7500a8a",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "43758a1cae8bc26fc6ffda540e6dd6af057c8abd1de4e344cf40d7afb0a240d7",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        String cast = (String) value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bc875a4f-8745-4b88-8ecf-7df4c07dd074",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "08b3c055f1696505511733dad9d4afc6a1213c608b2badda9a5112ceba81e023",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ac5c55aa-9be6-4dfd-9c86-8ee170cb9dfa",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "ab68de5effcf40ba34d614d7e224485ff4d3f4752617e0f9b4e11d5612045445",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewExpressions",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "    void bad(int number,int delta) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-637627c9-a720-4f6a-822f-d26be2dcd127",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "b0affe5dbceed4f0682f02dc111b5bb46a6086ce6833a6dd38baf739c8d9eb13",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-85242bfe-459c-4650-af7a-3564208f0b39",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "4d13ae82bd13af1fcbd75054903383a5e364bf29ccfcb55d7e31993f6a0b5039",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        new Point(1,  2);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-784692f6-b277-4478-b03d-154cd86f8ec9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "6133cf7c2632438ba5ef3e1eb33430486cf5fc5ef113bb16adb37b58d6ba23d1",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "        if ((number = delta) > 0) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-af7d64b5-279c-4865-ab9e-acbd692c7965",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+        "identity": "c86d6fdaa4b47caf2a03f8525b3c68e1f378bf8196a983fad617afb3af0d6c43",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+            "path": "app-web/src/main/java/example/NewExpressions.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewExpressions/bad(int,int)",
+            "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+            "anchorText": "            print(\"number\", (number += delta));",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cbd5dbae-2b89-463f-b405-fd457a6e2dda",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+    "baseSha": "b90f0e726e7a17acb312059d928a9c37239098e1",
+    "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+    "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d888895afd9ce184a54ab47a7fd06ad4ce4953e371ea4dc966556527ec487278",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.cast-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "NOT_COVERED",
+        "reason": "无法从原始 Java 源码确定相邻标点和空白的位置",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e14b7d23ecc381e819bd89123efed4a98a592c9e9ee992dbdd72bb2cbc75c39",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parameter-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/EscapedSeparator.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewExpressions.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldExpressions.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fa8e64dfe9759687eec2e7e6e18b72819a80f6c0ef64ab632d1c40cf28cc8a98",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.nested-assignment",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "72b27de4846bb3d2648096db2d14184aa703d2b7878ea6e103f064597f1234dc",
+        "title": "强转右括号与值未紧接",
+        "description": "强转右括号与操作数应直接相邻。",
+        "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+        "evidence": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "185b740cb3ef8aa228586b00b3bf7ab71864e83e46304799b0802cc954aff4fd",
+        "title": "参数逗号后间距不规范",
+        "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+        "verification": "在逗号后保留一个空格，或在逗号后换行。",
+        "evidence": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldExpressions",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "    int old(int left,int right) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldExpressions.java",
+        "identity": "3a12252b4bc52f1450f354d78621280e03ca03172656852c87753f51e7500a8a",
+        "title": "在其他表达式内赋值",
+        "description": "赋值结果嵌入了其他表达式。",
+        "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+        "evidence": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+            "path": "app-web/src/main/java/example/OldExpressions.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldExpressions/old(int,int)",
+            "fileDigest": "6d4ef582de5e030240dd3c85fc56dc5b474fddc8d83609fc58b1888ed1efa5c7",
+            "anchorText": "        return (Integer) (left = right);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-637627c9-a720-4f6a-822f-d26be2dcd127",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-09"
+      ],
+      "ruleId": "SS-01-03-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parameter-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "参数逗号后间距不规范",
+      "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+      "impact": "方法参数在定义和传入时，多个参数逗号后面必须加空格。",
+      "verification": "在逗号后保留一个空格，或在逗号后换行。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "example/NewExpressions",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "    void bad(int number,int delta) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-784692f6-b277-4478-b03d-154cd86f8ec9",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-09"
+      ],
+      "ruleId": "SS-01-03-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parameter-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "参数逗号后间距不规范",
+      "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+      "impact": "方法参数在定义和传入时，多个参数逗号后面必须加空格。",
+      "verification": "在逗号后保留一个空格，或在逗号后换行。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "        new Point(1,  2);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-85242bfe-459c-4650-af7a-3564208f0b39",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-09"
+      ],
+      "ruleId": "SS-01-03-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parameter-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "参数逗号后间距不规范",
+      "description": "同一行的相邻参数之间，逗号后应有一个空格。",
+      "impact": "方法参数在定义和传入时，多个参数逗号后面必须加空格。",
+      "verification": "在逗号后保留一个空格，或在逗号后换行。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "        print(\"left,right\",/* punctuation , ) */cast);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ac5c55aa-9be6-4dfd-9c86-8ee170cb9dfa",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-07"
+      ],
+      "ruleId": "SS-01-03-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.cast-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "强转右括号与值未紧接",
+      "description": "强转右括号与操作数应直接相邻。",
+      "impact": "在进行类型强制转换时，右括号与强制转换值之间不需要任何空格隔开。",
+      "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "        Object view = (java.io.Serializable & CharSequence)/* note */value;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-af7d64b5-279c-4865-ab9e-acbd692c7965",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-08-09"
+      ],
+      "ruleId": "SS-01-08-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.nested-assignment",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "在其他表达式内赋值",
+      "description": "赋值结果嵌入了其他表达式。",
+      "impact": "不要在其它表达式（尤其是条件表达式）中，插入赋值语句。",
+      "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "        if ((number = delta) > 0) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-bc875a4f-8745-4b88-8ecf-7df4c07dd074",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-07"
+      ],
+      "ruleId": "SS-01-03-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.cast-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "强转右括号与值未紧接",
+      "description": "强转右括号与操作数应直接相邻。",
+      "impact": "在进行类型强制转换时，右括号与强制转换值之间不需要任何空格隔开。",
+      "verification": "移除间隔；有必要保留的注释放到强转表达式之前。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "        String cast = (String) value;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-cbd5dbae-2b89-463f-b405-fd457a6e2dda",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-08-09"
+      ],
+      "ruleId": "SS-01-08-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.nested-assignment",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "assignmentCommitShas": [
+        "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewExpressions.java",
+      "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+      "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+      "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "title": "在其他表达式内赋值",
+      "description": "赋值结果嵌入了其他表达式。",
+      "impact": "不要在其它表达式（尤其是条件表达式）中，插入赋值语句。",
+      "verification": "在保留原求值顺序和短路条件的前提下，将赋值提取为独立语句。",
+      "evidence": [
+        {
+          "revision": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "path": "app-web/src/main/java/example/NewExpressions.java",
+          "startLine": 10,
+          "endLine": 10,
+          "symbol": "example/NewExpressions/bad(int,int)",
+          "fileDigest": "43bd02d5eee3af4080a523f2d932d33a060153d7a49b386bc57cd485092d5281",
+          "anchorText": "            print(\"number\", (number += delta));",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+      "resolvedHeadSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+      "resolvedSnapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea61f5da-e344-4f0c-9c9a-27388abcfdea",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:47.157934200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1c11df25-16a8-4780-bb74-cadbc3ee90d1",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "ef2cc3857093cfcd6a88c002ebda3b999b28bdfd",
+          "changedAt": "2026-12-02T23:08:48.655291800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:48.908873Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c8bffff3-1d50-4a15-9f43-7a3153c017e5",
+          "snapshotId": "snapshot-2a5373fb-1202-438c-99e8-ac4494264e95",
+          "headSha": "b535b17d759e2fc6f6351d075dcab40a8fabc9ca",
+          "changedAt": "2026-12-02T23:08:49.713692Z"
+        }
+      ]
+    }
+  ]
+}
