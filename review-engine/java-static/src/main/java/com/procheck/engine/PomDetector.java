@@ -15,6 +15,8 @@ final class PomDetector implements Detector {
     record Value(String raw, String value, String basis, String gap, List<Xml.Node> origins) {}
     record Dependency(Key key, Xml.Node node, Value version, Value scope) {}
     record Model(Map<Key, Dependency> dependencies, boolean unknownCoordinate) {}
+    record Section(String profile, Xml.Node element, Map<String, Xml.Node> properties, List<Xml.Node> management) {}
+    record Document(Xml.Node root, List<Section> sections, boolean unnamedDirectProfile, boolean unnamedProfile) {}
 
     @Override public Result scan(Input input) {
         Output out = new Output();
@@ -71,24 +73,37 @@ final class PomDetector implements Detector {
     private static Model model(String document) {
         Map<Key, Dependency> dependencies = new LinkedHashMap<>();
         if (document == null) return new Model(dependencies, false);
+        Document parsed = parse(document);
+        boolean unknown = parsed.unnamedDirectProfile;
+        for (Section section : parsed.sections) {
+            unknown |= collect(section.element, section.profile, section.properties, section.management, parsed.root, dependencies);
+        }
+        return new Model(dependencies, unknown);
+    }
+
+    static Document parse(String document) {
         Xml.Node root = Xml.parse(document);
         if (!root.name.equals("project")) throw new IllegalArgumentException("POM 缺少 project 根节点");
         Map<String, Xml.Node> properties = properties(root);
         List<Xml.Node> globalManagement = managed(root);
-        boolean unknown = collect(root, null, properties, globalManagement, root, dependencies);
+        var sections = new ArrayList<Section>();
+        sections.add(new Section(null, root, properties, globalManagement));
+        boolean unnamedDirectProfile = false;
+        boolean unnamedProfile = false;
         for (Xml.Node profile : root.child("profiles").map(n -> n.children("profile")).orElse(List.of())) {
             String id = profile.value("id");
             if (id == null || id.isBlank() || PROPERTY.matcher(id).find()) {
-                unknown |= !direct(profile).isEmpty();
+                unnamedDirectProfile |= !direct(profile).isEmpty();
+                unnamedProfile |= !managed(profile).isEmpty();
                 continue;
             }
             Map<String, Xml.Node> local = new HashMap<>(properties);
             local.putAll(properties(profile));
             var management = new ArrayList<>(globalManagement);
             management.addAll(managed(profile));
-            unknown |= collect(profile, id, local, management, root, dependencies);
+            sections.add(new Section(id, profile, local, List.copyOf(management)));
         }
-        return new Model(dependencies, unknown);
+        return new Document(root, List.copyOf(sections), unnamedDirectProfile, unnamedDirectProfile || unnamedProfile);
     }
 
     private static Map<String, Xml.Node> properties(Xml.Node root) {
@@ -103,7 +118,7 @@ final class PomDetector implements Detector {
         return properties;
     }
 
-    private static List<Xml.Node> direct(Xml.Node root) {
+    static List<Xml.Node> direct(Xml.Node root) {
         return root.child("dependencies").map(n -> n.children("dependency")).orElse(List.of());
     }
 
@@ -142,13 +157,13 @@ final class PomDetector implements Detector {
         return resolved != null ? resolved : raw == null ? "" : raw;
     }
 
-    private static Coordinate coordinate(Xml.Node node, Map<String, Xml.Node> props) {
+    static Coordinate coordinate(Xml.Node node, Map<String, Xml.Node> props) {
         return new Coordinate(resolve(node.value("groupId"), props).value, resolve(node.value("artifactId"), props).value,
                 resolve(Objects.requireNonNullElse(node.value("type"), "jar"), props).value,
                 resolve(Objects.requireNonNullElse(node.value("classifier"), ""), props).value);
     }
 
-    private static Value field(Xml.Node node, Xml.Node managed, String name, Map<String, Xml.Node> props,
+    static Value field(Xml.Node node, Xml.Node managed, String name, Map<String, Xml.Node> props,
                                String defaultValue, String gap) {
         String raw = node.value(name);
         if (raw != null) return resolveField(raw, name, props);
@@ -161,7 +176,7 @@ final class PomDetector implements Detector {
         return new Value(null, defaultValue, defaultValue == null ? "未解析" : "Maven 默认值", gap, List.of());
     }
 
-    private static Value resolveField(String raw, String name, Map<String, Xml.Node> props) {
+    static Value resolveField(String raw, String name, Map<String, Xml.Node> props) {
         Value resolved = resolve(raw, props);
         String value = resolved.value;
         if (value != null && (value.isBlank() || "version".equals(name)

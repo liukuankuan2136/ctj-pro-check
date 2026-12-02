@@ -684,6 +684,144 @@ def package_review(app, examples=None):
                       "approvedEvidenceId": review["evidenceId"]}))
 
 
+FAMILY_RULE = "SS-06-02-06"
+PLACEMENT_RULE = "SS-06-02-09"
+MAVEN_POM = "app-web/pom.xml"
+MAVEN_GOOD = "app-web/cases/central/pom.xml"
+MAVEN_APPROVED = "app-web/cases/approved/pom.xml"
+MAVEN_OLD = "app-web/cases/existing/pom.xml"
+MAVEN_PROFILE = "app-web/cases/profile/pom.xml"
+MAVEN_UNKNOWN = "app-web/cases/external/pom.xml"
+MAVEN_MEMBERS = ("core", "context", "beans")
+
+
+def maven_dependency(artifact, extra="", group="com.fixture.platform"):
+    return (f"<dependency><groupId>{group}</groupId><artifactId>{artifact}</artifactId>"
+            f"{extra}</dependency>")
+
+
+def maven_families(central, misplaced=False, inline=False):
+    managed = [
+        maven_dependency(name, "<version>" + (("${family.alias}" if i == 1 else "${family.version}") if central else "2.0.0")
+                         + "</version>") for i, name in enumerate(MAVEN_MEMBERS)
+    ]
+    managed.append(maven_dependency("used", "<version>1.0.0</version>", "com.fixture.app"))
+    # A normal management-only entry and a BOM import must not create findings.
+    managed.append(maven_dependency("optional", "<version>1.0.0</version>", "com.fixture.app"))
+    managed.append(maven_dependency("platform-bom", "<version>1.0.0</version><type>pom</type><scope>import</scope>"))
+    declarations = [maven_dependency(name) for name in MAVEN_MEMBERS]
+    if not misplaced:
+        version = "<version>1.0.0</version>" if inline else ""
+        declarations.append(maven_dependency("used", version, "com.fixture.app"))
+    if inline:
+        declarations.append(maven_dependency("temporary", "<version>3.0.0</version>", "com.fixture.app"))
+    profile_dependency = maven_dependency("central-plugin-lib", "<version>1</version>", "com.fixture.plugin")
+    return f"""<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion><groupId>com.fixture</groupId><artifactId>test-lib</artifactId><version>1.0.0</version>
+  <properties><family.version>2.0.0</family.version><family.alias>${{family.version}}</family.alias></properties>
+  <dependencyManagement><dependencies>
+    {chr(10).join(managed)}
+  </dependencies></dependencyManagement>
+  <dependencies>
+    {chr(10).join(declarations)}
+  </dependencies>
+  <profiles><profile><id>tools</id><build><plugins><plugin><artifactId>test-plugin</artifactId>
+     <dependencies>{profile_dependency}</dependencies>
+  </plugin></plugins></build></profile></profiles>
+</project>
+"""
+
+
+def maven_profile(repaired):
+    template = """<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.fixture</groupId><artifactId>parent</artifactId><version>1</version><relativePath/></parent>
+  <artifactId>profile-consumer</artifactId>
+  <profiles><profile><id>integration</id>
+    <dependencies>
+      {dependency}
+      {bad_bom}
+    </dependencies>
+    {management}
+  </profile></profiles>
+</project>
+"""
+    bom = maven_dependency("integration-bom", "<type>pom</type><scope>import</scope><version>1</version>")
+    dependency = maven_dependency("instrument", "" if repaired else "<scope>runtime</scope>", "com.fixture.app")
+    management = f"<dependencyManagement><dependencies>{bom}</dependencies></dependencyManagement>" if repaired else ""
+    return template.format(dependency=dependency, bad_bom="" if repaired else bom, management=management)
+
+
+def initialize_maven_rules(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    existing = maven_families(False, inline=True)
+    write(repo, MAVEN_OLD, existing)
+    base = commit(repo, "POM baseline with existing dependency findings", 31)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, MAVEN_OLD, "\n" + existing)
+    write(repo, MAVEN_GOOD, maven_families(True))
+    write(repo, MAVEN_APPROVED, maven_families(False))
+    write(repo, MAVEN_POM, maven_families(False, misplaced=True, inline=True))
+    write(repo, MAVEN_PROFILE, maven_profile(False))
+    external = maven_families(True).replace("<family.alias>${family.version}</family.alias>", "")
+    write(repo, MAVEN_UNKNOWN, external)
+    return base, commit(repo, "add locally provable Maven violations and boundaries", 32)
+
+
+def maven_rules(app, examples=None):
+    current = app.snapshot()
+    family = dict(binding(FAMILY_RULE), parameters={
+        "libraryGroups": {"platform": ["com.fixture.platform:" + name for name in MAVEN_MEMBERS]},
+        "approvedManagementPoms": [MAVEN_APPROVED],
+    })
+    placement = dict(binding(PLACEMENT_RULE), parameters={
+        "expectedDirectDependencies": {MAVEN_POM: ["com.fixture.app:used"]},
+    })
+    bindings = [family, placement]
+    invalid_family = dict(family, parameters={"libraryGroups": {"wrong": ["com.fixture.platform:core"]}})
+    invalid_placement = dict(placement, parameters={"expectedDirectDependencies": {"../pom.xml": ["wrong"]}})
+    invalid = preview(app, current, [invalid_family, invalid_placement])
+    require({x["ruleId"] for x in invalid["conflicts"]} == {FAMILY_RULE, PLACEMENT_RULE}, invalid)
+    trial = preview(app, current, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
+    release = app.publish(current, bindings)
+    run = app.runtime(app.scan())
+    require(run["snapshotId"] == release["snapshotId"] and run["status"] == "PARTIAL"
+            and run["createdFindingCount"] == 5, run["newHits"])
+    fresh = {(h["ruleId"], h["subjectPath"], h["title"]) for h in run["newHits"]}
+    require(fresh == {
+        (FAMILY_RULE, MAVEN_POM, "库群依赖未使用统一的版本来源"),
+        (PLACEMENT_RULE, MAVEN_POM, "直接依赖声明了仲裁版本"),
+        (PLACEMENT_RULE, MAVEN_POM, "登记的直接依赖仅存在于版本管理"),
+        (PLACEMENT_RULE, MAVEN_PROFILE, "子项目直接依赖指定了 scope"),
+        (PLACEMENT_RULE, MAVEN_PROFILE, "BOM 导入位于直接依赖"),
+    }, fresh)
+    require({h["ruleId"] for h in run["rawHits"] if h["subjectPath"] == MAVEN_OLD
+             and h["findingDisposition"] == "NOT_DISPATCHED"} == {FAMILY_RULE, PLACEMENT_RULE}, run["rawHits"])
+    states = {(x["ruleId"], x["path"], x["status"]) for x in run["coverage"]}
+    require({(rule, path, "PASS") for rule in (FAMILY_RULE, PLACEMENT_RULE)
+             for path in (MAVEN_APPROVED, MAVEN_GOOD)} <= states, states)
+    require((FAMILY_RULE, MAVEN_UNKNOWN, "NOT_COVERED") in states, states)
+    repeat = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    ids = {hit["findingId"] for hit in run["newHits"]}
+    require(repeat["createdFindingCount"] == 0 and {hit["findingId"] for hit in repeat["newHits"]} == ids,
+            repeat["newHits"])
+
+    write(app.repo, MAVEN_POM, maven_families(True))
+    write(app.repo, MAVEN_PROFILE, maven_profile(True))
+    commit(app.repo, "centralize versions and correct Maven declaration locations", 33)
+    repaired = app.runtime(app.scan())
+    require(repaired["status"] == "PARTIAL" and repaired["snapshotId"] == run["snapshotId"]
+            and not repaired["newHits"], repaired["coverage"])
+    findings = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(f["status"] == "RESOLVED" and f["resolvedRunId"] == repaired["runId"] for f in findings), findings)
+    record_batch(examples, "rule-executors-05-maven.json", trial, run, repeat, repaired, findings)
+    print(json.dumps({"mavenRunId": run["runId"], "snapshotId": run["snapshotId"],
+                      "baseSha": run["baseSha"], "headSha": run["headSha"], "rescanRunId": repeat["runId"],
+                      "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"], "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -723,6 +861,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             package_review(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-maven-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_maven_rules)
+        try:
+            app.start()
+            maven_rules(app, batch_examples)
         finally:
             app.stop()
 

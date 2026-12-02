@@ -53,6 +53,25 @@ METHOD = {
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
 AUTOMATION = {
+    "SS-06-02-06": {
+        "detectorId": "maven.family-version-source",
+        "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
+        "coverageBoundary": "分别检查顶层以及各命名 profile 叠加顶层声明。比较本 POM 可解析的值和共享属性，批准的本地版本管理可单独登记。父 POM 或外部 BOM 无法确认时显示未覆盖。",
+        "examples": ["登记库群的三个依赖引用同一版本属性时通过", "三个成员分别硬编码同一个版本也会命中"],
+        "verification": "核对证据中的库群成员和版本来源，将版本统一到同一属性或已批准的管理来源。",
+        "parameters": {
+            "libraryGroups": {"type": "LIBRARY_GROUPS", "required": True},
+            "approvedManagementPoms": {"type": "PATHS", "required": False},
+        },
+    },
+    "SS-06-02-09": {
+        "detectorId": "maven.dependency-placement",
+        "triggerCondition": "本模块 POM 的直接依赖或登记的显式引入项可能变化",
+        "coverageBoundary": "覆盖顶层或命名 profile 的直接版本、子项目专设 scope、放错位置的 BOM 和本 POM 中登记的无条件依赖。插件依赖和单纯提供版本的管理项保持各自用途。无法确认的外部声明留未覆盖。",
+        "examples": ["管理项加直接声明且不重复写版本时通过", "登记需要引入的坐标只写在本 POM 的版本管理中时命中"],
+        "verification": "检查 dependencies 和 dependencyManagement 的声明位置。仅管理项应保留在管理区，明确需要引入的依赖还需直接声明。",
+        "parameters": {"expectedDirectDependencies": {"type": "DIRECT_DEPENDENCIES_BY_POM", "required": False}},
+    },
     "SS-01-01-10": {
         "detectorId": "java.package-case",
         "triggerCondition": "本模块 Java 包声明发生变更，或有对应版本的用词评审证据",

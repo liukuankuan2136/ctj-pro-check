@@ -1,0 +1,3811 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "title": "成组依赖的版本来源",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「成组依赖的版本来源」场景。",
+        "decision": "依赖于一个二方库群时，必须定义一个统一的版本变量，避免版本号不一致。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "分别检查顶层以及各命名 profile 叠加顶层声明。比较本 POM 可解析的值和共享属性，批准的本地版本管理可单独登记。父 POM 或外部 BOM 无法确认时显示未覆盖。",
+        "verification": "核对证据中的库群成员和版本来源，将版本统一到同一属性或已批准的管理来源。",
+        "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "登记库群的三个依赖引用同一版本属性时通过",
+          "三个成员分别硬编码同一个版本也会命中"
+        ],
+        "parameters": {
+          "libraryGroups": {
+            "type": "LIBRARY_GROUPS",
+            "required": true
+          },
+          "approvedManagementPoms": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "maven.family-version-source",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.family-version-source",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.family-version-source",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.family-version-source",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.family-version-source",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "title": "版本管理与声明位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "RECOMMENDED",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「版本管理与声明位置」场景。",
+        "decision": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "覆盖顶层或命名 profile 的直接版本、子项目专设 scope、放错位置的 BOM 和本 POM 中登记的无条件依赖。插件依赖和单纯提供版本的管理项保持各自用途。无法确认的外部声明留未覆盖。",
+        "verification": "检查 dependencies 和 dependencyManagement 的声明位置。仅管理项应保留在管理区，明确需要引入的依赖还需直接声明。",
+        "triggerCondition": "本模块 POM 的直接依赖或登记的显式引入项可能变化",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "管理项加直接声明且不重复写版本时通过",
+          "登记需要引入的坐标只写在本 POM 的版本管理中时命中"
+        ],
+        "parameters": {
+          "expectedDirectDependencies": {
+            "type": "DIRECT_DEPENDENCIES_BY_POM",
+            "required": false
+          }
+        },
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "maven.dependency-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.dependency-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.dependency-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.dependency-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.dependency-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-711d8e55-d77d-467f-b302-b1e7cda0c9fb",
+    "currentSnapshotId": "snapshot-711d8e55-d77d-467f-b302-b1e7cda0c9fb",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "libraryGroups": {
+            "platform": [
+              "com.fixture.platform:core",
+              "com.fixture.platform:context",
+              "com.fixture.platform:beans"
+            ]
+          },
+          "approvedManagementPoms": [
+            "app-web/cases/approved/pom.xml"
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "expectedDirectDependencies": {
+            "app-web/pom.xml": [
+              "com.fixture.app:used"
+            ]
+          }
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "title": "成组依赖的版本来源",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「成组依赖的版本来源」场景。",
+        "decision": "依赖于一个二方库群时，必须定义一个统一的版本变量，避免版本号不一致。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "分别检查顶层以及各命名 profile 叠加顶层声明。比较本 POM 可解析的值和共享属性，批准的本地版本管理可单独登记。父 POM 或外部 BOM 无法确认时显示未覆盖。",
+        "verification": "核对证据中的库群成员和版本来源，将版本统一到同一属性或已批准的管理来源。",
+        "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "登记库群的三个依赖引用同一版本属性时通过",
+          "三个成员分别硬编码同一个版本也会命中"
+        ],
+        "parameters": {
+          "libraryGroups": {
+            "type": "LIBRARY_GROUPS",
+            "required": true
+          },
+          "approvedManagementPoms": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "title": "版本管理与声明位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "RECOMMENDED",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「版本管理与声明位置」场景。",
+        "decision": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "覆盖顶层或命名 profile 的直接版本、子项目专设 scope、放错位置的 BOM 和本 POM 中登记的无条件依赖。插件依赖和单纯提供版本的管理项保持各自用途。无法确认的外部声明留未覆盖。",
+        "verification": "检查 dependencies 和 dependencyManagement 的声明位置。仅管理项应保留在管理区，明确需要引入的依赖还需直接声明。",
+        "triggerCondition": "本模块 POM 的直接依赖或登记的显式引入项可能变化",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "管理项加直接声明且不重复写版本时通过",
+          "登记需要引入的坐标只写在本 POM 的版本管理中时命中"
+        ],
+        "parameters": {
+          "expectedDirectDependencies": {
+            "type": "DIRECT_DEPENDENCIES_BY_POM",
+            "required": false
+          }
+        },
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T22:54:05.836868500Z"
+  },
+  "firstRun": {
+    "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+    "baseSha": "c46fce9986432074ec4cc59d4b2722499eb0f6b3",
+    "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+    "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 5,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "NOT_COVERED",
+        "reason": "库群 platform 的版本来源未完整解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "NOT_TRIGGERED",
+        "reason": "POM 没有落入本规则的依赖声明",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5eae323ea465cac9423cb8782323ac55c7174b7d12d8c9314a8582cbb7fbfd49",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "9ab1f5b61243abf2c60e45bd56022eecb8fb2b8aa1410843d491cd8e8aa534c0",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9c7748fe-b148-4932-8b96-fb7d111435db",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "6b90f7a4dd13ed5ad4be8de8e8aab5ad63cfe1c1dd511f763d363625f001e11e",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:used:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5120896be664d7ba36c0d2fc7390d573de109c9c4543d6bd09ef86bd85a78443",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "89775cbf22b6a9037e0a522e4539c159b13a7fc914b5df925f3d9b3fb68cb66e",
+        "title": "子项目直接依赖指定了 scope",
+        "description": "profile:integration:com.fixture.app:instrument:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd7029d-1286-4e1b-ac75-f9aadb147d81",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "35043b22b7e5da3d70b4e76735bf69da4cff64cbe2dd6c7367ac30b244139309",
+        "title": "BOM 导入位于直接依赖",
+        "description": "profile:integration:com.fixture.platform:integration-bom:pom:",
+        "verification": "将 BOM 导入放入 dependencyManagement。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1ee0ae3b-00f8-4883-a0e7-7a5c9b4558b5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "b5142687ea826ae6d220e6790fe1eef35706b7e32ff243a725bbbb450cd00a24",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-66a0f4f3-1020-43b7-ba0c-8d85519a8b0d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "8dd475a94ff5a02e62c83420ba14929d58fb2b61027189bb325e5fe78a94274a",
+        "title": "登记的直接依赖仅存在于版本管理",
+        "description": "project:com.fixture.app:used",
+        "verification": "保留管理项，并在 dependencies 显式声明此依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-04e6423b-f119-48cf-bf12-b760ddbf43e7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "9ab1f5b61243abf2c60e45bd56022eecb8fb2b8aa1410843d491cd8e8aa534c0",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9c7748fe-b148-4932-8b96-fb7d111435db",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "89775cbf22b6a9037e0a522e4539c159b13a7fc914b5df925f3d9b3fb68cb66e",
+        "title": "子项目直接依赖指定了 scope",
+        "description": "profile:integration:com.fixture.app:instrument:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd7029d-1286-4e1b-ac75-f9aadb147d81",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "35043b22b7e5da3d70b4e76735bf69da4cff64cbe2dd6c7367ac30b244139309",
+        "title": "BOM 导入位于直接依赖",
+        "description": "profile:integration:com.fixture.platform:integration-bom:pom:",
+        "verification": "将 BOM 导入放入 dependencyManagement。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1ee0ae3b-00f8-4883-a0e7-7a5c9b4558b5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "b5142687ea826ae6d220e6790fe1eef35706b7e32ff243a725bbbb450cd00a24",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-66a0f4f3-1020-43b7-ba0c-8d85519a8b0d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "8dd475a94ff5a02e62c83420ba14929d58fb2b61027189bb325e5fe78a94274a",
+        "title": "登记的直接依赖仅存在于版本管理",
+        "description": "project:com.fixture.app:used",
+        "verification": "保留管理项，并在 dependencies 显式声明此依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-04e6423b-f119-48cf-bf12-b760ddbf43e7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+    "baseSha": "c46fce9986432074ec4cc59d4b2722499eb0f6b3",
+    "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+    "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "NOT_COVERED",
+        "reason": "库群 platform 的版本来源未完整解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "NOT_TRIGGERED",
+        "reason": "POM 没有落入本规则的依赖声明",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5eae323ea465cac9423cb8782323ac55c7174b7d12d8c9314a8582cbb7fbfd49",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "9ab1f5b61243abf2c60e45bd56022eecb8fb2b8aa1410843d491cd8e8aa534c0",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9c7748fe-b148-4932-8b96-fb7d111435db",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "6b90f7a4dd13ed5ad4be8de8e8aab5ad63cfe1c1dd511f763d363625f001e11e",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:used:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5120896be664d7ba36c0d2fc7390d573de109c9c4543d6bd09ef86bd85a78443",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "89775cbf22b6a9037e0a522e4539c159b13a7fc914b5df925f3d9b3fb68cb66e",
+        "title": "子项目直接依赖指定了 scope",
+        "description": "profile:integration:com.fixture.app:instrument:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd7029d-1286-4e1b-ac75-f9aadb147d81",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "35043b22b7e5da3d70b4e76735bf69da4cff64cbe2dd6c7367ac30b244139309",
+        "title": "BOM 导入位于直接依赖",
+        "description": "profile:integration:com.fixture.platform:integration-bom:pom:",
+        "verification": "将 BOM 导入放入 dependencyManagement。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1ee0ae3b-00f8-4883-a0e7-7a5c9b4558b5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "b5142687ea826ae6d220e6790fe1eef35706b7e32ff243a725bbbb450cd00a24",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-66a0f4f3-1020-43b7-ba0c-8d85519a8b0d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "8dd475a94ff5a02e62c83420ba14929d58fb2b61027189bb325e5fe78a94274a",
+        "title": "登记的直接依赖仅存在于版本管理",
+        "description": "project:com.fixture.app:used",
+        "verification": "保留管理项，并在 dependencies 显式声明此依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-04e6423b-f119-48cf-bf12-b760ddbf43e7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "9ab1f5b61243abf2c60e45bd56022eecb8fb2b8aa1410843d491cd8e8aa534c0",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9c7748fe-b148-4932-8b96-fb7d111435db",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "89775cbf22b6a9037e0a522e4539c159b13a7fc914b5df925f3d9b3fb68cb66e",
+        "title": "子项目直接依赖指定了 scope",
+        "description": "profile:integration:com.fixture.app:instrument:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd7029d-1286-4e1b-ac75-f9aadb147d81",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/profile/pom.xml",
+        "identity": "35043b22b7e5da3d70b4e76735bf69da4cff64cbe2dd6c7367ac30b244139309",
+        "title": "BOM 导入位于直接依赖",
+        "description": "profile:integration:com.fixture.platform:integration-bom:pom:",
+        "verification": "将 BOM 导入放入 dependencyManagement。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/cases/profile/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+            "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+            "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1ee0ae3b-00f8-4883-a0e7-7a5c9b4558b5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "b5142687ea826ae6d220e6790fe1eef35706b7e32ff243a725bbbb450cd00a24",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-66a0f4f3-1020-43b7-ba0c-8d85519a8b0d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "8dd475a94ff5a02e62c83420ba14929d58fb2b61027189bb325e5fe78a94274a",
+        "title": "登记的直接依赖仅存在于版本管理",
+        "description": "project:com.fixture.app:used",
+        "verification": "保留管理项，并在 dependencies 显式声明此依赖。",
+        "evidence": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+            "path": "app-web/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:com.fixture.app:used",
+            "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-04e6423b-f119-48cf-bf12-b760ddbf43e7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+    "baseSha": "c46fce9986432074ec4cc59d4b2722499eb0f6b3",
+    "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+    "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "NOT_COVERED",
+        "reason": "库群 platform 的版本来源未完整解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "NOT_TRIGGERED",
+        "reason": "POM 没有落入本规则的依赖声明",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "210347783c864b72508939f54ff3128770a28a35eb1fc2148952de56247b86af",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.family-version-source",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/approved/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/central/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/existing/pom.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/external/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/cases/profile/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fac82e219ba251fc3e8ccbe2e057e4d924aeab29368701476b45992b2a9ba827",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.dependency-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5eae323ea465cac9423cb8782323ac55c7174b7d12d8c9314a8582cbb7fbfd49",
+        "title": "库群依赖未使用统一的版本来源",
+        "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+        "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+        "evidence": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "project:platform",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "libraryGroup": "platform",
+          "profile": "project"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "6b90f7a4dd13ed5ad4be8de8e8aab5ad63cfe1c1dd511f763d363625f001e11e",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:used:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "project:com.fixture.app:used:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-06-02-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/cases/existing/pom.xml",
+        "identity": "5120896be664d7ba36c0d2fc7390d573de109c9c4543d6bd09ef86bd85a78443",
+        "title": "直接依赖声明了仲裁版本",
+        "description": "project:com.fixture.app:temporary:jar:",
+        "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+        "evidence": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+            "path": "app-web/cases/existing/pom.xml",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "project:com.fixture.app:temporary:jar:",
+            "fileDigest": "6a0a189bbe9923d0113bef666545bac2935ee0d8ee9267780a8da5ba5e34845b",
+            "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-04e6423b-f119-48cf-bf12-b760ddbf43e7",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-09"
+      ],
+      "ruleId": "SS-06-02-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.dependency-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "assignmentCommitShas": [
+        "a6a3abfc384b4384131ca1389792e43a50474262"
+      ],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+      "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "title": "登记的直接依赖仅存在于版本管理",
+      "description": "project:com.fixture.app:used",
+      "impact": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+      "verification": "保留管理项，并在 dependencies 显式声明此依赖。",
+      "evidence": [
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "project:com.fixture.app:used",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>used</artifactId><version>1.0.0</version></dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+      "resolvedHeadSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+      "resolvedSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:07.452579600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:08.912672500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:09.246292300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:10.118670700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-1ee0ae3b-00f8-4883-a0e7-7a5c9b4558b5",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-09"
+      ],
+      "ruleId": "SS-06-02-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.dependency-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "assignmentCommitShas": [
+        "a6a3abfc384b4384131ca1389792e43a50474262"
+      ],
+      "subjectPath": "app-web/cases/profile/pom.xml",
+      "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+      "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "title": "BOM 导入位于直接依赖",
+      "description": "profile:integration:com.fixture.platform:integration-bom:pom:",
+      "impact": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+      "verification": "将 BOM 导入放入 dependencyManagement。",
+      "evidence": [
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/cases/profile/pom.xml",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "profile:integration:com.fixture.platform:integration-bom:pom:",
+          "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+          "anchorText": "      <dependency><groupId>com.fixture.platform</groupId><artifactId>integration-bom</artifactId><type>pom</type><scope>import</scope><version>1</version></dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+      "resolvedHeadSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+      "resolvedSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:07.452579600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:08.912672500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:09.246292300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:10.118670700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-66a0f4f3-1020-43b7-ba0c-8d85519a8b0d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-09"
+      ],
+      "ruleId": "SS-06-02-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.dependency-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "assignmentCommitShas": [
+        "a6a3abfc384b4384131ca1389792e43a50474262"
+      ],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+      "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "title": "直接依赖声明了仲裁版本",
+      "description": "project:com.fixture.app:temporary:jar:",
+      "impact": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+      "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+      "evidence": [
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "project:com.fixture.app:temporary:jar:",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.app</groupId><artifactId>temporary</artifactId><version>3.0.0</version></dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+      "resolvedHeadSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+      "resolvedSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:07.452579600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:08.912672500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:09.246292300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:10.118670700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9c7748fe-b148-4932-8b96-fb7d111435db",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-06"
+      ],
+      "ruleId": "SS-06-02-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.family-version-source",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "assignmentCommitShas": [
+        "a6a3abfc384b4384131ca1389792e43a50474262"
+      ],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+      "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "title": "库群依赖未使用统一的版本来源",
+      "description": "platform（project）：com.fixture.platform:core=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:context=2.0.0（dependencyManagement / 字面值）、com.fixture.platform:beans=2.0.0（dependencyManagement / 字面值）",
+      "impact": "依赖于一个二方库群时，必须定义一个统一的版本变量，避免版本号不一致。",
+      "verification": "让库群成员引用同一个版本属性，或统一由已批准的 POM 管理。",
+      "evidence": [
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 13,
+          "endLine": 13,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId></dependency>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "    <dependency><groupId>com.fixture.platform</groupId><artifactId>core</artifactId><version>2.0.0</version></dependency>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 14,
+          "endLine": 14,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId></dependency>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>context</artifactId><version>2.0.0</version></dependency>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 15,
+          "endLine": 15,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId></dependency>",
+          "sourceUrl": null
+        },
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/pom.xml",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "project:platform",
+          "fileDigest": "92ed404642d7ee881efb86cda1de636d26ef371114cb66b2dd2a5baa840ecbfc",
+          "anchorText": "<dependency><groupId>com.fixture.platform</groupId><artifactId>beans</artifactId><version>2.0.0</version></dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "libraryGroup": "platform",
+        "profile": "project"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+      "resolvedHeadSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+      "resolvedSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:07.452579600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:08.912672500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:09.246292300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:10.118670700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-bcd7029d-1286-4e1b-ac75-f9aadb147d81",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-09"
+      ],
+      "ruleId": "SS-06-02-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.dependency-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "assignmentCommitShas": [
+        "a6a3abfc384b4384131ca1389792e43a50474262"
+      ],
+      "subjectPath": "app-web/cases/profile/pom.xml",
+      "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+      "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+      "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "title": "子项目直接依赖指定了 scope",
+      "description": "profile:integration:com.fixture.app:instrument:jar:",
+      "impact": "所有 pom 文件中的依赖声明放在<dependencies>语句块中，所有版本仲裁放在<dependencyManagement>语句块中。",
+      "verification": "在 dependencyManagement 管理版本和作用域，dependencies 保留直接依赖。",
+      "evidence": [
+        {
+          "revision": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "path": "app-web/cases/profile/pom.xml",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "profile:integration:com.fixture.app:instrument:jar:",
+          "fileDigest": "b281e90705ceef6ae5690fa98b7f17f83ff79907fc0196a77132eb0d7a053335",
+          "anchorText": "      <dependency><groupId>com.fixture.app</groupId><artifactId>instrument</artifactId><scope>runtime</scope></dependency>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+      "resolvedHeadSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+      "resolvedSnapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a0d7ce1f-5d1d-4f8b-86f1-71f97b9d8200",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:07.452579600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e9b913a0-a064-4c2a-bdf8-ddce313b26e7",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "a6a3abfc384b4384131ca1389792e43a50474262",
+          "changedAt": "2026-12-02T22:54:08.912672500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:09.246292300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-af4905ff-cffd-43ae-8b25-5f204c17b0a5",
+          "snapshotId": "snapshot-1dd6825f-4de7-46ef-9ade-e30544d1d4fc",
+          "headSha": "f1d66c0e2d19700b92617c9c4636a849129d73f1",
+          "changedAt": "2026-12-02T22:54:10.118670700Z"
+        }
+      ]
+    }
+  ]
+}

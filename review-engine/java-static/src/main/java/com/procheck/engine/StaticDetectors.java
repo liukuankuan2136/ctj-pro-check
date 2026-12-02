@@ -11,6 +11,7 @@ public final class StaticDetectors {
                 new HandbookJavaRules.ControlBracesDetector(), new HandbookJavaRules.BigDecimalConstructorDetector(),
                 new HandbookJavaRules.ExecutorsFactoryDetector(), new HandbookJavaRules.FinallyReturnDetector(),
                 new JavaDeclarationRules.EnumNames(), new JavaDeclarationRules.LongSuffix(),
-                new JavaDateRules.CurrentMillis(), new JavaDateRules.JdbcDateTypes(), new JavaDeclarationRules.PackageCase());
+                new JavaDateRules.CurrentMillis(), new JavaDateRules.JdbcDateTypes(), new JavaDeclarationRules.PackageCase(),
+                new MavenDependencyRules.FamilyVersions(), new MavenDependencyRules.DeclarationPlacement());
     }
 }

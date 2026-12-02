@@ -332,6 +332,13 @@ final class Rules {
             boolean valid = switch (str(spec, "type")) {
                 case "TEXT" -> value instanceof String s && !s.isBlank();
                 case "PATHS" -> value instanceof List<?> l && l.stream().allMatch(Rules::relativePath);
+                case "LIBRARY_GROUPS" -> value instanceof Map<?, ?> groups && !groups.isEmpty()
+                        && groups.entrySet().stream().allMatch(group -> group.getKey() instanceof String s && !s.isBlank()
+                            && coordinates(group.getValue(), 2));
+                case "DIRECT_DEPENDENCIES_BY_POM" -> value instanceof Map<?, ?> poms
+                        && poms.entrySet().stream().allMatch(pom -> relativePath(pom.getKey())
+                            && (pom.getKey().equals("pom.xml") || pom.getKey().toString().endsWith("/pom.xml"))
+                            && coordinates(pom.getValue(), 1));
                 case "PACKAGE_PREFIXES" -> value instanceof List<?> l && !l.isEmpty() && l.stream().allMatch(p ->
                         p instanceof String s && s.matches("[\\p{javaJavaIdentifierStart}][\\p{javaJavaIdentifierPart}]*(\\.[\\p{javaJavaIdentifierStart}][\\p{javaJavaIdentifierPart}]*)*"));
                 case "POLICY_SET" -> value instanceof Map<?, ?> m && m.entrySet().stream().allMatch(e -> validPolicy(e.getKey(), e.getValue()));
@@ -344,9 +351,16 @@ final class Rules {
     }
 
     private static boolean validPolicy(Object coordinate, Object data) {
-        return coordinate instanceof String ga && ga.matches("[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+")
+        return coordinate(coordinate)
                 && data instanceof Map<?, ?> policy && Set.of("APPROVED", "DENIED").contains(Objects.toString(policy.get("decision"), ""))
                 && policy.get("reason") instanceof String s && !s.isBlank();
+    }
+    private static boolean coordinate(Object value) {
+        return value instanceof String ga && ga.matches("[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+");
+    }
+    private static boolean coordinates(Object value, int minimum) {
+        return value instanceof List<?> list && list.size() >= minimum && new HashSet<>(list).size() == list.size()
+                && list.stream().allMatch(Rules::coordinate);
     }
     static boolean relativePath(Object data) {
         return data instanceof String path && !path.contains("\\") && !path.contains(":") && !path.contains("*")
