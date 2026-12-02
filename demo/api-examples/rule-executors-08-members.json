@@ -1,0 +1,2400 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "title": "通过类型访问静态成员",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「通过类型访问静态成员」场景。",
+        "decision": "避免通过一个类的对象引用访问此类的静态变量或静态方法， 无谓增加编译器解析成本，直接用类名来访问即可。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析显式限定的静态方法和静态字段。通过类型、静态导入和本类非限定名称访问通过。依赖或接收者无法解析时保留未覆盖。",
+        "verification": "用可访问的类型名限定成员，保留原接收者表达式的求值副作用，再复扫。",
+        "triggerCondition": "本模块新增或修改 Java 中由接收者限定的成员引用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "owner.staticCall() 和 owner.CONSTANT 命中",
+          "Owner.staticCall() 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.static-member-owner",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.static-member-owner",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.static-member-owner",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.static-member-owner",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.static-member-owner",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "title": "覆写标注",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「覆写标注」场景。",
+        "decision": "所有的覆写方法，必须加@Override 注解。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按同提交模块源码及扫描器 JDK 符号检查实际覆写。覆盖接口实现、传递继承和泛型替换。静态隐藏、私有方法和重载不触发。无法解析的父类型或签名保留未覆盖。",
+        "verification": "核对证据里的覆写声明，添加 java.lang.Override 并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 中可覆写的实例方法",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "实现接口方法却漏标注解时命中",
+          "附 java.lang.Override 的覆写和独立重载通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.override-annotation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.override-annotation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.override-annotation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.override-annotation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.override-annotation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-5a41eb29-9d73-40dd-93c9-c9214003b0ef",
+    "currentSnapshotId": "snapshot-5a41eb29-9d73-40dd-93c9-c9214003b0ef",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "title": "通过类型访问静态成员",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「通过类型访问静态成员」场景。",
+        "decision": "避免通过一个类的对象引用访问此类的静态变量或静态方法， 无谓增加编译器解析成本，直接用类名来访问即可。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析显式限定的静态方法和静态字段。通过类型、静态导入和本类非限定名称访问通过。依赖或接收者无法解析时保留未覆盖。",
+        "verification": "用可访问的类型名限定成员，保留原接收者表达式的求值副作用，再复扫。",
+        "triggerCondition": "本模块新增或修改 Java 中由接收者限定的成员引用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "owner.staticCall() 和 owner.CONSTANT 命中",
+          "Owner.staticCall() 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "title": "覆写标注",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「覆写标注」场景。",
+        "decision": "所有的覆写方法，必须加@Override 注解。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按同提交模块源码及扫描器 JDK 符号检查实际覆写。覆盖接口实现、传递继承和泛型替换。静态隐藏、私有方法和重载不触发。无法解析的父类型或签名保留未覆盖。",
+        "verification": "核对证据里的覆写声明，添加 java.lang.Override 并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 中可覆写的实例方法",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "实现接口方法却漏标注解时命中",
+          "附 java.lang.Override 的覆写和独立重载通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:13:27.230784200Z"
+  },
+  "firstRun": {
+    "runId": "run-7880aa8d-cf19-4488-9ddf-8f71e3ceacb2",
+    "baseSha": "75b4300ef58efa8ff63c7d41a05f00b4b787c586",
+    "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+    "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认成员声明或限定表达式对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少可解析的父类型、继承方法或覆写注解声明",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "4c5cff9ad32a5ee3b8d5d4c60896f2cd8265b85bdca52b32f7a02cb0ea9ce626",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 LIMIT 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6b189bf-447b-4071-be74-557b928f26f9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "78b33929a930b9c6bb55f445c5fa9bceab25768dda809da72a90e81cc2a5c8c2",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 staticCall 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9bfe1592-bffb-4c44-83bc-21e19ab70ed0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "a8ac6d778df366de96979da7044dcd22253e624dfad6e66f0389d7d19817f8bf",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 limit 声明于 example.OldMembers。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "3bb2d587d3bc9814268bc477f51291f103f15b55c74dc72376c1a4ea5010a920",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 example.GenericParent 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-64752c7c-df0b-4550-b23a-8b6c99b0adbd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "75fb055385e407120f3752626bbb9c1dd281aa8f4ee4462af9825b6fcd7e1e37",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-276834cb-ec0e-402d-af3a-c98c0badc975",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "94e77a2e0e6504dd7f32b6aea75664ee156647abce77ce4d4112c8afd085ae83",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "4c5cff9ad32a5ee3b8d5d4c60896f2cd8265b85bdca52b32f7a02cb0ea9ce626",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 LIMIT 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6b189bf-447b-4071-be74-557b928f26f9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "78b33929a930b9c6bb55f445c5fa9bceab25768dda809da72a90e81cc2a5c8c2",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 staticCall 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9bfe1592-bffb-4c44-83bc-21e19ab70ed0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "3bb2d587d3bc9814268bc477f51291f103f15b55c74dc72376c1a4ea5010a920",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 example.GenericParent 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-64752c7c-df0b-4550-b23a-8b6c99b0adbd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "75fb055385e407120f3752626bbb9c1dd281aa8f4ee4462af9825b6fcd7e1e37",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-276834cb-ec0e-402d-af3a-c98c0badc975",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+    "baseSha": "75b4300ef58efa8ff63c7d41a05f00b4b787c586",
+    "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+    "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认成员声明或限定表达式对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少可解析的父类型、继承方法或覆写注解声明",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "4c5cff9ad32a5ee3b8d5d4c60896f2cd8265b85bdca52b32f7a02cb0ea9ce626",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 LIMIT 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6b189bf-447b-4071-be74-557b928f26f9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "78b33929a930b9c6bb55f445c5fa9bceab25768dda809da72a90e81cc2a5c8c2",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 staticCall 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9bfe1592-bffb-4c44-83bc-21e19ab70ed0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "a8ac6d778df366de96979da7044dcd22253e624dfad6e66f0389d7d19817f8bf",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 limit 声明于 example.OldMembers。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "3bb2d587d3bc9814268bc477f51291f103f15b55c74dc72376c1a4ea5010a920",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 example.GenericParent 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-64752c7c-df0b-4550-b23a-8b6c99b0adbd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "75fb055385e407120f3752626bbb9c1dd281aa8f4ee4462af9825b6fcd7e1e37",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-276834cb-ec0e-402d-af3a-c98c0badc975",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "94e77a2e0e6504dd7f32b6aea75664ee156647abce77ce4d4112c8afd085ae83",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "4c5cff9ad32a5ee3b8d5d4c60896f2cd8265b85bdca52b32f7a02cb0ea9ce626",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 LIMIT 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        int limit = parent.LIMIT;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b6b189bf-447b-4071-be74-557b928f26f9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "78b33929a930b9c6bb55f445c5fa9bceab25768dda809da72a90e81cc2a5c8c2",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 staticCall 声明于 example.GenericParent。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "        return limit + (parent).staticCall();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9bfe1592-bffb-4c44-83bc-21e19ab70ed0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "3bb2d587d3bc9814268bc477f51291f103f15b55c74dc72376c1a4ea5010a920",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 example.GenericParent 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    @Marker.Override",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-64752c7c-df0b-4550-b23a-8b6c99b0adbd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+        "identity": "75fb055385e407120f3752626bbb9c1dd281aa8f4ee4462af9825b6fcd7e1e37",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+            "path": "app-web/src/main/java/example/NewMembers.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMembers",
+            "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-276834cb-ec0e-402d-af3a-c98c0badc975",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+    "baseSha": "75b4300ef58efa8ff63c7d41a05f00b4b787c586",
+    "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+    "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "无法确认成员声明或限定表达式对应的类型",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "87e193027cae96afb09f7105e5768006cecb319411c22626b9acd5a7350b526e",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.static-member-owner",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMembers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMembers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownMembers.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少可解析的父类型、继承方法或覆写注解声明",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a96125dc63f3890ccabb01b1d69ba20bf91ae6db3fe417f272e7ca29f5fd71a9",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.override-annotation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "a8ac6d778df366de96979da7044dcd22253e624dfad6e66f0389d7d19817f8bf",
+        "title": "通过实例限定静态成员",
+        "description": "静态成员 limit 声明于 example.OldMembers。",
+        "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+        "evidence": [
+          {
+            "revision": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMembers/old(OldMembers)",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    int old(OldMembers owner) { return owner.limit; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMembers.java",
+        "identity": "94e77a2e0e6504dd7f32b6aea75664ee156647abce77ce4d4112c8afd085ae83",
+        "title": "覆写方法缺少 @Override",
+        "description": "该方法覆写 java.lang.Runnable 中的方法。",
+        "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+        "evidence": [
+          {
+            "revision": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+            "path": "app-web/src/main/java/example/OldMembers.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMembers",
+            "fileDigest": "54e1908d56617311bf90da2a1eb640b16120edde6ee0798eff06d5b2667effa0",
+            "anchorText": "    public void run() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-276834cb-ec0e-402d-af3a-c98c0badc975",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-02"
+      ],
+      "ruleId": "SS-01-04-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.override-annotation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "assignmentCommitShas": [
+        "7e56af05b83d879bde0517b21b775404645fe391"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+      "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+      "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "title": "覆写方法缺少 @Override",
+      "description": "该方法覆写 java.lang.Runnable 中的方法。",
+      "impact": "所有的覆写方法，必须加@Override 注解。",
+      "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+      "evidence": [
+        {
+          "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+          "path": "app-web/src/main/java/example/NewMembers.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example/NewMembers",
+          "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+          "anchorText": "    public void run() {}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+      "resolvedHeadSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+      "resolvedSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7880aa8d-cf19-4488-9ddf-8f71e3ceacb2",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:29.402170Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:31.430386400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:31.702402200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:33.283128700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-64752c7c-df0b-4550-b23a-8b6c99b0adbd",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-02"
+      ],
+      "ruleId": "SS-01-04-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.override-annotation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "assignmentCommitShas": [
+        "7e56af05b83d879bde0517b21b775404645fe391"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+      "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+      "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "title": "覆写方法缺少 @Override",
+      "description": "该方法覆写 example.GenericParent 中的方法。",
+      "impact": "所有的覆写方法，必须加@Override 注解。",
+      "verification": "在覆写方法上添加 java.lang.Override 并复扫。",
+      "evidence": [
+        {
+          "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+          "path": "app-web/src/main/java/example/NewMembers.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "example/NewMembers",
+          "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+          "anchorText": "    @Marker.Override",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+      "resolvedHeadSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+      "resolvedSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7880aa8d-cf19-4488-9ddf-8f71e3ceacb2",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:29.402170Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:31.430386400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:31.702402200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:33.283128700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9bfe1592-bffb-4c44-83bc-21e19ab70ed0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-01"
+      ],
+      "ruleId": "SS-01-04-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.static-member-owner",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "assignmentCommitShas": [
+        "7e56af05b83d879bde0517b21b775404645fe391"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+      "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+      "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "title": "通过实例限定静态成员",
+      "description": "静态成员 staticCall 声明于 example.GenericParent。",
+      "impact": "避免通过一个类的对象引用访问此类的静态变量或静态方法， 无谓增加编译器解析成本，直接用类名来访问即可。",
+      "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+      "evidence": [
+        {
+          "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+          "path": "app-web/src/main/java/example/NewMembers.java",
+          "startLine": 11,
+          "endLine": 11,
+          "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+          "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+          "anchorText": "        return limit + (parent).staticCall();",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+      "resolvedHeadSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+      "resolvedSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7880aa8d-cf19-4488-9ddf-8f71e3ceacb2",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:29.402170Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:31.430386400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:31.702402200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:33.283128700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b6b189bf-447b-4071-be74-557b928f26f9",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-01"
+      ],
+      "ruleId": "SS-01-04-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.static-member-owner",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "assignmentCommitShas": [
+        "7e56af05b83d879bde0517b21b775404645fe391"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMembers.java",
+      "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+      "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+      "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "title": "通过实例限定静态成员",
+      "description": "静态成员 LIMIT 声明于 example.GenericParent。",
+      "impact": "避免通过一个类的对象引用访问此类的静态变量或静态方法， 无谓增加编译器解析成本，直接用类名来访问即可。",
+      "verification": "改用可访问的类型名限定静态成员。如原实例表达式有副作用，先保留其求值。",
+      "evidence": [
+        {
+          "revision": "7e56af05b83d879bde0517b21b775404645fe391",
+          "path": "app-web/src/main/java/example/NewMembers.java",
+          "startLine": 10,
+          "endLine": 10,
+          "symbol": "example/NewMembers/invoke(GenericParent<?>)",
+          "fileDigest": "b638af641a78706514a4bebb614d1884d226dfbca7d4c3098ef8f50c85721cfa",
+          "anchorText": "        int limit = parent.LIMIT;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+      "resolvedHeadSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+      "resolvedSnapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7880aa8d-cf19-4488-9ddf-8f71e3ceacb2",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:29.402170Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-77e33879-cdc3-4e24-8e5f-a777c14c2651",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "7e56af05b83d879bde0517b21b775404645fe391",
+          "changedAt": "2026-12-02T23:13:31.430386400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:31.703441300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3a422562-a119-4a8c-a6b2-4be90cc8bb6a",
+          "snapshotId": "snapshot-700872df-f516-4580-8220-17f4872452e1",
+          "headSha": "cf4aa55c860582febb332060e1ed74ba7d116da5",
+          "changedAt": "2026-12-02T23:13:33.283128700Z"
+        }
+      ]
+    }
+  ]
+}

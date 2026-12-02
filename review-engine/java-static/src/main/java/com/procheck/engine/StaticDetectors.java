@@ -14,6 +14,7 @@ public final class StaticDetectors {
                 new JavaDateRules.CurrentMillis(), new JavaDateRules.JdbcDateTypes(), new JavaDeclarationRules.PackageCase(),
                 new MavenDependencyRules.FamilyVersions(), new MavenDependencyRules.DeclarationPlacement(),
                 new JavaExpressionRules.CastSpacing(), new JavaExpressionRules.ParameterSpacing(),
-                new JavaExpressionRules.NestedAssignment());
+                new JavaExpressionRules.NestedAssignment(),
+                new JavaMemberRules.StaticOwner(), new JavaMemberRules.OverrideAnnotation());
     }
 }

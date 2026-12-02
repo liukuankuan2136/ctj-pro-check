@@ -115,6 +115,20 @@ AUTOMATION = {
         "examples": ["if ((count = read()) > 0) 命中", "先写独立的 count = read(); 再判断时通过"],
         "verification": "保留所有求值先后和短路逻辑，提取赋值成为独立语句后复扫。",
     },
+    "SS-01-04-01": {
+        "detectorId": "java.static-member-owner",
+        "triggerCondition": "本模块新增或修改 Java 中由接收者限定的成员引用",
+        "coverageBoundary": "解析显式限定的静态方法和静态字段。通过类型、静态导入和本类非限定名称访问通过。依赖或接收者无法解析时保留未覆盖。",
+        "examples": ["owner.staticCall() 和 owner.CONSTANT 命中", "Owner.staticCall() 通过"],
+        "verification": "用可访问的类型名限定成员，保留原接收者表达式的求值副作用，再复扫。",
+    },
+    "SS-01-04-02": {
+        "detectorId": "java.override-annotation",
+        "triggerCondition": "本模块新增或修改 Java 中可覆写的实例方法",
+        "coverageBoundary": "按同提交模块源码及扫描器 JDK 符号检查实际覆写。覆盖接口实现、传递继承和泛型替换。静态隐藏、私有方法和重载不触发。无法解析的父类型或签名保留未覆盖。",
+        "examples": ["实现接口方法却漏标注解时命中", "附 java.lang.Override 的覆写和独立重载通过"],
+        "verification": "核对证据里的覆写声明，添加 java.lang.Override 并复扫。",
+    },
     "SS-01-05-03": {
         "detectorId": "java.date-current-millis",
         "triggerCondition": "本模块新增或修改包含 Date 构造和取毫秒调用的 Java 源码",

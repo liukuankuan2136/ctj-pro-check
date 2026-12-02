@@ -1062,6 +1062,124 @@ def expression_rules(app, examples=None):
                       "resolvedFindings": sorted(ids)}))
 
 
+MEMBER_RULES = ("SS-01-04-01", "SS-01-04-02")
+OLD_MEMBERS = JAVA + "OldMembers.java"
+NEW_MEMBERS = JAVA + "NewMembers.java"
+GOOD_MEMBERS = JAVA + "GoodMembers.java"
+UNKNOWN_MEMBERS = JAVA + "UnknownMembers.java"
+BAD_MEMBERS = """package example;
+class NewMembers extends GenericParent<String> {
+    @Marker.Override
+    public String convert(String value) {
+        return value;
+    }
+    public void run() {}
+
+    int invoke(GenericParent<?> parent) {
+        int limit = parent.LIMIT;
+        return limit + (parent).staticCall();
+    }
+}
+class Marker {
+    @interface Override {}
+}
+"""
+
+
+def initialize_members(repo):
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    old = """package example;
+class OldMembers implements Runnable {
+    static int limit = 2;
+    int old(OldMembers owner) { return owner.limit; }
+    public void run() {}
+}
+"""
+    write(repo, OLD_MEMBERS, old)
+    write(repo, JAVA + "GenericParent.java", """package example;
+public abstract class GenericParent<T> implements Runnable {
+    public static int LIMIT = 2;
+    public static int staticCall() { return 1; }
+    public abstract T convert(T value);
+    private int helper() { return 0; }
+}
+""")
+    base = commit(repo, "baseline generic parent and existing violations", 51)
+    git(repo, "switch", "-qc", "demo/review")
+    write(repo, OLD_MEMBERS, "\n" + old)
+    write(repo, NEW_MEMBERS, BAD_MEMBERS)
+    write(repo, GOOD_MEMBERS, """package example;
+import static example.GenericParent.staticCall;
+
+class GoodMembers extends GenericParent<String> {
+    @java.lang.Override
+    public String convert(String value) { return value; }
+    @Override
+    public void run() {}
+    public int convert(int value) { return value; }
+    public int helper() { return GenericParent.LIMIT + staticCall(); }
+}
+class GoodStatic extends GenericParent<String> {
+    @Override
+    public String convert(String value) { return value; }
+    @Override
+    public void run() {}
+    public static int staticCall() { return 2; }
+}
+""")
+    write(repo, UNKNOWN_MEMBERS, """package example;
+class UnknownMembers extends external.ExternalParent {
+    void reopen() {}
+    int access(external.ExternalParent parent) { return parent.limit; }
+}
+""")
+    return base, commit(repo, "introduce instance access and unannotated overrides", 52)
+
+
+def member_rules(app, examples=None):
+    initial = app.snapshot()
+    bindings = [binding(rule) for rule in MEMBER_RULES]
+    trial = preview(app, initial, bindings)
+    require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
+    released = app.publish(initial, bindings)
+    first = app.runtime(app.scan())
+    require(first["snapshotId"] == released["snapshotId"] and first["executedRuleCount"] == 2, first)
+    fresh = first["newHits"]
+    require(first["createdFindingCount"] == 4 and all(hit["subjectPath"] == NEW_MEMBERS for hit in fresh),
+            {"coverage": first["coverage"], "hits": fresh})
+    for rule, markers in zip(MEMBER_RULES, (("parent.LIMIT", "(parent).staticCall()"), ("@Marker.Override", "void run()"))):
+        evidence = [hit["evidence"][0]["anchorText"] for hit in fresh if hit["ruleId"] == rule]
+        require(len(evidence) == 2 and all(any(marker in line for line in evidence) for marker in markers), evidence)
+    require({hit["ruleId"] for hit in first["rawHits"] if hit["subjectPath"] == OLD_MEMBERS
+             and hit["findingDisposition"] == "NOT_DISPATCHED"} == set(MEMBER_RULES), first["rawHits"])
+    for path, status in ((GOOD_MEMBERS, "PASS"), (UNKNOWN_MEMBERS, "NOT_COVERED")):
+        require({row["ruleId"] for row in first["coverage"] if row["path"] == path and row["status"] == status}
+                == set(MEMBER_RULES), first["coverage"])
+    rescan = app.runtime(app.call(REPO + "/merge-requests/1/rescan", method="POST", expected=202))
+    require(rescan["createdFindingCount"] == 0 and len(rescan["newHits"]) == 4
+            and all(hit["findingDisposition"] == "EXISTING" for hit in rescan["newHits"]), rescan)
+    fixed = (BAD_MEMBERS.replace("@Marker.Override", "@java.lang.Override").replace("    public void run()", "    @Override\n    public void run()")
+             .replace("parent.LIMIT", "GenericParent.LIMIT").replace("(parent).staticCall()", "GenericParent.staticCall()"))
+    write(app.repo, NEW_MEMBERS, fixed)
+    commit(app.repo, "use type qualifiers and annotate real overrides", 53)
+    repaired = app.runtime(app.scan())
+    require(repaired["snapshotId"] == first["snapshotId"] and not repaired["newHits"]
+            and len(repaired["rawHits"]) == 2, repaired)
+    ids = {hit["findingId"] for hit in fresh}
+    resolved = app.call(REPO + "/findings?includeResolved=true")["items"]
+    require({row["findingId"] for row in resolved} == ids and all(
+        row["status"] == "RESOLVED" and row["resolvedRunId"] == repaired["runId"] for row in resolved), resolved)
+    histories = [app.call("/findings/" + finding) for finding in sorted(ids)]
+    require(all(any(row["action"] == "RECHECK_RESOLVED" and row["runId"] == repaired["runId"]
+                    for row in item["history"]) for item in histories), histories)
+    record_batch(examples, "rule-executors-08-members.json", trial, first, rescan, repaired, histories)
+    print(json.dumps({"memberRunId": first["runId"], "snapshotId": first["snapshotId"],
+                      "baseSha": first["baseSha"], "headSha": first["headSha"], "rescanRunId": rescan["runId"],
+                      "fixedRunId": repaired["runId"], "fixedHeadSha": repaired["headSha"],
+                      "resolvedFindings": sorted(ids)}))
+
+
 def run_songshan(example=None, batch_examples=None):
     with tempfile.TemporaryDirectory(prefix="procheck-songshan-") as directory:
         app = Cloud(Path(directory), initializer=initialize,
@@ -1122,6 +1240,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             expression_rules(app, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-members-") as directory:
+        app = Cloud(Path(directory), initializer=initialize_members)
+        try:
+            app.start()
+            member_rules(app, batch_examples)
         finally:
             app.stop()
 
