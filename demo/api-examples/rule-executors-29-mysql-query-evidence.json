@@ -1,0 +1,2994 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "去重计数与空值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「去重计数与空值」场景。",
+        "decision": "count(distinct col) 计算该列除 NULL 之外的不重复行数，注意 count(distinct col1,col2) 如果其中一列全为 NULL，那么即使另一列有不同的值，也返回为 0。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「去重计数与空值」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-distinct-nulls@1",
+        "summary": "核对目标 MySQL 的单列及多列 COUNT(DISTINCT) 实测和调用方计数，按同一组规范化元组与业务 NULL 组契约比较。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "空集聚合结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「空集聚合结果」场景。",
+        "decision": "当某一列的值全是 NULL 时，count(col)的返回结果为 0，但sum(col)的返回结果为NULL，因此使用 sum()时需注意 NPE 问题。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「空集聚合结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-nullable-sum@1",
+        "summary": "比较无行、全 NULL 和实际有值时 SQL SUM 与 Java 映射返回，定位空值拆箱及不符合合同的空聚合结果。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "总数为零的分页",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「总数为零的分页」场景。",
+        "decision": "代码中写分页查询逻辑时，若 count 为 0 应直接返回，避免执行后面的分页语句。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「总数为零的分页」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-zero-pagination@1",
+        "summary": "使用隔离 MySQL 分页测试的关联 SQL 轨迹和实际返回核对总数为零的提前返回与非零首页对照。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-907cebdb-190a-44dc-ab88-734b5d5ae091",
+    "currentSnapshotId": "snapshot-907cebdb-190a-44dc-ab88-734b5d5ae091",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/queries/report.sql",
+          "evidenceEnvironment": "controlled-mysql-tests",
+          "evidenceTarget": "order-report-contracts"
+        }
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/queries/report.sql",
+          "evidenceEnvironment": "controlled-mysql-tests",
+          "evidenceTarget": "order-report-contracts"
+        }
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/queries/report.sql",
+          "evidenceEnvironment": "controlled-mysql-tests",
+          "evidenceTarget": "order-report-contracts"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "去重计数与空值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「去重计数与空值」场景。",
+        "decision": "count(distinct col) 计算该列除 NULL 之外的不重复行数，注意 count(distinct col1,col2) 如果其中一列全为 NULL，那么即使另一列有不同的值，也返回为 0。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「去重计数与空值」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-distinct-nulls@1",
+        "summary": "核对目标 MySQL 的单列及多列 COUNT(DISTINCT) 实测和调用方计数，按同一组规范化元组与业务 NULL 组契约比较。"
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "空集聚合结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「空集聚合结果」场景。",
+        "decision": "当某一列的值全是 NULL 时，count(col)的返回结果为 0，但sum(col)的返回结果为NULL，因此使用 sum()时需注意 NPE 问题。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「空集聚合结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-nullable-sum@1",
+        "summary": "比较无行、全 NULL 和实际有值时 SQL SUM 与 Java 映射返回，定位空值拆箱及不符合合同的空聚合结果。"
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "总数为零的分页",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「总数为零的分页」场景。",
+        "decision": "代码中写分页查询逻辑时，若 count 为 0 应直接返回，避免执行后面的分页语句。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「总数为零的分页」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-zero-pagination@1",
+        "summary": "使用隔离 MySQL 分页测试的关联 SQL 轨迹和实际返回核对总数为零的提前返回与非零首页对照。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T03:32:52.493635400Z"
+  },
+  "firstRun": {
+    "runId": "run-3c376f4b-d4c6-43c9-9de1-2a77677bb296",
+    "baseSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+    "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+    "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "multi 的业务计数 1，预期 3",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "dcac6b44853e4d9f7ad0adedf33e17945658f860a03b74d7126eade4e0768b1c",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b732a723a7995471d536afb220e68f13e946a4e6de6ec8089364099205b924a7",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "008632e8f7a7c73c5dd76f008dfd685de27afc8d4fda67703a59132ede9ed97e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "ff1563242b18d57774d537b7a4f64d4e4d01a74f0eb5402d2f7e47e12cd7aa6a",
+        "title": "去重计数与空值",
+        "description": "multi 的业务计数 1，预期 3",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+            "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b7543f16-6190-4650-81a7-8430350cfa02",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d37552d84a181162bc108b5a2dc3d254d4423468f4c0f4b3a1c40a6e362529fb",
+        "title": "空集聚合结果",
+        "description": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+            "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b15683e-992f-4538-8080-2b7bb4de1a6d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d46f58ed7bcc71355c01dd2df76629e160c9e7fc0efdfc679398bd201b3d618f",
+        "title": "总数为零的分页",
+        "description": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+            "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cdccf24d-6e30-4a8a-bed2-f3207bd2c91d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "ff1563242b18d57774d537b7a4f64d4e4d01a74f0eb5402d2f7e47e12cd7aa6a",
+        "title": "去重计数与空值",
+        "description": "multi 的业务计数 1，预期 3",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+            "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b7543f16-6190-4650-81a7-8430350cfa02",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d37552d84a181162bc108b5a2dc3d254d4423468f4c0f4b3a1c40a6e362529fb",
+        "title": "空集聚合结果",
+        "description": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+            "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b15683e-992f-4538-8080-2b7bb4de1a6d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d46f58ed7bcc71355c01dd2df76629e160c9e7fc0efdfc679398bd201b3d618f",
+        "title": "总数为零的分页",
+        "description": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+            "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cdccf24d-6e30-4a8a-bed2-f3207bd2c91d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "multi 的业务计数 1，预期 3",
+        "baselineEvidenceIds": [
+          "evidence-6c5c2138-26a0-47c2-9437-b12cef1313b4"
+        ],
+        "headEvidenceIds": [
+          "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+          "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "baselineEvidenceIds": [
+          "evidence-d976d833-4590-4593-b41b-6ba6e28fa444"
+        ],
+        "headEvidenceIds": [
+          "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+          "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "baselineEvidenceIds": [
+          "evidence-51a5faf1-32c1-4824-a0a4-0b871f7ddc14"
+        ],
+        "headEvidenceIds": [
+          "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+          "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+    "baseSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+    "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+    "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "multi 的业务计数 1，预期 3",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "dcac6b44853e4d9f7ad0adedf33e17945658f860a03b74d7126eade4e0768b1c",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b732a723a7995471d536afb220e68f13e946a4e6de6ec8089364099205b924a7",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "HIT",
+        "reason": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "008632e8f7a7c73c5dd76f008dfd685de27afc8d4fda67703a59132ede9ed97e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "ff1563242b18d57774d537b7a4f64d4e4d01a74f0eb5402d2f7e47e12cd7aa6a",
+        "title": "去重计数与空值",
+        "description": "multi 的业务计数 1，预期 3",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+            "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b7543f16-6190-4650-81a7-8430350cfa02",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d37552d84a181162bc108b5a2dc3d254d4423468f4c0f4b3a1c40a6e362529fb",
+        "title": "空集聚合结果",
+        "description": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+            "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b15683e-992f-4538-8080-2b7bb4de1a6d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d46f58ed7bcc71355c01dd2df76629e160c9e7fc0efdfc679398bd201b3d618f",
+        "title": "总数为零的分页",
+        "description": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+            "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cdccf24d-6e30-4a8a-bed2-f3207bd2c91d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "ff1563242b18d57774d537b7a4f64d4e4d01a74f0eb5402d2f7e47e12cd7aa6a",
+        "title": "去重计数与空值",
+        "description": "multi 的业务计数 1，预期 3",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+            "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b7543f16-6190-4650-81a7-8430350cfa02",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d37552d84a181162bc108b5a2dc3d254d4423468f4c0f4b3a1c40a6e362529fb",
+        "title": "空集聚合结果",
+        "description": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+            "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b15683e-992f-4538-8080-2b7bb4de1a6d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/report.sql",
+        "identity": "d46f58ed7bcc71355c01dd2df76629e160c9e7fc0efdfc679398bd201b3d618f",
+        "title": "总数为零的分页",
+        "description": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+            "path": "ledger-mybatis/queries/report.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+            "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+            "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cdccf24d-6e30-4a8a-bed2-f3207bd2c91d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "multi 的业务计数 1，预期 3",
+        "baselineEvidenceIds": [
+          "evidence-6c5c2138-26a0-47c2-9437-b12cef1313b4"
+        ],
+        "headEvidenceIds": [
+          "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+          "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+        "baselineEvidenceIds": [
+          "evidence-d976d833-4590-4593-b41b-6ba6e28fa444"
+        ],
+        "headEvidenceIds": [
+          "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+          "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "HIT",
+        "reason": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+        "baselineEvidenceIds": [
+          "evidence-51a5faf1-32c1-4824-a0a4-0b871f7ddc14"
+        ],
+        "headEvidenceIds": [
+          "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+          "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+    "baseSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+    "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+    "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "MySQL 计数和调用方结果符合登记的 NULL 组契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "dcac6b44853e4d9f7ad0adedf33e17945658f860a03b74d7126eade4e0768b1c",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "SUM 的三类结果均符合调用方映射契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b732a723a7995471d536afb220e68f13e946a4e6de6ec8089364099205b924a7",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "零计数只查询总数，非零首页执行数据查询并返回预期结果",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "008632e8f7a7c73c5dd76f008dfd685de27afc8d4fda67703a59132ede9ed97e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "PASS",
+        "reason": "MySQL 计数和调用方结果符合登记的 NULL 组契约",
+        "baselineEvidenceIds": [
+          "evidence-6c5c2138-26a0-47c2-9437-b12cef1313b4"
+        ],
+        "headEvidenceIds": [
+          "evidence-0dfb0d7c-8f94-41e3-8e40-0ff8a2691317"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "PASS",
+        "reason": "SUM 的三类结果均符合调用方映射契约",
+        "baselineEvidenceIds": [
+          "evidence-d976d833-4590-4593-b41b-6ba6e28fa444"
+        ],
+        "headEvidenceIds": [
+          "evidence-eb97b446-739c-4a3e-9633-ba08d2846759"
+        ]
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "PASS",
+        "reason": "零计数只查询总数，非零首页执行数据查询并返回预期结果",
+        "baselineEvidenceIds": [
+          "evidence-51a5faf1-32c1-4824-a0a4-0b871f7ddc14"
+        ],
+        "headEvidenceIds": [
+          "evidence-5a44c1f1-e26b-4d9c-9d7a-7aeb6821640e"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-3b15683e-992f-4538-8080-2b7bb4de1a6d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-03-03"
+      ],
+      "ruleId": "SS-05-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+      "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "title": "空集聚合结果",
+      "description": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+      "impact": "当某一列的值全是 NULL 时，count(col)的返回结果为 0，但sum(col)的返回结果为NULL，因此使用 sum()时需注意 NPE 问题。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "path": "ledger-mybatis/queries/report.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+          "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+          "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+      "resolvedHeadSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "resolvedSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3c376f4b-d4c6-43c9-9de1-2a77677bb296",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:53.683766800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:54.179749200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c60107b1-dd21-4e49-9a03-fecb3d8d988f",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:54.523115400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:55.604097800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b7543f16-6190-4650-81a7-8430350cfa02",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-03-02"
+      ],
+      "ruleId": "SS-05-03-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+      "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "title": "去重计数与空值",
+      "description": "multi 的业务计数 1，预期 3",
+      "impact": "count(distinct col) 计算该列除 NULL 之外的不重复行数，注意 count(distinct col1,col2) 如果其中一列全为 NULL，那么即使另一列有不同的值，也返回为 0。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "path": "ledger-mybatis/queries/report.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+          "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+          "evidence-469cba06-2f2c-4715-b055-3317129a2b99"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+      "resolvedHeadSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "resolvedSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3c376f4b-d4c6-43c9-9de1-2a77677bb296",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:53.683766800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:54.178749300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c60107b1-dd21-4e49-9a03-fecb3d8d988f",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:54.538987900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:55.604097800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-cdccf24d-6e30-4a8a-bed2-f3207bd2c91d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-03-05"
+      ],
+      "ruleId": "SS-05-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+      "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "title": "总数为零的分页",
+      "description": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+      "impact": "代码中写分页查询逻辑时，若 count 为 0 应直接返回，避免执行后面的分页语句。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "path": "ledger-mybatis/queries/report.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "92ffb299b9f6aa40ac10567fb6aac1f2c0a39539db056892a50711e6a4f7ba1a",
+          "anchorText": "SELECT COUNT(DISTINCT region, code) FROM order_report;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+          "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+      "resolvedHeadSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "resolvedSnapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3c376f4b-d4c6-43c9-9de1-2a77677bb296",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:53.698805500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-14d4e357-a6b2-402e-9a02-c7f8a722f7d8",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+          "changedAt": "2026-12-03T03:32:54.179749200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c60107b1-dd21-4e49-9a03-fecb3d8d988f",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:54.538987900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0836c4ed-0dc5-4d43-ac1a-25d20124757d",
+          "snapshotId": "snapshot-08b9cf86-0630-4096-a5ae-f01a7c7987a7",
+          "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+          "changedAt": "2026-12-03T03:32:55.604097800Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-53a7429a-9882-41b9-a151-654888bc5518",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-distinct-nulls@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-02",
+      "collectedAt": "2026-12-03T03:32:52.557192Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:52.557192100Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少单列和多列的重复、非空及 NULL 样本",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "canonicalValueRef": "ci://mysql-ci-23/canonical-test-tuples",
+        "nullTuplePolicy": "INCLUDE_NULL_TUPLES",
+        "samples": [
+          {
+            "caseKey": "single",
+            "columnCount": 1,
+            "tuples": [
+              [
+                "a"
+              ],
+              [
+                "a"
+              ],
+              [
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6e721c24-bbbd-446c-a8aa-d95fad1eb8bb",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-nullable-sum@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-03",
+      "collectedAt": "2026-12-03T03:32:52.557192Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:52.573184800Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少无行、全 NULL 和有实际值三种完整映射记录",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "nullAggregatePolicy": "MAP_TO_ZERO",
+        "samples": [
+          {
+            "caseKey": "no-rows",
+            "selectedRows": 0,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "non-null",
+            "selectedRows": 3,
+            "nonNullValues": 2,
+            "observedSqlSum": "15.10",
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "15.1",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-17e9874e-a6f5-4787-ac2a-e1d9533f3faf",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-05",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-zero-pagination@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-05",
+      "collectedAt": "2026-12-03T03:32:52.573184Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:52.573184800Z",
+      "status": "NOT_COVERED",
+      "reason": "需要分页测试的完整关联查询轨迹",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "completeQueryTrace": false,
+        "samples": [
+          {
+            "caseKey": "zero",
+            "observedCount": 0,
+            "returnedItems": 0,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          },
+          {
+            "caseKey": "nonzero",
+            "observedCount": 12,
+            "returnedItems": 10,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT",
+              "PAGE"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6c5c2138-26a0-47c2-9437-b12cef1313b4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-distinct-nulls@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-02",
+      "collectedAt": "2026-12-03T03:32:53.143315Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.149950100Z",
+      "status": "PASS",
+      "reason": "MySQL 计数和调用方结果符合登记的 NULL 组契约",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "canonicalValueRef": "ci://mysql-ci-23/canonical-test-tuples",
+        "nullTuplePolicy": "INCLUDE_NULL_TUPLES",
+        "samples": [
+          {
+            "caseKey": "single",
+            "columnCount": 1,
+            "tuples": [
+              [
+                "a"
+              ],
+              [
+                "a"
+              ],
+              [
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 2
+          },
+          {
+            "caseKey": "multi",
+            "columnCount": 2,
+            "tuples": [
+              [
+                "a",
+                "01"
+              ],
+              [
+                "a",
+                "01"
+              ],
+              [
+                null,
+                "01"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d976d833-4590-4593-b41b-6ba6e28fa444",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-nullable-sum@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-03",
+      "collectedAt": "2026-12-03T03:32:53.151955Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.174682900Z",
+      "status": "PASS",
+      "reason": "SUM 的三类结果均符合调用方映射契约",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "nullAggregatePolicy": "MAP_TO_ZERO",
+        "samples": [
+          {
+            "caseKey": "no-rows",
+            "selectedRows": 0,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "all-null",
+            "selectedRows": 2,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "non-null",
+            "selectedRows": 3,
+            "nonNullValues": 2,
+            "observedSqlSum": "15.10",
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "15.1",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-51a5faf1-32c1-4824-a0a4-0b871f7ddc14",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-05",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-zero-pagination@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "1c0ccf41d09cf65a7df237741c51f59b95f430de",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-05",
+      "collectedAt": "2026-12-03T03:32:53.174682Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.191730300Z",
+      "status": "PASS",
+      "reason": "零计数只查询总数，非零首页执行数据查询并返回预期结果",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "completeQueryTrace": true,
+        "samples": [
+          {
+            "caseKey": "zero",
+            "observedCount": 0,
+            "returnedItems": 0,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          },
+          {
+            "caseKey": "nonzero",
+            "observedCount": 12,
+            "returnedItems": 10,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT",
+              "PAGE"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-469cba06-2f2c-4715-b055-3317129a2b99",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-distinct-nulls@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-02",
+      "collectedAt": "2026-12-03T03:32:53.191730Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.207236100Z",
+      "status": "HIT",
+      "reason": "multi 的业务计数 1，预期 3",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "canonicalValueRef": "ci://mysql-ci-23/canonical-test-tuples",
+        "nullTuplePolicy": "INCLUDE_NULL_TUPLES",
+        "samples": [
+          {
+            "caseKey": "single",
+            "columnCount": 1,
+            "tuples": [
+              [
+                "a"
+              ],
+              [
+                "a"
+              ],
+              [
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 2
+          },
+          {
+            "caseKey": "multi",
+            "columnCount": 2,
+            "tuples": [
+              [
+                "a",
+                "01"
+              ],
+              [
+                "a",
+                "01"
+              ],
+              [
+                null,
+                "01"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5aee51b2-3a67-40a9-b20f-2a2afcf56c2f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-nullable-sum@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-03",
+      "collectedAt": "2026-12-03T03:32:53.207236Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.222583400Z",
+      "status": "HIT",
+      "reason": "no-rows 的 SQL SUM 为 NULL，调用方拆箱失败",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "nullAggregatePolicy": "MAP_TO_ZERO",
+        "samples": [
+          {
+            "caseKey": "no-rows",
+            "selectedRows": 0,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "NULL_UNBOX",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "all-null",
+            "selectedRows": 2,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "non-null",
+            "selectedRows": 3,
+            "nonNullValues": 2,
+            "observedSqlSum": "15.10",
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "15.1",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6401e4d5-0a0c-4fff-8b4a-7df1fd8ebd4f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-05",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-zero-pagination@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "41b8dad87458815b5a39fb66cafc3c00c1534b3d",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-05",
+      "collectedAt": "2026-12-03T03:32:53.222583Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:53.222583400Z",
+      "status": "HIT",
+      "reason": "zero 的总数为零，但重复查询、访问分页数据或未返回空集合",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "completeQueryTrace": true,
+        "samples": [
+          {
+            "caseKey": "zero",
+            "observedCount": 0,
+            "returnedItems": 0,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT",
+              "PAGE"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          },
+          {
+            "caseKey": "nonzero",
+            "observedCount": 12,
+            "returnedItems": 10,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT",
+              "PAGE"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0dfb0d7c-8f94-41e3-8e40-0ff8a2691317",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-distinct-nulls@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-02",
+      "collectedAt": "2026-12-03T03:32:55.079266Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:55.095028800Z",
+      "status": "PASS",
+      "reason": "MySQL 计数和调用方结果符合登记的 NULL 组契约",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "canonicalValueRef": "ci://mysql-ci-23/canonical-test-tuples",
+        "nullTuplePolicy": "INCLUDE_NULL_TUPLES",
+        "samples": [
+          {
+            "caseKey": "single",
+            "columnCount": 1,
+            "tuples": [
+              [
+                "a"
+              ],
+              [
+                "a"
+              ],
+              [
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 2
+          },
+          {
+            "caseKey": "multi",
+            "columnCount": 2,
+            "tuples": [
+              [
+                "a",
+                "01"
+              ],
+              [
+                "a",
+                "01"
+              ],
+              [
+                null,
+                "01"
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "observedSqlCount": 1,
+            "observedBusinessCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-eb97b446-739c-4a3e-9633-ba08d2846759",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-nullable-sum@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-03",
+      "collectedAt": "2026-12-03T03:32:55.095028Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:55.100451500Z",
+      "status": "PASS",
+      "reason": "SUM 的三类结果均符合调用方映射契约",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "nullAggregatePolicy": "MAP_TO_ZERO",
+        "samples": [
+          {
+            "caseKey": "no-rows",
+            "selectedRows": 0,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "all-null",
+            "selectedRows": 2,
+            "nonNullValues": 0,
+            "observedSqlSum": null,
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "0",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          },
+          {
+            "caseKey": "non-null",
+            "selectedRows": 3,
+            "nonNullValues": 2,
+            "observedSqlSum": "15.10",
+            "mappedOutcome": "RETURNED",
+            "mappedValue": "15.1",
+            "mappingTraceRef": "ci://mysql-ci-23/mapper"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5a44c1f1-e26b-4d9c-9d7a-7aeb6821640e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-05",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-zero-pagination@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+      "environment": "controlled-mysql-tests",
+      "subjectPath": "ledger-mybatis/queries/report.sql",
+      "target": "order-report-contracts",
+      "comparisonGroup": "000978dd5be032cd2056b978e359b7d0cb6fd37fe3dd7dfcada6db33eb1b7dc8",
+      "sourceRef": "ci://mysql-ci-23/SS-05-03-05",
+      "collectedAt": "2026-12-03T03:32:55.100451Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:32:55.100451500Z",
+      "status": "PASS",
+      "reason": "零计数只查询总数，非零首页执行数据查询并返回预期结果",
+      "material": {
+        "testCase": "order-report-contracts",
+        "mysqlVersion": "8.0.36",
+        "jobId": "mysql-ci-23",
+        "artifact": "ci://mysql-ci-23/report",
+        "dataFixtureRef": "git:queries/order-report-fixture",
+        "executedInTargetMysql": true,
+        "scenario": "order-report",
+        "inputBoundary": "NULL, duplicate and empty",
+        "assertion": "SQL and application contracts",
+        "completeQueryTrace": true,
+        "samples": [
+          {
+            "caseKey": "zero",
+            "observedCount": 0,
+            "returnedItems": 0,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          },
+          {
+            "caseKey": "nonzero",
+            "observedCount": 12,
+            "returnedItems": 10,
+            "returnedCollection": true,
+            "pageSize": 10,
+            "pageOffset": 0,
+            "statements": [
+              "COUNT",
+              "PAGE"
+            ],
+            "queryTraceRef": "ci://mysql-ci-23/query/zero"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-c60107b1-dd21-4e49-9a03-fecb3d8d988f",
+    "headSha": "59195d9fa96c07820189368f61ad3e7e5001214c",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-02",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-6c5c2138-26a0-47c2-9437-b12cef1313b4"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-03-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-d976d833-4590-4593-b41b-6ba6e28fa444"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-03-05",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "environment": "controlled-mysql-tests",
+        "target": "order-report-contracts",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-51a5faf1-32c1-4824-a0a4-0b871f7ddc14"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

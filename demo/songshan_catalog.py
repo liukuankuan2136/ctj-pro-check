@@ -292,6 +292,18 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-05-03-02": {
+        "evidenceProfile": "mysql-distinct-nulls@1",
+        "summary": "核对目标 MySQL 的单列及多列 COUNT(DISTINCT) 实测和调用方计数，按同一组规范化元组与业务 NULL 组契约比较。",
+    },
+    "SS-05-03-03": {
+        "evidenceProfile": "mysql-nullable-sum@1",
+        "summary": "比较无行、全 NULL 和实际有值时 SQL SUM 与 Java 映射返回，定位空值拆箱及不符合合同的空聚合结果。",
+    },
+    "SS-05-03-05": {
+        "evidenceProfile": "mysql-zero-pagination@1",
+        "summary": "使用隔离 MySQL 分页测试的关联 SQL 轨迹和实际返回核对总数为零的提前返回与非零首页对照。",
+    },
     "SS-05-02-05": {
         "evidenceProfile": "mysql-sort-order@1",
         "summary": "核对代表查询的 ORDER BY、等值过滤与实际索引方向，按计划是否额外排序和已批准的小数据例外判定。",
