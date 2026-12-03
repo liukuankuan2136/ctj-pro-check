@@ -617,6 +617,11 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "unit-test-handoff@1",
         "coverageBoundary": "比较当前候选提交的提测门禁时间与单测记录。只有晚到记录且缺少完整任务历史时保留未覆盖。",
     },
+    "SS-06-01-01": {
+        "evidenceProfile": "architecture-layers@1",
+        "coverageBoundary": "授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+    },
     "SS-06-03-03": {
         "evidenceProfile": "effective-heap-dump@1",
         "coverageBoundary": "核对实际 JVM 的堆转储开关及转储目录写入、容量和访问权限。启动模板仅用于追查配置。",

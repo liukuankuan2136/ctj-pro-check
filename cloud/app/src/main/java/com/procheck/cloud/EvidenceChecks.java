@@ -72,6 +72,7 @@ final class EvidenceChecks {
             Map.entry("maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution)),
             Map.entry("effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap)),
             Map.entry("storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview)),
+            Map.entry("architecture-layers@1", new Profile("REVIEW", "REVIEWER", "architectureScope", LayerDirectionEvidence::evaluate)),
             Map.entry("package-vocabulary@1", new Profile("REVIEW", "REVIEWER", "packageScope", EvidenceChecks::packageVocabulary)));
 
     private EvidenceChecks() {}

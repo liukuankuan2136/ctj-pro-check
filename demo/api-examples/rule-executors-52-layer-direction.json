@@ -1,0 +1,1374 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "模块分层及调用方向",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.01",
+          "section": "应用分层",
+          "level": "RECOMMENDED",
+          "page": 44,
+          "physicalPage": 47,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及模块职责、依赖方向和入口调用链中的「模块分层及调用方向」场景。",
+        "decision": "根据业务架构实践， 结合业界分层规范与流行技术框架分析， 推荐分层结构如图所示，默认上层依赖于下层，箭头关系表示可直接依赖，如：开放 API 层可以依赖于 Web 层（Controller 层），也可以直接依赖于 Service 层，依此类推：• 开放 API 层： 可直接封装Service 接口暴露成 RPC 接口； 通过Web 封装成 http 接口； 网关控制层等。• 终端显示层：各个端的模板渲染并执行显示的层。",
+        "evidenceRequirement": "主要材料为模块职责、依赖方向和入口调用链。结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "coverageBoundary": "授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "triggerCondition": "变更涉及模块职责、依赖方向和入口调用链中的「模块分层及调用方向」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "evidenceProfile": "architecture-layers@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-18c0cb66-f209-454c-91cd-83315602e8f9",
+    "currentSnapshotId": "snapshot-18c0cb66-f209-454c-91cd-83315602e8f9",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/architecture/layers.md",
+          "evidenceEnvironment": "controlled-layer-review",
+          "evidenceTarget": "ledger-boundary"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "模块分层及调用方向",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.01",
+          "section": "应用分层",
+          "level": "RECOMMENDED",
+          "page": 44,
+          "physicalPage": 47,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及模块职责、依赖方向和入口调用链中的「模块分层及调用方向」场景。",
+        "decision": "根据业务架构实践， 结合业界分层规范与流行技术框架分析， 推荐分层结构如图所示，默认上层依赖于下层，箭头关系表示可直接依赖，如：开放 API 层可以依赖于 Web 层（Controller 层），也可以直接依赖于 Service 层，依此类推：• 开放 API 层： 可直接封装Service 接口暴露成 RPC 接口； 通过Web 封装成 http 接口； 网关控制层等。• 终端显示层：各个端的模板渲染并执行显示的层。",
+        "evidenceRequirement": "主要材料为模块职责、依赖方向和入口调用链。结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "coverageBoundary": "授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "triggerCondition": "变更涉及模块职责、依赖方向和入口调用链中的「模块分层及调用方向」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "evidenceProfile": "architecture-layers@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:41:39.899296600Z"
+  },
+  "firstRun": {
+    "runId": "run-56047f37-d67a-4552-8795-16da1440f9be",
+    "baseSha": "bca1c77ecee8b54e32882d6cd35e43c2630c99e9",
+    "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+    "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "status": "HIT",
+        "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0002ead3bfeac813850f7b419efcbdaccd17efa43722e7663443c462f82f60ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/architecture/layers.md",
+        "identity": "d4041c4a183adac007fc37e484cd215a77af2dac1c33d6cc147764ccaf25a4f8",
+        "title": "模块分层及调用方向",
+        "description": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "evidence": [
+          {
+            "revision": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+            "path": "app-web/architecture/layers.md",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1c2be3dd1ff037138d62d466ccf44cbfa0893b729ad1b3a21f3b0e1a01679826",
+            "anchorText": "# Ledger architecture",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+            "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "findingId": "finding-bd84fdcf-225c-40d1-bd46-05613ce53f44",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/architecture/layers.md",
+        "identity": "d4041c4a183adac007fc37e484cd215a77af2dac1c33d6cc147764ccaf25a4f8",
+        "title": "模块分层及调用方向",
+        "description": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "evidence": [
+          {
+            "revision": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+            "path": "app-web/architecture/layers.md",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1c2be3dd1ff037138d62d466ccf44cbfa0893b729ad1b3a21f3b0e1a01679826",
+            "anchorText": "# Ledger architecture",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+            "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "findingId": "finding-bd84fdcf-225c-40d1-bd46-05613ce53f44",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "environment": "controlled-layer-review",
+        "target": "ledger-boundary",
+        "status": "HIT",
+        "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "baselineEvidenceIds": [
+          "evidence-33735e94-5e7f-4841-8182-b9d6da407e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+          "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-140d73f8-8dd5-4755-940b-93514ec8f734",
+    "baseSha": "bca1c77ecee8b54e32882d6cd35e43c2630c99e9",
+    "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+    "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "status": "HIT",
+        "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0002ead3bfeac813850f7b419efcbdaccd17efa43722e7663443c462f82f60ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/architecture/layers.md",
+        "identity": "d4041c4a183adac007fc37e484cd215a77af2dac1c33d6cc147764ccaf25a4f8",
+        "title": "模块分层及调用方向",
+        "description": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "evidence": [
+          {
+            "revision": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+            "path": "app-web/architecture/layers.md",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1c2be3dd1ff037138d62d466ccf44cbfa0893b729ad1b3a21f3b0e1a01679826",
+            "anchorText": "# Ledger architecture",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+            "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "findingId": "finding-bd84fdcf-225c-40d1-bd46-05613ce53f44",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/architecture/layers.md",
+        "identity": "d4041c4a183adac007fc37e484cd215a77af2dac1c33d6cc147764ccaf25a4f8",
+        "title": "模块分层及调用方向",
+        "description": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+        "evidence": [
+          {
+            "revision": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+            "path": "app-web/architecture/layers.md",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1c2be3dd1ff037138d62d466ccf44cbfa0893b729ad1b3a21f3b0e1a01679826",
+            "anchorText": "# Ledger architecture",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+            "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-09.util-internal-import",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "普通单类型 import 可辅助检查包边界；完整分层和调用方向仍需评审。"
+          }
+        ],
+        "findingId": "finding-bd84fdcf-225c-40d1-bd46-05613ce53f44",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "environment": "controlled-layer-review",
+        "target": "ledger-boundary",
+        "status": "HIT",
+        "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+        "baselineEvidenceIds": [
+          "evidence-33735e94-5e7f-4841-8182-b9d6da407e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+          "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-254adae9-0588-4cec-86a3-a75966491512",
+    "baseSha": "bca1c77ecee8b54e32882d6cd35e43c2630c99e9",
+    "headSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+    "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "status": "PASS",
+        "reason": "当前范围的调用方向和跨层入口均符合架构清单",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0002ead3bfeac813850f7b419efcbdaccd17efa43722e7663443c462f82f60ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 授权评审提交分层命名空间、允许方向、直接入口及实际调用链。缺归属、架构清单或链路覆盖时报告未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "environment": "controlled-layer-review",
+        "target": "ledger-boundary",
+        "status": "PASS",
+        "reason": "当前范围的调用方向和跨层入口均符合架构清单",
+        "baselineEvidenceIds": [
+          "evidence-33735e94-5e7f-4841-8182-b9d6da407e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-3c099d1e-00a3-46f8-b074-879b26635c65"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-bd84fdcf-225c-40d1-bd46-05613ce53f44",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-01-01"
+      ],
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/architecture/layers.md",
+      "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+      "runId": "run-140d73f8-8dd5-4755-940b-93514ec8f734",
+      "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+      "title": "模块分层及调用方向",
+      "description": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+      "impact": "根据业务架构实践， 结合业界分层规范与流行技术框架分析， 推荐分层结构如图所示，默认上层依赖于下层，箭头关系表示可直接依赖，如：开放 API 层可以依赖于 Web 层（Controller 层），也可以直接依赖于 Service 层，依此类推：• 开放 API 层： 可直接封装Service 接口暴露成 RPC 接口； 通过Web 封装成 http 接口； 网关控制层等。• 终端显示层：各个端的模板渲染并执行显示的层。",
+      "verification": "沿调用链核对每条直接依赖边、入口和批准的精确例外。",
+      "evidence": [
+        {
+          "revision": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+          "path": "app-web/architecture/layers.md",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "1c2be3dd1ff037138d62d466ccf44cbfa0893b729ad1b3a21f3b0e1a01679826",
+          "anchorText": "# Ledger architecture",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+          "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-254adae9-0588-4cec-86a3-a75966491512",
+      "resolvedHeadSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+      "resolvedSnapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-56047f37-d67a-4552-8795-16da1440f9be",
+          "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+          "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+          "changedAt": "2026-12-03T13:41:43.296492Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-140d73f8-8dd5-4755-940b-93514ec8f734",
+          "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+          "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+          "changedAt": "2026-12-03T13:41:43.807318Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-afe24384-69d5-4fcb-953b-f6c04f66731c",
+          "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+          "headSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+          "changedAt": "2026-12-03T13:41:44.073517500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-254adae9-0588-4cec-86a3-a75966491512",
+          "snapshotId": "snapshot-a78082c8-fc34-4427-aac4-114c1f85be00",
+          "headSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+          "changedAt": "2026-12-03T13:41:45.578178200Z"
+        }
+      ]
+    }
+  ],
+  "evidenceReports": [
+    {
+      "evidenceId": "evidence-180b7b8c-811b-40d4-8f24-135755fc0947",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+      "environment": "controlled-layer-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+      "collectedAt": "2026-12-03T13:41:42.161673Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:42.168673500Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少可归属的完整调用链或部分符号无法定位到应用层",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:9a5fbd498675cba0ecc58143a13bd7240c3fcd46:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [],
+        "traces": []
+      }
+    },
+    {
+      "evidenceId": "evidence-bf285e37-0bc5-4f8f-b423-a06a6f44244f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "bca1c77ecee8b54e32882d6cd35e43c2630c99e9",
+      "environment": "unpublished-entry-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/legacy",
+      "collectedAt": "2026-12-03T13:41:42.832230Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:42.865662800Z",
+      "status": "HIT",
+      "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/web/Api.java L11 example.web.Api#legacy() → example.service.Ledger#oldEntry()（WEB → SERVICE，ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/legacy）",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:bca1c77ecee8b54e32882d6cd35e43c2630c99e9:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/legacy",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [],
+        "traces": [
+          {
+            "traceRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/legacy",
+            "calls": [
+              {
+                "fromSymbol": "example.web.Api#legacy()",
+                "toSymbol": "example.service.Ledger#oldEntry()",
+                "sourcePath": "app-web/src/main/java/example/web/Api.java",
+                "callSite": "L11"
+              },
+              {
+                "fromSymbol": "example.service.Ledger#oldEntry()",
+                "toSymbol": "example.dao.Store#load()",
+                "sourcePath": "app-web/src/main/java/example/service/Ledger.java",
+                "callSite": "L11"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2533f1a4-4470-443f-b0fb-6778ac63e313",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+      "environment": "approved-exception-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+      "collectedAt": "2026-12-03T13:41:42.866660Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:42.894098200Z",
+      "status": "PASS",
+      "reason": "当前范围的调用方向和跨层入口均符合架构清单",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:9a5fbd498675cba0ecc58143a13bd7240c3fcd46:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [
+          {
+            "fromSymbol": "example.dao.Store#load()",
+            "toSymbol": "example.service.Ledger#cached()",
+            "sourcePath": "app-web/src/main/java/example/dao/Store.java",
+            "callSite": "L6",
+            "approvalRef": "review://ledger-migration",
+            "reason": "temporary backwards compatibility"
+          }
+        ],
+        "traces": [
+          {
+            "traceRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+            "calls": [
+              {
+                "fromSymbol": "example.web.Api#serve()",
+                "toSymbol": "example.service.Ledger#openEntry()",
+                "sourcePath": "app-web/src/main/java/example/web/Api.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.service.Ledger#openEntry()",
+                "toSymbol": "example.dao.Store#load()",
+                "sourcePath": "app-web/src/main/java/example/service/Ledger.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.dao.Store#load()",
+                "toSymbol": "example.service.Ledger#cached()",
+                "sourcePath": "app-web/src/main/java/example/dao/Store.java",
+                "callSite": "L6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-33735e94-5e7f-4841-8182-b9d6da407e33",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "bca1c77ecee8b54e32882d6cd35e43c2630c99e9",
+      "environment": "controlled-layer-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/open",
+      "collectedAt": "2026-12-03T13:41:42.895109Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:42.922414Z",
+      "status": "PASS",
+      "reason": "当前范围的调用方向和跨层入口均符合架构清单",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:bca1c77ecee8b54e32882d6cd35e43c2630c99e9:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/open",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [],
+        "traces": [
+          {
+            "traceRef": "ci://layer-stack/bca1c77ecee8b54e32882d6cd35e43c2630c99e9/open",
+            "calls": [
+              {
+                "fromSymbol": "example.web.Api#serve()",
+                "toSymbol": "example.service.Ledger#openEntry()",
+                "sourcePath": "app-web/src/main/java/example/web/Api.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.service.Ledger#openEntry()",
+                "toSymbol": "example.dao.Store#load()",
+                "sourcePath": "app-web/src/main/java/example/service/Ledger.java",
+                "callSite": "L7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2fa773d6-3910-4ab7-ac9e-973c7ffb0c07",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "9a5fbd498675cba0ecc58143a13bd7240c3fcd46",
+      "environment": "controlled-layer-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+      "collectedAt": "2026-12-03T13:41:42.926526Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:42.954681500Z",
+      "status": "HIT",
+      "reason": "调用方向或直接入口超出架构约定：app-web/src/main/java/example/dao/Store.java L6 example.dao.Store#load() → example.service.Ledger#cached()（DAO → SERVICE，ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open）",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:9a5fbd498675cba0ecc58143a13bd7240c3fcd46:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [],
+        "traces": [
+          {
+            "traceRef": "ci://layer-stack/9a5fbd498675cba0ecc58143a13bd7240c3fcd46/open",
+            "calls": [
+              {
+                "fromSymbol": "example.web.Api#serve()",
+                "toSymbol": "example.service.Ledger#openEntry()",
+                "sourcePath": "app-web/src/main/java/example/web/Api.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.service.Ledger#openEntry()",
+                "toSymbol": "example.dao.Store#load()",
+                "sourcePath": "app-web/src/main/java/example/service/Ledger.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.dao.Store#load()",
+                "toSymbol": "example.service.Ledger#cached()",
+                "sourcePath": "app-web/src/main/java/example/dao/Store.java",
+                "callSite": "L6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3c099d1e-00a3-46f8-b074-879b26635c65",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-01-01",
+      "ruleVersion": "1.7.0",
+      "profile": "architecture-layers@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+      "environment": "controlled-layer-review",
+      "subjectPath": "app-web/architecture/layers.md",
+      "target": "ledger-boundary",
+      "comparisonGroup": "ledger-boundary",
+      "sourceRef": "ci://layer-stack/35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35/open",
+      "collectedAt": "2026-12-03T13:41:45.076319Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:41:45.079837100Z",
+      "status": "PASS",
+      "reason": "当前范围的调用方向和跨层入口均符合架构清单",
+      "material": {
+        "architectureScope": "ledger-boundary",
+        "architectureRef": "git:35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35:app-web/architecture/layers.md",
+        "reviewRef": "ci://layer-stack/35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35/open",
+        "architectureComplete": true,
+        "tracesComplete": true,
+        "layers": [
+          {
+            "layerId": "WEB",
+            "namespaces": [
+              "example.web"
+            ]
+          },
+          {
+            "layerId": "SERVICE",
+            "namespaces": [
+              "example.service"
+            ]
+          },
+          {
+            "layerId": "DAO",
+            "namespaces": [
+              "example.dao"
+            ]
+          }
+        ],
+        "allowedDirections": [
+          {
+            "fromLayer": "WEB",
+            "toLayer": "SERVICE",
+            "entrySymbols": [
+              "example.service.Ledger#openEntry()"
+            ]
+          },
+          {
+            "fromLayer": "SERVICE",
+            "toLayer": "DAO"
+          }
+        ],
+        "approvedExceptions": [],
+        "traces": [
+          {
+            "traceRef": "ci://layer-stack/35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35/open",
+            "calls": [
+              {
+                "fromSymbol": "example.web.Api#serve()",
+                "toSymbol": "example.service.Ledger#openEntry()",
+                "sourcePath": "app-web/src/main/java/example/web/Api.java",
+                "callSite": "L7"
+              },
+              {
+                "fromSymbol": "example.service.Ledger#openEntry()",
+                "toSymbol": "example.dao.Store#load()",
+                "sourcePath": "app-web/src/main/java/example/service/Ledger.java",
+                "callSite": "L7"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-afe24384-69d5-4fcb-953b-f6c04f66731c",
+    "headSha": "35b0f99d31fc54a8ba4cdc0c4c62e6977d744a35",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/architecture/layers.md",
+        "environment": "controlled-layer-review",
+        "target": "ledger-boundary",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-33735e94-5e7f-4841-8182-b9d6da407e33"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

@@ -45,6 +45,7 @@ import transaction_result_fixture
 import test_automation_fixture
 import air_evidence_fixture
 import catch_review_fixture
+import layer_direction_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1982,6 +1983,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             catch_review_fixture.verify_catches(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-layer-direction-") as directory:
+        app = Cloud(Path(directory), initializer=layer_direction_fixture.initialize)
+        try:
+            app.start()
+            layer_direction_fixture.verify_layers(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 
