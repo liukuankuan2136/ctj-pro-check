@@ -66,6 +66,28 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-01-08": {
+        "detectorId": "java.array-bracket-placement",
+        "triggerCondition": "新增或修改字段、参数或局部变量中的数组声明",
+        "coverageBoundary": "根据声明 token 确认方括号紧接元素类型并位于变量名之前。变长参数语法独立处理。类型注解遮蔽维度边界时未覆盖。",
+        "examples": ["String names[] 和 String [] names 命中", "String[] names 与 String... names 通过"],
+        "verification": "把数组括号移到元素类型之后并去除分隔空白。",
+    },
+    "SS-01-09-01": {
+        "detectorId": "java.declaration-javadoc",
+        "triggerCondition": "类、字段或方法的相邻声明说明发生变化",
+        "coverageBoundary": "使用 DocTrees 和源码 token 核对已有声明说明及语法。方法实现注释不纳入本项。",
+        "examples": ["方法声明前的普通 // 说明命中", "标准 Javadoc 和方法体内的实现说明通过"],
+        "verification": "将已存在的说明转为有效 Javadoc，保留原有契约含义。",
+    },
+    "SS-01-09-04": {
+        "detectorId": "java.method-comment-position",
+        "triggerCondition": "方法体内新增或移动说明注释",
+        "coverageBoundary": "检查说明注释独立成行且与后续代码对齐。允许规则绑定登记确切的工具指令前缀。",
+        "examples": ["尾随普通代码的解释注释命中", "相同缩进的上方说明和登记的抑制指令通过"],
+        "verification": "把说明写在相应语句上一行，并对齐后续语句。",
+        "parameters": {"commentDirectivePrefixes": {"type": "TEXTS", "required": False}},
+    },
     "SS-03-01-07": {
         "detectorId": "java.unit-test-directory",
         "triggerCondition": "Java 测试类或测试方法被加入、改动或移动",

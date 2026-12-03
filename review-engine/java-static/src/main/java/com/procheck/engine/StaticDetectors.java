@@ -26,6 +26,8 @@ public final class StaticDetectors {
                 new JavaLoggingRules.LoggingBackend(), new JavaLoggingRules.DirectConsole(),
                 new JavaTestRules.SourceDirectory(),
                 new MysqlDdlRules.ReservedNames(), new MysqlDdlRules.ForeignKeys(),
-                new JavaLogMessages.Parameterized(), new JavaLogMessages.ExceptionContext());
+                new JavaLogMessages.Parameterized(), new JavaLogMessages.ExceptionContext(),
+                new JavaArrayDeclarations(), new JavaDocumentationRules.DeclarationComment(),
+                new JavaDocumentationRules.MethodCommentPosition());
     }
 }

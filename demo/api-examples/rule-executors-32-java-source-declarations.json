@@ -1,0 +1,3001 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "数组声明括号位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「数组声明括号位置」场景。",
+        "decision": "类型与中括号紧挨相连来表示数组。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "根据声明 token 确认方括号紧接元素类型并位于变量名之前。变长参数语法独立处理。类型注解遮蔽维度边界时未覆盖。",
+        "verification": "把数组括号移到元素类型之后并去除分隔空白。",
+        "triggerCondition": "新增或修改字段、参数或局部变量中的数组声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "String names[] 和 String [] names 命中",
+          "String[] names 与 String... names 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.array-bracket-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-bracket-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-bracket-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-bracket-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-bracket-placement",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "title": "文档注释语法",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.09",
+          "section": "注释规约",
+          "level": "MANDATORY",
+          "page": 24,
+          "physicalPage": 27,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及公开声明、注释、变更前后的行为说明中的「文档注释语法」场景。",
+        "decision": "类、类属性、类方法的注释必须使用 Javadoc 规范，使用/**内容*/格式，不得使用// xxx 方式。",
+        "evidenceRequirement": "主要材料为公开声明、注释、变更前后的行为说明。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用 DocTrees 和源码 token 核对已有声明说明及语法。方法实现注释不纳入本项。",
+        "verification": "将已存在的说明转为有效 Javadoc，保留原有契约含义。",
+        "triggerCondition": "类、字段或方法的相邻声明说明发生变化",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "方法声明前的普通 // 说明命中",
+          "标准 Javadoc 和方法体内的实现说明通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.declaration-javadoc",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.declaration-javadoc",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.declaration-javadoc",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.declaration-javadoc",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.declaration-javadoc",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "title": "方法内注释位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.09",
+          "section": "注释规约",
+          "level": "MANDATORY",
+          "page": 24,
+          "physicalPage": 27,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及公开声明、注释、变更前后的行为说明中的「方法内注释位置」场景。",
+        "decision": "方法内部单行注释，在被注释语句上方另起一行，使用//注释。方法内部多行注释使用/* */注释，注意与代码对齐。",
+        "evidenceRequirement": "主要材料为公开声明、注释、变更前后的行为说明。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查说明注释独立成行且与后续代码对齐。允许规则绑定登记确切的工具指令前缀。",
+        "verification": "把说明写在相应语句上一行，并对齐后续语句。",
+        "triggerCondition": "方法体内新增或移动说明注释",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "尾随普通代码的解释注释命中",
+          "相同缩进的上方说明和登记的抑制指令通过"
+        ],
+        "parameters": {
+          "commentDirectivePrefixes": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.method-comment-position",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-comment-position",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-comment-position",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-comment-position",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-comment-position",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-49f0f837-d2eb-4f0c-98f7-172bcdf7ef32",
+    "currentSnapshotId": "snapshot-49f0f837-d2eb-4f0c-98f7-172bcdf7ef32",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "commentDirectivePrefixes": [
+            "noinspection"
+          ]
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "数组声明括号位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「数组声明括号位置」场景。",
+        "decision": "类型与中括号紧挨相连来表示数组。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "根据声明 token 确认方括号紧接元素类型并位于变量名之前。变长参数语法独立处理。类型注解遮蔽维度边界时未覆盖。",
+        "verification": "把数组括号移到元素类型之后并去除分隔空白。",
+        "triggerCondition": "新增或修改字段、参数或局部变量中的数组声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "String names[] 和 String [] names 命中",
+          "String[] names 与 String... names 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "title": "文档注释语法",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.09",
+          "section": "注释规约",
+          "level": "MANDATORY",
+          "page": 24,
+          "physicalPage": 27,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及公开声明、注释、变更前后的行为说明中的「文档注释语法」场景。",
+        "decision": "类、类属性、类方法的注释必须使用 Javadoc 规范，使用/**内容*/格式，不得使用// xxx 方式。",
+        "evidenceRequirement": "主要材料为公开声明、注释、变更前后的行为说明。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用 DocTrees 和源码 token 核对已有声明说明及语法。方法实现注释不纳入本项。",
+        "verification": "将已存在的说明转为有效 Javadoc，保留原有契约含义。",
+        "triggerCondition": "类、字段或方法的相邻声明说明发生变化",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "方法声明前的普通 // 说明命中",
+          "标准 Javadoc 和方法体内的实现说明通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "title": "方法内注释位置",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.09",
+          "section": "注释规约",
+          "level": "MANDATORY",
+          "page": 24,
+          "physicalPage": 27,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及公开声明、注释、变更前后的行为说明中的「方法内注释位置」场景。",
+        "decision": "方法内部单行注释，在被注释语句上方另起一行，使用//注释。方法内部多行注释使用/* */注释，注意与代码对齐。",
+        "evidenceRequirement": "主要材料为公开声明、注释、变更前后的行为说明。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查说明注释独立成行且与后续代码对齐。允许规则绑定登记确切的工具指令前缀。",
+        "verification": "把说明写在相应语句上一行，并对齐后续语句。",
+        "triggerCondition": "方法体内新增或移动说明注释",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "尾随普通代码的解释注释命中",
+          "相同缩进的上方说明和登记的抑制指令通过"
+        ],
+        "parameters": {
+          "commentDirectivePrefixes": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:27:28.131784500Z"
+  },
+  "firstRun": {
+    "runId": "run-daf635bb-871b-4958-ab3c-be15d7bbe35e",
+    "baseSha": "16495846ed9587897f1635a02d24bf128f825dd8",
+    "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+    "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "d03fb518e3fe5b0628c6cc2569c18ce826068053ba19117941a5a70cdbd9762b",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2e4cac6-bf2f-4662-a8a5-8a2de770cc5b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "c965353375ae8e05fb40eb24f27f380263097ebc2cf43526ed3561e6cb0642d1",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1b2a9213-b924-411d-af16-dc538013aeb7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "c7103803aa9fdf8b2e2cb4acb68b5efc6db05c3093eff67cac05603f23f7697d",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "98166942d7346846dfa5ff8597b5fd368de4695e1d25898ce4f8dbaf8cce28ff",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "2aa7faafe1b01041f91ae6404799396f87a07e15cbcb0c95c2344d2eae752c11",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b803d11f-a226-4c46-8d67-86b4eb0d8c9a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "b2872d5efca0ef6862ade71ed237fec677da5a5ee5ceff53be317788e0e7b099",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "99772bce8a26905ca1e024b33b19d6bb8cdbb21b17d817ac8d976879235cbedd",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5d8b96c4-3492-4ac2-8b35-b09c5c67a9f1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "ae134c040f783746c89d54a597c791c53e4a74ca7ea6d2778f476c971f5872d2",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "d03fb518e3fe5b0628c6cc2569c18ce826068053ba19117941a5a70cdbd9762b",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2e4cac6-bf2f-4662-a8a5-8a2de770cc5b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "c965353375ae8e05fb40eb24f27f380263097ebc2cf43526ed3561e6cb0642d1",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1b2a9213-b924-411d-af16-dc538013aeb7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "2aa7faafe1b01041f91ae6404799396f87a07e15cbcb0c95c2344d2eae752c11",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b803d11f-a226-4c46-8d67-86b4eb0d8c9a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "99772bce8a26905ca1e024b33b19d6bb8cdbb21b17d817ac8d976879235cbedd",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5d8b96c4-3492-4ac2-8b35-b09c5c67a9f1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+    "baseSha": "16495846ed9587897f1635a02d24bf128f825dd8",
+    "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+    "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "d03fb518e3fe5b0628c6cc2569c18ce826068053ba19117941a5a70cdbd9762b",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2e4cac6-bf2f-4662-a8a5-8a2de770cc5b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "c965353375ae8e05fb40eb24f27f380263097ebc2cf43526ed3561e6cb0642d1",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1b2a9213-b924-411d-af16-dc538013aeb7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "c7103803aa9fdf8b2e2cb4acb68b5efc6db05c3093eff67cac05603f23f7697d",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "98166942d7346846dfa5ff8597b5fd368de4695e1d25898ce4f8dbaf8cce28ff",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "2aa7faafe1b01041f91ae6404799396f87a07e15cbcb0c95c2344d2eae752c11",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b803d11f-a226-4c46-8d67-86b4eb0d8c9a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "b2872d5efca0ef6862ade71ed237fec677da5a5ee5ceff53be317788e0e7b099",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "99772bce8a26905ca1e024b33b19d6bb8cdbb21b17d817ac8d976879235cbedd",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5d8b96c4-3492-4ac2-8b35-b09c5c67a9f1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "ae134c040f783746c89d54a597c791c53e4a74ca7ea6d2778f476c971f5872d2",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "d03fb518e3fe5b0628c6cc2569c18ce826068053ba19117941a5a70cdbd9762b",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2e4cac6-bf2f-4662-a8a5-8a2de770cc5b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "c965353375ae8e05fb40eb24f27f380263097ebc2cf43526ed3561e6cb0642d1",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1b2a9213-b924-411d-af16-dc538013aeb7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "2aa7faafe1b01041f91ae6404799396f87a07e15cbcb0c95c2344d2eae752c11",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "decl/NewQuery",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-b803d11f-a226-4c46-8d67-86b4eb0d8c9a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+        "identity": "99772bce8a26905ca1e024b33b19d6bb8cdbb21b17d817ac8d976879235cbedd",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "652eaf0b2c2464af158a975084e774684468756e",
+            "path": "app-web/src/main/java/decl/NewQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/NewQuery/reconcile(String[])",
+            "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5d8b96c4-3492-4ac2-8b35-b09c5c67a9f1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+    "baseSha": "16495846ed9587897f1635a02d24bf128f825dd8",
+    "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+    "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f84e35806fe62764e11859eb0faabb8854a5218bb533985f2727d52f41010a53",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-bracket-placement",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e26f1aa93fad4647ae48224d640a67a50986acd390d37d77038a1b1b29a9cea0",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.declaration-javadoc",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/GoodQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/NewQuery.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/decl/OldQuery.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "be8497e6bdcccb18e4b4020bc6c0255205cd8fd8e97236f4a2a44c1646720068",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-comment-position",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "c7103803aa9fdf8b2e2cb4acb68b5efc6db05c3093eff67cac05603f23f7697d",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    String records[];",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "98166942d7346846dfa5ff8597b5fd368de4695e1d25898ce4f8dbaf8cce28ff",
+        "title": "数组变量的方括号位置不符合规约",
+        "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+        "verification": "把数组维度写在类型一侧，例如 String[] names。",
+        "evidence": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    void reconcile(String [] items) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "b2872d5efca0ef6862ade71ed237fec677da5a5ee5ceff53be317788e0e7b099",
+        "title": "声明注释未使用有效的 Javadoc",
+        "description": "声明说明使用了普通注释。",
+        "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+        "evidence": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "decl/OldQuery",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "    // Reconciles the supplied records.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-09-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/decl/OldQuery.java",
+        "identity": "ae134c040f783746c89d54a597c791c53e4a74ca7ea6d2778f476c971f5872d2",
+        "title": "方法内说明注释的位置不符合规约",
+        "description": "方法内的说明注释与代码位于同一行。",
+        "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+        "evidence": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+            "path": "app-web/src/main/java/decl/OldQuery.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "decl/OldQuery/reconcile(String[])",
+            "fileDigest": "3f11f4760b822508aa3ea806991df73051fdda019aa1481f482b4f6f138401eb",
+            "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-1b2a9213-b924-411d-af16-dc538013aeb7",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-08"
+      ],
+      "ruleId": "SS-01-01-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.array-bracket-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+      "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+      "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "title": "数组变量的方括号位置不符合规约",
+      "description": "变量 items 的数组维度应位于声明名之前，紧接元素类型。",
+      "impact": "类型与中括号紧挨相连来表示数组。",
+      "verification": "把数组维度写在类型一侧，例如 String[] names。",
+      "evidence": [
+        {
+          "revision": "652eaf0b2c2464af158a975084e774684468756e",
+          "path": "app-web/src/main/java/decl/NewQuery.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "decl/NewQuery/reconcile(String[])",
+          "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+          "anchorText": "    void reconcile(String [] items) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+      "resolvedHeadSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+      "resolvedSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-daf635bb-871b-4958-ab3c-be15d7bbe35e",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:29.480214Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:30.741975600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:31.097543200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:32.033323Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-5d8b96c4-3492-4ac2-8b35-b09c5c67a9f1",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-09-04"
+      ],
+      "ruleId": "SS-01-09-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.method-comment-position",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "assignmentCommitShas": [
+        "652eaf0b2c2464af158a975084e774684468756e"
+      ],
+      "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+      "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+      "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "title": "方法内说明注释的位置不符合规约",
+      "description": "方法内的说明注释与代码位于同一行。",
+      "impact": "方法内部单行注释，在被注释语句上方另起一行，使用//注释。方法内部多行注释使用/* */注释，注意与代码对齐。",
+      "verification": "把说明写在相应语句上方的独立行，并按语句缩进。已登记的工具指令沿用例外。",
+      "evidence": [
+        {
+          "revision": "652eaf0b2c2464af158a975084e774684468756e",
+          "path": "app-web/src/main/java/decl/NewQuery.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "decl/NewQuery/reconcile(String[])",
+          "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+          "anchorText": "        items[0] = \"ready\"; // Implementation comment for indexing.",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+      "resolvedHeadSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+      "resolvedSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-daf635bb-871b-4958-ab3c-be15d7bbe35e",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:29.480214Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:30.742982800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:31.098429700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:32.033323Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b803d11f-a226-4c46-8d67-86b4eb0d8c9a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-09-01"
+      ],
+      "ruleId": "SS-01-09-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.declaration-javadoc",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "assignmentCommitShas": [
+        "652eaf0b2c2464af158a975084e774684468756e"
+      ],
+      "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+      "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+      "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "title": "声明注释未使用有效的 Javadoc",
+      "description": "声明说明使用了普通注释。",
+      "impact": "类、类属性、类方法的注释必须使用 Javadoc 规范，使用/**内容*/格式，不得使用// xxx 方式。",
+      "verification": "使用 /** ... */ 编写对应类、字段或方法的声明说明，并保留原有含义。",
+      "evidence": [
+        {
+          "revision": "652eaf0b2c2464af158a975084e774684468756e",
+          "path": "app-web/src/main/java/decl/NewQuery.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "decl/NewQuery",
+          "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+          "anchorText": "    // Reconciles the supplied records.",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+      "resolvedHeadSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+      "resolvedSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-daf635bb-871b-4958-ab3c-be15d7bbe35e",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:29.480214Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:30.742982800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:31.098429700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:32.033323Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-c2e4cac6-bf2f-4662-a8a5-8a2de770cc5b",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-08"
+      ],
+      "ruleId": "SS-01-01-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.array-bracket-placement",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "assignmentCommitShas": [
+        "652eaf0b2c2464af158a975084e774684468756e"
+      ],
+      "subjectPath": "app-web/src/main/java/decl/NewQuery.java",
+      "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+      "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+      "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "title": "数组变量的方括号位置不符合规约",
+      "description": "变量 records 的数组维度应位于声明名之前，紧接元素类型。",
+      "impact": "类型与中括号紧挨相连来表示数组。",
+      "verification": "把数组维度写在类型一侧，例如 String[] names。",
+      "evidence": [
+        {
+          "revision": "652eaf0b2c2464af158a975084e774684468756e",
+          "path": "app-web/src/main/java/decl/NewQuery.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "decl/NewQuery",
+          "fileDigest": "bf63313928187920522a4a252f2a1a1ad7fbd70fdb14a9626d46c148c2237013",
+          "anchorText": "    String records[];",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+      "resolvedHeadSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+      "resolvedSnapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-daf635bb-871b-4958-ab3c-be15d7bbe35e",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:29.480214Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-70a2fe0a-4656-498d-8296-f79876202b39",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "652eaf0b2c2464af158a975084e774684468756e",
+          "changedAt": "2026-12-03T07:27:30.740975500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:31.098429700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b798391d-3d01-4907-b706-d0ece9bd5d5f",
+          "snapshotId": "snapshot-7d775c46-b78f-4209-ab74-79bd8a4c4c06",
+          "headSha": "3d5aa847af84f6849d961ca8f54e0f0cb0bbd2e6",
+          "changedAt": "2026-12-03T07:27:32.033323Z"
+        }
+      ]
+    }
+  ]
+}

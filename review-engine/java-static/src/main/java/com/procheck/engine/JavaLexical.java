@@ -64,6 +64,25 @@ final class JavaLexical {
     }
 
     Token firstCodeAtOrAfter(long offset) {
+        for (int index = indexAtOrAfter(offset); index < tokens.size(); index++) {
+            var candidate = tokens.get(index);
+            if (!candidate.isComment()) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    Token lastTokenBefore(long offset) {
+        int previous = indexAtOrAfter(offset) - 1;
+        return previous >= 0 && tokens.get(previous).end() <= offset ? tokens.get(previous) : null;
+    }
+
+    List<Token> tokensIn(long start, long end) {
+        return tokens.subList(indexAtOrAfter(start), indexAtOrAfter(end));
+    }
+
+    private int indexAtOrAfter(long offset) {
         int begin = 0;
         int end = tokens.size();
         while (begin < end) {
@@ -74,13 +93,7 @@ final class JavaLexical {
                 end = middle;
             }
         }
-        for (int index = begin; index < tokens.size(); index++) {
-            var candidate = tokens.get(index);
-            if (!candidate.isComment()) {
-                return candidate;
-            }
-        }
-        return null;
+        return begin;
     }
 
     String raw(Token token) {

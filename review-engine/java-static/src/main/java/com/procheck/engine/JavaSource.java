@@ -13,6 +13,7 @@ final class JavaSource {
     final String text;
     final CompilationUnitTree unit;
     final SourcePositions positions;
+    final DocTrees docTrees;
     private final Trees trees;
     final Elements elements;
     final Types types;
@@ -41,6 +42,7 @@ final class JavaSource {
                 }
             }
             trees = Trees.instance(task);
+            docTrees = DocTrees.instance(task);
             elements = task.getElements();
             types = task.getTypes();
             positions = trees.getSourcePositions();

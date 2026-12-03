@@ -25,6 +25,7 @@ import mysql_index_evidence_fixture
 import mysql_query_evidence_fixture
 import java_log_message_fixture
 import production_log_fixture
+import java_source_declarations_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1800,6 +1801,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             production_log_fixture.verify_production_logs(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-source-declarations-") as directory:
+        app = Cloud(Path(directory), initializer=java_source_declarations_fixture.initialize)
+        try:
+            app.start()
+            java_source_declarations_fixture.verify_declarations(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

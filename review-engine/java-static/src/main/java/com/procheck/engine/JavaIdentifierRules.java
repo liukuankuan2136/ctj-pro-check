@@ -109,7 +109,7 @@ final class JavaIdentifierRules {
                     Review.evidence(revision, path, source.text, line, line, owner)));
         }
 
-        private static JavaLexical.Token findName(JavaLexical lexical, String name, long start, long limit,
+        static JavaLexical.Token findName(JavaLexical lexical, String name, long start, long limit,
                                                   boolean method) {
             JavaLexical.Token found = null;
             for (var token = lexical.firstCodeAtOrAfter(start); token != null && token.start() < limit;
