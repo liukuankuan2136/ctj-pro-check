@@ -29,6 +29,7 @@ import java_source_declarations_fixture
 import java_api_contract_fixture
 import java_deprecated_fixture
 import mysql_projection_fixture
+import java_switch_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1833,6 +1834,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             mysql_projection_fixture.verify_projection(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-switch-") as directory:
+        app = Cloud(Path(directory), initializer=java_switch_fixture.initialize)
+        try:
+            app.start()
+            java_switch_fixture.verify_switch(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

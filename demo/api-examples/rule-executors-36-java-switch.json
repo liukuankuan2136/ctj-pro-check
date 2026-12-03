@@ -1,0 +1,1733 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "title": "分支结束与默认路径",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.08",
+          "section": "控制语句",
+          "level": "MANDATORY",
+          "page": 20,
+          "physicalPage": 23,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及控制流源码和目标分支场景中的「分支结束与默认路径」场景。",
+        "decision": "在一个 switch 块内，每个 case 要么通过 continue/break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；在一个 switch 块内，都必须包含一个 default语句并且放在最后，即使它什么代码也没有。",
+        "evidenceRequirement": "主要材料为控制流源码和目标分支场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对语句型 switch 的 default 及普通 case 落空。箭头分支天然独立，已穷尽的枚举表达式可省略 default。复杂退出或无法确认的枚举符号未覆盖。",
+        "verification": "明确分支终止动作、落空说明和默认路径。",
+        "triggerCondition": "新增或修改 Java switch 的分支或退出路径",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "普通分支没有终止动作或落空说明时命中",
+          "default 位于最后、已解释落空或枚举表达式穷尽时通过"
+        ],
+        "parameters": {
+          "fallThroughMarkers": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.switch-branch-control",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.switch-branch-control",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.switch-branch-control",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.switch-branch-control",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.switch-branch-control",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-be35f6e4-ed80-4621-a04d-55de88996d41",
+    "currentSnapshotId": "snapshot-be35f6e4-ed80-4621-a04d-55de88996d41",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "title": "分支结束与默认路径",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.08",
+          "section": "控制语句",
+          "level": "MANDATORY",
+          "page": 20,
+          "physicalPage": 23,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及控制流源码和目标分支场景中的「分支结束与默认路径」场景。",
+        "decision": "在一个 switch 块内，每个 case 要么通过 continue/break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；在一个 switch 块内，都必须包含一个 default语句并且放在最后，即使它什么代码也没有。",
+        "evidenceRequirement": "主要材料为控制流源码和目标分支场景。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对语句型 switch 的 default 及普通 case 落空。箭头分支天然独立，已穷尽的枚举表达式可省略 default。复杂退出或无法确认的枚举符号未覆盖。",
+        "verification": "明确分支终止动作、落空说明和默认路径。",
+        "triggerCondition": "新增或修改 Java switch 的分支或退出路径",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "普通分支没有终止动作或落空说明时命中",
+          "default 位于最后、已解释落空或枚举表达式穷尽时通过"
+        ],
+        "parameters": {
+          "fallThroughMarkers": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:55:21.128090100Z"
+  },
+  "firstRun": {
+    "runId": "run-6f669222-d8b7-40ce-8f09-8267a63302b3",
+    "baseSha": "be92825d625aa3b55f504b25e53c0b4e283a2f45",
+    "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+    "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/GoodBranches.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/NewBranches.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/OldBranches.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "f03fa4636c652e36f08899963fc94d5ac38bd7a3ebe531c533c4e05913cdd52e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0807f43e-730b-4da3-8882-9f3628f4744e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "93fb5c37d14de8bde32956530119bbf35d1b038c065b1d33d33c4d743d16e13e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f32a4a7-8324-419a-94ba-2392f4551d9c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "ffcffc8a063fcd0c834f329f24137031952b9ac72cf65b9f374332066820b39a",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cc19ca00-1762-49a7-880e-f3a1c2b4e50f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "daef1bd3070b62ffa932f484219fa980847fff808fef2589cd09838cbc60fd05",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "b14f01ca36aafcb1ebfb61356a491bba615038a3878870510b428a46673d86f5",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "5558d4378433b2810f88d59a48987b53abe5d95c1e47b0ca067ede49c35d6339",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "f03fa4636c652e36f08899963fc94d5ac38bd7a3ebe531c533c4e05913cdd52e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0807f43e-730b-4da3-8882-9f3628f4744e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "93fb5c37d14de8bde32956530119bbf35d1b038c065b1d33d33c4d743d16e13e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f32a4a7-8324-419a-94ba-2392f4551d9c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "ffcffc8a063fcd0c834f329f24137031952b9ac72cf65b9f374332066820b39a",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cc19ca00-1762-49a7-880e-f3a1c2b4e50f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+    "baseSha": "be92825d625aa3b55f504b25e53c0b4e283a2f45",
+    "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+    "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/GoodBranches.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/NewBranches.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/OldBranches.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "f03fa4636c652e36f08899963fc94d5ac38bd7a3ebe531c533c4e05913cdd52e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0807f43e-730b-4da3-8882-9f3628f4744e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "93fb5c37d14de8bde32956530119bbf35d1b038c065b1d33d33c4d743d16e13e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f32a4a7-8324-419a-94ba-2392f4551d9c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "ffcffc8a063fcd0c834f329f24137031952b9ac72cf65b9f374332066820b39a",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cc19ca00-1762-49a7-880e-f3a1c2b4e50f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "daef1bd3070b62ffa932f484219fa980847fff808fef2589cd09838cbc60fd05",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "b14f01ca36aafcb1ebfb61356a491bba615038a3878870510b428a46673d86f5",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "5558d4378433b2810f88d59a48987b53abe5d95c1e47b0ca067ede49c35d6339",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "f03fa4636c652e36f08899963fc94d5ac38bd7a3ebe531c533c4e05913cdd52e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0807f43e-730b-4da3-8882-9f3628f4744e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "93fb5c37d14de8bde32956530119bbf35d1b038c065b1d33d33c4d743d16e13e",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-4f32a4a7-8324-419a-94ba-2392f4551d9c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+        "identity": "ffcffc8a063fcd0c834f329f24137031952b9ac72cf65b9f374332066820b39a",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+            "path": "app-web/src/main/java/control/NewBranches.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "control/NewBranches/review(int):(input)",
+            "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cc19ca00-1762-49a7-880e-f3a1c2b4e50f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+    "baseSha": "be92825d625aa3b55f504b25e53c0b4e283a2f45",
+    "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+    "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/GoodBranches.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/NewBranches.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/control/OldBranches.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "36e0fe70e03751c5a3c4a404dd3c53245985305c8dbea4e0aa399ed8df495725",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.switch-branch-control",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "daef1bd3070b62ffa932f484219fa980847fff808fef2589cd09838cbc60fd05",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "语句型 switch 缺少最后的 default 分支。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "        switch (input) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "b14f01ca36aafcb1ebfb61356a491bba615038a3878870510b428a46673d86f5",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            case 1: input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-08-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/control/OldBranches.java",
+        "identity": "5558d4378433b2810f88d59a48987b53abe5d95c1e47b0ca067ede49c35d6339",
+        "title": "switch 分支结束或默认路径不符合规约",
+        "description": "default 分支应置于最后。",
+        "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+        "evidence": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "210b8c2c6678ed70349442778c2dabf16a17560f",
+            "path": "app-web/src/main/java/control/OldBranches.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "control/OldBranches/review(int):(input)",
+            "fileDigest": "afe74be6999ce877168aa054c010ede4a247ae3804b222e9c1ce732280b2be6e",
+            "anchorText": "            default -> input++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-0807f43e-730b-4da3-8882-9f3628f4744e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-08-01"
+      ],
+      "ruleId": "SS-01-08-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.switch-branch-control",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+      "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+      "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+      "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "title": "switch 分支结束或默认路径不符合规约",
+      "description": "语句型 switch 缺少最后的 default 分支。",
+      "impact": "在一个 switch 块内，每个 case 要么通过 continue/break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；在一个 switch 块内，都必须包含一个 default语句并且放在最后，即使它什么代码也没有。",
+      "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+      "evidence": [
+        {
+          "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "path": "app-web/src/main/java/control/NewBranches.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "control/NewBranches/review(int):(input)",
+          "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+          "anchorText": "        switch (input) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+      "resolvedHeadSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+      "resolvedSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-6f669222-d8b7-40ce-8f09-8267a63302b3",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.208644200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.939252500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:23.142481200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:24.034461700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-4f32a4a7-8324-419a-94ba-2392f4551d9c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-08-01"
+      ],
+      "ruleId": "SS-01-08-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.switch-branch-control",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+      "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+      "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+      "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "title": "switch 分支结束或默认路径不符合规约",
+      "description": "可执行分支可能进入下一个 case，且缺少明确落空说明。",
+      "impact": "在一个 switch 块内，每个 case 要么通过 continue/break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；在一个 switch 块内，都必须包含一个 default语句并且放在最后，即使它什么代码也没有。",
+      "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+      "evidence": [
+        {
+          "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "path": "app-web/src/main/java/control/NewBranches.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "control/NewBranches/review(int):(input)",
+          "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+          "anchorText": "            case 1: input++;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+      "resolvedHeadSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+      "resolvedSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-6f669222-d8b7-40ce-8f09-8267a63302b3",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.209640200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.939252500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:23.142481200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:24.034461700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-cc19ca00-1762-49a7-880e-f3a1c2b4e50f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-08-01"
+      ],
+      "ruleId": "SS-01-08-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.switch-branch-control",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/control/NewBranches.java",
+      "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+      "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+      "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "title": "switch 分支结束或默认路径不符合规约",
+      "description": "default 分支应置于最后。",
+      "impact": "在一个 switch 块内，每个 case 要么通过 continue/break/return 等来终止，要么注释说明程序将继续执行到哪一个 case 为止；在一个 switch 块内，都必须包含一个 default语句并且放在最后，即使它什么代码也没有。",
+      "verification": "明确各分支的结束动作及默认路径。确有需要时说明落空路径。",
+      "evidence": [
+        {
+          "revision": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "path": "app-web/src/main/java/control/NewBranches.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "control/NewBranches/review(int):(input)",
+          "fileDigest": "ca87b108015999b3b09f06bf65f0dd20cad3eafae299f6b87efd61137a7319d0",
+          "anchorText": "            default -> input++;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+      "resolvedHeadSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+      "resolvedSnapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-6f669222-d8b7-40ce-8f09-8267a63302b3",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.210640400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-223c2833-c3d6-4818-8eae-ed4c3a5a95c9",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "5fe7b520a2a7ce9f89d62d883c28f6c9a710a844",
+          "changedAt": "2026-12-03T07:55:22.939252500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:23.142481200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c7ce7a08-c450-4e29-86bc-edf593b47d0f",
+          "snapshotId": "snapshot-e7c362fb-398d-47a5-bf83-deaee0a56e08",
+          "headSha": "210b8c2c6678ed70349442778c2dabf16a17560f",
+          "changedAt": "2026-12-03T07:55:24.035478200Z"
+        }
+      ]
+    }
+  ]
+}

@@ -66,6 +66,14 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-08-01": {
+        "detectorId": "java.switch-branch-control",
+        "triggerCondition": "新增或修改 Java switch 的分支或退出路径",
+        "coverageBoundary": "核对语句型 switch 的 default 及普通 case 落空。箭头分支天然独立，已穷尽的枚举表达式可省略 default。复杂退出或无法确认的枚举符号未覆盖。",
+        "examples": ["普通分支没有终止动作或落空说明时命中", "default 位于最后、已解释落空或枚举表达式穷尽时通过"],
+        "verification": "明确分支终止动作、落空说明和默认路径。",
+        "parameters": {"fallThroughMarkers": {"type": "TEXTS", "required": False}},
+    },
     "SS-05-04-01": {
         "detectorId": "mysql.select-wildcard",
         "triggerCondition": "新增或修改静态 SQL 或 Mapper 查询节点",
