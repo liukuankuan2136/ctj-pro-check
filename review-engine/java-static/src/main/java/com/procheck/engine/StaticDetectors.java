@@ -31,6 +31,7 @@ public final class StaticDetectors {
                 new JavaDocumentationRules.MethodCommentPosition(),
                 new JavaApiRules.BoxedIntegralComparison(), new JavaApiRules.SubListArrayCast(),
                 new JavaApiRules.RepeatedRegexCompilation(), new JavaDeprecatedApi(), new JavaCollectionDiamond(),
-                new MysqlSelectProjection(), new MapperResultMapping(), new JavaSwitchBranches(), new BlobTextFormat());
+                new MysqlSelectProjection(), new MapperResultMapping(), new JavaSwitchBranches(), new BlobTextFormat(),
+                new JavaStringAccumulation(), new JavaMapIteration());
     }
 }

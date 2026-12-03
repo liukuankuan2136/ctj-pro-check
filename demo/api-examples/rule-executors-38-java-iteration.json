@@ -1,0 +1,2332 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "title": "循环中累计字符串",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「循环中累计字符串」场景。",
+        "decision": "循环体内，字符串的连接方式，使用 StringBuilder 的 append 方法进行扩展。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按变量作用域识别重复执行位置的 += 或赋值给自身加法。每轮声明或在同一语句块确定重置的值通过，可能重置的路径保留未覆盖。",
+        "verification": "以循环外的 StringBuilder 保持原拼接顺序，再统一转为字符串。",
+        "triggerCondition": "循环内新增或修改局部 String 的跨迭代累积",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "循环内 result += part 或 result = result + part 命中",
+          "复用循环外 StringBuilder 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.loop-string-accumulation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.loop-string-accumulation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.loop-string-accumulation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.loop-string-accumulation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.loop-string-accumulation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "title": "键值同时遍历",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「键值同时遍历」场景。",
+        "decision": "使用 entrySet 遍历 Map 类集合 KV，而不是 keySet 方式进行遍历。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对增强 for 中同一接收者和当前键符号的 get，跳过只用键和 entrySet。接收者、键或容器在循环体内发生变化时保留未覆盖。",
+        "verification": "在需要键值时遍历 entrySet，核对原 Map 行为。",
+        "triggerCondition": "遍历标准 JDK Map 的 keySet 时新增或修改同键读取",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "遍历 key 后用同一 key 再 get 命中",
+          "遍历 entrySet 或只消费 key 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.map-entry-iteration",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.map-entry-iteration",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.map-entry-iteration",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.map-entry-iteration",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.map-entry-iteration",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-d2968913-4ee5-480b-87a4-acf2d0987767",
+    "currentSnapshotId": "snapshot-d2968913-4ee5-480b-87a4-acf2d0987767",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "title": "循环中累计字符串",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「循环中累计字符串」场景。",
+        "decision": "循环体内，字符串的连接方式，使用 StringBuilder 的 append 方法进行扩展。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按变量作用域识别重复执行位置的 += 或赋值给自身加法。每轮声明或在同一语句块确定重置的值通过，可能重置的路径保留未覆盖。",
+        "verification": "以循环外的 StringBuilder 保持原拼接顺序，再统一转为字符串。",
+        "triggerCondition": "循环内新增或修改局部 String 的跨迭代累积",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "循环内 result += part 或 result = result + part 命中",
+          "复用循环外 StringBuilder 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "title": "键值同时遍历",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「键值同时遍历」场景。",
+        "decision": "使用 entrySet 遍历 Map 类集合 KV，而不是 keySet 方式进行遍历。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对增强 for 中同一接收者和当前键符号的 get，跳过只用键和 entrySet。接收者、键或容器在循环体内发生变化时保留未覆盖。",
+        "verification": "在需要键值时遍历 entrySet，核对原 Map 行为。",
+        "triggerCondition": "遍历标准 JDK Map 的 keySet 时新增或修改同键读取",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "遍历 key 后用同一 key 再 get 命中",
+          "遍历 entrySet 或只消费 key 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T08:12:44.064752800Z"
+  },
+  "firstRun": {
+    "runId": "run-d04406d0-9d3a-4855-95a1-bad06ae79f59",
+    "baseSha": "fcff64f7a3dff3e822e3caba23bdc422d78ac6f6",
+    "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+    "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "累积变量的类型、作用域或循环中的重置路径无法确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "Map 或键的符号无法解析，或循环中可能改变对应关系",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "e09682a413ab914789095f852348462f502adec77cd10ae98dbd3fa61ae4a60c",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1c67afad-806a-488d-9857-efd65277c79a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "f056ff68ec2416c7ef65a4d82fe41e4de0b3dbc4a10ab732d8eb656ff1dd4816",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8304410c-2f29-472b-b505-353bed23f54a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "0f3e890bdafefc27c93dd0a4d605918c672240d1b74c6e2656bf264cdfb4a5d3",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "8c4099366651d09535835c66e6fb58606287b82024612f1a9a9f4ae6c244defb",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "42df719d9d49e97081052619efc729c26f9b5a6a8c1889d23c44083a7c57f70f",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-21383309-389d-4ce3-8c17-6dcf03b8e7ae",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "61b0708c38733b237e2e4f285538be928af70c0e9fc7c401a282b56523d12acc",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "e09682a413ab914789095f852348462f502adec77cd10ae98dbd3fa61ae4a60c",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1c67afad-806a-488d-9857-efd65277c79a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "f056ff68ec2416c7ef65a4d82fe41e4de0b3dbc4a10ab732d8eb656ff1dd4816",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8304410c-2f29-472b-b505-353bed23f54a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "42df719d9d49e97081052619efc729c26f9b5a6a8c1889d23c44083a7c57f70f",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-21383309-389d-4ce3-8c17-6dcf03b8e7ae",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+    "baseSha": "fcff64f7a3dff3e822e3caba23bdc422d78ac6f6",
+    "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+    "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "累积变量的类型、作用域或循环中的重置路径无法确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "Map 或键的符号无法解析，或循环中可能改变对应关系",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "e09682a413ab914789095f852348462f502adec77cd10ae98dbd3fa61ae4a60c",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1c67afad-806a-488d-9857-efd65277c79a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "f056ff68ec2416c7ef65a4d82fe41e4de0b3dbc4a10ab732d8eb656ff1dd4816",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8304410c-2f29-472b-b505-353bed23f54a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "0f3e890bdafefc27c93dd0a4d605918c672240d1b74c6e2656bf264cdfb4a5d3",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "8c4099366651d09535835c66e6fb58606287b82024612f1a9a9f4ae6c244defb",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "42df719d9d49e97081052619efc729c26f9b5a6a8c1889d23c44083a7c57f70f",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-21383309-389d-4ce3-8c17-6dcf03b8e7ae",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "61b0708c38733b237e2e4f285538be928af70c0e9fc7c401a282b56523d12acc",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "e09682a413ab914789095f852348462f502adec77cd10ae98dbd3fa61ae4a60c",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-1c67afad-806a-488d-9857-efd65277c79a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "f056ff68ec2416c7ef65a4d82fe41e4de0b3dbc4a10ab732d8eb656ff1dd4816",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/NewLoops/join(List<String>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-8304410c-2f29-472b-b505-353bed23f54a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+        "identity": "42df719d9d49e97081052619efc729c26f9b5a6a8c1889d23c44083a7c57f70f",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 15,
+            "endLine": 15,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+            "path": "app-web/src/main/java/iteration/NewLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+            "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-21383309-389d-4ce3-8c17-6dcf03b8e7ae",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+    "baseSha": "fcff64f7a3dff3e822e3caba23bdc422d78ac6f6",
+    "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+    "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "累积变量的类型、作用域或循环中的重置路径无法确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "66f9892924b32d31dc6a02bf1f625c1c4c3c79b00e889dd3a132fba3390272ea",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.loop-string-accumulation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/GoodLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/NewLoops.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/OldLoops.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/iteration/UnknownLoops.java",
+        "status": "NOT_COVERED",
+        "reason": "Map 或键的符号无法解析，或循环中可能改变对应关系",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3f6908e3463ead25125019bfa04e80b18bc6c9d556a369ec7df6d43bb35e35be",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.map-entry-iteration",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "0f3e890bdafefc27c93dd0a4d605918c672240d1b74c6e2656bf264cdfb4a5d3",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result += part;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-23",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "8c4099366651d09535835c66e6fb58606287b82024612f1a9a9f4ae6c244defb",
+        "title": "循环中使用 String 跨迭代累计",
+        "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+        "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+        "evidence": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "iteration/OldLoops/join(List<String>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            result = result + \",\";",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-18",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/iteration/OldLoops.java",
+        "identity": "61b0708c38733b237e2e4f285538be928af70c0e9fc7c401a282b56523d12acc",
+        "title": "遍历 Map 键时重复查询关联值",
+        "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+        "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+        "evidence": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "        for (String key : points.keySet()) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+            "path": "app-web/src/main/java/iteration/OldLoops.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "iteration/OldLoops/total(Map<String, Integer>)",
+            "fileDigest": "3680fbc3eddf6fa49335f3b37962bb3016636cafba93cbb7a02b50cb8fd8d4ce",
+            "anchorText": "            total += points.get(key);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-1c67afad-806a-488d-9857-efd65277c79a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-23"
+      ],
+      "ruleId": "SS-01-04-23",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.loop-string-accumulation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "assignmentCommitShas": [
+        "9310932497c82d0ec3e6840d9b6f5a5c42308842"
+      ],
+      "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+      "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+      "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "title": "循环中使用 String 跨迭代累计",
+      "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+      "impact": "循环体内，字符串的连接方式，使用 StringBuilder 的 append 方法进行扩展。",
+      "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+      "evidence": [
+        {
+          "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "path": "app-web/src/main/java/iteration/NewLoops.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "iteration/NewLoops/join(List<String>)",
+          "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+          "anchorText": "            result += part;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+      "resolvedHeadSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+      "resolvedSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-d04406d0-9d3a-4855-95a1-bad06ae79f59",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:46.127295400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:47.893117900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:48.253057500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:49.797187700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-21383309-389d-4ce3-8c17-6dcf03b8e7ae",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-18"
+      ],
+      "ruleId": "SS-01-06-18",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.map-entry-iteration",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "assignmentCommitShas": [
+        "9310932497c82d0ec3e6840d9b6f5a5c42308842"
+      ],
+      "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+      "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+      "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "title": "遍历 Map 键时重复查询关联值",
+      "description": "同一 Map 的 keySet 循环使用当前键再次调用 get。",
+      "impact": "使用 entrySet 遍历 Map 类集合 KV，而不是 keySet 方式进行遍历。",
+      "verification": "同时使用键和值时遍历 entrySet，保留适用的 Map 语义。",
+      "evidence": [
+        {
+          "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "path": "app-web/src/main/java/iteration/NewLoops.java",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+          "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+          "anchorText": "            total += points.get(key);",
+          "sourceUrl": null
+        },
+        {
+          "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "path": "app-web/src/main/java/iteration/NewLoops.java",
+          "startLine": 15,
+          "endLine": 15,
+          "symbol": "iteration/NewLoops/total(Map<String, Integer>)",
+          "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+          "anchorText": "        for (String key : points.keySet()) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+      "resolvedHeadSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+      "resolvedSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-d04406d0-9d3a-4855-95a1-bad06ae79f59",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:46.127295400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:47.893117900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:48.253057500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:49.797187700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-8304410c-2f29-472b-b505-353bed23f54a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-23"
+      ],
+      "ruleId": "SS-01-04-23",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.loop-string-accumulation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "assignmentCommitShas": [
+        "9310932497c82d0ec3e6840d9b6f5a5c42308842"
+      ],
+      "subjectPath": "app-web/src/main/java/iteration/NewLoops.java",
+      "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+      "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+      "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "title": "循环中使用 String 跨迭代累计",
+      "description": "变量 result 在重复求值位置基于前一次字符串值进行拼接。",
+      "impact": "循环体内，字符串的连接方式，使用 StringBuilder 的 append 方法进行扩展。",
+      "verification": "将 StringBuilder 放在循环外，按相同顺序追加，再生成结果字符串。",
+      "evidence": [
+        {
+          "revision": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "path": "app-web/src/main/java/iteration/NewLoops.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "iteration/NewLoops/join(List<String>)",
+          "fileDigest": "13f2b7de8e763dbfc30b13f5e991cc9675305c45dc1cdadfe3c8a01342cd81aa",
+          "anchorText": "            result = result + \",\";",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+      "resolvedHeadSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+      "resolvedSnapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-d04406d0-9d3a-4855-95a1-bad06ae79f59",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:46.127295400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7879aec3-a9d1-42d9-855a-4c1d34944b49",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "9310932497c82d0ec3e6840d9b6f5a5c42308842",
+          "changedAt": "2026-12-03T08:12:47.893117900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:48.253057500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b587ad34-912a-4813-956a-4070e93f7abf",
+          "snapshotId": "snapshot-40cb780a-4395-4279-80eb-2e768979f731",
+          "headSha": "40e8f9d377b522ec5b2dfcfcdf7296a9d0804a6f",
+          "changedAt": "2026-12-03T08:12:49.798187700Z"
+        }
+      ]
+    }
+  ]
+}

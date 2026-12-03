@@ -31,6 +31,7 @@ import java_deprecated_fixture
 import mysql_projection_fixture
 import java_switch_fixture
 import editor_format_fixture
+import java_iteration_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1851,6 +1852,13 @@ def run_songshan(example=None, batch_examples=None):
             editor_format_fixture.verify_format(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-iteration-") as directory:
+        app = Cloud(Path(directory), initializer=java_iteration_fixture.initialize)
+        try:
+            app.start()
+            java_iteration_fixture.verify_iteration(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
 
 
 def self_review(base):
@@ -1868,7 +1876,8 @@ def self_review(base):
         try:
             app.start()
             app.publish(app.snapshot(), [binding(rule, None) for rule in sorted(RULE_IDS)])
-            run = app.runtime(app.scan(), timeout=120)
+            # 从最早的验收基准审查整个开发分支时，需要为逐文件类型解析预留时间。
+            run = app.runtime(app.scan(), timeout=360)
             print(json.dumps({"selfReviewRunId": run["runId"], "baseSha": run["baseSha"], "headSha": run["headSha"],
                               "snapshotId": run["snapshotId"], "status": run["status"],
                               "rawHits": len(run["rawHits"]), "newHits": len(run["newHits"]),

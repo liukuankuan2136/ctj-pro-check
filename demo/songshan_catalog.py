@@ -66,6 +66,20 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-04-23": {
+        "detectorId": "java.loop-string-accumulation",
+        "triggerCondition": "循环内新增或修改局部 String 的跨迭代累积",
+        "coverageBoundary": "按变量作用域识别重复执行位置的 += 或赋值给自身加法。每轮声明或在同一语句块确定重置的值通过，可能重置的路径保留未覆盖。",
+        "examples": ["循环内 result += part 或 result = result + part 命中", "复用循环外 StringBuilder 通过"],
+        "verification": "以循环外的 StringBuilder 保持原拼接顺序，再统一转为字符串。",
+    },
+    "SS-01-06-18": {
+        "detectorId": "java.map-entry-iteration",
+        "triggerCondition": "遍历标准 JDK Map 的 keySet 时新增或修改同键读取",
+        "coverageBoundary": "核对增强 for 中同一接收者和当前键符号的 get，跳过只用键和 entrySet。接收者、键或容器在循环体内发生变化时保留未覆盖。",
+        "examples": ["遍历 key 后用同一 key 再 get 命中", "遍历 entrySet 或只消费 key 通过"],
+        "verification": "在需要键值时遍历 entrySet，核对原 Map 行为。",
+    },
     "SS-01-03-10": {
         "detectorId": "repo.blob-text-format",
         "triggerCondition": "Java 源文件的固定 Git 对象或目标编辑器的生效设置发生变化",
