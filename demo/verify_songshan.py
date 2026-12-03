@@ -40,6 +40,7 @@ import java_camel_fixture
 import object_contract_fixture
 import collection_behavior_fixture
 import error_code_fixture
+import error_delivery_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1930,6 +1931,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             error_code_fixture.verify_codes(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-error-delivery-") as directory:
+        app = Cloud(Path(directory), initializer=error_delivery_fixture.initialize)
+        try:
+            app.start()
+            error_delivery_fixture.verify_delivery(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

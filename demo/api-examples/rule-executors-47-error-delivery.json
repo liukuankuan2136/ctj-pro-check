@@ -1,0 +1,2049 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "用户可读提示",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「用户可读提示」场景。",
+        "decision": "错误码不能直接输出给用户作为提示信息使用。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「用户可读提示」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "user-error-presentation@1",
+        "summary": "按错误场景和客户端语言核对实际响应、展示的操作提示及约定诊断位置。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "title": "依赖错误转换与因果链",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "RECOMMENDED",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「依赖错误转换与因果链」场景。",
+        "decision": "在获取第三方服务错误码时，向上抛出允许本系统转义，由C 转为 B，并且在错误信息上带上原有的第三方错误码。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「依赖错误转换与因果链」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "dependency-error-mapping@1",
+        "summary": "用受控依赖至少测两个登记错误及未知错误，核对实际映射、诊断原始码和约定的异常因果链。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-40ce127b-75d2-4f10-9526-f41560789c09",
+    "currentSnapshotId": "snapshot-40ce127b-75d2-4f10-9526-f41560789c09",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/FailureDelivery.java",
+          "evidenceEnvironment": "controlled-error-delivery-ci",
+          "evidenceTarget": "date-submit"
+        }
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/FailureDelivery.java",
+          "evidenceEnvironment": "controlled-error-delivery-ci",
+          "evidenceTarget": "date-submit"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "用户可读提示",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「用户可读提示」场景。",
+        "decision": "错误码不能直接输出给用户作为提示信息使用。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「用户可读提示」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "user-error-presentation@1",
+        "summary": "按错误场景和客户端语言核对实际响应、展示的操作提示及约定诊断位置。"
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "title": "依赖错误转换与因果链",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "RECOMMENDED",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「依赖错误转换与因果链」场景。",
+        "decision": "在获取第三方服务错误码时，向上抛出允许本系统转义，由C 转为 B，并且在错误信息上带上原有的第三方错误码。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「依赖错误转换与因果链」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "dependency-error-mapping@1",
+        "summary": "用受控依赖至少测两个登记错误及未知错误，核对实际映射、诊断原始码和约定的异常因果链。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:01:35.073606400Z"
+  },
+  "firstRun": {
+    "runId": "run-3a08d4af-056f-45e8-808b-df6f2973ec02",
+    "baseSha": "18059888f9439839e0f5a1e936855d49bfbc4dd0",
+    "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+    "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d7cd9a964dc33dcbedfe70a3104deebebc37648b14705462d1164125b9f80325",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cbf193964eb5d23476264ae8704ec757c74dc01fbe9838be090732ecb079f2c0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "3ac94b892bdcbe7a233f19b93fca6c440fb1a82fe6c908192e3b1d66eddc4148",
+        "title": "用户可读提示",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+            "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6cedc678-3aa2-4adb-b6fe-a47fbc1c0151",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "27ff025291e45f88d83a54895206aff7151cd442d1ffc1904fe7fa6290e2eab0",
+        "title": "依赖错误转换与因果链",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+            "evidence-725b086f-b594-460e-a681-eaa32df53313"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-432335e1-1bc7-4592-b092-1bd2d74196f5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "3ac94b892bdcbe7a233f19b93fca6c440fb1a82fe6c908192e3b1d66eddc4148",
+        "title": "用户可读提示",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+            "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6cedc678-3aa2-4adb-b6fe-a47fbc1c0151",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "27ff025291e45f88d83a54895206aff7151cd442d1ffc1904fe7fa6290e2eab0",
+        "title": "依赖错误转换与因果链",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+            "evidence-725b086f-b594-460e-a681-eaa32df53313"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-432335e1-1bc7-4592-b092-1bd2d74196f5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "baselineEvidenceIds": [
+          "evidence-bddd3bed-d2f7-4607-a7cd-97e2fb9f90bc"
+        ],
+        "headEvidenceIds": [
+          "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+          "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+        ]
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "baselineEvidenceIds": [
+          "evidence-cb11d80a-2f0c-4fef-ad3b-f132da56fdcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+          "evidence-725b086f-b594-460e-a681-eaa32df53313"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-caeb6dfc-aaac-4acc-93e1-81218642abb6",
+    "baseSha": "18059888f9439839e0f5a1e936855d49bfbc4dd0",
+    "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+    "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d7cd9a964dc33dcbedfe70a3104deebebc37648b14705462d1164125b9f80325",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cbf193964eb5d23476264ae8704ec757c74dc01fbe9838be090732ecb079f2c0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "3ac94b892bdcbe7a233f19b93fca6c440fb1a82fe6c908192e3b1d66eddc4148",
+        "title": "用户可读提示",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+            "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6cedc678-3aa2-4adb-b6fe-a47fbc1c0151",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "27ff025291e45f88d83a54895206aff7151cd442d1ffc1904fe7fa6290e2eab0",
+        "title": "依赖错误转换与因果链",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+            "evidence-725b086f-b594-460e-a681-eaa32df53313"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-432335e1-1bc7-4592-b092-1bd2d74196f5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "3ac94b892bdcbe7a233f19b93fca6c440fb1a82fe6c908192e3b1d66eddc4148",
+        "title": "用户可读提示",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+            "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6cedc678-3aa2-4adb-b6fe-a47fbc1c0151",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+        "identity": "27ff025291e45f88d83a54895206aff7151cd442d1ffc1904fe7fa6290e2eab0",
+        "title": "依赖错误转换与因果链",
+        "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+            "path": "app-web/src/main/java/example/FailureDelivery.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+            "evidence-725b086f-b594-460e-a681-eaa32df53313"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-432335e1-1bc7-4592-b092-1bd2d74196f5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+        "baselineEvidenceIds": [
+          "evidence-bddd3bed-d2f7-4607-a7cd-97e2fb9f90bc"
+        ],
+        "headEvidenceIds": [
+          "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+          "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+        ]
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "HIT",
+        "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+        "baselineEvidenceIds": [
+          "evidence-cb11d80a-2f0c-4fef-ad3b-f132da56fdcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+          "evidence-725b086f-b594-460e-a681-eaa32df53313"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-0fd6a3f5-343e-4534-8710-fc2f0e49ca30",
+    "baseSha": "18059888f9439839e0f5a1e936855d49bfbc4dd0",
+    "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+    "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "PASS",
+        "reason": "界面展示可操作的提示，约定的诊断位置可追溯错误码",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d7cd9a964dc33dcbedfe70a3104deebebc37648b14705462d1164125b9f80325",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "status": "PASS",
+        "reason": "登记及未知依赖错误均符合映射和诊断契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cbf193964eb5d23476264ae8704ec757c74dc01fbe9838be090732ecb079f2c0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "PASS",
+        "reason": "界面展示可操作的提示，约定的诊断位置可追溯错误码",
+        "baselineEvidenceIds": [
+          "evidence-bddd3bed-d2f7-4607-a7cd-97e2fb9f90bc"
+        ],
+        "headEvidenceIds": [
+          "evidence-1ebfdec7-c99a-4afe-a603-d98b9114f868"
+        ]
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "PASS",
+        "reason": "登记及未知依赖错误均符合映射和诊断契约",
+        "baselineEvidenceIds": [
+          "evidence-cb11d80a-2f0c-4fef-ad3b-f132da56fdcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-d4bec09c-adb3-4eb4-96ac-d29a196fc118"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-432335e1-1bc7-4592-b092-1bd2d74196f5",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-09"
+      ],
+      "ruleId": "SS-02-01-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "runId": "run-caeb6dfc-aaac-4acc-93e1-81218642abb6",
+      "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "title": "依赖错误转换与因果链",
+      "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+      "impact": "在获取第三方服务错误码时，向上抛出允许本系统转义，由C 转为 B，并且在错误信息上带上原有的第三方错误码。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "path": "app-web/src/main/java/example/FailureDelivery.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+          "evidence-725b086f-b594-460e-a681-eaa32df53313"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0fd6a3f5-343e-4534-8710-fc2f0e49ca30",
+      "resolvedHeadSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "resolvedSnapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3a08d4af-056f-45e8-808b-df6f2973ec02",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "changedAt": "2026-12-03T13:01:37.942140200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-caeb6dfc-aaac-4acc-93e1-81218642abb6",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "changedAt": "2026-12-03T13:01:38.352554500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d34147a9-9b45-46fc-913f-685333d2bf61",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+          "changedAt": "2026-12-03T13:01:38.692894100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0fd6a3f5-343e-4534-8710-fc2f0e49ca30",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+          "changedAt": "2026-12-03T13:01:39.993249100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6cedc678-3aa2-4adb-b6fe-a47fbc1c0151",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-07"
+      ],
+      "ruleId": "SS-02-01-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "runId": "run-caeb6dfc-aaac-4acc-93e1-81218642abb6",
+      "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "title": "用户可读提示",
+      "description": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+      "impact": "错误码不能直接输出给用户作为提示信息使用。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "path": "app-web/src/main/java/example/FailureDelivery.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "45dd2082a0b13cca8526fe2a0c255884914babf4ff3c7115e9b551c5cbfa6ec9",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+          "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0fd6a3f5-343e-4534-8710-fc2f0e49ca30",
+      "resolvedHeadSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "resolvedSnapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3a08d4af-056f-45e8-808b-df6f2973ec02",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "changedAt": "2026-12-03T13:01:37.936126800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-caeb6dfc-aaac-4acc-93e1-81218642abb6",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+          "changedAt": "2026-12-03T13:01:38.352554500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d34147a9-9b45-46fc-913f-685333d2bf61",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+          "changedAt": "2026-12-03T13:01:38.692894100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0fd6a3f5-343e-4534-8710-fc2f0e49ca30",
+          "snapshotId": "snapshot-adfb9933-6e10-4146-9e6e-cd1507bf72f8",
+          "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+          "changedAt": "2026-12-03T13:01:39.993249100Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-70e5c4ee-f79b-4c72-b622-249a5b590cf4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "user-error-presentation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "collectedAt": "2026-12-03T13:01:36.830546Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:36.830546200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少契约范围内错误响应和相应语言的实际展示记录",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-90492f671a00",
+        "artifact": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "presentationPolicyRef": "contract://date-submit/actions",
+        "samples": [],
+        "presentations": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "actionFragment": "请调整日期后重新提交",
+            "diagnosticRequired": true
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "actionFragment": "Choose another date and submit again",
+            "diagnosticRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-11490fa9-929a-447c-8877-cf9b75df4c70",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-09",
+      "ruleVersion": "1.7.0",
+      "profile": "dependency-error-mapping@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "collectedAt": "2026-12-03T13:01:36.830546Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:36.830546200Z",
+      "status": "NOT_COVERED",
+      "reason": "需要至少两个登记错误和一个未知错误的实际映射与诊断记录",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-90492f671a00",
+        "artifact": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "dependencyId": "synthetic-scheduling-dependency",
+        "mappingRef": "contract://date-submit/remote-errors",
+        "samples": [],
+        "unknownCodeFallback": "B0109",
+        "requireExceptionCause": true,
+        "mappings": [
+          {
+            "upstreamCode": "C0031",
+            "localCode": "B0101"
+          },
+          {
+            "upstreamCode": "C0032",
+            "localCode": "B0102"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-bddd3bed-d2f7-4607-a7cd-97e2fb9f90bc",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "user-error-presentation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "18059888f9439839e0f5a1e936855d49bfbc4dd0",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0",
+      "collectedAt": "2026-12-03T13:01:37.400894Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:37.400894200Z",
+      "status": "PASS",
+      "reason": "界面展示可操作的提示，约定的诊断位置可追溯错误码",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-18059888f943",
+        "artifact": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "presentationPolicyRef": "contract://date-submit/actions",
+        "samples": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "请调整日期后重新提交",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/1/response",
+            "displayRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/1/display"
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "Choose another date and submit again",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/2/response",
+            "displayRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/2/display"
+          }
+        ],
+        "presentations": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "actionFragment": "请调整日期后重新提交",
+            "diagnosticRequired": true
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "actionFragment": "Choose another date and submit again",
+            "diagnosticRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-cb11d80a-2f0c-4fef-ad3b-f132da56fdcc",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-09",
+      "ruleVersion": "1.7.0",
+      "profile": "dependency-error-mapping@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "18059888f9439839e0f5a1e936855d49bfbc4dd0",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0",
+      "collectedAt": "2026-12-03T13:01:37.400894Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:37.413832700Z",
+      "status": "PASS",
+      "reason": "登记及未知依赖错误均符合映射和诊断契约",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-18059888f943",
+        "artifact": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "dependencyId": "synthetic-scheduling-dependency",
+        "mappingRef": "contract://date-submit/remote-errors",
+        "samples": [
+          {
+            "upstreamCode": "C0031",
+            "observedLocalCode": "B0101",
+            "diagnosticOriginalCode": "C0031",
+            "causeCodes": [
+              "C0031"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/3/remote",
+            "localTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/3/local"
+          },
+          {
+            "upstreamCode": "C0032",
+            "observedLocalCode": "B0102",
+            "diagnosticOriginalCode": "C0032",
+            "causeCodes": [
+              "C0032"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/4/remote",
+            "localTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/4/local"
+          },
+          {
+            "upstreamCode": "NEW_EXTERNAL_CODE",
+            "observedLocalCode": "B0109",
+            "diagnosticOriginalCode": "NEW_EXTERNAL_CODE",
+            "causeCodes": [
+              "NEW_EXTERNAL_CODE"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/5/remote",
+            "localTraceRef": "ci://failure-delivery/18059888f9439839e0f5a1e936855d49bfbc4dd0/case/5/local"
+          }
+        ],
+        "unknownCodeFallback": "B0109",
+        "requireExceptionCause": true,
+        "mappings": [
+          {
+            "upstreamCode": "C0031",
+            "localCode": "B0101"
+          },
+          {
+            "upstreamCode": "C0032",
+            "localCode": "B0102"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-9e8eb303-3587-418d-b4f0-ba0f956c71a4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "user-error-presentation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "collectedAt": "2026-12-03T13:01:37.413832Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:37.429532Z",
+      "status": "HIT",
+      "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response 的界面缺少已登记的用户操作提示；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response 的界面缺少已登记的用户操作提示",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-90492f671a00",
+        "artifact": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "presentationPolicyRef": "contract://date-submit/actions",
+        "samples": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "A0130",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/response",
+            "displayRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/1/display"
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "A0130",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/response",
+            "displayRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/2/display"
+          }
+        ],
+        "presentations": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "actionFragment": "请调整日期后重新提交",
+            "diagnosticRequired": true
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "actionFragment": "Choose another date and submit again",
+            "diagnosticRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-725b086f-b594-460e-a681-eaa32df53313",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-09",
+      "ruleVersion": "1.7.0",
+      "profile": "dependency-error-mapping@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+      "collectedAt": "2026-12-03T13:01:37.429532Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:37.445224700Z",
+      "status": "HIT",
+      "reason": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 将 C0031 映射为 B0102，契约为 B0101；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote 缺少可追溯的第三方原始码或异常因果链；ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote 缺少可追溯的第三方原始码或异常因果链",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-90492f671a00",
+        "artifact": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "dependencyId": "synthetic-scheduling-dependency",
+        "mappingRef": "contract://date-submit/remote-errors",
+        "samples": [
+          {
+            "upstreamCode": "C0031",
+            "observedLocalCode": "B0102",
+            "diagnosticOriginalCode": "",
+            "causeCodes": [],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/remote",
+            "localTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/3/local"
+          },
+          {
+            "upstreamCode": "C0032",
+            "observedLocalCode": "B0102",
+            "diagnosticOriginalCode": "",
+            "causeCodes": [],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/remote",
+            "localTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/4/local"
+          },
+          {
+            "upstreamCode": "NEW_EXTERNAL_CODE",
+            "observedLocalCode": "B0109",
+            "diagnosticOriginalCode": "",
+            "causeCodes": [],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/remote",
+            "localTraceRef": "ci://failure-delivery/90492f671a00d3d6ded0b7493c0a1476ec39365d/case/5/local"
+          }
+        ],
+        "unknownCodeFallback": "B0109",
+        "requireExceptionCause": true,
+        "mappings": [
+          {
+            "upstreamCode": "C0031",
+            "localCode": "B0101"
+          },
+          {
+            "upstreamCode": "C0032",
+            "localCode": "B0102"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-1ebfdec7-c99a-4afe-a603-d98b9114f868",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "user-error-presentation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "collectedAt": "2026-12-03T13:01:39.714141Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:39.714141700Z",
+      "status": "PASS",
+      "reason": "界面展示可操作的提示，约定的诊断位置可追溯错误码",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-d44f23ebdb0a",
+        "artifact": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "presentationPolicyRef": "contract://date-submit/actions",
+        "samples": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "请调整日期后重新提交",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/1/response",
+            "displayRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/1/display"
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "observationStatus": "OBSERVED",
+            "responseCode": "A0130",
+            "shownText": "Choose another date and submit again",
+            "diagnosticCode": "A0130",
+            "responseRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/2/response",
+            "displayRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/2/display"
+          }
+        ],
+        "presentations": [
+          {
+            "errorScenario": "restricted-date",
+            "locale": "zh-CN",
+            "actionFragment": "请调整日期后重新提交",
+            "diagnosticRequired": true
+          },
+          {
+            "errorScenario": "restricted-date",
+            "locale": "en-US",
+            "actionFragment": "Choose another date and submit again",
+            "diagnosticRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d4bec09c-adb3-4eb4-96ac-d29a196fc118",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-09",
+      "ruleVersion": "1.7.0",
+      "profile": "dependency-error-mapping@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "environment": "controlled-error-delivery-ci",
+      "subjectPath": "app-web/src/main/java/example/FailureDelivery.java",
+      "target": "date-submit",
+      "comparisonGroup": "d1c84f0697fc8068f6491f8c5b9382b2b3deeebee9f1c5ee149ab6503fdf4601",
+      "sourceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342",
+      "collectedAt": "2026-12-03T13:01:39.714141Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:01:39.714141700Z",
+      "status": "PASS",
+      "reason": "登记及未知依赖错误均符合映射和诊断契约",
+      "material": {
+        "testCase": "date-submit",
+        "jobId": "failure-probe-d44f23ebdb0a",
+        "artifact": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342",
+        "scenario": "invalid-date-or-remote-failure",
+        "inputBoundary": "two locales and upstream codes",
+        "assertion": "localized tip, local mapping and original diagnostic code",
+        "dependencyId": "synthetic-scheduling-dependency",
+        "mappingRef": "contract://date-submit/remote-errors",
+        "samples": [
+          {
+            "upstreamCode": "C0031",
+            "observedLocalCode": "B0101",
+            "diagnosticOriginalCode": "C0031",
+            "causeCodes": [
+              "C0031"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/3/remote",
+            "localTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/3/local"
+          },
+          {
+            "upstreamCode": "C0032",
+            "observedLocalCode": "B0102",
+            "diagnosticOriginalCode": "C0032",
+            "causeCodes": [
+              "C0032"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/4/remote",
+            "localTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/4/local"
+          },
+          {
+            "upstreamCode": "NEW_EXTERNAL_CODE",
+            "observedLocalCode": "B0109",
+            "diagnosticOriginalCode": "NEW_EXTERNAL_CODE",
+            "causeCodes": [
+              "NEW_EXTERNAL_CODE"
+            ],
+            "observationStatus": "OBSERVED",
+            "dependencyTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/5/remote",
+            "localTraceRef": "ci://failure-delivery/d44f23ebdb0a6c106ba712505a1243bb42674342/case/5/local"
+          }
+        ],
+        "unknownCodeFallback": "B0109",
+        "requireExceptionCause": true,
+        "mappings": [
+          {
+            "upstreamCode": "C0031",
+            "localCode": "B0101"
+          },
+          {
+            "upstreamCode": "C0032",
+            "localCode": "B0102"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-d34147a9-9b45-46fc-913f-685333d2bf61",
+    "headSha": "d44f23ebdb0a6c106ba712505a1243bb42674342",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-07",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-bddd3bed-d2f7-4607-a7cd-97e2fb9f90bc"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-02-01-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/FailureDelivery.java",
+        "environment": "controlled-error-delivery-ci",
+        "target": "date-submit",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-cb11d80a-2f0c-4fef-ad3b-f132da56fdcc"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

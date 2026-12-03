@@ -456,6 +456,14 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "success-response-code@1",
         "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",
     },
+    "SS-02-01-07": {
+        "evidenceProfile": "user-error-presentation@1",
+        "summary": "按错误场景和客户端语言核对实际响应、展示的操作提示及约定诊断位置。",
+    },
+    "SS-02-01-09": {
+        "evidenceProfile": "dependency-error-mapping@1",
+        "summary": "用受控依赖至少测两个登记错误及未知错误，核对实际映射、诊断原始码和约定的异常因果链。",
+    },
     "SS-01-04-15": {
         "evidenceProfile": "serialization-compatibility@1",
         "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。",

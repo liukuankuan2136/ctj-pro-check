@@ -26,5 +26,5 @@ class JavaEvidenceProbe:
             subprocess.run([str(self.javac), "--release", "17", "-encoding", "UTF-8", "-proc:none",
                             "-d", str(root), *targets], check=True, capture_output=True)
             result = subprocess.run([str(self.java), "-cp", str(root), main_class, *arguments], check=True,
-                                    capture_output=True, text=True, encoding="utf-8")
-        return result.stdout.splitlines()
+                                    capture_output=True)
+        return result.stdout.decode("utf-8").splitlines()
