@@ -37,6 +37,7 @@ final class EvidenceChecks {
             Map.entry("sublist-parent-changes@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CollectionEvidence::sublistChanges)),
             Map.entry("serialization-compatibility@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ObjectContractEvidence::serialization)),
             Map.entry("object-copy-contract@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ObjectContractEvidence::copy)),
+            Map.entry("success-response-code@1", new Profile("TEST", "EVIDENCE_CI", "testCase", SuccessCodeEvidence::verify)),
             Map.entry("effective-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::retention)),
             Map.entry("sensitive-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::sensitiveOperationRetention)),
             Map.entry("effective-log-file-names@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::extensionFileNames)),

@@ -13,6 +13,9 @@ final class Xml {
 
     static final class Node {
         final String name;
+        final String namespace;
+        private final Node parent;
+        private final Map<String, String> namespaces;
         final int line;
         int bodyLine;
         int end;
@@ -21,11 +24,25 @@ final class Xml {
         final List<Node> children = new ArrayList<>();
         final StringBuilder text = new StringBuilder();
 
-        Node(String name, int line) { this.name = name; this.line = line; }
+        Node(String name, String namespace, int line, Node parent, Map<String, String> namespaces) {
+            this.name = name;
+            this.namespace = namespace;
+            this.line = line;
+            this.parent = parent;
+            this.namespaces = namespaces;
+        }
         Optional<Node> child(String key) { return children.stream().filter(n -> n.name.equals(key)).findFirst(); }
         List<Node> children(String key) { return children.stream().filter(n -> n.name.equals(key)).toList(); }
         String value(String key) { return child(key).map(n -> n.text.toString().strip()).orElse(null); }
         int attributeLine(String key) { return attributeLines.getOrDefault(key, line); }
+        String namespaceFor(String prefix) {
+            for (Node node = this; node != null; node = node.parent) {
+                if (node.namespaces.containsKey(prefix)) {
+                    return node.namespaces.get(prefix);
+                }
+            }
+            return null;
+        }
     }
 
     static Node parse(String text) {
@@ -46,14 +63,20 @@ final class Xml {
             var reader = parser.getXMLReader();
             var handler = new DefaultHandler() {
                 final Deque<Node> stack = new ArrayDeque<>();
+                final Map<String, String> declarations = new HashMap<>();
                 Locator locator;
                 Node root;
                 @Override public void setDocumentLocator(Locator locator) { this.locator = locator; }
+                @Override public void startPrefixMapping(String prefix, String uri) {
+                    declarations.put(prefix, uri);
+                }
                 @Override public void startElement(String uri, String local, String q, Attributes attrs) {
                     int offset = lineStarts.get(locator.getLineNumber() - 1) + locator.getColumnNumber() - 2;
                     int start = source.lastIndexOf('<', offset);
                     int index = Collections.binarySearch(lineStarts, start);
-                    Node node = new Node(local, index >= 0 ? index + 1 : -index - 1);
+                    Node node = new Node(local, uri, index >= 0 ? index + 1 : -index - 1, stack.peek(),
+                            Map.copyOf(declarations));
+                    declarations.clear();
                     node.bodyLine = locator.getLineNumber();
                     if (start >= 0 && offset < source.length()) {
                         var attributes = ATTRIBUTE.matcher(source.substring(start, offset + 1));

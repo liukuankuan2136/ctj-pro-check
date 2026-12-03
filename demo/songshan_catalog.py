@@ -65,6 +65,19 @@ LOGGING_SOURCE_PARAMETERS = {
 }
 
 AUTOMATION = {
+    "SS-02-01-04": {
+        "detectorId": "error-code.shape",
+        "triggerCondition": "修改或复验绑定中明确选定的错误码注册文件",
+        "coverageBoundary": "核对 Java 专用枚举的首个构造参数、XML error-codes 清单及 XSD 简单类型的枚举限制。动态取值、未知类型和外部 schema 基础类型保留未覆盖。",
+        "examples": ["数字 101、A0000、B０００１ 或未登记 D0011 命中", "A0001、C9999、00000 及登记来源的非零编号通过"],
+        "verification": "对照登记的错误来源及契约调整字符串编码，在同一绑定下复扫。",
+        "parameters": {
+            "registryPaths": {"type": "PATHS", "required": True, "minItems": 1, "suffixes": [".java", ".xml", ".xsd"]},
+            "additionalSourcePrefixes": {"type": "TEXTS", "required": False, "itemPattern": "[A-Z]"},
+            "javaEnumNames": {"type": "TEXTS", "required": False},
+            "schemaTypeNames": {"type": "TEXTS", "required": False},
+        },
+    },
     **MYSQL_DDL_AUTOMATION,
     "SS-01-04-23": {
         "detectorId": "java.loop-string-accumulation",
@@ -439,6 +452,10 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-02-01-03": {
+        "evidenceProfile": "success-response-code@1",
+        "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",
+    },
     "SS-01-04-15": {
         "evidenceProfile": "serialization-compatibility@1",
         "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。",

@@ -333,8 +333,13 @@ final class Rules {
                 case "TEXT" -> value instanceof String s && !s.isBlank()
                         && (!(spec.get("allowedValues") instanceof List<?> allowed) || allowed.contains(s));
                 case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
-                        item instanceof String s && !s.isBlank() && s.equals(s.strip()));
-                case "PATHS" -> value instanceof List<?> l && l.stream().allMatch(Rules::relativePath);
+                        item instanceof String s && !s.isBlank() && s.equals(s.strip())
+                                && (!(spec.get("itemPattern") instanceof String pattern) || s.matches(pattern)));
+                case "PATHS" -> value instanceof List<?> l
+                        && (!(spec.get("minItems") instanceof Number min) || l.size() >= min.intValue())
+                        && l.stream().allMatch(item -> relativePath(item)
+                        && (!(spec.get("suffixes") instanceof List<?> suffixes)
+                            || suffixes.stream().anyMatch(suffix -> item.toString().endsWith(suffix.toString()))));
                 case "LIBRARY_GROUPS" -> value instanceof Map<?, ?> groups && !groups.isEmpty()
                         && groups.entrySet().stream().allMatch(group -> group.getKey() instanceof String s && !s.isBlank()
                             && coordinates(group.getValue(), 2));

@@ -1,0 +1,4121 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "错误码类型与形态",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「错误码类型与形态」场景。",
+        "decision": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对 Java 专用枚举的首个构造参数、XML error-codes 清单及 XSD 简单类型的枚举限制。动态取值、未知类型和外部 schema 基础类型保留未覆盖。",
+        "verification": "对照登记的错误来源及契约调整字符串编码，在同一绑定下复扫。",
+        "triggerCondition": "修改或复验绑定中明确选定的错误码注册文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "数字 101、A0000、B０００１ 或未登记 D0011 命中",
+          "A0001、C9999、00000 及登记来源的非零编号通过"
+        ],
+        "parameters": {
+          "registryPaths": {
+            "type": "PATHS",
+            "required": true,
+            "minItems": 1,
+            "suffixes": [
+              ".java",
+              ".xml",
+              ".xsd"
+            ]
+          },
+          "additionalSourcePrefixes": {
+            "type": "TEXTS",
+            "required": false,
+            "itemPattern": "[A-Z]"
+          },
+          "javaEnumNames": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "schemaTypeNames": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "error-code.shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "error-code.shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "error-code.shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "error-code.shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "error-code.shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "成功编码",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「成功编码」场景。",
+        "decision": "全部正常，但不得不填充错误码时返回五个零：00000。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「成功编码」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "success-response-code@1",
+        "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-59b65a67-838d-4378-80ba-a3e796531301",
+    "currentSnapshotId": "snapshot-59b65a67-838d-4378-80ba-a3e796531301",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "registryPaths": [
+            "app-web/src/main/java/example/Codes.java",
+            "app-web/src/main/java/example/OldCodes.java",
+            "app-web/src/main/java/example/RuntimeCodes.java",
+            "app-web/spec/error-codes.xml",
+            "app-web/spec/error-code.xsd",
+            "app-web/spec/external-code.xsd",
+            "app-web/spec/invalid-catalog.xml"
+          ],
+          "additionalSourcePrefixes": [
+            "D"
+          ],
+          "schemaTypeNames": [
+            "ErrorCode"
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/CodeResponse.java",
+          "evidenceEnvironment": "controlled-code-responses",
+          "evidenceTarget": "catalog-api"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "错误码类型与形态",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「错误码类型与形态」场景。",
+        "decision": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对 Java 专用枚举的首个构造参数、XML error-codes 清单及 XSD 简单类型的枚举限制。动态取值、未知类型和外部 schema 基础类型保留未覆盖。",
+        "verification": "对照登记的错误来源及契约调整字符串编码，在同一绑定下复扫。",
+        "triggerCondition": "修改或复验绑定中明确选定的错误码注册文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "数字 101、A0000、B０００１ 或未登记 D0011 命中",
+          "A0001、C9999、00000 及登记来源的非零编号通过"
+        ],
+        "parameters": {
+          "registryPaths": {
+            "type": "PATHS",
+            "required": true,
+            "minItems": 1,
+            "suffixes": [
+              ".java",
+              ".xml",
+              ".xsd"
+            ]
+          },
+          "additionalSourcePrefixes": {
+            "type": "TEXTS",
+            "required": false,
+            "itemPattern": "[A-Z]"
+          },
+          "javaEnumNames": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "schemaTypeNames": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "成功编码",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.01",
+          "section": "错误码",
+          "level": "MANDATORY",
+          "page": 29,
+          "physicalPage": 32,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及错误码定义、错误来源和调用方处理约定中的「成功编码」场景。",
+        "decision": "全部正常，但不得不填充错误码时返回五个零：00000。",
+        "evidenceRequirement": "主要材料为错误码定义、错误来源和调用方处理约定。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及错误码定义、错误来源和调用方处理约定中的「成功编码」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "success-response-code@1",
+        "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T12:51:23.416333500Z"
+  },
+  "firstRun": {
+    "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+    "baseSha": "d4788887a227088b9f194ce33795824c5786fc95",
+    "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+    "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 8,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-code.xsd",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-codes.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/external-code.xsd",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/invalid-catalog.xml",
+        "status": "ERROR",
+        "reason": "XML 解析失败：XML 文档结构必须从头至尾包含在同一个实体内。",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Codes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCodes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RuntimeCodes.java",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "status": "HIT",
+        "reason": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1211004fb0470680ec71d6363c09065bf60a7f3ceaad8e823651108c8e36004e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-code.xsd",
+        "identity": "2db23b471401050e24f3a7f4a886876a8f329afac6b7bdd5909d2fc714c69169",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0cd6c693-77c0-46f8-8e84-bbc36b9c202f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "eefbe8b7a585df704a5775a6291a20af6f1a0c1432496bca718a69469f34b87c",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5c9e2d93-64f6-432d-b3e5-3f39e0fdf796",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "3769d636c3cb34785831b7efcf827ce196a549f6a4ff88308239ae53b90b1a31",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-57e8a243-5de5-4b86-aeb9-5aacea3b29ab",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "255b25ed24a4cad52d2f83f615c33788f484de194ba4017539f4de257275b12d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e27c42d-e541-4466-ab28-3e960e3cc33c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "a36ffce89d38568e429d535af1019662de772130a1e3750c52faab5a02df63eb",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-456ce03a-e208-40a5-8e05-05e34c285c07",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "7ec533b5137e1212016080604726ef14208a2a1c001a6db265bb54e2de79c43d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c8b35c9f-e730-4ae0-ac3a-ba732c2bd5ff",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "535b873433b855da543cec221952affd22ed3c9f228b707d5f4abaa42949f17b",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-248017b2-58c7-4c29-b110-f76595d3aba5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCodes.java",
+        "identity": "d8517816dc42f009bcd1fa3ff0963fdc5f1876aa7e4b7a06d7ddcc46e6528321",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+        "identity": "9869f46a7e7afedd5cd91a78f9876abd1b6620b751ec1d1205257ab194c8e038",
+        "title": "成功编码",
+        "description": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/CodeResponse.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "01febe7ebaaa5cb49614627ba1af82c78c04ed32cf2ac431623d2aacd28c5ad7",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+            "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9a6f14e5-3452-442e-8a38-64e6938fd010",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-code.xsd",
+        "identity": "2db23b471401050e24f3a7f4a886876a8f329afac6b7bdd5909d2fc714c69169",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0cd6c693-77c0-46f8-8e84-bbc36b9c202f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "eefbe8b7a585df704a5775a6291a20af6f1a0c1432496bca718a69469f34b87c",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5c9e2d93-64f6-432d-b3e5-3f39e0fdf796",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "3769d636c3cb34785831b7efcf827ce196a549f6a4ff88308239ae53b90b1a31",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-57e8a243-5de5-4b86-aeb9-5aacea3b29ab",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "255b25ed24a4cad52d2f83f615c33788f484de194ba4017539f4de257275b12d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e27c42d-e541-4466-ab28-3e960e3cc33c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "a36ffce89d38568e429d535af1019662de772130a1e3750c52faab5a02df63eb",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-456ce03a-e208-40a5-8e05-05e34c285c07",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "7ec533b5137e1212016080604726ef14208a2a1c001a6db265bb54e2de79c43d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c8b35c9f-e730-4ae0-ac3a-ba732c2bd5ff",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "535b873433b855da543cec221952affd22ed3c9f228b707d5f4abaa42949f17b",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-248017b2-58c7-4c29-b110-f76595d3aba5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+        "identity": "9869f46a7e7afedd5cd91a78f9876abd1b6620b751ec1d1205257ab194c8e038",
+        "title": "成功编码",
+        "description": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/CodeResponse.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "01febe7ebaaa5cb49614627ba1af82c78c04ed32cf2ac431623d2aacd28c5ad7",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+            "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9a6f14e5-3452-442e-8a38-64e6938fd010",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "environment": "controlled-code-responses",
+        "target": "catalog-api",
+        "status": "HIT",
+        "reason": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "baselineEvidenceIds": [
+          "evidence-452cd5a2-2b0c-4a23-82cd-8b9718c94e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+          "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+    "baseSha": "d4788887a227088b9f194ce33795824c5786fc95",
+    "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+    "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-code.xsd",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-codes.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/external-code.xsd",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/invalid-catalog.xml",
+        "status": "ERROR",
+        "reason": "XML 解析失败：XML 文档结构必须从头至尾包含在同一个实体内。",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Codes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCodes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RuntimeCodes.java",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "status": "HIT",
+        "reason": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1211004fb0470680ec71d6363c09065bf60a7f3ceaad8e823651108c8e36004e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-code.xsd",
+        "identity": "2db23b471401050e24f3a7f4a886876a8f329afac6b7bdd5909d2fc714c69169",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0cd6c693-77c0-46f8-8e84-bbc36b9c202f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "eefbe8b7a585df704a5775a6291a20af6f1a0c1432496bca718a69469f34b87c",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5c9e2d93-64f6-432d-b3e5-3f39e0fdf796",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "3769d636c3cb34785831b7efcf827ce196a549f6a4ff88308239ae53b90b1a31",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-57e8a243-5de5-4b86-aeb9-5aacea3b29ab",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "255b25ed24a4cad52d2f83f615c33788f484de194ba4017539f4de257275b12d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e27c42d-e541-4466-ab28-3e960e3cc33c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "a36ffce89d38568e429d535af1019662de772130a1e3750c52faab5a02df63eb",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-456ce03a-e208-40a5-8e05-05e34c285c07",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "7ec533b5137e1212016080604726ef14208a2a1c001a6db265bb54e2de79c43d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c8b35c9f-e730-4ae0-ac3a-ba732c2bd5ff",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "535b873433b855da543cec221952affd22ed3c9f228b707d5f4abaa42949f17b",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-248017b2-58c7-4c29-b110-f76595d3aba5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCodes.java",
+        "identity": "d8517816dc42f009bcd1fa3ff0963fdc5f1876aa7e4b7a06d7ddcc46e6528321",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+        "identity": "9869f46a7e7afedd5cd91a78f9876abd1b6620b751ec1d1205257ab194c8e038",
+        "title": "成功编码",
+        "description": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/CodeResponse.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "01febe7ebaaa5cb49614627ba1af82c78c04ed32cf2ac431623d2aacd28c5ad7",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+            "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9a6f14e5-3452-442e-8a38-64e6938fd010",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-code.xsd",
+        "identity": "2db23b471401050e24f3a7f4a886876a8f329afac6b7bdd5909d2fc714c69169",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-code.xsd",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "ErrorCode#X1234",
+            "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+            "anchorText": "            <x:enumeration value=\"X1234\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0cd6c693-77c0-46f8-8e84-bbc36b9c202f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "eefbe8b7a585df704a5775a6291a20af6f1a0c1432496bca718a69469f34b87c",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "order",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5c9e2d93-64f6-432d-b3e5-3f39e0fdf796",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/spec/error-codes.xml",
+        "identity": "3769d636c3cb34785831b7efcf827ce196a549f6a4ff88308239ae53b90b1a31",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/spec/error-codes.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "released",
+            "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+            "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-57e8a243-5de5-4b86-aeb9-5aacea3b29ab",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "255b25ed24a4cad52d2f83f615c33788f484de194ba4017539f4de257275b12d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要使用字符串类型。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example.Codes#INVALID_NUMBER",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e27c42d-e541-4466-ab28-3e960e3cc33c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "a36ffce89d38568e429d535af1019662de772130a1e3750c52faab5a02df63eb",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example.Codes#INVALID_ZERO",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-456ce03a-e208-40a5-8e05-05e34c285c07",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "7ec533b5137e1212016080604726ef14208a2a1c001a6db265bb54e2de79c43d",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example.Codes#WRONG_DIGITS",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c8b35c9f-e730-4ae0-ac3a-ba732c2bd5ff",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Codes.java",
+        "identity": "535b873433b855da543cec221952affd22ed3c9f228b707d5f4abaa42949f17b",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/Codes.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example.Codes#UNKNOWN_ORIGIN",
+            "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+            "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-248017b2-58c7-4c29-b110-f76595d3aba5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+        "identity": "9869f46a7e7afedd5cd91a78f9876abd1b6620b751ec1d1205257ab194c8e038",
+        "title": "成功编码",
+        "description": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+            "path": "app-web/src/main/java/example/CodeResponse.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "01febe7ebaaa5cb49614627ba1af82c78c04ed32cf2ac431623d2aacd28c5ad7",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+            "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-9a6f14e5-3452-442e-8a38-64e6938fd010",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "environment": "controlled-code-responses",
+        "target": "catalog-api",
+        "status": "HIT",
+        "reason": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+        "baselineEvidenceIds": [
+          "evidence-452cd5a2-2b0c-4a23-82cd-8b9718c94e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+          "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+    "baseSha": "d4788887a227088b9f194ce33795824c5786fc95",
+    "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+    "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-code.xsd",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-codes.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/external-code.xsd",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/invalid-catalog.xml",
+        "status": "ERROR",
+        "reason": "XML 解析失败：XML 文档结构必须从头至尾包含在同一个实体内。",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Codes.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCodes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RuntimeCodes.java",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "status": "PASS",
+        "reason": "成功及错误响应符合已登记的错误码契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1211004fb0470680ec71d6363c09065bf60a7f3ceaad8e823651108c8e36004e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCodes.java",
+        "identity": "d8517816dc42f009bcd1fa3ff0963fdc5f1876aa7e4b7a06d7ddcc46e6528321",
+        "title": "错误码类型或形态不合规",
+        "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+        "verification": "保留字符串类型，核对来源登记及四位编号。",
+        "evidence": [
+          {
+            "revision": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+            "path": "app-web/src/main/java/example/OldCodes.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example.OldCodes#UNCHANGED",
+            "fileDigest": "35ec16b8fee3e4dd77b79cc5cf4137a1948cf059b077d1bd9b97e7a9f20fd2bc",
+            "anchorText": "package example; enum OldCodes { UNCHANGED(\"B0000\"); OldCodes(String code) {} }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "environment": "controlled-code-responses",
+        "target": "catalog-api",
+        "status": "PASS",
+        "reason": "成功及错误响应符合已登记的错误码契约",
+        "baselineEvidenceIds": [
+          "evidence-452cd5a2-2b0c-4a23-82cd-8b9718c94e33"
+        ],
+        "headEvidenceIds": [
+          "evidence-e87cab08-cf3a-47f8-973d-54baa4a4108a"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-0cd6c693-77c0-46f8-8e84-bbc36b9c202f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/spec/error-code.xsd",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/spec/error-code.xsd",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "ErrorCode#X1234",
+          "fileDigest": "f4398294aa905ef735e3cd4d2dc166d5285b0e4ffeaec486312bf2a9f597f8d8",
+          "anchorText": "            <x:enumeration value=\"X1234\"/>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-248017b2-58c7-4c29-b110-f76595d3aba5",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Codes.java",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/src/main/java/example/Codes.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "example.Codes#UNKNOWN_ORIGIN",
+          "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+          "anchorText": "    UNKNOWN_ORIGIN(\"F0002\", \"unknown origin\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3e27c42d-e541-4466-ab28-3e960e3cc33c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Codes.java",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要使用字符串类型。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/src/main/java/example/Codes.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example.Codes#INVALID_NUMBER",
+          "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+          "anchorText": "    INVALID_NUMBER(1024, \"wrong type\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-456ce03a-e208-40a5-8e05-05e34c285c07",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Codes.java",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/src/main/java/example/Codes.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example.Codes#INVALID_ZERO",
+          "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+          "anchorText": "    INVALID_ZERO(\"A0000\", \"reserved\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-57e8a243-5de5-4b86-aeb9-5aacea3b29ab",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/spec/error-codes.xml",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要使用字符串类型。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/spec/error-codes.xml",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "released",
+          "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+          "anchorText": "    <code id=\"released\" type=\"int\" value=\"101\"/>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-5c9e2d93-64f6-432d-b3e5-3f39e0fdf796",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/spec/error-codes.xml",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/spec/error-codes.xml",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "order",
+          "fileDigest": "ff672c72475eaa161f38037d3c075176c1c46d768dc42fa5754ced0244619fbd",
+          "anchorText": "    <code id=\"order\" value=\"C001\"/>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9a6f14e5-3452-442e-8a38-64e6938fd010",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-03"
+      ],
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "成功编码",
+      "description": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+      "impact": "全部正常，但不得不填充错误码时返回五个零：00000。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "path": "app-web/src/main/java/example/CodeResponse.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "01febe7ebaaa5cb49614627ba1af82c78c04ed32cf2ac431623d2aacd28c5ad7",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+          "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-c8b35c9f-e730-4ae0-ac3a-ba732c2bd5ff",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-01-04"
+      ],
+      "ruleId": "SS-02-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "error-code.shape",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "assignmentCommitShas": [
+        "b56b2d3803fc4777c2482e53e42c0cfe09687c07"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Codes.java",
+      "headSha": "e3c601e6beb554b9593331048644692931a69674",
+      "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+      "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "title": "错误码类型或形态不合规",
+      "description": "错误码需要登记的来源字母和 0001 至 9999 的四位 ASCII 数字。成功码 00000 为特例。",
+      "impact": "错误码为字符串类型，共 5 位，分成两个部分：错误产生来源+四位数字编号。",
+      "verification": "保留字符串类型，核对来源登记及四位编号。",
+      "evidence": [
+        {
+          "revision": "e3c601e6beb554b9593331048644692931a69674",
+          "path": "app-web/src/main/java/example/Codes.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example.Codes#WRONG_DIGITS",
+          "fileDigest": "d2532e7956cf174124b914d14851305247344d87ecfbea760acb9439dd9dc34c",
+          "anchorText": "    WRONG_DIGITS(\"B０００１\", \"non-ASCII\"),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+      "resolvedHeadSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "resolvedSnapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7b210c31-8a48-417f-b8b6-23cb6f8bcbe4",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:26.630838300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dfa8579c-45f0-42b1-9982-3ae31defe39e",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+          "changedAt": "2026-12-03T12:51:28.393720Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:28.693933100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "e3c601e6beb554b9593331048644692931a69674",
+          "changedAt": "2026-12-03T12:51:30.298602100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:31.253549900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-4c7f6152-1291-4ffe-b611-37e367f5ccda",
+          "snapshotId": "snapshot-3ac04f7c-ac87-4a4b-9a6f-50e6fff80b04",
+          "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+          "changedAt": "2026-12-03T12:51:32.434947200Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-87afbe0e-60ed-4738-acad-a23abf54cdf7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "success-response-code@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "environment": "controlled-code-responses",
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "target": "catalog-api",
+      "comparisonGroup": "e80aebfdabbd16947b0afa17e34b7e8f99b446925328c32fee78a245c4a2e9a7",
+      "sourceRef": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "collectedAt": "2026-12-03T12:51:24.658054Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:51:24.658054900Z",
+      "status": "NOT_COVERED",
+      "reason": "需要成功和错误两个路径的实际响应",
+      "material": {
+        "testCase": "catalog-api",
+        "codeField": "code",
+        "jobId": "code-ci-b56b2d3803fc",
+        "artifact": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+        "scenario": "code-response",
+        "inputBoundary": "success versus rejection",
+        "assertion": "response code contract",
+        "contractRef": "contract://code-response/REQUIRED",
+        "successCodePolicy": "REQUIRED",
+        "samples": []
+      }
+    },
+    {
+      "evidenceId": "evidence-852167c0-e181-44bb-af90-e74ee1fa0856",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "success-response-code@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d4788887a227088b9f194ce33795824c5786fc95",
+      "environment": "optional-code-example",
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "target": "catalog-api",
+      "comparisonGroup": "e80aebfdabbd16947b0afa17e34b7e8f99b446925328c32fee78a245c4a2e9a7",
+      "sourceRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95",
+      "collectedAt": "2026-12-03T12:51:24.658054Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:51:24.673224900Z",
+      "status": "PASS",
+      "reason": "成功及错误响应符合已登记的错误码契约",
+      "material": {
+        "testCase": "catalog-api",
+        "codeField": "code",
+        "jobId": "code-ci-d4788887a227",
+        "artifact": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95",
+        "scenario": "code-response",
+        "inputBoundary": "success versus rejection",
+        "assertion": "response code contract",
+        "contractRef": "contract://code-response/MAY_OMIT",
+        "successCodePolicy": "MAY_OMIT",
+        "samples": [
+          {
+            "inputScenario": "SUCCESS",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95/3",
+            "observedResponse": {}
+          },
+          {
+            "inputScenario": "ERROR",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95/4",
+            "observedResponse": {
+              "code": "A0003"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-452cd5a2-2b0c-4a23-82cd-8b9718c94e33",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "success-response-code@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d4788887a227088b9f194ce33795824c5786fc95",
+      "environment": "controlled-code-responses",
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "target": "catalog-api",
+      "comparisonGroup": "e80aebfdabbd16947b0afa17e34b7e8f99b446925328c32fee78a245c4a2e9a7",
+      "sourceRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95",
+      "collectedAt": "2026-12-03T12:51:24.673224Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:51:24.689055900Z",
+      "status": "PASS",
+      "reason": "成功及错误响应符合已登记的错误码契约",
+      "material": {
+        "testCase": "catalog-api",
+        "codeField": "code",
+        "jobId": "code-ci-d4788887a227",
+        "artifact": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95",
+        "scenario": "code-response",
+        "inputBoundary": "success versus rejection",
+        "assertion": "response code contract",
+        "contractRef": "contract://code-response/REQUIRED",
+        "successCodePolicy": "REQUIRED",
+        "samples": [
+          {
+            "inputScenario": "SUCCESS",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95/1",
+            "observedResponse": {
+              "code": "00000"
+            }
+          },
+          {
+            "inputScenario": "ERROR",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/d4788887a227088b9f194ce33795824c5786fc95/2",
+            "observedResponse": {
+              "code": "A0003"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-43a28db2-a142-4cdf-8701-05ae68bd0604",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "success-response-code@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "environment": "controlled-code-responses",
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "target": "catalog-api",
+      "comparisonGroup": "e80aebfdabbd16947b0afa17e34b7e8f99b446925328c32fee78a245c4a2e9a7",
+      "sourceRef": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+      "collectedAt": "2026-12-03T12:51:24.689055Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:51:24.689055900Z",
+      "status": "HIT",
+      "reason": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1 的成功响应未返回字符串 00000；ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2 的错误响应复用了成功码",
+      "material": {
+        "testCase": "catalog-api",
+        "codeField": "code",
+        "jobId": "code-ci-b56b2d3803fc",
+        "artifact": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07",
+        "scenario": "code-response",
+        "inputBoundary": "success versus rejection",
+        "assertion": "response code contract",
+        "contractRef": "contract://code-response/REQUIRED",
+        "successCodePolicy": "REQUIRED",
+        "samples": [
+          {
+            "inputScenario": "SUCCESS",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/1",
+            "observedResponse": {
+              "code": 0
+            }
+          },
+          {
+            "inputScenario": "ERROR",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/b56b2d3803fc4777c2482e53e42c0cfe09687c07/2",
+            "observedResponse": {
+              "code": "00000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e87cab08-cf3a-47f8-973d-54baa4a4108a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "success-response-code@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "environment": "controlled-code-responses",
+      "subjectPath": "app-web/src/main/java/example/CodeResponse.java",
+      "target": "catalog-api",
+      "comparisonGroup": "e80aebfdabbd16947b0afa17e34b7e8f99b446925328c32fee78a245c4a2e9a7",
+      "sourceRef": "ci://code-response-fixture/742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+      "collectedAt": "2026-12-03T12:51:31.157687Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:51:31.174076300Z",
+      "status": "PASS",
+      "reason": "成功及错误响应符合已登记的错误码契约",
+      "material": {
+        "testCase": "catalog-api",
+        "codeField": "code",
+        "jobId": "code-ci-742bcc5679f5",
+        "artifact": "ci://code-response-fixture/742bcc5679f579dd3c5278bae61b0bf5604dbe83",
+        "scenario": "code-response",
+        "inputBoundary": "success versus rejection",
+        "assertion": "response code contract",
+        "contractRef": "contract://code-response/REQUIRED",
+        "successCodePolicy": "REQUIRED",
+        "samples": [
+          {
+            "inputScenario": "SUCCESS",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/742bcc5679f579dd3c5278bae61b0bf5604dbe83/1",
+            "observedResponse": {
+              "code": "00000"
+            }
+          },
+          {
+            "inputScenario": "ERROR",
+            "outcome": "RESPONDED",
+            "responseRef": "ci://code-response-fixture/742bcc5679f579dd3c5278bae61b0bf5604dbe83/2",
+            "observedResponse": {
+              "code": "A0003"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-fb92707f-8871-4e7c-9f8e-0057c6e3e367",
+    "headSha": "e3c601e6beb554b9593331048644692931a69674",
+    "status": "PARTIAL",
+    "coverage": [
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-code.xsd",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/error-codes.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/external-code.xsd",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/spec/invalid-catalog.xml",
+        "status": "ERROR",
+        "reason": "XML 解析失败：XML 文档结构必须从头至尾包含在同一个实体内。",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Codes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCodes.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RuntimeCodes.java",
+        "status": "NOT_COVERED",
+        "reason": "无法静态确定已登记的错误码类型、值或 schema 约束",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d9c526a21216c764c4275d352f11e3f5872fea0d4ed272ccdc1448419e982736",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "error-code.shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1211004fb0470680ec71d6363c09065bf60a7f3ceaad8e823651108c8e36004e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-01-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CodeResponse.java",
+        "environment": "controlled-code-responses",
+        "target": "catalog-api",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-452cd5a2-2b0c-4a23-82cd-8b9718c94e33"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}
