@@ -459,6 +459,14 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "map-null-contract@1",
         "summary": "在目标 JDK 记录 Map 实现、TreeMap 比较器、空键和空值的实际 put，以及调用方约定和真实处置结果。",
     },
+    "SS-01-06-04": {
+        "evidenceProfile": "collector-null-values@1",
+        "summary": "在目标 JDK 对非空和空 value mapper 结果执行 toMap，核对调用方过滤、替代或显式拒绝契约。重复键单独核对。",
+    },
+    "SS-01-06-08": {
+        "evidenceProfile": "sublist-parent-changes@1",
+        "summary": "执行父列表插入、删除后的子列表遍历和修改，比较隔离副本或重新获取视图的行为。",
+    },
     "SS-01-06-20": {
         "evidenceProfile": "collection-order-contract@1",
         "summary": "同组元素以不同输入顺序多次实际遍历，按调用方的插入顺序、比较规则、稳定排序或重复遍历约定验证。",

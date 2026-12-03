@@ -33,6 +33,8 @@ final class EvidenceChecks {
             Map.entry("calendar-leap-day@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CalendarEvidence::leapDay)),
             Map.entry("map-null-contract@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CollectionEvidence::mapNulls)),
             Map.entry("collection-order-contract@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CollectionEvidence::order)),
+            Map.entry("collector-null-values@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CollectionEvidence::collectorNullValues)),
+            Map.entry("sublist-parent-changes@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CollectionEvidence::sublistChanges)),
             Map.entry("serialization-compatibility@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ObjectContractEvidence::serialization)),
             Map.entry("object-copy-contract@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ObjectContractEvidence::copy)),
             Map.entry("effective-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::retention)),

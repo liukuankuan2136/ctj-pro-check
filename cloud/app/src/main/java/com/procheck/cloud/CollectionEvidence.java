@@ -19,6 +19,128 @@ import static com.procheck.cloud.Values.objects;
 final class CollectionEvidence {
     private CollectionEvidence() {}
 
+    static Verdict collectorNullValues(Map<String, Object> material) {
+        if (!executed(material)) {
+            return new Verdict("NOT_COVERED", "缺少目标 JDK 的 toMap 实际执行");
+        }
+        text(material, "valueMapperRef");
+        text(material, "pipelineRef");
+        if (material.get("policyRef") == null) {
+            return new Verdict("NOT_COVERED", "缺少 value mapper 产生空值时的调用契约");
+        }
+        text(material, "policyRef");
+        String policy = choice(material, "nullPolicy", "FILTER", "USE_DEFAULT", "REJECT_INPUT");
+        String replacement = policy.equals("USE_DEFAULT") ? text(material, "defaultValue") : null;
+        var shapes = new HashSet<Boolean>();
+        var failures = new ArrayList<String>();
+        for (var sample : objects(material.get("samples"))) {
+            String reference = text(sample, "observationRef");
+            Map<String, String> expected = new HashMap<>();
+            var keys = new HashSet<String>();
+            boolean hadNull = false;
+            boolean duplicate = false;
+            for (var value : objects(sample.get("mappedValues"))) {
+                String key = text(value, "key");
+                duplicate |= !keys.add(key);
+                if (!value.containsKey("value")) {
+                    throw Problem.bad("toMap 样本需明确记录 value mapper 的原值，包括 null");
+                }
+                Object observed = value.get("value");
+                if (observed == null) {
+                    hadNull = true;
+                    if (replacement != null) {
+                        expected.put(key, replacement);
+                    }
+                } else if (observed instanceof String canonical) {
+                    expected.put(key, canonical);
+                } else {
+                    throw Problem.bad("toMap 样本需将非空值表示为规范化字符串");
+                }
+            }
+            if (duplicate || keys.isEmpty()) {
+                continue;
+            }
+            String outcome = choice(sample, "outcome", "RETURNED", "NULL_VALUE_FAILURE", "REJECTED_INPUT", "UNRELATED_FAILURE");
+            if (outcome.equals("UNRELATED_FAILURE")) {
+                continue;
+            }
+            if (outcome.equals("RETURNED") && !(sample.get("observedMap") instanceof Map<?, ?>)) {
+                continue;
+            }
+            shapes.add(hadNull);
+            boolean deliberateRejection = hadNull && policy.equals("REJECT_INPUT");
+            boolean conforms = deliberateRejection ? outcome.equals("REJECTED_INPUT")
+                    : outcome.equals("RETURNED") && expected.equals(object(sample.get("observedMap")));
+            if (!conforms) {
+                failures.add(reference + " 的实际收集结果不符合空值契约 " + policy + "（" + outcome + "）");
+            }
+        }
+        return conclude(failures, shapes.size() == 2, "缺少各自无重复键的零空值及有空值场景",
+                "toMap 的实际空值和非空路径符合调用契约");
+    }
+
+    static Verdict sublistChanges(Map<String, Object> material) {
+        if (!executed(material)) {
+            return new Verdict("NOT_COVERED", "缺少目标 JDK 的父列表结构变化实测");
+        }
+        text(material, "implementation");
+        text(material, "sublistPath");
+        if (material.get("policyRef") == null) {
+            return new Verdict("NOT_COVERED", "缺少父列表变化后副本或视图的使用契约");
+        }
+        text(material, "policyRef");
+        String policy = choice(material, "viewPolicy", "DETACHED_COPY", "REBOUND_VIEW");
+        var shapes = new HashSet<String>();
+        var failures = new ArrayList<String>();
+        for (var sample : objects(material.get("samples"))) {
+            String reference = text(sample, "observationRef");
+            String operation = choice(sample, "parentChange", "ADD", "REMOVE");
+            var before = sequence(sample, "parentBefore");
+            var after = new ArrayList<>(before);
+            int from = index(sample, "from");
+            int to = index(sample, "to");
+            int change = index(sample, "changeIndex");
+            if (from >= to || to > before.size() || change > before.size()
+                    || operation.equals("REMOVE") && change == before.size()) {
+                throw Problem.bad("父子列表样本的下标超出范围");
+            }
+            if (operation.equals("ADD")) {
+                after.add(change, text(sample, "addedValue"));
+            } else {
+                after.remove(change);
+            }
+            if (!after.equals(sequence(sample, "parentAfterChange"))) {
+                continue;
+            }
+            String outcome = choice(sample, "outcome", "ACCESSED", "CONCURRENT_MODIFICATION", "UNRELATED_FAILURE");
+            if (outcome.equals("UNRELATED_FAILURE") || policy.equals("REBOUND_VIEW") && to > after.size()) {
+                continue;
+            }
+            shapes.add(operation);
+            if (outcome.equals("CONCURRENT_MODIFICATION")) {
+                failures.add(reference + "：父列表 " + operation + " 后实际访问视图失败");
+                continue;
+            }
+            boolean detached = policy.equals("DETACHED_COPY");
+            var expectedView = new ArrayList<>((detached ? before : after).subList(from, to));
+            boolean correctRead = expectedView.equals(sequence(sample, "observedView"));
+            String replacement = text(sample, "editedValue");
+            if (expectedView.get(0).equals(replacement)) {
+                throw Problem.bad("视图修改测试需要对首元素执行可观察的替换");
+            }
+            expectedView.set(0, replacement);
+            if (!detached) {
+                after.set(from, replacement);
+            }
+            if (!correctRead || !expectedView.equals(sequence(sample, "viewAfterEdit"))
+                    || !after.equals(sequence(sample, "parentAfterEdit"))) {
+                failures.add(reference + "：遍历或修改越过已登记的子列表边界");
+            }
+        }
+        return conclude(failures, shapes.containsAll(Set.of("ADD", "REMOVE")),
+                "缺少可确认的父列表插入和删除后的遍历、修改观察", "子列表在父列表插入及删除后符合调用契约");
+    }
+
     static Verdict mapNulls(Map<String, Object> material) {
         if (!executed(material)) {
             return new Verdict("NOT_COVERED", "缺少目标 JDK 的 Map 写入实测");
@@ -169,6 +291,21 @@ final class CollectionEvidence {
             return number;
         }
         throw Problem.bad("集合排序证据缺少元素 " + id + " 的比较等级");
+    }
+
+    private static List<String> sequence(Map<String, Object> sample, String key) {
+        if (!(sample.get(key) instanceof List<?> values)
+                || values.stream().anyMatch(value -> !(value instanceof String))) {
+            throw Problem.bad("集合证据字段需要有序的字符串列表 " + key);
+        }
+        return values.stream().map(String.class::cast).toList();
+    }
+
+    private static int index(Map<String, Object> sample, String key) {
+        if (sample.get(key) instanceof Integer number && number >= 0) {
+            return number;
+        }
+        throw Problem.bad("集合证据字段需要非负整数 " + key);
     }
 
     private static Verdict conclude(List<String> failures, boolean complete, String gap, String success) {

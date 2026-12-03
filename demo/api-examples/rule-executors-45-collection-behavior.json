@@ -1,0 +1,2373 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "title": "收集为 Map 时的空值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 13,
+          "physicalPage": 16,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「收集为 Map 时的空值」场景。",
+        "decision": "在使用 java.util.stream.Collectors 类的 toMap()方法转为 Map 集合时，一定要注意当 value 为 null 时会抛 NPE 异常。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「收集为 Map 时的空值」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "collector-null-values@1",
+        "summary": "在目标 JDK 对非空和空 value mapper 结果执行 toMap，核对调用方过滤、替代或显式拒绝契约。重复键单独核对。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "title": "父子列表结构变化",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 14,
+          "physicalPage": 17,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「父子列表结构变化」场景。",
+        "decision": "在 subList 场景中，高度注意对父集合元素的增加或删除，均会导致子列表的遍历、增加、删除产生 ConcurrentModificationException 异常。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「父子列表结构变化」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "sublist-parent-changes@1",
+        "summary": "执行父列表插入、删除后的子列表遍历和修改，比较隔离副本或重新获取视图的行为。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-a0d852c5-750e-45cb-bbd2-aac835661d8e",
+    "currentSnapshotId": "snapshot-a0d852c5-750e-45cb-bbd2-aac835661d8e",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/CollectionBehavior.java",
+          "evidenceEnvironment": "controlled-jdk-collection-behavior",
+          "evidenceTarget": "catalog-pipeline"
+        }
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/CollectionBehavior.java",
+          "evidenceEnvironment": "controlled-jdk-collection-behavior",
+          "evidenceTarget": "catalog-pipeline"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "title": "收集为 Map 时的空值",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 13,
+          "physicalPage": 16,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「收集为 Map 时的空值」场景。",
+        "decision": "在使用 java.util.stream.Collectors 类的 toMap()方法转为 Map 集合时，一定要注意当 value 为 null 时会抛 NPE 异常。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「收集为 Map 时的空值」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "collector-null-values@1",
+        "summary": "在目标 JDK 对非空和空 value mapper 结果执行 toMap，核对调用方过滤、替代或显式拒绝契约。重复键单独核对。"
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "title": "父子列表结构变化",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 14,
+          "physicalPage": 17,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「父子列表结构变化」场景。",
+        "decision": "在 subList 场景中，高度注意对父集合元素的增加或删除，均会导致子列表的遍历、增加、删除产生 ConcurrentModificationException 异常。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「父子列表结构变化」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "sublist-parent-changes@1",
+        "summary": "执行父列表插入、删除后的子列表遍历和修改，比较隔离副本或重新获取视图的行为。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T12:42:30.066087600Z"
+  },
+  "firstRun": {
+    "runId": "run-65105808-f00a-43d3-a071-b6c0d4d36139",
+    "baseSha": "8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+    "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+    "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e9c54f333b9a88be2849ea009cdf8730c5b9f193b97b9cff4434c9c40e44f2d3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4f1058beccf1a883f1378ddeb3bf3368f26405c535b49ca9213cc36aa9507181",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "48475d859654e3e07e2ad07f63e4197aa1aeecb386d62be36e5ebb66985fbaea",
+        "title": "收集为 Map 时的空值",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+            "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2dc371d2-5f10-4da3-98e9-35fa293d9a09",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "d26b941a5fb932ca4d0055a05f4d03ecd649c754187be500d2b1a1cdb894a8fa",
+        "title": "父子列表结构变化",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+            "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cea89439-cfdf-4052-bbbd-7813221aaa0c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "48475d859654e3e07e2ad07f63e4197aa1aeecb386d62be36e5ebb66985fbaea",
+        "title": "收集为 Map 时的空值",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+            "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2dc371d2-5f10-4da3-98e9-35fa293d9a09",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "d26b941a5fb932ca4d0055a05f4d03ecd649c754187be500d2b1a1cdb894a8fa",
+        "title": "父子列表结构变化",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+            "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cea89439-cfdf-4052-bbbd-7813221aaa0c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "baselineEvidenceIds": [
+          "evidence-bcfcaa34-f8c5-4b84-888b-be33e873260c"
+        ],
+        "headEvidenceIds": [
+          "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+          "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "baselineEvidenceIds": [
+          "evidence-5c3f8283-369a-4e23-9d18-9e1b170ebff2"
+        ],
+        "headEvidenceIds": [
+          "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+          "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-c1907653-45b8-48b5-8ffb-988e6228795e",
+    "baseSha": "8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+    "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+    "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e9c54f333b9a88be2849ea009cdf8730c5b9f193b97b9cff4434c9c40e44f2d3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4f1058beccf1a883f1378ddeb3bf3368f26405c535b49ca9213cc36aa9507181",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "48475d859654e3e07e2ad07f63e4197aa1aeecb386d62be36e5ebb66985fbaea",
+        "title": "收集为 Map 时的空值",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+            "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2dc371d2-5f10-4da3-98e9-35fa293d9a09",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "d26b941a5fb932ca4d0055a05f4d03ecd649c754187be500d2b1a1cdb894a8fa",
+        "title": "父子列表结构变化",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+            "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cea89439-cfdf-4052-bbbd-7813221aaa0c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "48475d859654e3e07e2ad07f63e4197aa1aeecb386d62be36e5ebb66985fbaea",
+        "title": "收集为 Map 时的空值",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+            "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2dc371d2-5f10-4da3-98e9-35fa293d9a09",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+        "identity": "d26b941a5fb932ca4d0055a05f4d03ecd649c754187be500d2b1a1cdb894a8fa",
+        "title": "父子列表结构变化",
+        "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+            "path": "app-web/src/main/java/example/CollectionBehavior.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+            "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cea89439-cfdf-4052-bbbd-7813221aaa0c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+        "baselineEvidenceIds": [
+          "evidence-bcfcaa34-f8c5-4b84-888b-be33e873260c"
+        ],
+        "headEvidenceIds": [
+          "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+          "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "HIT",
+        "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+        "baselineEvidenceIds": [
+          "evidence-5c3f8283-369a-4e23-9d18-9e1b170ebff2"
+        ],
+        "headEvidenceIds": [
+          "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+          "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-3e8d53a4-b38c-4d20-aea7-2a08b5e2de11",
+    "baseSha": "8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+    "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+    "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "PASS",
+        "reason": "toMap 的实际空值和非空路径符合调用契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e9c54f333b9a88be2849ea009cdf8730c5b9f193b97b9cff4434c9c40e44f2d3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "status": "PASS",
+        "reason": "子列表在父列表插入及删除后符合调用契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4f1058beccf1a883f1378ddeb3bf3368f26405c535b49ca9213cc36aa9507181",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "PASS",
+        "reason": "toMap 的实际空值和非空路径符合调用契约",
+        "baselineEvidenceIds": [
+          "evidence-bcfcaa34-f8c5-4b84-888b-be33e873260c"
+        ],
+        "headEvidenceIds": [
+          "evidence-4fa7c7eb-536d-42e0-b622-342f993235e4"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "PASS",
+        "reason": "子列表在父列表插入及删除后符合调用契约",
+        "baselineEvidenceIds": [
+          "evidence-5c3f8283-369a-4e23-9d18-9e1b170ebff2"
+        ],
+        "headEvidenceIds": [
+          "evidence-905dea7a-faf5-4014-9a9c-9ec464d0bd60"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-2dc371d2-5f10-4da3-98e9-35fa293d9a09",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-04"
+      ],
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "runId": "run-c1907653-45b8-48b5-8ffb-988e6228795e",
+      "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "title": "收集为 Map 时的空值",
+      "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+      "impact": "在使用 java.util.stream.Collectors 类的 toMap()方法转为 Map 集合时，一定要注意当 value 为 null 时会抛 NPE 异常。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "path": "app-web/src/main/java/example/CollectionBehavior.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+          "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3e8d53a4-b38c-4d20-aea7-2a08b5e2de11",
+      "resolvedHeadSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "resolvedSnapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-65105808-f00a-43d3-a071-b6c0d4d36139",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "changedAt": "2026-12-03T12:42:33.377871200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c1907653-45b8-48b5-8ffb-988e6228795e",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "changedAt": "2026-12-03T12:42:33.820580Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-07be8f55-8adc-4806-b723-54c6f2535280",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+          "changedAt": "2026-12-03T12:42:34.207353300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3e8d53a4-b38c-4d20-aea7-2a08b5e2de11",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+          "changedAt": "2026-12-03T12:42:35.746665900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-cea89439-cfdf-4052-bbbd-7813221aaa0c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-08"
+      ],
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "runId": "run-c1907653-45b8-48b5-8ffb-988e6228795e",
+      "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "title": "父子列表结构变化",
+      "description": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+      "impact": "在 subList 场景中，高度注意对父集合元素的增加或删除，均会导致子列表的遍历、增加、删除产生 ConcurrentModificationException 异常。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "path": "app-web/src/main/java/example/CollectionBehavior.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "909d74196a9b029d3e59b4fa98ca9ed2f5b150ee515cdcef61a481b398836914",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+          "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3e8d53a4-b38c-4d20-aea7-2a08b5e2de11",
+      "resolvedHeadSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "resolvedSnapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-65105808-f00a-43d3-a071-b6c0d4d36139",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "changedAt": "2026-12-03T12:42:33.377871200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c1907653-45b8-48b5-8ffb-988e6228795e",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+          "changedAt": "2026-12-03T12:42:33.820580Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-07be8f55-8adc-4806-b723-54c6f2535280",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+          "changedAt": "2026-12-03T12:42:34.207353300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3e8d53a4-b38c-4d20-aea7-2a08b5e2de11",
+          "snapshotId": "snapshot-f6eab9b6-ed29-454b-967d-6d3579499f99",
+          "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+          "changedAt": "2026-12-03T12:42:35.746665900Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-cd4e43df-4980-4535-af51-e4e5609db1d7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.335452Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.350242300Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少各自无重复键的零空值及有空值场景",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "FILTER",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-2f976748-b095-42f2-bb3e-6dfc8e6b571a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "profile": "sublist-parent-changes@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.350242Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.368096600Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少可确认的父列表插入和删除后的遍历、修改观察",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "viewPolicy": "DETACHED_COPY",
+        "sublistPath": "git:CollectionBehavior/slice",
+        "implementation": "java.util.ArrayList",
+        "samples": [],
+        "policyRef": "contract://collection/rebuild-slice"
+      }
+    },
+    {
+      "evidenceId": "evidence-7c1c55ca-d57d-4a07-a895-de2698328d34",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "policy-USE_DEFAULT",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.911554Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.925473200Z",
+      "status": "PASS",
+      "reason": "toMap 的实际空值和非空路径符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "USE_DEFAULT",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/3",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": "beta"
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "beta"
+            }
+          },
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/4",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": null
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "substitute"
+            }
+          }
+        ],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-689f932d-d89b-46bd-bba3-ccebe3fa8c2b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "policy-REJECT_INPUT",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.925473Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.941224100Z",
+      "status": "PASS",
+      "reason": "toMap 的实际空值和非空路径符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "REJECT_INPUT",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/5",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": "beta"
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "beta"
+            }
+          },
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/6",
+            "outcome": "REJECTED_INPUT",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": null
+              }
+            ]
+          }
+        ],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-4611cd74-96c4-4848-9e04-0a2e38c27006",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "profile": "sublist-parent-changes@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "policy-rebound",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.943239Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.957927600Z",
+      "status": "PASS",
+      "reason": "子列表在父列表插入及删除后符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "viewPolicy": "REBOUND_VIEW",
+        "sublistPath": "git:CollectionBehavior/slice",
+        "implementation": "java.util.ArrayList",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/9",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "ADD",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 0,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "before",
+              "one"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "one"
+            ],
+            "parentAfterEdit": [
+              "first",
+              "updated",
+              "one",
+              "two",
+              "after"
+            ],
+            "editedValue": "updated"
+          },
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/10",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "REMOVE",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 3,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "before",
+              "one",
+              "two"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "one",
+              "two"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "two"
+            ],
+            "parentAfterEdit": [
+              "before",
+              "updated",
+              "two"
+            ],
+            "editedValue": "updated"
+          }
+        ],
+        "policyRef": "contract://collection/rebuild-slice"
+      }
+    },
+    {
+      "evidenceId": "evidence-bcfcaa34-f8c5-4b84-888b-be33e873260c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+      "collectedAt": "2026-12-03T12:42:32.957927Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.973364Z",
+      "status": "PASS",
+      "reason": "toMap 的实际空值和非空路径符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-8aeb8fc319b1",
+        "artifact": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "FILTER",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c/case/1",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": "beta"
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "beta"
+            }
+          },
+          {
+            "observationRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c/case/2",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": null
+              }
+            ],
+            "observedMap": {
+              "a": "alpha"
+            }
+          }
+        ],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-5c3f8283-369a-4e23-9d18-9e1b170ebff2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "profile": "sublist-parent-changes@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+      "collectedAt": "2026-12-03T12:42:32.973364Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:32.973364Z",
+      "status": "PASS",
+      "reason": "子列表在父列表插入及删除后符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-8aeb8fc319b1",
+        "artifact": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "viewPolicy": "DETACHED_COPY",
+        "sublistPath": "git:CollectionBehavior/slice",
+        "implementation": "java.util.ArrayList",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c/case/7",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "ADD",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 0,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "one",
+              "two"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "two"
+            ],
+            "parentAfterEdit": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "editedValue": "updated"
+          },
+          {
+            "observationRef": "ci://collection-behavior/8aeb8fc319b1edfe3dc8caf7bc763e2bbfad805c/case/8",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "REMOVE",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 3,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "before",
+              "one",
+              "two"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "one",
+              "two"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "two"
+            ],
+            "parentAfterEdit": [
+              "before",
+              "one",
+              "two"
+            ],
+            "editedValue": "updated"
+          }
+        ],
+        "policyRef": "contract://collection/rebuild-slice"
+      }
+    },
+    {
+      "evidenceId": "evidence-eac08a96-86b7-4a8e-b307-576d5aed990b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:32.979619Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:33.003927100Z",
+      "status": "HIT",
+      "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2 的实际收集结果不符合空值契约 FILTER（NULL_VALUE_FAILURE）",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "FILTER",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/1",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": "beta"
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "beta"
+            }
+          },
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/2",
+            "outcome": "NULL_VALUE_FAILURE",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": null
+              }
+            ]
+          }
+        ],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-d5e10cb0-8878-4e30-8a98-19c5b5a81790",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "profile": "sublist-parent-changes@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+      "collectedAt": "2026-12-03T12:42:33.003927Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:33.019626400Z",
+      "status": "HIT",
+      "reason": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7：父列表 ADD 后实际访问视图失败；ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8：父列表 REMOVE 后实际访问视图失败",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-edc90a0da5fc",
+        "artifact": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "viewPolicy": "DETACHED_COPY",
+        "sublistPath": "git:CollectionBehavior/slice",
+        "implementation": "java.util.ArrayList",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/7",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "ADD",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 0,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "outcome": "CONCURRENT_MODIFICATION"
+          },
+          {
+            "observationRef": "ci://collection-behavior/edc90a0da5fc1e163777d4d0072c352247a4fa5c/case/8",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "REMOVE",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 3,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "before",
+              "one",
+              "two"
+            ],
+            "outcome": "CONCURRENT_MODIFICATION"
+          }
+        ],
+        "policyRef": "contract://collection/rebuild-slice"
+      }
+    },
+    {
+      "evidenceId": "evidence-4fa7c7eb-536d-42e0-b622-342f993235e4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-04",
+      "ruleVersion": "1.7.0",
+      "profile": "collector-null-values@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "collectedAt": "2026-12-03T12:42:35.355655Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:35.379462800Z",
+      "status": "PASS",
+      "reason": "toMap 的实际空值和非空路径符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-d53f1ff31fef",
+        "artifact": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "nullPolicy": "FILTER",
+        "defaultValue": "substitute",
+        "policyRef": "contract://collection/index",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b/case/1",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": "beta"
+              }
+            ],
+            "observedMap": {
+              "a": "alpha",
+              "b": "beta"
+            }
+          },
+          {
+            "observationRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b/case/2",
+            "outcome": "RETURNED",
+            "mappedValues": [
+              {
+                "key": "a",
+                "value": "alpha"
+              },
+              {
+                "key": "b",
+                "value": null
+              }
+            ],
+            "observedMap": {
+              "a": "alpha"
+            }
+          }
+        ],
+        "pipelineRef": "git:CollectionBehavior/indexed",
+        "valueMapperRef": "git:CollectionBehavior/Entry.value"
+      }
+    },
+    {
+      "evidenceId": "evidence-905dea7a-faf5-4014-9a9c-9ec464d0bd60",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-08",
+      "ruleVersion": "1.7.0",
+      "profile": "sublist-parent-changes@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "environment": "controlled-jdk-collection-behavior",
+      "subjectPath": "app-web/src/main/java/example/CollectionBehavior.java",
+      "target": "catalog-pipeline",
+      "comparisonGroup": "490c90db38c11a6168881dfefaadc6405a6166239bfe472a81242500229e4bde",
+      "sourceRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b",
+      "collectedAt": "2026-12-03T12:42:35.381472Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T12:42:35.381472600Z",
+      "status": "PASS",
+      "reason": "子列表在父列表插入及删除后符合调用契约",
+      "material": {
+        "testCase": "catalog-pipeline",
+        "jobId": "collection-behavior-d53f1ff31fef",
+        "artifact": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-pipeline",
+        "inputBoundary": "nullable mapper and mutations outside the sublist",
+        "assertion": "collector and sublist caller contracts",
+        "executed": true,
+        "viewPolicy": "DETACHED_COPY",
+        "sublistPath": "git:CollectionBehavior/slice",
+        "implementation": "java.util.ArrayList",
+        "samples": [
+          {
+            "observationRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b/case/7",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "ADD",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 0,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "one",
+              "two"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "two"
+            ],
+            "parentAfterEdit": [
+              "first",
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "editedValue": "updated"
+          },
+          {
+            "observationRef": "ci://collection-behavior/d53f1ff31fef882981485ab0de898cbc12fd633b/case/8",
+            "parentBefore": [
+              "before",
+              "one",
+              "two",
+              "after"
+            ],
+            "parentChange": "REMOVE",
+            "from": 1,
+            "to": 3,
+            "changeIndex": 3,
+            "addedValue": "first",
+            "parentAfterChange": [
+              "before",
+              "one",
+              "two"
+            ],
+            "outcome": "ACCESSED",
+            "observedView": [
+              "one",
+              "two"
+            ],
+            "viewAfterEdit": [
+              "updated",
+              "two"
+            ],
+            "parentAfterEdit": [
+              "before",
+              "one",
+              "two"
+            ],
+            "editedValue": "updated"
+          }
+        ],
+        "policyRef": "contract://collection/rebuild-slice"
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-07be8f55-8adc-4806-b723-54c6f2535280",
+    "headSha": "d53f1ff31fef882981485ab0de898cbc12fd633b",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-04",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-bcfcaa34-f8c5-4b84-888b-be33e873260c"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-01-06-08",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionBehavior.java",
+        "environment": "controlled-jdk-collection-behavior",
+        "target": "catalog-pipeline",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-5c3f8283-369a-4e23-9d18-9e1b170ebff2"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

@@ -38,6 +38,7 @@ import calendar_evidence_fixture
 import collection_evidence_fixture
 import java_camel_fixture
 import object_contract_fixture
+import collection_behavior_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1912,6 +1913,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             object_contract_fixture.verify_objects(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-collection-behavior-") as directory:
+        app = Cloud(Path(directory), initializer=collection_behavior_fixture.initialize)
+        try:
+            app.start()
+            collection_behavior_fixture.verify_behavior(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 
