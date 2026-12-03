@@ -1,0 +1,4062 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "库表字段字符规则",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库表字段字符规则」场景。",
+        "decision": "表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。 数据库字段名的修改代价很大， 因为无法进行预发布， 所以字段名称需要慎重考虑。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按真实标识符检查小写字母、数字和下划线。覆盖常见 CREATE、ADD、CHANGE 和 RENAME，模板或无法展开的完整表定义保留未覆盖。",
+        "verification": "核对物理标识符，再复核迁移和应用引用。",
+        "triggerCondition": "MySQL 模块修改静态 SQL 中的库、表或字段声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "引号中的 2item、order_12_item 仍会命中",
+          "order_item 与 item2 通过"
+        ],
+        "parameters": {},
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-identifier-shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-identifier-shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-identifier-shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-identifier-shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-identifier-shape",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "title": "索引名称",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「索引名称」场景。",
+        "decision": "主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查可见索引名称与字段顺序。原生 PRIMARY 按其元数据名称处理；复合索引须登记字段顺序口径。匿名、表达式及无法确认用途的重命名保留未覆盖。",
+        "verification": "核对索引类型、真实字段及顺序，修改命名后复扫。",
+        "triggerCondition": "MySQL 模块修改静态 SQL 中的主键、唯一或普通索引",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "唯一索引用 idx_ 前缀时命中",
+          "uk_email 和 idx_account_id 各用对应字段时通过"
+        ],
+        "parameters": {
+          "compositeIndexNaming": {
+            "type": "TEXT",
+            "required": false,
+            "allowedValues": [
+              "FIELDS_IN_ORDER"
+            ]
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-index-naming",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-index-naming",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-index-naming",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-index-naming",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-index-naming",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "可变文本长度与拆表",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「可变文本长度与拆表」场景。",
+        "decision": "varchar 是可变长字符串，不预先分配存储空间，长度不要超过 5000，如果存储长度大于此值，定义字段类型为 text，独立出来一张表，用主键来对应，避免影响其它字段索引效率。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 引用真实或受控的长度分布、行结构与访问模式，说明字符串的业务上界。 按主键访问和索引影响核对 VARCHAR、TEXT 或关联表拆分的方案。",
+        "coverageBoundary": "检查 VARCHAR 字面声明长度。记录与长度分布、访问模式、TEXT 或关联表方案有关的评审依据。",
+        "verification": "核对数据范围及读写方式，评估 TEXT 或按主键关联拆分，并复扫。",
+        "triggerCondition": "MySQL 模块修改含 VARCHAR 列的静态 SQL 或收到关联结构评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "VARCHAR(5001) 命中源码检查",
+          "VARCHAR(5000) 通过长度检查"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "data-and-access-shape",
+            "fact": "引用真实或受控的长度分布、行结构与访问模式，说明字符串的业务上界。"
+          },
+          {
+            "criterionId": "storage-layout",
+            "fact": "按主键访问和索引影响核对 VARCHAR、TEXT 或关联表拆分的方案。",
+            "exceptionCondition": "已批准保留现有结构，提供对应的读写限制、索引影响和审批依据。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-varchar-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-varchar-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-varchar-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-varchar-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-varchar-length",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-7552a04c-bad3-4436-aacf-dd6d8ee47fc7",
+    "currentSnapshotId": "snapshot-7552a04c-bad3-4436-aacf-dd6d8ee47fc7",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "compositeIndexNaming": "FIELDS_IN_ORDER"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/new.sql",
+          "evidenceEnvironment": "mysql-structural-review",
+          "evidenceTarget": "varchar-storage"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "库表字段字符规则",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库表字段字符规则」场景。",
+        "decision": "表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。 数据库字段名的修改代价很大， 因为无法进行预发布， 所以字段名称需要慎重考虑。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按真实标识符检查小写字母、数字和下划线。覆盖常见 CREATE、ADD、CHANGE 和 RENAME，模板或无法展开的完整表定义保留未覆盖。",
+        "verification": "核对物理标识符，再复核迁移和应用引用。",
+        "triggerCondition": "MySQL 模块修改静态 SQL 中的库、表或字段声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "引号中的 2item、order_12_item 仍会命中",
+          "order_item 与 item2 通过"
+        ],
+        "parameters": {},
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "title": "索引名称",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「索引名称」场景。",
+        "decision": "主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查可见索引名称与字段顺序。原生 PRIMARY 按其元数据名称处理；复合索引须登记字段顺序口径。匿名、表达式及无法确认用途的重命名保留未覆盖。",
+        "verification": "核对索引类型、真实字段及顺序，修改命名后复扫。",
+        "triggerCondition": "MySQL 模块修改静态 SQL 中的主键、唯一或普通索引",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "唯一索引用 idx_ 前缀时命中",
+          "uk_email 和 idx_account_id 各用对应字段时通过"
+        ],
+        "parameters": {
+          "compositeIndexNaming": {
+            "type": "TEXT",
+            "required": false,
+            "allowedValues": [
+              "FIELDS_IN_ORDER"
+            ]
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "可变文本长度与拆表",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「可变文本长度与拆表」场景。",
+        "decision": "varchar 是可变长字符串，不预先分配存储空间，长度不要超过 5000，如果存储长度大于此值，定义字段类型为 text，独立出来一张表，用主键来对应，避免影响其它字段索引效率。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 引用真实或受控的长度分布、行结构与访问模式，说明字符串的业务上界。 按主键访问和索引影响核对 VARCHAR、TEXT 或关联表拆分的方案。",
+        "coverageBoundary": "检查 VARCHAR 字面声明长度。记录与长度分布、访问模式、TEXT 或关联表方案有关的评审依据。",
+        "verification": "核对数据范围及读写方式，评估 TEXT 或按主键关联拆分，并复扫。",
+        "triggerCondition": "MySQL 模块修改含 VARCHAR 列的静态 SQL 或收到关联结构评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "VARCHAR(5001) 命中源码检查",
+          "VARCHAR(5000) 通过长度检查"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "data-and-access-shape",
+            "fact": "引用真实或受控的长度分布、行结构与访问模式，说明字符串的业务上界。"
+          },
+          {
+            "criterionId": "storage-layout",
+            "fact": "按主键访问和索引影响核对 VARCHAR、TEXT 或关联表拆分的方案。",
+            "exceptionCondition": "已批准保留现有结构，提供对应的读写限制、索引影响和审批依据。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:41:02.956194900Z"
+  },
+  "firstRun": {
+    "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+    "baseSha": "fd32b42c7a6d766d65e07b1773f609efc012230c",
+    "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+    "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 5,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "4b6f995abcf76c1415597e30e465b5b580e504dfd3a788738330ac97109fddb0",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-999f6287-a6c2-4de9-a1ca-8f4fc4ea3dc6",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "b377e9d6ec9429c1bde5c78e81f3c5f0e9e1d71636b3bf403aaa1e8cd9d5a5a7",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-39b21595-e964-40b0-8b82-97e7f8529acd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "393bf9c6205b0a72d68056dc22f7c87f60d8926658d89697ded9f9179825eb79",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3c2492ef-381b-428b-bbc1-7f233541ffd3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "18997328790e59d6f964e38bfb5152a5799ea771ff420192bc5612d031c3c896",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "944e99ddaa720d3bc76073f9e2d238ba4b8896b02917be2835d41434ef36a473",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "105ff4af831ec81cbba9f546db3fc4aa69a4db8e5a3df7cf21e06e0de91ed206",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "bc55b649a60756b1370fa75fb2d6ce214975533efe429d4f61769ce0e659f5eb",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ec90230-7cea-442f-8df3-f8f5f6223db3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "cf5440c3642a0090eecfd69ecd20196b0c4e7744f5285c71e53629b80bb7b564",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "f970edefc7929d3ee4df2d9d8032dc447f4743da1d117b33d174b82d9f5d80bf",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a616bcda-f469-47d9-94bd-80084621c479",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "65e936680555f9417d4f2d5471b53edc4f76a811743defe0a25acb39a4cb2645",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "4b6f995abcf76c1415597e30e465b5b580e504dfd3a788738330ac97109fddb0",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-999f6287-a6c2-4de9-a1ca-8f4fc4ea3dc6",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "b377e9d6ec9429c1bde5c78e81f3c5f0e9e1d71636b3bf403aaa1e8cd9d5a5a7",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-39b21595-e964-40b0-8b82-97e7f8529acd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "393bf9c6205b0a72d68056dc22f7c87f60d8926658d89697ded9f9179825eb79",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3c2492ef-381b-428b-bbc1-7f233541ffd3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "bc55b649a60756b1370fa75fb2d6ce214975533efe429d4f61769ce0e659f5eb",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ec90230-7cea-442f-8df3-f8f5f6223db3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "f970edefc7929d3ee4df2d9d8032dc447f4743da1d117b33d174b82d9f5d80bf",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a616bcda-f469-47d9-94bd-80084621c479",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "environment": "mysql-structural-review",
+        "target": "varchar-storage",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+    "baseSha": "fd32b42c7a6d766d65e07b1773f609efc012230c",
+    "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+    "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "4b6f995abcf76c1415597e30e465b5b580e504dfd3a788738330ac97109fddb0",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-999f6287-a6c2-4de9-a1ca-8f4fc4ea3dc6",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "b377e9d6ec9429c1bde5c78e81f3c5f0e9e1d71636b3bf403aaa1e8cd9d5a5a7",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-39b21595-e964-40b0-8b82-97e7f8529acd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "393bf9c6205b0a72d68056dc22f7c87f60d8926658d89697ded9f9179825eb79",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3c2492ef-381b-428b-bbc1-7f233541ffd3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "18997328790e59d6f964e38bfb5152a5799ea771ff420192bc5612d031c3c896",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "944e99ddaa720d3bc76073f9e2d238ba4b8896b02917be2835d41434ef36a473",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "105ff4af831ec81cbba9f546db3fc4aa69a4db8e5a3df7cf21e06e0de91ed206",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "bc55b649a60756b1370fa75fb2d6ce214975533efe429d4f61769ce0e659f5eb",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ec90230-7cea-442f-8df3-f8f5f6223db3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "cf5440c3642a0090eecfd69ecd20196b0c4e7744f5285c71e53629b80bb7b564",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "f970edefc7929d3ee4df2d9d8032dc447f4743da1d117b33d174b82d9f5d80bf",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a616bcda-f469-47d9-94bd-80084621c479",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "65e936680555f9417d4f2d5471b53edc4f76a811743defe0a25acb39a4cb2645",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "4b6f995abcf76c1415597e30e465b5b580e504dfd3a788738330ac97109fddb0",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-999f6287-a6c2-4de9-a1ca-8f4fc4ea3dc6",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "b377e9d6ec9429c1bde5c78e81f3c5f0e9e1d71636b3bf403aaa1e8cd9d5a5a7",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "TABLE::2order",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-39b21595-e964-40b0-8b82-97e7f8529acd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "393bf9c6205b0a72d68056dc22f7c87f60d8926658d89697ded9f9179825eb79",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3c2492ef-381b-428b-bbc1-7f233541ffd3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "bc55b649a60756b1370fa75fb2d6ce214975533efe429d4f61769ce0e659f5eb",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "2order.idx_code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ec90230-7cea-442f-8df3-f8f5f6223db3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+        "identity": "f970edefc7929d3ee4df2d9d8032dc447f4743da1d117b33d174b82d9f5d80bf",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+            "path": "ledger-mybatis/src/main/resources/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "2order.code",
+            "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a616bcda-f469-47d9-94bd-80084621c479",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "environment": "mysql-structural-review",
+        "target": "varchar-storage",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+    "baseSha": "fd32b42c7a6d766d65e07b1773f609efc012230c",
+    "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+    "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "18997328790e59d6f964e38bfb5152a5799ea771ff420192bc5612d031c3c896",
+        "title": "库名字符不符合约定",
+        "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "SCHEMA::TestSchema",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE DATABASE TestSchema;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "944e99ddaa720d3bc76073f9e2d238ba4b8896b02917be2835d41434ef36a473",
+        "title": "表名字符不符合约定",
+        "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "TABLE::2order",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "CREATE TABLE `2order` (",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "105ff4af831ec81cbba9f546db3fc4aa69a4db8e5a3df7cf21e06e0de91ed206",
+        "title": "列名字符不符合约定",
+        "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+        "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+        "evidence": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "COLUMN:2order:order_12_item",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  `order_12_item` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "cf5440c3642a0090eecfd69ecd20196b0c4e7744f5285c71e53629b80bb7b564",
+        "title": "MySQL 索引名称不符合约定",
+        "description": "名称应以 uk_ 开头。",
+        "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+        "evidence": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "2order.idx_code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  UNIQUE KEY idx_code (code),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/old.sql",
+        "identity": "65e936680555f9417d4f2d5471b53edc4f76a811743defe0a25acb39a4cb2645",
+        "title": "VARCHAR 声明长度超过 5000 字符",
+        "description": "声明长度为 5001 个字符。",
+        "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+        "evidence": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+            "path": "ledger-mybatis/src/main/resources/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "2order.code",
+            "fileDigest": "942d522e1570c3b84fa590fb7313d3de5aba9f5065cebf3b9e7953bda15a8966",
+            "anchorText": "  code VARCHAR(5001),",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "environment": "mysql-structural-review",
+        "target": "varchar-storage",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-4f851882-af39-4d64-b042-fbd7e11d5f29"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-0ec90230-7cea-442f-8df3-f8f5f6223db3",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-05"
+      ],
+      "ruleId": "SS-05-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-index-naming",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "assignmentCommitShas": [
+        "6e67c9fdc96631364b13bddeba5f792b344f7661"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+      "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "title": "MySQL 索引名称不符合约定",
+      "description": "名称应以 uk_ 开头。",
+      "impact": "主键索引名为 pk_字段名；唯一索引名为 uk_字段名；普通索引名则为 idx_字段名。",
+      "verification": "按索引类型及字段顺序调整名称，并复核迁移影响。",
+      "evidence": [
+        {
+          "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "path": "ledger-mybatis/src/main/resources/new.sql",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "2order.idx_code",
+          "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+          "anchorText": "  UNIQUE KEY idx_code (code),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+      "resolvedHeadSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "resolvedSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:04.452787200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:05.800362Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+          "changedAt": "2026-12-03T02:41:06.080038500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+          "changedAt": "2026-12-03T02:41:08.670515500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-39b21595-e964-40b0-8b82-97e7f8529acd",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-02"
+      ],
+      "ruleId": "SS-05-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-identifier-shape",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "assignmentCommitShas": [
+        "6e67c9fdc96631364b13bddeba5f792b344f7661"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+      "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "title": "表名字符不符合约定",
+      "description": "表名 2order 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+      "impact": "表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。 数据库字段名的修改代价很大， 因为无法进行预发布， 所以字段名称需要慎重考虑。",
+      "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+      "evidence": [
+        {
+          "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "path": "ledger-mybatis/src/main/resources/new.sql",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "TABLE::2order",
+          "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+          "anchorText": "CREATE TABLE `2order` (",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+      "resolvedHeadSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "resolvedSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:04.452787200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:05.800362Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+          "changedAt": "2026-12-03T02:41:06.080038500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+          "changedAt": "2026-12-03T02:41:08.670515500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3c2492ef-381b-428b-bbc1-7f233541ffd3",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-02"
+      ],
+      "ruleId": "SS-05-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-identifier-shape",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "assignmentCommitShas": [
+        "6e67c9fdc96631364b13bddeba5f792b344f7661"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+      "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "title": "列名字符不符合约定",
+      "description": "列名 order_12_item 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+      "impact": "表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。 数据库字段名的修改代价很大， 因为无法进行预发布， 所以字段名称需要慎重考虑。",
+      "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+      "evidence": [
+        {
+          "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "path": "ledger-mybatis/src/main/resources/new.sql",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "COLUMN:2order:order_12_item",
+          "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+          "anchorText": "  `order_12_item` INT,",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+      "resolvedHeadSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "resolvedSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:04.452787200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:05.800362Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+          "changedAt": "2026-12-03T02:41:06.080038500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+          "changedAt": "2026-12-03T02:41:08.670515500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-999f6287-a6c2-4de9-a1ca-8f4fc4ea3dc6",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-02"
+      ],
+      "ruleId": "SS-05-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-identifier-shape",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "assignmentCommitShas": [
+        "6e67c9fdc96631364b13bddeba5f792b344f7661"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+      "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "title": "库名字符不符合约定",
+      "description": "库名 TestSchema 应使用小写字母、数字和下划线，且数字不能开头或独立夹在下划线之间。",
+      "impact": "表名、字段名必须使用小写字母或数字，禁止出现数字开头，禁止两个下划线中间只出现数字。 数据库字段名的修改代价很大， 因为无法进行预发布， 所以字段名称需要慎重考虑。",
+      "verification": "调整物理标识符，复核迁移脚本及应用引用。",
+      "evidence": [
+        {
+          "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "path": "ledger-mybatis/src/main/resources/new.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "SCHEMA::TestSchema",
+          "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+          "anchorText": "CREATE DATABASE TestSchema;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+      "resolvedHeadSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "resolvedSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:04.452787200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:05.800362Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+          "changedAt": "2026-12-03T02:41:06.080038500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+          "changedAt": "2026-12-03T02:41:08.670515500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a616bcda-f469-47d9-94bd-80084621c479",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-08"
+      ],
+      "ruleId": "SS-05-01-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-varchar-length",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "assignmentCommitShas": [
+        "6e67c9fdc96631364b13bddeba5f792b344f7661"
+      ],
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+      "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+      "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "title": "VARCHAR 声明长度超过 5000 字符",
+      "description": "声明长度为 5001 个字符。",
+      "impact": "varchar 是可变长字符串，不预先分配存储空间，长度不要超过 5000，如果存储长度大于此值，定义字段类型为 text，独立出来一张表，用主键来对应，避免影响其它字段索引效率。",
+      "verification": "根据长度分布、读写与索引要求，评估 TEXT 或按主键关联拆分。",
+      "evidence": [
+        {
+          "revision": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "path": "ledger-mybatis/src/main/resources/new.sql",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "2order.code",
+          "fileDigest": "7e37c692d01fa74abfe5d3304a2d578cfc148d0bbe031861e4ef9ca4bd044810",
+          "anchorText": "  code VARCHAR(5001),",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+      "resolvedHeadSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "resolvedSnapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6afab95b-33f1-4b4e-8de9-369ae288d336",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:04.466859400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ad23a5db-38ee-4d37-b0e9-4e170a63ef26",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "6e67c9fdc96631364b13bddeba5f792b344f7661",
+          "changedAt": "2026-12-03T02:41:05.800362Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+          "changedAt": "2026-12-03T02:41:06.080038500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-38bb6e71-81fd-495a-8ee4-bf59fa598c4a",
+          "snapshotId": "snapshot-20579ec3-3650-4ed8-a689-b31069ca8492",
+          "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+          "changedAt": "2026-12-03T02:41:08.677258Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-4f851882-af39-4d64-b042-fbd7e11d5f29",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-08",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "4832047d94bc4b9eecff982cfd51f77cc0a87b3c",
+      "environment": "mysql-structural-review",
+      "subjectPath": "ledger-mybatis/src/main/resources/new.sql",
+      "target": "varchar-storage",
+      "comparisonGroup": "varchar-storage",
+      "sourceRef": "review://fixture/varchar",
+      "collectedAt": "2026-12-03T02:41:07.479952Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:41:07.498284400Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "varchar-storage",
+        "reviewRef": "review://fixture/varchar",
+        "observations": [
+          {
+            "criterionId": "data-and-access-shape",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/length-distribution",
+            "observedFact": "按实际长度和访问索引确认声明上限为 5000。"
+          },
+          {
+            "criterionId": "storage-layout",
+            "decision": "SATISFIED",
+            "reference": "review://fixture/storage",
+            "observedFact": "已核对可接受输入边界，不需要新增 TEXT 或附表。"
+          }
+        ]
+      }
+    }
+  ],
+  "incompleteRecheck": {
+    "runId": "run-69b682bc-2d44-45b8-b004-3938b0c44710",
+    "headSha": "f00ad96de6b0b8613973bbc755163fe5a9104885",
+    "status": "PARTIAL",
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "97c851c7b0dc517bf7c19a4823d5e52ed9e0e862c322fe711988982e250ec74c",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-identifier-shape",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2145ed85252de36ec46e809d3b93c59b72ccaba738b586d371400c90523d1084",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-index-naming",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/good.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/unknown.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b11e131e14bd6cdc54ca293a73a08ccdf052c2d05155e7a6dd34122ce72ed89a",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-varchar-length",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  }
+}

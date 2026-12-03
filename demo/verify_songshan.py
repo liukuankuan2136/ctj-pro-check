@@ -19,6 +19,7 @@ import identifier_fixture
 import layout_fixture
 import method_order_fixture
 import mysql_checklist_fixture
+import mysql_ddl_fixture
 import punctuation_fixture
 import review_checklist_fixture
 from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
@@ -1715,6 +1716,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             method_order_fixture.method_order_rules(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-mysql-ddl-") as directory:
+        app = Cloud(Path(directory), initializer=mysql_ddl_fixture.initialize,
+                    extra_environment={"PROCHECK_DEMO_MYSQL": "true"})
+        try:
+            app.start()
+            mysql_ddl_fixture.ddl_rules(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

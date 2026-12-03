@@ -8,6 +8,7 @@ from songshan_code_review import CODE_REVIEW_CHECKLISTS
 from songshan_design_review import DESIGN_REVIEW_CHECKLISTS
 from songshan_error_review import ERROR_REVIEW_CHECKLISTS
 from songshan_mysql_review import MYSQL_REVIEW_CHECKLISTS
+from songshan_mysql_ddl import MYSQL_DDL_AUTOMATION, MYSQL_VARCHAR_REVIEW
 from songshan_review_checklists import REVIEW_CHECKLISTS
 from songshan_naming_review import NAMING_REVIEW_CHECKLISTS, WORDING_REVIEW_CHECKLISTS
 from collections import Counter
@@ -59,6 +60,7 @@ METHOD = {
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
 AUTOMATION = {
+    **MYSQL_DDL_AUTOMATION,
     "SS-01-01-01": {
         "detectorId": "java.identifier-ends",
         "triggerCondition": "本模块新增或修改 Java 的包段、类型、方法或变量声明",
@@ -309,7 +311,7 @@ EVIDENCE_PROFILES = {
     },
 }
 CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | WORDING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
-              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS)
+              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS | MYSQL_VARCHAR_REVIEW)
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": AUTOMATION.get(rule, {}).get(
