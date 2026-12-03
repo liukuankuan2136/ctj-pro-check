@@ -44,6 +44,7 @@ import error_delivery_fixture
 import transaction_result_fixture
 import test_automation_fixture
 import air_evidence_fixture
+import catch_review_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -344,15 +345,22 @@ class MappedCatch {
 """)
     commit(app.repo, "Audit an issue with two catalog sources", 16)
     legacy = {**binding("CR-08.java-empty-catch"), "ruleVersion": "1"}
-    app.publish(app.snapshot(), [legacy, binding("SS-02-02-04")])
+    target = "example/MappedCatch/run():catch:NumberFormatException:1"
+    app.publish(app.snapshot(), [legacy, dict(binding(catch_review_fixture.RULE),
+                                               parameters=catch_review_fixture.review_parameters(path, target))])
+    revision = git(app.repo, "rev-parse", "HEAD")
+    catch_review_fixture.submit(app, revision, "review://empty-catch", [
+        {"criterionId": "propagation-or-recovery", "decision": "VIOLATED", "observedFact": "异常未处理",
+         "reference": "test://empty-catch"}
+    ], subject=path, target=target)
     run = app.runtime(app.scan())
     require(run["createdFindingCount"] == 1 and len(run["newHits"]) == 1, run["newHits"])
     hit = run["newHits"][0]
     require(hit["ruleId"] == "CR-08.java-empty-catch" and hit["subjectPath"] == path
             and hit["relatedRules"][0]["ruleId"] == "SS-02-02-04", hit)
-    require(any(row["ruleId"] == "SS-02-02-04" and row["status"] == "NOT_COVERED"
-                and row["activationStatus"] == "EVIDENCE_REQUIRED" for row in run["coverage"]), run["coverage"])
-    print("PASS partial mapping: one finding from the project detector and independent evidence gap")
+    require(any(row["ruleId"] == "SS-02-02-04" and row["status"] == "NOT_TRIGGERED"
+                and row["activationStatus"] == "EVIDENCE_READY" for row in run["coverage"]), run["coverage"])
+    print("PASS partial mapping: the project detector owns the empty catch even when a review is submitted")
 
 
 DECLARATIONS = JAVA + "Declarations.java"
@@ -1966,6 +1974,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             air_evidence_fixture.verify_air(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-catch-review-") as directory:
+        app = Cloud(Path(directory), initializer=catch_review_fixture.initialize)
+        try:
+            app.start()
+            catch_review_fixture.verify_catches(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

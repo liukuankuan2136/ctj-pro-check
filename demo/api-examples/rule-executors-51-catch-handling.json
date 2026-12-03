@@ -1,0 +1,1722 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "title": "Java 空 catch",
+        "category": "GENERAL",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "severity": "MINOR",
+        "triggerCondition": "Java 源码改动",
+        "passCondition": "新增或改动的 catch 块含实际语句",
+        "decision": "只判断语句结构。只含空白、注释或空语句的 catch 是空块。",
+        "examples": [
+          "catch (Exception e) { /* ignored */ ; } 命中",
+          "catch (Exception e) { log(e); } 通过"
+        ],
+        "parameters": {},
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.empty-catch",
+            "ruleVersion": "1",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.empty-catch",
+            "ruleVersion": "1",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.empty-catch",
+            "ruleVersion": "1",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.empty-catch",
+            "ruleVersion": "1",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.empty-catch",
+            "ruleVersion": "1",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "capability": "AUTOMATED",
+        "relatedRules": [
+          {
+            "ruleId": "SS-02-02-04",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "title": "异常处置与继续传播",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.02",
+          "section": "异常处理",
+          "level": "MANDATORY",
+          "page": 30,
+          "physicalPage": 33,
+          "parentRuleId": null
+        },
+        "capability": "PARTIAL_MAPPING",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「异常处置与继续传播」场景。",
+        "decision": "捕获异常是为了处理它，不要捕获了却什么都不处理而抛弃之，如果不想处理它，请将该异常抛给它的调用者。最外层的业务使用者，必须处理异常，将其转化为用户可以理解的内容。",
+        "evidenceRequirement": "主要材料为try/catch/finally 控制流、异常契约和失败场景。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。 核对捕获后事务的实际终态，或证明该失败路径没有事务与持久化副作用。 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。",
+        "coverageBoundary": "空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "triggerCondition": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「异常处置与继续传播」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "propagation-or-recovery",
+            "fact": "以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。"
+          },
+          {
+            "criterionId": "transaction-outcome",
+            "fact": "核对捕获后事务的实际终态，或证明该失败路径没有事务与持久化副作用。"
+          },
+          {
+            "criterionId": "outer-boundary",
+            "fact": "对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。"
+          }
+        ],
+        "evidenceSubjectKind": "JAVA_CATCH_BODY",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-dbd14382-dbd5-4faf-9e87-c0dc74d6a549",
+    "currentSnapshotId": "snapshot-dbd14382-dbd5-4faf-9e87-c0dc74d6a549",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/Handlers.java",
+          "evidenceEnvironment": "controlled-handler-review",
+          "evidenceTarget": "example/Handlers/save(boolean):catch:IllegalStateException:1"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "title": "Java 空 catch",
+        "category": "GENERAL",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "severity": "MINOR",
+        "triggerCondition": "Java 源码改动",
+        "passCondition": "新增或改动的 catch 块含实际语句",
+        "decision": "只判断语句结构。只含空白、注释或空语句的 catch 是空块。",
+        "examples": [
+          "catch (Exception e) { /* ignored */ ; } 命中",
+          "catch (Exception e) { log(e); } 通过"
+        ],
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "title": "异常处置与继续传播",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.02",
+          "section": "异常处理",
+          "level": "MANDATORY",
+          "page": 30,
+          "physicalPage": 33,
+          "parentRuleId": null
+        },
+        "capability": "PARTIAL_MAPPING",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「异常处置与继续传播」场景。",
+        "decision": "捕获异常是为了处理它，不要捕获了却什么都不处理而抛弃之，如果不想处理它，请将该异常抛给它的调用者。最外层的业务使用者，必须处理异常，将其转化为用户可以理解的内容。",
+        "evidenceRequirement": "主要材料为try/catch/finally 控制流、异常契约和失败场景。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。 核对捕获后事务的实际终态，或证明该失败路径没有事务与持久化副作用。 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。",
+        "coverageBoundary": "空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "triggerCondition": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「异常处置与继续传播」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "propagation-or-recovery",
+            "fact": "以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。"
+          },
+          {
+            "criterionId": "transaction-outcome",
+            "fact": "核对捕获后事务的实际终态，或证明该失败路径没有事务与持久化副作用。"
+          },
+          {
+            "criterionId": "outer-boundary",
+            "fact": "对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。"
+          }
+        ],
+        "evidenceSubjectKind": "JAVA_CATCH_BODY"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:39:31.505975100Z"
+  },
+  "firstRun": {
+    "runId": "run-7446883c-1671-4063-aa52-f9dfa5a75296",
+    "baseSha": "2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+    "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+    "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a8690b0a5ccc9b3a564123f39d3013b93d00c325b778d71edc719b0e81fc72db",
+        "aspect": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "HIT",
+        "reason": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "80e128016724461614e8aee1d51cc8b8035a36b7aa801217cb8fd6026773e4a5",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "756cc7456e839f15317b01bc96739201e175ae55a68c441ea801733a95b879cd",
+        "title": "空 catch",
+        "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+        "verification": "加入实际的异常处理语句并复扫。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [
+          {
+            "ruleId": "SS-02-02-04",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-fd0a2ef4-35c6-45da-83e8-24a5b084b5b3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "5221033570fa74ffeefd3d7b1ef6977219b778a7c49131dc7199fed901bb37a6",
+        "title": "异常处置与继续传播",
+        "description": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 9,
+            "endLine": 12,
+            "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-dc64b4c2-9aa0-489d-92ab-3ef34d9e2d41",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "756cc7456e839f15317b01bc96739201e175ae55a68c441ea801733a95b879cd",
+        "title": "空 catch",
+        "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+        "verification": "加入实际的异常处理语句并复扫。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [
+          {
+            "ruleId": "SS-02-02-04",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-fd0a2ef4-35c6-45da-83e8-24a5b084b5b3",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "5221033570fa74ffeefd3d7b1ef6977219b778a7c49131dc7199fed901bb37a6",
+        "title": "异常处置与继续传播",
+        "description": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 9,
+            "endLine": 12,
+            "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-dc64b4c2-9aa0-489d-92ab-3ef34d9e2d41",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "environment": "controlled-handler-review",
+        "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "status": "HIT",
+        "reason": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "baselineEvidenceIds": [
+          "evidence-3a8b92f8-c859-47ff-9ec0-e6c1f7e6a84f"
+        ],
+        "headEvidenceIds": [
+          "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+        ],
+        "sourceLocation": {
+          "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 9,
+          "endLine": 12,
+          "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+          "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+          "sourceUrl": null
+        }
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-e7fa85e5-4c91-4046-abe8-76b0508299ce",
+    "baseSha": "2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+    "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+    "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a8690b0a5ccc9b3a564123f39d3013b93d00c325b778d71edc719b0e81fc72db",
+        "aspect": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "HIT",
+        "reason": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "80e128016724461614e8aee1d51cc8b8035a36b7aa801217cb8fd6026773e4a5",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "756cc7456e839f15317b01bc96739201e175ae55a68c441ea801733a95b879cd",
+        "title": "空 catch",
+        "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+        "verification": "加入实际的异常处理语句并复扫。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [
+          {
+            "ruleId": "SS-02-02-04",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-fd0a2ef4-35c6-45da-83e8-24a5b084b5b3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "5221033570fa74ffeefd3d7b1ef6977219b778a7c49131dc7199fed901bb37a6",
+        "title": "异常处置与继续传播",
+        "description": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 9,
+            "endLine": 12,
+            "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-dc64b4c2-9aa0-489d-92ab-3ef34d9e2d41",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "756cc7456e839f15317b01bc96739201e175ae55a68c441ea801733a95b879cd",
+        "title": "空 catch",
+        "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+        "verification": "加入实际的异常处理语句并复扫。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 19,
+            "endLine": 21,
+            "symbol": "example/Handlers/audit(boolean)",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [
+          {
+            "ruleId": "SS-02-02-04",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-fd0a2ef4-35c6-45da-83e8-24a5b084b5b3",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/Handlers.java",
+        "identity": "5221033570fa74ffeefd3d7b1ef6977219b778a7c49131dc7199fed901bb37a6",
+        "title": "异常处置与继续传播",
+        "description": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+        "evidence": [
+          {
+            "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+            "path": "app-web/src/main/java/example/Handlers.java",
+            "startLine": 9,
+            "endLine": 12,
+            "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+            "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+            "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-08.java-empty-catch",
+            "relation": "PARTIAL",
+            "gap": "仅能识别空 catch。非空 catch 的传播、恢复及用户提示仍需评审。问题由 CR-08 单次派发。"
+          }
+        ],
+        "findingId": "finding-dc64b4c2-9aa0-489d-92ab-3ef34d9e2d41",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "environment": "controlled-handler-review",
+        "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "status": "HIT",
+        "reason": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+        "baselineEvidenceIds": [
+          "evidence-3a8b92f8-c859-47ff-9ec0-e6c1f7e6a84f"
+        ],
+        "headEvidenceIds": [
+          "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+        ],
+        "sourceLocation": {
+          "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 9,
+          "endLine": 12,
+          "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+          "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+          "sourceUrl": null
+        }
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+    "baseSha": "2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+    "headSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+    "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a8690b0a5ccc9b3a564123f39d3013b93d00c325b778d71edc719b0e81fc72db",
+        "aspect": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "CR-08.java-empty-catch",
+        "ruleVersion": "1",
+        "detectorId": "java.empty-catch",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "80e128016724461614e8aee1d51cc8b8035a36b7aa801217cb8fd6026773e4a5",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "environment": "controlled-handler-review",
+        "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-3a8b92f8-c859-47ff-9ec0-e6c1f7e6a84f"
+        ],
+        "headEvidenceIds": [
+          "evidence-5f961222-67d1-4351-b2a0-cbabbc5914fa"
+        ],
+        "sourceLocation": {
+          "revision": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 9,
+          "endLine": 11,
+          "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+          "fileDigest": "532188ea105eaa95a26b09c58667fd93e431bb7663005070e55fc86f8c7b8059",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            return false;\n        }",
+          "sourceUrl": null
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-dc64b4c2-9aa0-489d-92ab-3ef34d9e2d41",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-02-04"
+      ],
+      "ruleId": "SS-02-02-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/Handlers.java",
+      "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+      "runId": "run-e7fa85e5-4c91-4046-abe8-76b0508299ce",
+      "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "title": "异常处置与继续传播",
+      "description": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+      "impact": "捕获异常是为了处理它，不要捕获了却什么都不处理而抛弃之，如果不想处理它，请将该异常抛给它的调用者。最外层的业务使用者，必须处理异常，将其转化为用户可以理解的内容。",
+      "verification": "绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。",
+      "evidence": [
+        {
+          "revision": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 9,
+          "endLine": 12,
+          "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+          "fileDigest": "6534ffd587ebd335b3463a7f75bde418a3f5ed05c8eb3e38f73fe2b087317a3c",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            System.err.println(\"declined\");\n            return true;\n        }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-659ab14a-4024-457c-9181-ee7f1380a44a"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+      "resolvedHeadSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+      "resolvedSnapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-7446883c-1671-4063-aa52-f9dfa5a75296",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "changedAt": "2026-12-03T13:39:33.251743200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e7fa85e5-4c91-4046-abe8-76b0508299ce",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "changedAt": "2026-12-03T13:39:33.961502500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f9da9a65-8098-4b86-8cf4-f21080bc7a41",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+          "changedAt": "2026-12-03T13:39:34.186282300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+          "changedAt": "2026-12-03T13:39:35.919881900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fd0a2ef4-35c6-45da-83e8-24a5b084b5b3",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "CR-08.java-empty-catch"
+      ],
+      "ruleId": "CR-08.java-empty-catch",
+      "ruleVersion": "1",
+      "detectorId": "java.empty-catch",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+      "assignmentCommitShas": [
+        "f70af5b34d2510f22ef79a50dd3dd435edd164bc"
+      ],
+      "subjectPath": "app-web/src/main/java/example/Handlers.java",
+      "headSha": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+      "runId": "run-f9da9a65-8098-4b86-8cf4-f21080bc7a41",
+      "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "title": "空 catch",
+      "description": "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+      "impact": "只判断语句结构。只含空白、注释或空语句的 catch 是空块。",
+      "verification": "加入实际的异常处理语句并复扫。",
+      "evidence": [
+        {
+          "revision": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 18,
+          "endLine": 20,
+          "symbol": "example/Handlers/audit(boolean)",
+          "fileDigest": "311ce6a5b7c9f9077c85d8cba39b6cf601b3e300659e8ac6508376904f02f85f",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            ; // 尚未处理\n        }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+      "resolvedHeadSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+      "resolvedSnapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7446883c-1671-4063-aa52-f9dfa5a75296",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "changedAt": "2026-12-03T13:39:33.249750500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e7fa85e5-4c91-4046-abe8-76b0508299ce",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+          "changedAt": "2026-12-03T13:39:33.960502700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f9da9a65-8098-4b86-8cf4-f21080bc7a41",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+          "changedAt": "2026-12-03T13:39:34.187282200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f9da9a65-8098-4b86-8cf4-f21080bc7a41",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+          "changedAt": "2026-12-03T13:39:34.759871700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+          "changedAt": "2026-12-03T13:39:35.612926700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-46aef47b-8360-4ca8-a8dd-571b2f4e5e6d",
+          "snapshotId": "snapshot-5464fef3-4e7c-4896-a9c8-059406d3b880",
+          "headSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+          "changedAt": "2026-12-03T13:39:35.919881900Z"
+        }
+      ]
+    }
+  ],
+  "evidenceReports": [
+    {
+      "evidenceId": "evidence-3a8b92f8-c859-47ff-9ec0-e6c1f7e6a84f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+      "environment": "controlled-handler-review",
+      "subjectPath": "app-web/src/main/java/example/Handlers.java",
+      "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "comparisonGroup": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "sourceRef": "review://handler-probe/2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+      "collectedAt": "2026-12-03T13:39:32.081157Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:39:32.087166200Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "reviewRef": "review://handler-probe/2cabc10be0b1b1ee64c2df15e6875a7d60f4a229",
+        "observations": [
+          {
+            "criterionId": "propagation-or-recovery",
+            "observedFact": "失败输入返回 rejected。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/2cabc10be0b1b1ee64c2df15e6875a7d60f4a229#propagation-or-recovery"
+          },
+          {
+            "criterionId": "transaction-outcome",
+            "observedFact": "只读样例，没有事务或持久化操作。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/2cabc10be0b1b1ee64c2df15e6875a7d60f4a229#transaction-outcome"
+          },
+          {
+            "criterionId": "outer-boundary",
+            "observedFact": "失败输入返回 rejected。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/2cabc10be0b1b1ee64c2df15e6875a7d60f4a229#outer-boundary"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-659ab14a-4024-457c-9181-ee7f1380a44a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+      "environment": "controlled-handler-review",
+      "subjectPath": "app-web/src/main/java/example/Handlers.java",
+      "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "comparisonGroup": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "sourceRef": "review://handler-probe/f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+      "collectedAt": "2026-12-03T13:39:32.607615Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:39:32.622667300Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：propagation-or-recovery 以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。：失败输入返回 accepted。；outer-boundary 对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。：失败输入返回 accepted。",
+      "material": {
+        "reviewScope": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "reviewRef": "review://handler-probe/f70af5b34d2510f22ef79a50dd3dd435edd164bc",
+        "observations": [
+          {
+            "criterionId": "propagation-or-recovery",
+            "observedFact": "失败输入返回 accepted。",
+            "decision": "VIOLATED",
+            "reference": "review://handler-probe/f70af5b34d2510f22ef79a50dd3dd435edd164bc#propagation-or-recovery"
+          },
+          {
+            "criterionId": "transaction-outcome",
+            "observedFact": "只读样例，没有事务或持久化操作。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/f70af5b34d2510f22ef79a50dd3dd435edd164bc#transaction-outcome"
+          },
+          {
+            "criterionId": "outer-boundary",
+            "observedFact": "失败输入返回 accepted。",
+            "decision": "VIOLATED",
+            "reference": "review://handler-probe/f70af5b34d2510f22ef79a50dd3dd435edd164bc#outer-boundary"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5f961222-67d1-4351-b2a0-cbabbc5914fa",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-04",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+      "environment": "controlled-handler-review",
+      "subjectPath": "app-web/src/main/java/example/Handlers.java",
+      "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "comparisonGroup": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+      "sourceRef": "review://handler-probe/22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+      "collectedAt": "2026-12-03T13:39:35.535533Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:39:35.562430500Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "reviewRef": "review://handler-probe/22a5c9116b7e487c887f8f910c69564ba70c5ffb",
+        "observations": [
+          {
+            "criterionId": "propagation-or-recovery",
+            "observedFact": "失败输入返回 rejected。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/22a5c9116b7e487c887f8f910c69564ba70c5ffb#propagation-or-recovery"
+          },
+          {
+            "criterionId": "transaction-outcome",
+            "observedFact": "只读样例，没有事务或持久化操作。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/22a5c9116b7e487c887f8f910c69564ba70c5ffb#transaction-outcome"
+          },
+          {
+            "criterionId": "outer-boundary",
+            "observedFact": "失败输入返回 rejected。",
+            "decision": "SATISFIED",
+            "reference": "review://handler-probe/22a5c9116b7e487c887f8f910c69564ba70c5ffb#outer-boundary"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-f9da9a65-8098-4b86-8cf4-f21080bc7a41",
+    "headSha": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Handlers.java",
+        "environment": "controlled-handler-review",
+        "target": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-3a8b92f8-c859-47ff-9ec0-e6c1f7e6a84f"
+        ],
+        "headEvidenceIds": [],
+        "sourceLocation": {
+          "revision": "92b9fa9f7b3db8004de8d8612691f77e06786de7",
+          "path": "app-web/src/main/java/example/Handlers.java",
+          "startLine": 9,
+          "endLine": 11,
+          "symbol": "example/Handlers/save(boolean):catch:IllegalStateException:1",
+          "fileDigest": "311ce6a5b7c9f9077c85d8cba39b6cf601b3e300659e8ac6508376904f02f85f",
+          "anchorText": "        } catch (IllegalStateException failure) {\n            return false;\n        }",
+          "sourceUrl": null
+        }
+      }
+    ]
+  }
+}

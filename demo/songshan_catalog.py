@@ -6,7 +6,7 @@ Regeneration also reads the tracked PDF and requires pypdf.
 import argparse
 from songshan_code_review import CODE_REVIEW_CHECKLISTS
 from songshan_design_review import DESIGN_REVIEW_CHECKLISTS
-from songshan_error_review import ERROR_REVIEW_CHECKLISTS
+from songshan_error_review import CATCH_HANDLING_CHECKLIST, ERROR_REVIEW_CHECKLISTS
 from songshan_mysql_review import MYSQL_REVIEW_CHECKLISTS
 from songshan_mysql_ddl import MYSQL_DDL_AUTOMATION, MYSQL_DDL_REVIEW
 from songshan_review_checklists import REVIEW_CHECKLISTS
@@ -631,13 +631,18 @@ EVIDENCE_PROFILES = {
     },
 }
 CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | WORDING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
-              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS | MYSQL_DDL_REVIEW)
+              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS | MYSQL_DDL_REVIEW
+              | {"SS-02-02-04": CATCH_HANDLING_CHECKLIST})
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": AUTOMATION.get(rule, {}).get(
                "coverageBoundary", "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。")}
     for rule, criteria in CHECKLISTS.items()
 })
+EVIDENCE_PROFILES["SS-02-02-04"].update(
+    evidenceSubjectKind="JAVA_CATCH_BODY",
+    coverageBoundary="空 catch 由 CR-08 单次派发。非空 catch 按源码位置关联授权评审，核对传播、恢复、事务终态和调用边界。",
+    verification="绑定已定位的非空 catch，并为同一提交提交失败样例及调用边界的评审。")
 MAPPINGS = {
     "SS-02-02-04": [{
         "ruleId": "CR-08.java-empty-catch", "relation": "PARTIAL",
@@ -702,6 +707,7 @@ def verify_catalog(records):
         assert record.get("relatedRules", []) == MAPPINGS.get(rule, []), rule
         assert record.get("evidenceProfile") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceProfile"), rule
         assert record.get("evidenceComponents") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceComponents"), rule
+        assert record.get("evidenceSubjectKind") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceSubjectKind"), rule
         for component in record.get("evidenceComponents", []):
             assert component["ruleVersion"] == VERSION and EVIDENCE_PROFILES[component["ruleId"]].get("evidenceProfile"), rule
         assert record.get("reviewChecklist") == CHECKLISTS.get(rule), rule

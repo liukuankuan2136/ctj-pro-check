@@ -2,6 +2,7 @@ package com.procheck.cloud;
 
 import com.procheck.cloud.Access.Repo;
 import com.procheck.cloud.Access.User;
+import com.procheck.engine.JavaCatchSites;
 import com.procheck.engine.Review;
 import com.procheck.engine.Review.Hit;
 import com.procheck.engine.Review.Input;
@@ -14,6 +15,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 
 import static com.procheck.cloud.EvidenceChecks.text;
 import static com.procheck.cloud.Values.*;
@@ -173,10 +175,20 @@ final class EvidenceReports {
         var base = reports(frozen, plan, input.git().base());
         var profile = EvidenceChecks.find(plan.definition());
         boolean paired = profile.paired();
+        boolean catchReview = "JAVA_CATCH_BODY".equals(plan.definition().get("evidenceSubjectKind"));
+        String target = str(input.parameters(), "evidenceTarget");
+        var site = catchReview ? JavaCatchSites.find(input.git().head(), subject, source.get(), target)
+                : Optional.<JavaCatchSites.Site>empty();
         var baseline = base.stream().filter(report -> head.stream().anyMatch(current -> Boolean.TRUE.equals(current.get("validAtEnqueue"))
                 && "HIT".equals(current.get("status")) && Objects.equals(current.get("comparisonGroup"), report.get("comparisonGroup")))).toList();
-        var before = assess(baseline);
         var after = assess(head);
+        if (catchReview) {
+            if (site.isEmpty()) {
+                after = new EvidenceChecks.Verdict("NOT_COVERED", "无法在待审提交唯一定位已绑定的 catch");
+            } else if (site.get().empty()) {
+                after = new EvidenceChecks.Verdict("NOT_TRIGGERED", "空 catch 由项目规约 CR-08 核对");
+            }
+        }
         out.mark(subject, after.status(), after.reason(), "evidence");
         var summary = map("ruleId", plan.definition().get("ruleId"), "ruleVersion", plan.definition().get("ruleVersion"),
                         "moduleKey", input.module().moduleKey(),
@@ -187,11 +199,12 @@ final class EvidenceReports {
         if (paired) {
             summary.put("comparisonBaseSha", input.git().base());
         }
+        site.ifPresent(catchSite -> summary.put("sourceLocation", catchSite.location()));
         out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>()).add(summary);
         if ("HIT".equals(after.status())) {
             String sharedKey = profile.scopedHitKey(summary.get("target"));
-            var location = Review.evidence(input.git().head(), subject, source.get(), 1, 1,
-                    sharedKey == null ? null : str(summary, "target"));
+            var location = site.map(JavaCatchSites.Site::location).orElseGet(() ->
+                    Review.evidence(input.git().head(), subject, source.get(), 1, 1, sharedKey == null ? null : target));
             var details = map("evidenceIds", evidenceIds(head));
             if (sharedKey == null) {
                 details.put("coverageAspect", "evidence");
@@ -200,7 +213,11 @@ final class EvidenceReports {
                     str(plan.definition(), "title"), after.reason(), str(plan.definition(), "verification"),
                     List.of(location), List.of(), null, null, details);
             out.raw.add(hit);
-            if (paired || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
+            var before = assess(baseline);
+            boolean addedCatch = catchReview && input.git().read(input.git().base(), input.previousPath(subject))
+                    .map(text -> JavaCatchSites.find(input.git().base(), input.previousPath(subject), text, target)
+                            .map(JavaCatchSites.Site::empty).orElse(false)).orElse(false);
+            if (paired || addedCatch || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
                 out.added.add(hit);
             } else if (!"HIT".equals(before.status())) {
                 out.mark(subject, "NOT_COVERED", "缺少可比较的基准证据，无法确认是否新增", "evidenceBaseline");

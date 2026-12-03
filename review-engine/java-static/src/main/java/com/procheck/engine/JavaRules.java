@@ -89,22 +89,14 @@ final class JavaRules {
 
         @Override Check check(Input input, JavaSource s, String rev, String path) {
             Check result = new Check();
-            new Symbols(s) {
-                final Map<String, Integer> catchSites = new HashMap<>();
-
-                @Override public Void visitCatch(CatchTree tree, Void unused) {
-                    String type = tree.getParameter().getType().toString();
-                    String group = symbol() + ":catch:" + type;
-                    int position = catchSites.merge(group, 1, Integer::sum);
-                    if (tree.getBlock().getStatements().stream().allMatch(t -> t.getKind() == Tree.Kind.EMPTY_STATEMENT)) {
-                        result.hits.add(new Hit(group + ":" + position, "空 catch",
-                                "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
-                                "加入实际的异常处理语句并复扫。",
-                                Review.evidence(rev, path, s.text, s.start(tree), s.end(tree), symbol())));
-                    }
-                    return super.visitCatch(tree, unused);
+            JavaCatchSites.inspect(s, (tree, key, symbol, empty) -> {
+                if (empty) {
+                    result.hits.add(new Hit(key, "空 catch",
+                            "catch 块只包含空白、注释或空语句。该检查只判断语句结构。",
+                            "加入实际的异常处理语句并复扫。",
+                            Review.evidence(rev, path, s.text, s.start(tree), s.end(tree), symbol)));
                 }
-            }.scan(s.unit, null);
+            });
             return result;
         }
     }

@@ -3,6 +3,13 @@
 from songshan_review_checklists import criterion
 
 
+CATCH_HANDLING_CHECKLIST = [
+    criterion("propagation-or-recovery", "以失败场景的测试或可审计结果验证异常已传播，或已按调用契约成功恢复。"),
+    criterion("transaction-outcome", "核对捕获后事务的实际终态，或证明该失败路径没有事务与持久化副作用。"),
+    criterion("outer-boundary", "对照最终调用边界的实际输出，证明用户可理解失败并能定位责任；内部方法须说明由哪个调用边界处理。"),
+]
+
+
 ERROR_REVIEW_CHECKLISTS = {
     "SS-02-01-01": [
         criterion("origin", "沿错误产生点和码表追溯组件、类别与发生位置。"),

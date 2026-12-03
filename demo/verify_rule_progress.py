@@ -48,6 +48,9 @@ def verify():
         bound_rules = {binding["ruleId"] for binding in release["bindings"]}
         supporting = {component["ruleId"] for definition in release["definitions"]
                       if definition["ruleId"] in listed_rules for component in definition.get("evidenceComponents", [])}
+        supporting.update(relation["ruleId"] for definition in release["definitions"]
+                          if definition["ruleId"] in listed_rules for relation in definition.get("relatedRules", [])
+                          if relation["relation"] == "PARTIAL")
         assert listed_rules <= bound_rules <= listed_rules | supporting, sample
         checked_batches.add(f"批次 {batch}")
     assert checked_batches == {status for status in ledger.values() if status.startswith("批次 ")}, "Missing batch sample"
