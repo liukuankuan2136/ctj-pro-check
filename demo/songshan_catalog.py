@@ -464,6 +464,10 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "dependency-error-mapping@1",
         "summary": "用受控依赖至少测两个登记错误及未知错误，核对实际映射、诊断原始码和约定的异常因果链。",
     },
+    "SS-02-02-05": {
+        "evidenceProfile": "caught-transaction-result@1",
+        "summary": "在实际事务入口核对成功对照、捕获前的写入、回滚动作与独立连接的终态，按契约允许明确的部分持久化。",
+    },
     "SS-01-04-15": {
         "evidenceProfile": "serialization-compatibility@1",
         "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。",

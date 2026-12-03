@@ -40,6 +40,7 @@ final class EvidenceChecks {
             Map.entry("success-response-code@1", new Profile("TEST", "EVIDENCE_CI", "testCase", SuccessCodeEvidence::verify)),
             Map.entry("user-error-presentation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ErrorDeliveryEvidence::userTip)),
             Map.entry("dependency-error-mapping@1", new Profile("TEST", "EVIDENCE_CI", "testCase", ErrorDeliveryEvidence::dependency)),
+            Map.entry("caught-transaction-result@1", new Profile("TEST", "EVIDENCE_CI", "testCase", TransactionResultEvidence::verify)),
             Map.entry("effective-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::retention)),
             Map.entry("sensitive-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::sensitiveOperationRetention)),
             Map.entry("effective-log-file-names@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::extensionFileNames)),

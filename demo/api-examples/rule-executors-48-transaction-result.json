@@ -1,0 +1,1205 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "title": "捕获异常后的事务结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.02",
+          "section": "异常处理",
+          "level": "MANDATORY",
+          "page": 30,
+          "physicalPage": 33,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「捕获异常后的事务结果」场景。",
+        "decision": "事务场景中，抛出异常被 catch 后，如果需要回滚，一定要注意手动回滚事务。",
+        "evidenceRequirement": "主要材料为try/catch/finally 控制流、异常契约和失败场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「捕获异常后的事务结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "caught-transaction-result@1",
+        "summary": "在实际事务入口核对成功对照、捕获前的写入、回滚动作与独立连接的终态，按契约允许明确的部分持久化。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-6caa89c1-9d84-47e8-80f1-d1b3ff34e144",
+    "currentSnapshotId": "snapshot-6caa89c1-9d84-47e8-80f1-d1b3ff34e144",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/OrderTransaction.java",
+          "evidenceEnvironment": "controlled-h2-transaction-ci",
+          "evidenceTarget": "save-reservation"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "title": "捕获异常后的事务结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.02",
+          "section": "异常处理",
+          "level": "MANDATORY",
+          "page": 30,
+          "physicalPage": 33,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「捕获异常后的事务结果」场景。",
+        "decision": "事务场景中，抛出异常被 catch 后，如果需要回滚，一定要注意手动回滚事务。",
+        "evidenceRequirement": "主要材料为try/catch/finally 控制流、异常契约和失败场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及try/catch/finally 控制流、异常契约和失败场景中的「捕获异常后的事务结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "caught-transaction-result@1",
+        "summary": "在实际事务入口核对成功对照、捕获前的写入、回滚动作与独立连接的终态，按契约允许明确的部分持久化。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:09:53.737476300Z"
+  },
+  "firstRun": {
+    "runId": "run-3387aa00-27b1-45a3-9127-1893b60d4326",
+    "baseSha": "aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+    "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+    "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "status": "HIT",
+        "reason": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "95131d19222e4bdaceea043c5edb1876c76eb1d2fae545dc05d742c06b53f685",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+        "identity": "1b5021e46fba96e0768f7827046e8f7acdd4e2cc5d8d9c929d84d28b256219db",
+        "title": "捕获异常后的事务结果",
+        "description": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+            "path": "app-web/src/main/java/example/OrderTransaction.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b799c7cf54ed7b17ca864f339255606c293f52fde52bcf8ec037752a3ad8ed14",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+            "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c6ebbf2c-c064-4232-859f-91685f18e238",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+        "identity": "1b5021e46fba96e0768f7827046e8f7acdd4e2cc5d8d9c929d84d28b256219db",
+        "title": "捕获异常后的事务结果",
+        "description": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+            "path": "app-web/src/main/java/example/OrderTransaction.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b799c7cf54ed7b17ca864f339255606c293f52fde52bcf8ec037752a3ad8ed14",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+            "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c6ebbf2c-c064-4232-859f-91685f18e238",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "environment": "controlled-h2-transaction-ci",
+        "target": "save-reservation",
+        "status": "HIT",
+        "reason": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "baselineEvidenceIds": [
+          "evidence-829c2c28-e449-436d-8c7f-6e13f8cb86d7"
+        ],
+        "headEvidenceIds": [
+          "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+          "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-eb98895b-bf82-4c2c-9801-a71cbe3caf6c",
+    "baseSha": "aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+    "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+    "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "status": "HIT",
+        "reason": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "95131d19222e4bdaceea043c5edb1876c76eb1d2fae545dc05d742c06b53f685",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+        "identity": "1b5021e46fba96e0768f7827046e8f7acdd4e2cc5d8d9c929d84d28b256219db",
+        "title": "捕获异常后的事务结果",
+        "description": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+            "path": "app-web/src/main/java/example/OrderTransaction.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b799c7cf54ed7b17ca864f339255606c293f52fde52bcf8ec037752a3ad8ed14",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+            "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c6ebbf2c-c064-4232-859f-91685f18e238",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+        "identity": "1b5021e46fba96e0768f7827046e8f7acdd4e2cc5d8d9c929d84d28b256219db",
+        "title": "捕获异常后的事务结果",
+        "description": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+            "path": "app-web/src/main/java/example/OrderTransaction.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b799c7cf54ed7b17ca864f339255606c293f52fde52bcf8ec037752a3ad8ed14",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+            "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c6ebbf2c-c064-4232-859f-91685f18e238",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "environment": "controlled-h2-transaction-ci",
+        "target": "save-reservation",
+        "status": "HIT",
+        "reason": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+        "baselineEvidenceIds": [
+          "evidence-829c2c28-e449-436d-8c7f-6e13f8cb86d7"
+        ],
+        "headEvidenceIds": [
+          "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+          "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-52df4721-378e-4670-a179-6e1125911187",
+    "baseSha": "aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+    "headSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+    "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "status": "PASS",
+        "reason": "成功和捕获异常后的实际持久化满足事务契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "95131d19222e4bdaceea043c5edb1876c76eb1d2fae545dc05d742c06b53f685",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "environment": "controlled-h2-transaction-ci",
+        "target": "save-reservation",
+        "status": "PASS",
+        "reason": "成功和捕获异常后的实际持久化满足事务契约",
+        "baselineEvidenceIds": [
+          "evidence-829c2c28-e449-436d-8c7f-6e13f8cb86d7"
+        ],
+        "headEvidenceIds": [
+          "evidence-53dcf007-e8c7-4e26-8944-8c445a772c10"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-c6ebbf2c-c064-4232-859f-91685f18e238",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-02-05"
+      ],
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "runId": "run-eb98895b-bf82-4c2c-9801-a71cbe3caf6c",
+      "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+      "title": "捕获异常后的事务结果",
+      "description": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+      "impact": "事务场景中，抛出异常被 catch 后，如果需要回滚，一定要注意手动回滚事务。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+          "path": "app-web/src/main/java/example/OrderTransaction.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "b799c7cf54ed7b17ca864f339255606c293f52fde52bcf8ec037752a3ad8ed14",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+          "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-52df4721-378e-4670-a179-6e1125911187",
+      "resolvedHeadSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+      "resolvedSnapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3387aa00-27b1-45a3-9127-1893b60d4326",
+          "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+          "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+          "changedAt": "2026-12-03T13:09:56.751673200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-eb98895b-bf82-4c2c-9801-a71cbe3caf6c",
+          "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+          "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+          "changedAt": "2026-12-03T13:09:57.157938100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8ae882e8-fb83-4704-b36f-589d8d714d98",
+          "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+          "headSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+          "changedAt": "2026-12-03T13:09:57.558171500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-52df4721-378e-4670-a179-6e1125911187",
+          "snapshotId": "snapshot-8326aad4-d5de-4c0f-97b9-c3d05511edf9",
+          "headSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+          "changedAt": "2026-12-03T13:09:59.191804600Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-886ab075-0d6d-4dd7-9edf-059a5e66f306",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "caught-transaction-result@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "environment": "controlled-h2-transaction-ci",
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "target": "save-reservation",
+      "comparisonGroup": "bdeb7683be6de30e6867567ea7fecaf2779d78a157cb6da078fd8027a180f6f1",
+      "sourceRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "collectedAt": "2026-12-03T13:09:55.892812Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:09:55.907868900Z",
+      "status": "NOT_COVERED",
+      "reason": "需要成功对照、捕获异常前的写入观察及事务外终态",
+      "material": {
+        "testCase": "save-reservation",
+        "jobId": "transaction-fixture-ef2e321b123c",
+        "artifact": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+        "scenario": "save-reservation-and-outbox",
+        "inputBoundary": "second write unique constraint",
+        "assertion": "independent SQL read-back of transaction result",
+        "transactionEntry": "OrderTransaction.save",
+        "databaseVersion": "2.3.232 (2024-08-11)",
+        "failureFixtureRef": "git:OrderTransactionProbe/duplicate-key",
+        "transactionContractRef": "contract://reservation/atomic",
+        "failurePolicy": "ATOMIC_ROLLBACK",
+        "successfulWrites": [
+          "reservation",
+          "outbox"
+        ],
+        "samples": [
+          {
+            "path": "SUCCESS",
+            "observationRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "outbox",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": false,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS/sqlstate-23505"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-afe42314-71c1-4a99-8a30-7baf5652c031",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "caught-transaction-result@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "environment": "approved-partial-fixture",
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "target": "save-reservation",
+      "comparisonGroup": "bdeb7683be6de30e6867567ea7fecaf2779d78a157cb6da078fd8027a180f6f1",
+      "sourceRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "collectedAt": "2026-12-03T13:09:56.330707Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:09:56.345857200Z",
+      "status": "PASS",
+      "reason": "成功和捕获异常后的实际持久化满足事务契约",
+      "material": {
+        "testCase": "save-reservation",
+        "jobId": "transaction-fixture-ef2e321b123c",
+        "artifact": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+        "scenario": "save-reservation-and-outbox",
+        "inputBoundary": "second write unique constraint",
+        "assertion": "independent SQL read-back of transaction result",
+        "transactionEntry": "OrderTransaction.save",
+        "databaseVersion": "2.3.232 (2024-08-11)",
+        "failureFixtureRef": "git:OrderTransactionProbe/duplicate-key",
+        "transactionContractRef": "contract://reservation/partial",
+        "failurePolicy": "APPROVED_PARTIAL",
+        "successfulWrites": [
+          "reservation",
+          "outbox"
+        ],
+        "samples": [
+          {
+            "path": "SUCCESS",
+            "observationRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "outbox",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": false,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS/sqlstate-23505"
+          },
+          {
+            "path": "CAUGHT_FAILURE",
+            "observationRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": true,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE/sqlstate-23505"
+          }
+        ],
+        "approvedRetainedWrites": [
+          "reservation"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-829c2c28-e449-436d-8c7f-6e13f8cb86d7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "caught-transaction-result@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+      "environment": "controlled-h2-transaction-ci",
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "target": "save-reservation",
+      "comparisonGroup": "bdeb7683be6de30e6867567ea7fecaf2779d78a157cb6da078fd8027a180f6f1",
+      "sourceRef": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+      "collectedAt": "2026-12-03T13:09:56.345857Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:09:56.361656500Z",
+      "status": "PASS",
+      "reason": "成功和捕获异常后的实际持久化满足事务契约",
+      "material": {
+        "testCase": "save-reservation",
+        "jobId": "transaction-fixture-aacdcb0b3bd1",
+        "artifact": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703",
+        "scenario": "save-reservation-and-outbox",
+        "inputBoundary": "second write unique constraint",
+        "assertion": "independent SQL read-back of transaction result",
+        "transactionEntry": "OrderTransaction.save",
+        "databaseVersion": "2.3.232 (2024-08-11)",
+        "failureFixtureRef": "git:OrderTransactionProbe/duplicate-key",
+        "transactionContractRef": "contract://reservation/atomic",
+        "failurePolicy": "ATOMIC_ROLLBACK",
+        "successfulWrites": [
+          "reservation",
+          "outbox"
+        ],
+        "samples": [
+          {
+            "path": "SUCCESS",
+            "observationRef": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703/SUCCESS",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "outbox",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": false,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703/SUCCESS/sqlstate-23505"
+          },
+          {
+            "path": "CAUGHT_FAILURE",
+            "observationRef": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703/CAUGHT_FAILURE",
+            "transactionAction": "EXPLICIT_ROLLBACK",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": true,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/aacdcb0b3bd1cecbf50bcd331e74918537db0703/CAUGHT_FAILURE/sqlstate-23505"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-ac8f5136-29b7-4450-8007-b9e6d261ec3a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "caught-transaction-result@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "environment": "controlled-h2-transaction-ci",
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "target": "save-reservation",
+      "comparisonGroup": "bdeb7683be6de30e6867567ea7fecaf2779d78a157cb6da078fd8027a180f6f1",
+      "sourceRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+      "collectedAt": "2026-12-03T13:09:56.364642Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:09:56.365147400Z",
+      "status": "HIT",
+      "reason": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 的持久化终态 [existing, reservation] 与事务契约 [existing] 不符；ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE 捕获异常后缺少回滚动作",
+      "material": {
+        "testCase": "save-reservation",
+        "jobId": "transaction-fixture-ef2e321b123c",
+        "artifact": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c",
+        "scenario": "save-reservation-and-outbox",
+        "inputBoundary": "second write unique constraint",
+        "assertion": "independent SQL read-back of transaction result",
+        "transactionEntry": "OrderTransaction.save",
+        "databaseVersion": "2.3.232 (2024-08-11)",
+        "failureFixtureRef": "git:OrderTransactionProbe/duplicate-key",
+        "transactionContractRef": "contract://reservation/atomic",
+        "failurePolicy": "ATOMIC_ROLLBACK",
+        "successfulWrites": [
+          "reservation",
+          "outbox"
+        ],
+        "samples": [
+          {
+            "path": "SUCCESS",
+            "observationRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "outbox",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": false,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/SUCCESS/sqlstate-23505"
+          },
+          {
+            "path": "CAUGHT_FAILURE",
+            "observationRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": true,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/ef2e321b123c88620d6aa9af9f595e5a1206dc9c/CAUGHT_FAILURE/sqlstate-23505"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-53dcf007-e8c7-4e26-8944-8c445a772c10",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "caught-transaction-result@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+      "environment": "controlled-h2-transaction-ci",
+      "subjectPath": "app-web/src/main/java/example/OrderTransaction.java",
+      "target": "save-reservation",
+      "comparisonGroup": "bdeb7683be6de30e6867567ea7fecaf2779d78a157cb6da078fd8027a180f6f1",
+      "sourceRef": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+      "collectedAt": "2026-12-03T13:09:58.768109Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:09:58.783196200Z",
+      "status": "PASS",
+      "reason": "成功和捕获异常后的实际持久化满足事务契约",
+      "material": {
+        "testCase": "save-reservation",
+        "jobId": "transaction-fixture-04d19d067c0e",
+        "artifact": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+        "scenario": "save-reservation-and-outbox",
+        "inputBoundary": "second write unique constraint",
+        "assertion": "independent SQL read-back of transaction result",
+        "transactionEntry": "OrderTransaction.save",
+        "databaseVersion": "2.3.232 (2024-08-11)",
+        "failureFixtureRef": "git:OrderTransactionProbe/duplicate-key",
+        "transactionContractRef": "contract://reservation/atomic",
+        "failurePolicy": "ATOMIC_ROLLBACK",
+        "successfulWrites": [
+          "reservation",
+          "outbox"
+        ],
+        "samples": [
+          {
+            "path": "SUCCESS",
+            "observationRef": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea/SUCCESS",
+            "transactionAction": "COMMITTED",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing",
+              "outbox",
+              "reservation"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": false,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea/SUCCESS/sqlstate-23505"
+          },
+          {
+            "path": "CAUGHT_FAILURE",
+            "observationRef": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea/CAUGHT_FAILURE",
+            "transactionAction": "EXPLICIT_ROLLBACK",
+            "rowsBefore": [
+              "existing"
+            ],
+            "persistedRowsAfter": [
+              "existing"
+            ],
+            "finishedExecution": true,
+            "readOutsideTransaction": true,
+            "failureCaught": true,
+            "priorWriteObserved": true,
+            "caughtFailureRef": "ci://transaction-fixture/04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea/CAUGHT_FAILURE/sqlstate-23505"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-8ae882e8-fb83-4704-b36f-589d8d714d98",
+    "headSha": "04d19d067c0e51d93d9ee8b1d2c64fe3e2e883ea",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-02-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OrderTransaction.java",
+        "environment": "controlled-h2-transaction-ci",
+        "target": "save-reservation",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-829c2c28-e449-436d-8c7f-6e13f8cb86d7"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}
