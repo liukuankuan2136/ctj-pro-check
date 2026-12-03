@@ -292,6 +292,18 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-05-02-05": {
+        "evidenceProfile": "mysql-sort-order@1",
+        "summary": "核对代表查询的 ORDER BY、等值过滤与实际索引方向，按计划是否额外排序和已批准的小数据例外判定。",
+    },
+    "SS-05-02-06": {
+        "evidenceProfile": "mysql-covering-index@1",
+        "summary": "引用代表热路径的投影、过滤和索引成本，再用实际计划的覆盖标记及回表观测核对。",
+    },
+    "SS-05-02-09": {
+        "evidenceProfile": "mysql-composite-order@1",
+        "summary": "比较复合索引列在共同样本上的区分值，结合谓词分布、实际访问计划和已批准的索引列序取舍。",
+    },
     "SS-03-01-06": {
         "evidenceProfile": "ci-core-increment@1",
         "summary": "根据已登记的核心范围、基准到待审变更映射和同一待审提交的实际执行清单核对测试结果。记录核心用例断言失败，材料不完整时保留未覆盖。",

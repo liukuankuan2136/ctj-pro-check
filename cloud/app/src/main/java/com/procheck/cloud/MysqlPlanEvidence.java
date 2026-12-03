@@ -6,6 +6,8 @@ import java.math.BigInteger;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -89,11 +91,7 @@ final class MysqlPlanEvidence {
     }
 
     static Verdict accessLevel(Map<String, Object> material) {
-        text(material, "mysqlVersion");
-        text(material, "queryRef");
-        text(material, "parameterSampleRef");
-        text(material, "planRef");
-        if (!flag(material, "targetPlanCaptured")) {
+        if (!observedPlan(material)) {
             return uncovered("缺少同一目标环境和代表参数下的实际 EXPLAIN 计划");
         }
         var belowRange = new ArrayList<String>();
@@ -119,6 +117,115 @@ final class MysqlPlanEvidence {
             return uncovered("缺少完整访问路径，或计划包含需要按目标版本单独解释的访问类型");
         }
         return new Verdict("PASS", "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化");
+    }
+
+    static Verdict sortOrder(Map<String, Object> material) {
+        if (!observedPlan(material) || !flag(material, "orderAnalysisComplete")) {
+            return uncovered("缺少 ORDER BY、过滤条件或实际计划的完整分析");
+        }
+        text(material, "predicateRef");
+        var requested = orderTerms(material, "queryOrder");
+        if (requested.isEmpty()) {
+            return uncovered("缺少目标查询实际生效的排序列和方向");
+        }
+        if (flag(material, "extraSort")) {
+            long rows = counter(material, "rowsSorted");
+            if (flag(material, "approvedSmallSort")) {
+                String approval = text(material, "sortApprovalRef");
+                long limit = counter(material, "approvedRowsLimit");
+                if (rows <= limit) {
+                    return new Verdict("PASS", "经核准的代表查询允许额外排序 " + rows + "/" + limit + " 行：" + approval, true);
+                }
+                return new Verdict("HIT", "实际额外排序 " + rows + " 行，超过批准范围 " + limit + " 行");
+            }
+            return new Verdict("HIT", "实际计划额外排序 " + rows + " 行，需核对索引列序、方向及过滤条件");
+        }
+        if (!flag(material, "indexOrderObserved")) {
+            return uncovered("无额外排序，但材料尚不能核对排序如何由索引提供");
+        }
+        text(material, "effectiveIndexRef");
+        var effective = orderTerms(material, "effectiveIndexOrder");
+        if (effective.size() < requested.size() || !effective.subList(0, requested.size()).equals(requested)) {
+            return uncovered("计划与扣除固定等值列和扫描方向后的有效索引顺序不一致");
+        }
+        return new Verdict("PASS", "实际计划按有效索引列序和方向满足 ORDER BY，无额外排序");
+    }
+
+    static Verdict coveringIndex(Map<String, Object> material) {
+        if (!observedPlan(material) || !flag(material, "representativeHotPath")
+                || !flag(material, "coverageObservationComplete")) {
+            return uncovered("缺少代表性热路径及实际回表观察");
+        }
+        text(material, "projectionRef");
+        text(material, "filterColumnsRef");
+        text(material, "indexCostRef");
+        boolean covering = flag(material, "coveringAccess");
+        long lookups = counter(material, "baseTableLookups");
+        if (covering) {
+            text(material, "effectiveIndexRef");
+            return lookups == 0 ? new Verdict("PASS", "计划与观察一致，投影和过滤由覆盖索引提供，回表次数为 0")
+                    : uncovered("计划标记覆盖访问，但报告中仍记录回表，需核对查询块或采样范围");
+        }
+        return lookups > 0 ? new Verdict("HIT", "代表查询实际回表 " + lookups + " 次，需核对覆盖索引成本")
+                : uncovered("未观察到回表，当前样本尚不能证明存在覆盖索引");
+    }
+
+    static Verdict compositeOrder(Map<String, Object> material) {
+        if (!observedPlan(material) || !flag(material, "compositeStudyComplete")) {
+            return uncovered("需要复合索引列序、相同样本选择性和代表访问路径");
+        }
+        text(material, "effectiveIndexRef");
+        text(material, "predicateDistributionRef");
+        text(material, "selectivityRef");
+        long sample = counter(material, "sampleRows");
+        var columns = objects(material.get("orderedColumns"));
+        if (sample == 0 || columns.size() < 2) {
+            return uncovered("没有足以比较的复合索引样本");
+        }
+        var distinct = new HashMap<String, Long>();
+        for (var column : columns) {
+            String name = text(column, "column");
+            long count = counter(column, "distinctValues");
+            if (count > sample || distinct.putIfAbsent(name, count) != null) {
+                throw Problem.bad("复合索引列重复或区分值超出共同样本数");
+            }
+        }
+        String leading = text(columns.get(0), "column");
+        long count = distinct.get(leading);
+        long highest = distinct.values().stream().mapToLong(Long::longValue).max().orElseThrow();
+        if (highest == 0) {
+            return uncovered("样本未提供可比较的有效区分值");
+        }
+        if (count == highest) {
+            return new Verdict("PASS", "索引首列 " + leading + " 的区分值达到共同样本中的最高值 " + highest);
+        }
+        if (flag(material, "approvedOrderTradeoff")) {
+            String approval = text(material, "orderDecisionRef");
+            text(material, "comparisonPlanRef");
+            return new Verdict("PASS", "首列选择性较低，但已按左前缀、过滤或排序成本核准列序：" + approval, true);
+        }
+        return new Verdict("HIT", "首列 " + leading + " 的区分值 " + count + " 低于样本最高值 " + highest
+                + "，缺少已批准的列序取舍");
+    }
+
+    private record OrderTerm(String column, String direction) {}
+
+    private static List<OrderTerm> orderTerms(Map<String, Object> material, String field) {
+        return objects(material.get(field)).stream().map(term -> {
+            String direction = text(term, "direction").toUpperCase(Locale.ROOT);
+            if (!Set.of("ASC", "DESC").contains(direction)) {
+                throw Problem.bad("实际索引排序方向必须是 ASC 或 DESC");
+            }
+            return new OrderTerm(text(term, "column"), direction);
+        }).toList();
+    }
+
+    private static boolean observedPlan(Map<String, Object> material) {
+        text(material, "mysqlVersion");
+        text(material, "queryRef");
+        text(material, "parameterSampleRef");
+        text(material, "planRef");
+        return flag(material, "targetPlanCaptured");
     }
 
     private static long counter(Map<String, Object> material, String field) {

@@ -71,6 +71,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 
 MySQL 环境证据使用 `material.databaseScope` 匹配发布的数据库范围，并提供 `mysqlVersion`。`SS-05-01-14` 使用目标表的实际行数、容量、采集时间及统计口径。`SS-05-02-03` 使用索引元数据、脱敏聚合计数、选择性门槛及查询覆盖结论。`SS-05-02-08` 使用实际 EXPLAIN、查询参数和各表访问结果。采集、查询与分析均由提交证据的受控流程完成。[请求和响应样例](../demo/api-examples/rule-executors-24-mysql-plan-evidence.json)
 
+MySQL 索引计划可提交 `SS-05-02-05` 的实际排序和有效索引顺序、`SS-05-02-06` 的覆盖标志与实际回表次数、`SS-05-02-09` 的同样本列区分值和谓词分布。小数据排序例外附批准的行数范围，其他列序取舍附对照计划和审批引用。[索引计划验收](../demo/api-examples/rule-executors-28-mysql-index-evidence.json)
+
 MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`mysqlKeywordSource` 和 `mysqlReservedWords`，按目标版本的材料核对 DDL 中的标识符。外键规则 `SS-05-03-06` 可通过 `externalSchemaTables` 登记经评审的外部模式物理表，参数使用确切的 `schema.table`，评审材料记录关联维护策略、适用范围和批准依据。[固定快照验收](../demo/api-examples/rule-executors-27-mysql-constraints.json)
 
 人工评审规则的目录与发布预览提供 `reviewChecklist`。评审报告以 `material.reviewScope` 匹配发布目标，以 `reviewRef` 指向完整评审。每项 `observations` 使用目录中的 `criterionId`、`observedFact`、`decision` 和对应的材料 `reference`。允许的结论为 `SATISFIED`、`VIOLATED`、`INSUFFICIENT`。目录有登记例外条件时还可提交 `APPROVED_EXCEPTION`，并提供 `approvalRef`。缺少判项保持未覆盖，只有有依据的明确违规进入待办。
