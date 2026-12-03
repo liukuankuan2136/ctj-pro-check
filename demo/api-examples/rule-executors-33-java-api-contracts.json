@@ -1,0 +1,3195 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "title": "包装整数的值比较",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「包装整数的值比较」场景。",
+        "decision": "所有整型包装类对象之间值的比较，全部使用 equals 方法比较。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按实际类型识别同类 JDK 整型包装对象使用 == 或 !=。排除 null、与基本类型混用以及同名类。明确意图比较引用的场景可以使用既有规约例外。",
+        "verification": "确认是值语义后使用 null 安全的等值比较。",
+        "triggerCondition": "新增或修改整型包装表达式的相等判断",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "Integer a == Integer b 命中",
+          "Objects.equals(a, b) 和 a != null 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.boxed-integral-reference-comparison",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.boxed-integral-reference-comparison",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.boxed-integral-reference-comparison",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.boxed-integral-reference-comparison",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.boxed-integral-reference-comparison",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "title": "子列表类型转换",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 13,
+          "physicalPage": 16,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「子列表类型转换」场景。",
+        "decision": "ArrayList 的 subList 结果不可强转成 ArrayList，否则会抛出 ClassCastException 异常：java.util.RandomAccessSubList cannot be cast to java.util.ArrayList。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对解析后的 ArrayList.subList 和强转类型，支持直接表达式及方法内 final 局部变量的链路。",
+        "verification": "保留 List 视图，或复制为独立的 ArrayList。核对原视图共享语义。",
+        "triggerCondition": "新增或修改 java.util.ArrayList 子列表到同一类型的强转路径",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "ArrayList.subList 的结果强转为 ArrayList 命中",
+          "new ArrayList<>(result) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.array-list-sublist-cast",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-list-sublist-cast",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-list-sublist-cast",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-list-sublist-cast",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.array-list-sublist-cast",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "title": "正则编译复用",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.11",
+          "section": "其他",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及相关调用代码、配置及外部输入中的「正则编译复用」场景。",
+        "decision": "在使用正则表达式时，利用好其预编译功能，可以有效加快正则匹配速度。",
+        "evidenceRequirement": "主要材料为相关调用代码、配置及外部输入。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按 JDK 类型识别 Pattern.compile、Pattern.matches、String.matches、replaceAll 和 replaceFirst 中的固定正则。排除循环初始化与循环外一次性调用，运行时正则未覆盖。",
+        "verification": "把固定正则预编译，复用 Pattern 并核对匹配或替换语义。",
+        "triggerCondition": "循环反复求值的位置新增或修改已知正则编译调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "循环内 Pattern.compile(固定值) 命中",
+          "循环复用 Pattern 或仅在 for 初始化处编译通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.repeated-regex-compilation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.repeated-regex-compilation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.repeated-regex-compilation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.repeated-regex-compilation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.repeated-regex-compilation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-06c83e63-a6b5-4c86-885d-cae3e2b975a2",
+    "currentSnapshotId": "snapshot-06c83e63-a6b5-4c86-885d-cae3e2b975a2",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "title": "包装整数的值比较",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「包装整数的值比较」场景。",
+        "decision": "所有整型包装类对象之间值的比较，全部使用 equals 方法比较。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按实际类型识别同类 JDK 整型包装对象使用 == 或 !=。排除 null、与基本类型混用以及同名类。明确意图比较引用的场景可以使用既有规约例外。",
+        "verification": "确认是值语义后使用 null 安全的等值比较。",
+        "triggerCondition": "新增或修改整型包装表达式的相等判断",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "Integer a == Integer b 命中",
+          "Objects.equals(a, b) 和 a != null 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "title": "子列表类型转换",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "MANDATORY",
+          "page": 13,
+          "physicalPage": 16,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「子列表类型转换」场景。",
+        "decision": "ArrayList 的 subList 结果不可强转成 ArrayList，否则会抛出 ClassCastException 异常：java.util.RandomAccessSubList cannot be cast to java.util.ArrayList。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对解析后的 ArrayList.subList 和强转类型，支持直接表达式及方法内 final 局部变量的链路。",
+        "verification": "保留 List 视图，或复制为独立的 ArrayList。核对原视图共享语义。",
+        "triggerCondition": "新增或修改 java.util.ArrayList 子列表到同一类型的强转路径",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "ArrayList.subList 的结果强转为 ArrayList 命中",
+          "new ArrayList<>(result) 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "title": "正则编译复用",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.11",
+          "section": "其他",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及相关调用代码、配置及外部输入中的「正则编译复用」场景。",
+        "decision": "在使用正则表达式时，利用好其预编译功能，可以有效加快正则匹配速度。",
+        "evidenceRequirement": "主要材料为相关调用代码、配置及外部输入。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按 JDK 类型识别 Pattern.compile、Pattern.matches、String.matches、replaceAll 和 replaceFirst 中的固定正则。排除循环初始化与循环外一次性调用，运行时正则未覆盖。",
+        "verification": "把固定正则预编译，复用 Pattern 并核对匹配或替换语义。",
+        "triggerCondition": "循环反复求值的位置新增或修改已知正则编译调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "循环内 Pattern.compile(固定值) 命中",
+          "循环复用 Pattern 或仅在 for 初始化处编译通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:35:12.979159600Z"
+  },
+  "firstRun": {
+    "runId": "run-e4f3b82e-a5d5-4a98-91dc-67dc2a7319a7",
+    "baseSha": "82d8629d007dc14e177b5e797981b6ed40539b8d",
+    "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+    "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "比较的候选表达式类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "subList 候选调用或 ArrayList 强转类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "循环内的候选正则调用或运行时正则内容无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "91d4ceec9807de7f59c09baf9fcaaa8f8da7984cdd88c0311a4ae923a1283ff9",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3784ada7-7cf3-4a60-90ab-1c2b05fcfa68",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "52779fbe6bfb6a0edd1a93d048c2ecc603f02b01e7fc3a4dab6c0049469b2ae3",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "035cfa8da7b45e47ffb5a9467b730bf68d982782b08e84e349594a7411bb3dae",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d47c3293-b10a-480d-9da0-e5f22d62122a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "6c6701f0dd46fe2efae059eff1f4e398f5f1ddd21166acded0a9acdf200a749b",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "4e6468550ecfaa1b3219d6d244bc5c03eb99017d066d2d940bb27c8012977c04",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-78a0859e-f3c9-4a02-86e9-853fe40d687b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "985e1dca04521e7aa334820f3ef376a5968111466ad6431b17f15dbb909875d6",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa99d8d6-fd4d-4605-a546-0eb6032fc8af",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "07fb0c4f15d5d3a1df18fdfc75493c4a890e876f698ff78db30dcb3653329969",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "9f5cd2ac3984d47f2edf313061aa655af73be892d4be9910eeb46269ea87ddef",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "91d4ceec9807de7f59c09baf9fcaaa8f8da7984cdd88c0311a4ae923a1283ff9",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3784ada7-7cf3-4a60-90ab-1c2b05fcfa68",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "035cfa8da7b45e47ffb5a9467b730bf68d982782b08e84e349594a7411bb3dae",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d47c3293-b10a-480d-9da0-e5f22d62122a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "4e6468550ecfaa1b3219d6d244bc5c03eb99017d066d2d940bb27c8012977c04",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-78a0859e-f3c9-4a02-86e9-853fe40d687b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "985e1dca04521e7aa334820f3ef376a5968111466ad6431b17f15dbb909875d6",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa99d8d6-fd4d-4605-a546-0eb6032fc8af",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+    "baseSha": "82d8629d007dc14e177b5e797981b6ed40539b8d",
+    "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+    "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "比较的候选表达式类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "subList 候选调用或 ArrayList 强转类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "循环内的候选正则调用或运行时正则内容无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "91d4ceec9807de7f59c09baf9fcaaa8f8da7984cdd88c0311a4ae923a1283ff9",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3784ada7-7cf3-4a60-90ab-1c2b05fcfa68",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "52779fbe6bfb6a0edd1a93d048c2ecc603f02b01e7fc3a4dab6c0049469b2ae3",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "035cfa8da7b45e47ffb5a9467b730bf68d982782b08e84e349594a7411bb3dae",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d47c3293-b10a-480d-9da0-e5f22d62122a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "6c6701f0dd46fe2efae059eff1f4e398f5f1ddd21166acded0a9acdf200a749b",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "4e6468550ecfaa1b3219d6d244bc5c03eb99017d066d2d940bb27c8012977c04",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-78a0859e-f3c9-4a02-86e9-853fe40d687b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "985e1dca04521e7aa334820f3ef376a5968111466ad6431b17f15dbb909875d6",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa99d8d6-fd4d-4605-a546-0eb6032fc8af",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "07fb0c4f15d5d3a1df18fdfc75493c4a890e876f698ff78db30dcb3653329969",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "9f5cd2ac3984d47f2edf313061aa655af73be892d4be9910eeb46269ea87ddef",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "91d4ceec9807de7f59c09baf9fcaaa8f8da7984cdd88c0311a4ae923a1283ff9",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "api/NewApi/same(Integer,Integer)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3784ada7-7cf3-4a60-90ab-1c2b05fcfa68",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "035cfa8da7b45e47ffb5a9467b730bf68d982782b08e84e349594a7411bb3dae",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 16,
+            "endLine": 16,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 18,
+            "endLine": 18,
+            "symbol": "api/NewApi/subset(ArrayList<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-d47c3293-b10a-480d-9da0-e5f22d62122a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "4e6468550ecfaa1b3219d6d244bc5c03eb99017d066d2d940bb27c8012977c04",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-78a0859e-f3c9-4a02-86e9-853fe40d687b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/NewApi.java",
+        "identity": "985e1dca04521e7aa334820f3ef376a5968111466ad6431b17f15dbb909875d6",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+            "path": "app-web/src/main/java/api/NewApi.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "api/NewApi/contains(List<String>)",
+            "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fa99d8d6-fd4d-4605-a546-0eb6032fc8af",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+    "baseSha": "82d8629d007dc14e177b5e797981b6ed40539b8d",
+    "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+    "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+    "status": "PARTIAL",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "比较的候选表达式类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "6fb0a34aa7af39789df99e5b3af16c414e7efee3508d0400726002d5131d1dba",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "subList 候选调用或 ArrayList 强转类型无法解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8f3aa7ad04e7e9cabb8a1a4914f44217a14873bbccb5266f9fc1d02334128df5",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.array-list-sublist-cast",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/GoodApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/NewApi.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/OldApi.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/api/UnknownApi.java",
+        "status": "NOT_COVERED",
+        "reason": "循环内的候选正则调用或运行时正则内容无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e616682ce51e5eaa8f80103bf9892baf5270a96def57ced1c3b5857661c64f89",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.repeated-regex-compilation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "52779fbe6bfb6a0edd1a93d048c2ecc603f02b01e7fc3a4dab6c0049469b2ae3",
+        "title": "整型包装值使用引用相等比较",
+        "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+        "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+        "evidence": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "api/OldApi/same(Integer,Integer)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return a == b;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "6c6701f0dd46fe2efae059eff1f4e398f5f1ddd21166acded0a9acdf200a749b",
+        "title": "ArrayList 子列表被强转为 ArrayList",
+        "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+        "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+        "evidence": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 17,
+            "endLine": 17,
+            "symbol": "java.util.ArrayList.subList",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        final List<String> first = records.subList(0, 1);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 19,
+            "endLine": 19,
+            "symbol": "api/OldApi/subset(ArrayList<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "        return (ArrayList<String>) copy;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "07fb0c4f15d5d3a1df18fdfc75493c4a890e876f698ff78db30dcb3653329969",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-11-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/api/OldApi.java",
+        "identity": "9f5cd2ac3984d47f2edf313061aa655af73be892d4be9910eeb46269ea87ddef",
+        "title": "固定正则在循环中反复编译",
+        "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+        "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+        "evidence": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "9eec5004a637d059d70a12da6ed86d11552bb145",
+            "path": "app-web/src/main/java/api/OldApi.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "api/OldApi/contains(List<String>)",
+            "fileDigest": "04a2c46ccc640a619a70222a083ad5debcdbc3f8b53716c820346eccc457f0b2",
+            "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-3784ada7-7cf3-4a60-90ab-1c2b05fcfa68",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-07"
+      ],
+      "ruleId": "SS-01-04-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.boxed-integral-reference-comparison",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "assignmentCommitShas": [
+        "dcd7aa969bb7b58500d1751c564b7c07bf5274b5"
+      ],
+      "subjectPath": "app-web/src/main/java/api/NewApi.java",
+      "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+      "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "title": "整型包装值使用引用相等比较",
+      "description": "两个 java.lang.Integer 操作数使用引用比较，结果会受到对象缓存与来源影响。",
+      "impact": "所有整型包装类对象之间值的比较，全部使用 equals 方法比较。",
+      "verification": "对于数值相等使用 Objects.equals，或在确定非空后进行基本类型比较。",
+      "evidence": [
+        {
+          "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "path": "app-web/src/main/java/api/NewApi.java",
+          "startLine": 12,
+          "endLine": 12,
+          "symbol": "api/NewApi/same(Integer,Integer)",
+          "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+          "anchorText": "        return a == b;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+      "resolvedHeadSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+      "resolvedSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e4f3b82e-a5d5-4a98-91dc-67dc2a7319a7",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:15.878960300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:18.597232300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:18.862902900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:21.119847300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-78a0859e-f3c9-4a02-86e9-853fe40d687b",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-11-01"
+      ],
+      "ruleId": "SS-01-11-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.repeated-regex-compilation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "assignmentCommitShas": [
+        "dcd7aa969bb7b58500d1751c564b7c07bf5274b5"
+      ],
+      "subjectPath": "app-web/src/main/java/api/NewApi.java",
+      "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+      "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "title": "固定正则在循环中反复编译",
+      "description": "循环重复调用 java.util.regex.Pattern.compile，正则表达式为固定值。",
+      "impact": "在使用正则表达式时，利用好其预编译功能，可以有效加快正则匹配速度。",
+      "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+      "evidence": [
+        {
+          "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "path": "app-web/src/main/java/api/NewApi.java",
+          "startLine": 23,
+          "endLine": 23,
+          "symbol": "api/NewApi/contains(List<String>)",
+          "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+          "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+      "resolvedHeadSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+      "resolvedSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e4f3b82e-a5d5-4a98-91dc-67dc2a7319a7",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:15.878960300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:18.597232300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:18.862902900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:21.119847300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-d47c3293-b10a-480d-9da0-e5f22d62122a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-05"
+      ],
+      "ruleId": "SS-01-06-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.array-list-sublist-cast",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "assignmentCommitShas": [
+        "dcd7aa969bb7b58500d1751c564b7c07bf5274b5"
+      ],
+      "subjectPath": "app-web/src/main/java/api/NewApi.java",
+      "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+      "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "title": "ArrayList 子列表被强转为 ArrayList",
+      "description": "java.util.ArrayList.subList 返回列表视图。这个返回值被强制转换为 java.util.ArrayList。",
+      "impact": "ArrayList 的 subList 结果不可强转成 ArrayList，否则会抛出 ClassCastException 异常：java.util.RandomAccessSubList cannot be cast to java.util.ArrayList。",
+      "verification": "通过 List 接口使用视图，或用 new ArrayList<>(视图) 得到独立列表。",
+      "evidence": [
+        {
+          "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "path": "app-web/src/main/java/api/NewApi.java",
+          "startLine": 18,
+          "endLine": 18,
+          "symbol": "api/NewApi/subset(ArrayList<String>)",
+          "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+          "anchorText": "        return (ArrayList<String>) copy;",
+          "sourceUrl": null
+        },
+        {
+          "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "path": "app-web/src/main/java/api/NewApi.java",
+          "startLine": 16,
+          "endLine": 16,
+          "symbol": "java.util.ArrayList.subList",
+          "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+          "anchorText": "        final List<String> first = records.subList(0, 1);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+      "resolvedHeadSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+      "resolvedSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e4f3b82e-a5d5-4a98-91dc-67dc2a7319a7",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:15.878960300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:18.597232300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:18.862902900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:21.119847300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fa99d8d6-fd4d-4605-a546-0eb6032fc8af",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-11-01"
+      ],
+      "ruleId": "SS-01-11-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.repeated-regex-compilation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "assignmentCommitShas": [
+        "dcd7aa969bb7b58500d1751c564b7c07bf5274b5"
+      ],
+      "subjectPath": "app-web/src/main/java/api/NewApi.java",
+      "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+      "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+      "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "title": "固定正则在循环中反复编译",
+      "description": "循环重复调用 java.lang.String.matches，正则表达式为固定值。",
+      "impact": "在使用正则表达式时，利用好其预编译功能，可以有效加快正则匹配速度。",
+      "verification": "在循环外预编译并复用 Pattern，保持原匹配或替换语义。",
+      "evidence": [
+        {
+          "revision": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "path": "app-web/src/main/java/api/NewApi.java",
+          "startLine": 23,
+          "endLine": 23,
+          "symbol": "api/NewApi/contains(List<String>)",
+          "fileDigest": "0b093840cdfe72466fe608c277b6706cd05f55d965e127443e6edf2ec9f2651e",
+          "anchorText": "            if (Pattern.compile(EXPRESSION).matcher(value).matches() || value.matches(\"yes|no\")) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+      "resolvedHeadSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+      "resolvedSnapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-e4f3b82e-a5d5-4a98-91dc-67dc2a7319a7",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:15.878960300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-33a53960-d00f-401c-8c3a-c798aa3b79f5",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "dcd7aa969bb7b58500d1751c564b7c07bf5274b5",
+          "changedAt": "2026-12-03T07:35:18.598236900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:18.863910Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30b04d62-71ea-4b77-8f1c-bd1b2e21aae6",
+          "snapshotId": "snapshot-de809e82-56d7-44c1-8456-24916166f636",
+          "headSha": "9eec5004a637d059d70a12da6ed86d11552bb145",
+          "changedAt": "2026-12-03T07:35:21.119847300Z"
+        }
+      ]
+    }
+  ]
+}

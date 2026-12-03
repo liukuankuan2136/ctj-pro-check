@@ -197,7 +197,7 @@ final class JavaValueRules {
         return path;
     }
 
-    private static Object constant(JavaSource source, TreePath path) {
+    static Object constant(JavaSource source, TreePath path) {
         var expression = unwrap(path);
         if (expression.getLeaf() instanceof LiteralTree literal) {
             return literal.getValue();

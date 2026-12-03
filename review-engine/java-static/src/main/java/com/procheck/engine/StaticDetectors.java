@@ -28,6 +28,8 @@ public final class StaticDetectors {
                 new MysqlDdlRules.ReservedNames(), new MysqlDdlRules.ForeignKeys(),
                 new JavaLogMessages.Parameterized(), new JavaLogMessages.ExceptionContext(),
                 new JavaArrayDeclarations(), new JavaDocumentationRules.DeclarationComment(),
-                new JavaDocumentationRules.MethodCommentPosition());
+                new JavaDocumentationRules.MethodCommentPosition(),
+                new JavaApiRules.BoxedIntegralComparison(), new JavaApiRules.SubListArrayCast(),
+                new JavaApiRules.RepeatedRegexCompilation());
     }
 }

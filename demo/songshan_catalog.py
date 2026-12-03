@@ -66,6 +66,27 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-04-07": {
+        "detectorId": "java.boxed-integral-reference-comparison",
+        "triggerCondition": "新增或修改整型包装表达式的相等判断",
+        "coverageBoundary": "按实际类型识别同类 JDK 整型包装对象使用 == 或 !=。排除 null、与基本类型混用以及同名类。明确意图比较引用的场景可以使用既有规约例外。",
+        "examples": ["Integer a == Integer b 命中", "Objects.equals(a, b) 和 a != null 通过"],
+        "verification": "确认是值语义后使用 null 安全的等值比较。",
+    },
+    "SS-01-06-05": {
+        "detectorId": "java.array-list-sublist-cast",
+        "triggerCondition": "新增或修改 java.util.ArrayList 子列表到同一类型的强转路径",
+        "coverageBoundary": "核对解析后的 ArrayList.subList 和强转类型，支持直接表达式及方法内 final 局部变量的链路。",
+        "examples": ["ArrayList.subList 的结果强转为 ArrayList 命中", "new ArrayList<>(result) 通过"],
+        "verification": "保留 List 视图，或复制为独立的 ArrayList。核对原视图共享语义。",
+    },
+    "SS-01-11-01": {
+        "detectorId": "java.repeated-regex-compilation",
+        "triggerCondition": "循环反复求值的位置新增或修改已知正则编译调用",
+        "coverageBoundary": "按 JDK 类型识别 Pattern.compile、Pattern.matches、String.matches、replaceAll 和 replaceFirst 中的固定正则。排除循环初始化与循环外一次性调用，运行时正则未覆盖。",
+        "examples": ["循环内 Pattern.compile(固定值) 命中", "循环复用 Pattern 或仅在 for 初始化处编译通过"],
+        "verification": "把固定正则预编译，复用 Pattern 并核对匹配或替换语义。",
+    },
     "SS-01-01-08": {
         "detectorId": "java.array-bracket-placement",
         "triggerCondition": "新增或修改字段、参数或局部变量中的数组声明",
