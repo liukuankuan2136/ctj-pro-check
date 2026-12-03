@@ -21,6 +21,7 @@ import logging_evidence_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
+import mysql_plan_evidence_fixture
 import punctuation_fixture
 import review_checklist_fixture
 from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
@@ -1732,6 +1733,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             logging_evidence_fixture.evidence(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-mysql-plan-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=mysql_plan_evidence_fixture.initialize,
+                    extra_environment={"PROCHECK_DEMO_MYSQL": "true"})
+        try:
+            app.start()
+            mysql_plan_evidence_fixture.evidence(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

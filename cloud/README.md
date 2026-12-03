@@ -65,6 +65,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 
 日志环境证据以 `material.logScope` 匹配发布目标。`SS-02-03-02` 接受实际活动目录、活动文件、归档清单及生效留存天数。`SS-02-03-04` 接受实际扩展文件、登记类型和用途。`SS-02-03-07` 接受实际 logger 拓扑及单次事件的输出记录，目标使用稳定的 `destinationKey`，记录位置使用唯一的 `recordRef`。
 
+MySQL 环境证据使用 `material.databaseScope` 匹配发布的数据库范围，并提供 `mysqlVersion`。`SS-05-01-14` 使用目标表的实际行数、容量、采集时间及统计口径。`SS-05-02-03` 使用索引元数据、脱敏聚合计数、选择性门槛及查询覆盖结论。`SS-05-02-08` 使用实际 EXPLAIN、查询参数和各表访问结果。采集、查询与分析均由提交证据的受控流程完成。[请求和响应样例](../demo/api-examples/rule-executors-24-mysql-plan-evidence.json)
+
 人工评审规则的目录与发布预览提供 `reviewChecklist`。评审报告以 `material.reviewScope` 匹配发布目标，以 `reviewRef` 指向完整评审。每项 `observations` 使用目录中的 `criterionId`、`observedFact`、`decision` 和对应的材料 `reference`。允许的结论为 `SATISFIED`、`VIOLATED`、`INSUFFICIENT`。目录有登记例外条件时还可提交 `APPROVED_EXCEPTION`，并提供 `approvalRef`。缺少判项保持未覆盖，只有有依据的明确违规进入待办。
 
 管理员可以提交三类报告。CI、环境采集和人工评审账号在仓库权限登记中分别使用 `EVIDENCE_CI`、`EVIDENCE_ENVIRONMENT` 和 `REVIEWER`。系统记录认证后的提交人，依据已登记验证器解释结构化结果。报告引用由提交方保留，系统只读取已提交的字段和固定 Git 对象。原始报告可由提交人、仓库管理员或评审调用 `GET /api/v1/repositories/{repositoryId}/evidence/{evidenceId}` 查看。

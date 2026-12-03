@@ -263,6 +263,18 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-05-01-14": {
+        "evidenceProfile": "mysql-table-scale@1",
+        "coverageBoundary": "核对目标物理表的实测行数、字节数及统计口径。超过 500 万行或 2 GB 时提出拆分评估。",
+    },
+    "SS-05-02-03": {
+        "evidenceProfile": "mysql-index-prefix@1",
+        "coverageBoundary": "使用目标 MySQL 的索引元数据及脱敏聚合计数。缺前缀与缺区分度研究分别记录。",
+    },
+    "SS-05-02-08": {
+        "evidenceProfile": "mysql-access-level@1",
+        "coverageBoundary": "按代表参数与实际执行计划比较常见 range/ref/const 和全扫描。专门访问类型需要目标版本和现场解释。",
+    },
     "SS-02-03-02": {
         "evidenceProfile": "effective-log-retention@1",
         "coverageBoundary": "核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",

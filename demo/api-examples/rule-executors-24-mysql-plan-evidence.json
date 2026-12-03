@@ -1,0 +1,2769 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "title": "拆库拆表时机",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「拆库拆表时机」场景。",
+        "decision": "单表行数超过 500 万行或者单表容量超过 2GB，才推荐进行分库分表。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "核对目标物理表的实测行数、字节数及统计口径。超过 500 万行或 2 GB 时提出拆分评估。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「拆库拆表时机」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-table-scale@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "title": "字符串索引前缀",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.02",
+          "section": "索引规约",
+          "level": "MANDATORY",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「字符串索引前缀」场景。",
+        "decision": "在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度。",
+        "evidenceRequirement": "主要材料为MySQL 索引 DDL、查询和 EXPLAIN 计划。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "使用目标 MySQL 的索引元数据及脱敏聚合计数。缺前缀与缺区分度研究分别记录。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「字符串索引前缀」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-index-prefix@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "title": "执行计划访问级别",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.02",
+          "section": "索引规约",
+          "level": "RECOMMENDED",
+          "page": 40,
+          "physicalPage": 43,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「执行计划访问级别」场景。",
+        "decision": "SQL 性能优化的目标：至少要达到 range 级别，要求是 ref 级别，如果可以是 consts最好。",
+        "evidenceRequirement": "主要材料为MySQL 索引 DDL、查询和 EXPLAIN 计划。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "按代表参数与实际执行计划比较常见 range/ref/const 和全扫描。专门访问类型需要目标版本和现场解释。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「执行计划访问级别」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-access-level@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-fe541b21-485e-4e15-9705-9da3603ed9dc",
+    "currentSnapshotId": "snapshot-fe541b21-485e-4e15-9705-9da3603ed9dc",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/metrics/order-query.sql",
+          "evidenceEnvironment": "controlled-mysql-plan",
+          "evidenceTarget": "orders-query"
+        }
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/metrics/order-query.sql",
+          "evidenceEnvironment": "controlled-mysql-plan",
+          "evidenceTarget": "orders-query"
+        }
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/metrics/order-query.sql",
+          "evidenceEnvironment": "controlled-mysql-plan",
+          "evidenceTarget": "orders-query"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "title": "拆库拆表时机",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「拆库拆表时机」场景。",
+        "decision": "单表行数超过 500 万行或者单表容量超过 2GB，才推荐进行分库分表。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "核对目标物理表的实测行数、字节数及统计口径。超过 500 万行或 2 GB 时提出拆分评估。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「拆库拆表时机」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-table-scale@1"
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "title": "字符串索引前缀",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.02",
+          "section": "索引规约",
+          "level": "MANDATORY",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「字符串索引前缀」场景。",
+        "decision": "在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度。",
+        "evidenceRequirement": "主要材料为MySQL 索引 DDL、查询和 EXPLAIN 计划。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "使用目标 MySQL 的索引元数据及脱敏聚合计数。缺前缀与缺区分度研究分别记录。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「字符串索引前缀」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-index-prefix@1"
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "title": "执行计划访问级别",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.02",
+          "section": "索引规约",
+          "level": "RECOMMENDED",
+          "page": 40,
+          "physicalPage": 43,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「执行计划访问级别」场景。",
+        "decision": "SQL 性能优化的目标：至少要达到 range 级别，要求是 ref 级别，如果可以是 consts最好。",
+        "evidenceRequirement": "主要材料为MySQL 索引 DDL、查询和 EXPLAIN 计划。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "按代表参数与实际执行计划比较常见 range/ref/const 和全扫描。专门访问类型需要目标版本和现场解释。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 索引 DDL、查询和 EXPLAIN 计划中的「执行计划访问级别」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "mysql-access-level@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:57:58.320687600Z"
+  },
+  "firstRun": {
+    "runId": "run-3ccf4294-15a3-45c9-a25e-fa89f62bd768",
+    "baseSha": "6624d39efebe55ad2bd407f30144526470de010c",
+    "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+    "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4cec78a95fe14ef6abeecadbb1f8f51b7b5d745f02f21b0427311127f066e02b",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "目标 VARCHAR 索引未指定前缀长度",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ddbb870f9accd7e168d1f3021360e62a726255d027670f4864560939529c4948",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "691f4fb86d7d5d5b30924a3472920d220b3e9eb4a93913c5b7e931703f1e5290",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "104b95c236dbf22f64e0c1cf93bbf68115f4038c59ef01ec9ad5e2a216220bae",
+        "title": "拆库拆表时机",
+        "description": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+            "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b607ca2e-6aff-4207-b38e-2ab94fcc4cdf",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "b139ccc2b51a770f30c05ed0add87b7ba7626c1faea6a84a5171edc97f0ef104",
+        "title": "字符串索引前缀",
+        "description": "目标 VARCHAR 索引未指定前缀长度",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+            "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f09064f6-29ae-4ff7-8607-d53b3b05a5ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "d0f0aaed548a7c8b3ec4b86c9b93438ad45c2e875a22670743ea71ef0615f1d3",
+        "title": "执行计划访问级别",
+        "description": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+            "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-dec4a2d1-8d5a-43fb-a421-d6b93c6783df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "104b95c236dbf22f64e0c1cf93bbf68115f4038c59ef01ec9ad5e2a216220bae",
+        "title": "拆库拆表时机",
+        "description": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+            "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b607ca2e-6aff-4207-b38e-2ab94fcc4cdf",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "b139ccc2b51a770f30c05ed0add87b7ba7626c1faea6a84a5171edc97f0ef104",
+        "title": "字符串索引前缀",
+        "description": "目标 VARCHAR 索引未指定前缀长度",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+            "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f09064f6-29ae-4ff7-8607-d53b3b05a5ce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "d0f0aaed548a7c8b3ec4b86c9b93438ad45c2e875a22670743ea71ef0615f1d3",
+        "title": "执行计划访问级别",
+        "description": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+            "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-dec4a2d1-8d5a-43fb-a421-d6b93c6783df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "baselineEvidenceIds": [
+          "evidence-0243d532-0ccc-4b77-8347-3228e69b86c9"
+        ],
+        "headEvidenceIds": [
+          "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+          "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "目标 VARCHAR 索引未指定前缀长度",
+        "baselineEvidenceIds": [
+          "evidence-ed90b8c3-da50-4edd-a27b-c4e374563964"
+        ],
+        "headEvidenceIds": [
+          "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+          "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "baselineEvidenceIds": [
+          "evidence-dc5535d5-a1c1-4ad7-87ba-37ebe93a5bcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+          "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+    "baseSha": "6624d39efebe55ad2bd407f30144526470de010c",
+    "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+    "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4cec78a95fe14ef6abeecadbb1f8f51b7b5d745f02f21b0427311127f066e02b",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "目标 VARCHAR 索引未指定前缀长度",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ddbb870f9accd7e168d1f3021360e62a726255d027670f4864560939529c4948",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "HIT",
+        "reason": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "691f4fb86d7d5d5b30924a3472920d220b3e9eb4a93913c5b7e931703f1e5290",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "104b95c236dbf22f64e0c1cf93bbf68115f4038c59ef01ec9ad5e2a216220bae",
+        "title": "拆库拆表时机",
+        "description": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+            "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b607ca2e-6aff-4207-b38e-2ab94fcc4cdf",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "b139ccc2b51a770f30c05ed0add87b7ba7626c1faea6a84a5171edc97f0ef104",
+        "title": "字符串索引前缀",
+        "description": "目标 VARCHAR 索引未指定前缀长度",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+            "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f09064f6-29ae-4ff7-8607-d53b3b05a5ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "d0f0aaed548a7c8b3ec4b86c9b93438ad45c2e875a22670743ea71ef0615f1d3",
+        "title": "执行计划访问级别",
+        "description": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+            "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-dec4a2d1-8d5a-43fb-a421-d6b93c6783df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "104b95c236dbf22f64e0c1cf93bbf68115f4038c59ef01ec9ad5e2a216220bae",
+        "title": "拆库拆表时机",
+        "description": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+            "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b607ca2e-6aff-4207-b38e-2ab94fcc4cdf",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "b139ccc2b51a770f30c05ed0add87b7ba7626c1faea6a84a5171edc97f0ef104",
+        "title": "字符串索引前缀",
+        "description": "目标 VARCHAR 索引未指定前缀长度",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+            "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f09064f6-29ae-4ff7-8607-d53b3b05a5ce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+        "identity": "d0f0aaed548a7c8b3ec4b86c9b93438ad45c2e875a22670743ea71ef0615f1d3",
+        "title": "执行计划访问级别",
+        "description": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+            "path": "ledger-mybatis/metrics/order-query.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+            "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+            "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-dec4a2d1-8d5a-43fb-a421-d6b93c6783df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+        "baselineEvidenceIds": [
+          "evidence-0243d532-0ccc-4b77-8347-3228e69b86c9"
+        ],
+        "headEvidenceIds": [
+          "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+          "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "目标 VARCHAR 索引未指定前缀长度",
+        "baselineEvidenceIds": [
+          "evidence-ed90b8c3-da50-4edd-a27b-c4e374563964"
+        ],
+        "headEvidenceIds": [
+          "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+          "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "HIT",
+        "reason": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+        "baselineEvidenceIds": [
+          "evidence-dc5535d5-a1c1-4ad7-87ba-37ebe93a5bcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+          "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+    "baseSha": "6624d39efebe55ad2bd407f30144526470de010c",
+    "headSha": "4c2a13553c91074106255f153633161e8047b054",
+    "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "PASS",
+        "reason": "单表统计未超过 500 万行或 2 GB 的评估阈值：5000000 行，2000000000 字节",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4cec78a95fe14ef6abeecadbb1f8f51b7b5d745f02f21b0427311127f066e02b",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-14",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "PASS",
+        "reason": "前缀统计和查询覆盖满足登记目标：前缀区分值 396/400，前缀 12 字符",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ddbb870f9accd7e168d1f3021360e62a726255d027670f4864560939529c4948",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "status": "PASS",
+        "reason": "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "691f4fb86d7d5d5b30924a3472920d220b3e9eb4a93913c5b7e931703f1e5290",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "PASS",
+        "reason": "单表统计未超过 500 万行或 2 GB 的评估阈值：5000000 行，2000000000 字节",
+        "baselineEvidenceIds": [
+          "evidence-0243d532-0ccc-4b77-8347-3228e69b86c9"
+        ],
+        "headEvidenceIds": [
+          "evidence-f17d2574-a2c1-4b43-b097-1ff2e7719bd2"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "PASS",
+        "reason": "前缀统计和查询覆盖满足登记目标：前缀区分值 396/400，前缀 12 字符",
+        "baselineEvidenceIds": [
+          "evidence-ed90b8c3-da50-4edd-a27b-c4e374563964"
+        ],
+        "headEvidenceIds": [
+          "evidence-20022450-5036-4396-9027-d61f6a01f795"
+        ]
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "PASS",
+        "reason": "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化",
+        "baselineEvidenceIds": [
+          "evidence-dc5535d5-a1c1-4ad7-87ba-37ebe93a5bcc"
+        ],
+        "headEvidenceIds": [
+          "evidence-32715d0f-9724-4fbf-8bd9-cb9c0e4e2a0f"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-b607ca2e-6aff-4207-b38e-2ab94fcc4cdf",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-14"
+      ],
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+      "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "title": "拆库拆表时机",
+      "description": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+      "impact": "单表行数超过 500 万行或者单表容量超过 2GB，才推荐进行分库分表。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "path": "ledger-mybatis/metrics/order-query.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+          "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+          "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+      "resolvedHeadSha": "4c2a13553c91074106255f153633161e8047b054",
+      "resolvedSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3ccf4294-15a3-45c9-a25e-fa89f62bd768",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:57:59.988721200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:58:00.389859300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-2fcc9a2c-448e-4762-be53-c6f9880efc4c",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:00.597198500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:01.620414Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-dec4a2d1-8d5a-43fb-a421-d6b93c6783df",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-02-08"
+      ],
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+      "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "title": "执行计划访问级别",
+      "description": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+      "impact": "SQL 性能优化的目标：至少要达到 range 级别，要求是 ref 级别，如果可以是 consts最好。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "path": "ledger-mybatis/metrics/order-query.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+          "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+          "evidence-85735fab-0252-4013-8840-64dd34ca0af0"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+      "resolvedHeadSha": "4c2a13553c91074106255f153633161e8047b054",
+      "resolvedSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3ccf4294-15a3-45c9-a25e-fa89f62bd768",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:57:59.994850700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:58:00.393740500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-2fcc9a2c-448e-4762-be53-c6f9880efc4c",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:00.597198500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:01.620414Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-f09064f6-29ae-4ff7-8607-d53b3b05a5ce",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-02-03"
+      ],
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+      "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "title": "字符串索引前缀",
+      "description": "目标 VARCHAR 索引未指定前缀长度",
+      "impact": "在 varchar 字段上建立索引时，必须指定索引长度，没必要对全字段建立索引，根据实际文本区分度决定索引长度。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "path": "ledger-mybatis/metrics/order-query.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "1d01d082817c2bfda86407ea0fb05be24356ce4cf49cbee2ef5f00dd5878ec88",
+          "anchorText": "SELECT id FROM order_record WHERE region_code = ? ORDER BY buyer_name;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+          "evidence-f840b880-9cef-4509-9276-704c7e0b91bb"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+      "resolvedHeadSha": "4c2a13553c91074106255f153633161e8047b054",
+      "resolvedSnapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3ccf4294-15a3-45c9-a25e-fa89f62bd768",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:57:59.993345600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-1d587166-1f02-45b5-b5e4-c04a0591a43a",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+          "changedAt": "2026-12-03T02:58:00.393740500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-2fcc9a2c-448e-4762-be53-c6f9880efc4c",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:00.597198500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f17f4ad5-44b8-4de7-aeec-df982eef0d16",
+          "snapshotId": "snapshot-3c6e462b-9173-427e-9477-3611b61cb3ac",
+          "headSha": "4c2a13553c91074106255f153633161e8047b054",
+          "changedAt": "2026-12-03T02:58:01.620414Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-9b53dbc0-423a-4625-9946-e83b414b49ad",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-table-scale@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "unbound-environment",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-01-14",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:58.999953800Z",
+      "status": "HIT",
+      "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000000 行，2000000001 字节",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetTableMeasured": true,
+        "statisticsRef": "archive://mysql/table-statistics",
+        "measuredAt": "2026-12-03T02:27:58.324701+00:00",
+        "sizeMeasurementBasis": "目标物理表数据和索引字节",
+        "rowCountBasis": "受控环境精准计数",
+        "rowCount": 5000000,
+        "tableBytes": 2000000001
+      }
+    },
+    {
+      "evidenceId": "evidence-9607da8c-b8ba-4e3a-9a26-b83752b32035",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-index-prefix@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "unbound-environment",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-03",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.014707200Z",
+      "status": "HIT",
+      "reason": "索引前缀未满足区分度或查询覆盖目标：前缀区分值 395/400，前缀 12 字符",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetIndexObserved": true,
+        "indexMetadataRef": "archive://mysql/indexes",
+        "columnType": "VARCHAR",
+        "columnLength": 100,
+        "prefixLength": 12,
+        "prefixStudyComplete": true,
+        "selectivityRef": "archive://mysql/prefix-study",
+        "targetPolicyRef": "policy://mysql/prefix-coverage",
+        "sampleRows": 1000,
+        "distinctFullValues": 400,
+        "distinctPrefixValues": 395,
+        "minimumSelectivityBasisPoints": 9900,
+        "requiredQueriesCovered": true
+      }
+    },
+    {
+      "evidenceId": "evidence-5a4ea0c2-36b1-4a46-b818-95a3e2e98258",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-access-level@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "unbound-environment",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-08",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.031618500Z",
+      "status": "PASS",
+      "reason": "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "queryRef": "git:order-query.sql",
+        "parameterSampleRef": "archive://mysql/parameters",
+        "planRef": "archive://mysql/explain",
+        "targetPlanCaptured": true,
+        "completePlan": true,
+        "tableAccesses": [
+          {
+            "queryBlock": "select-1",
+            "table": "order_record",
+            "tableRows": 5000000,
+            "interpretationRef": "analysis://mysql/access/order",
+            "accessType": "const"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f76b24d6-a84b-41e7-9aea-6e9dc426b351",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-table-scale@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-01-14",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.108521200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少目标 MySQL 的行数或容量统计",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetTableMeasured": false,
+        "statisticsRef": "archive://mysql/table-statistics",
+        "measuredAt": "2026-12-03T02:27:58.324701+00:00",
+        "sizeMeasurementBasis": "目标物理表数据和索引字节",
+        "rowCountBasis": "受控环境精准计数",
+        "rowCount": 5000000,
+        "tableBytes": 2000000000
+      }
+    },
+    {
+      "evidenceId": "evidence-07c5c1f2-bcfb-4fcd-919e-fd02a6c4c071",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-index-prefix@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-03",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.108521200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少该前缀的区分度统计、覆盖范围或团队目标",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetIndexObserved": true,
+        "indexMetadataRef": "archive://mysql/indexes",
+        "columnType": "VARCHAR",
+        "columnLength": 100,
+        "prefixLength": 12,
+        "prefixStudyComplete": false,
+        "selectivityRef": "archive://mysql/prefix-study",
+        "targetPolicyRef": "policy://mysql/prefix-coverage",
+        "sampleRows": 1000,
+        "distinctFullValues": 400,
+        "distinctPrefixValues": 396,
+        "minimumSelectivityBasisPoints": 9900,
+        "requiredQueriesCovered": true
+      }
+    },
+    {
+      "evidenceId": "evidence-ccb09e36-398d-4b6b-8f3f-a036e6019ef9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-access-level@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-08",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.124428200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整访问路径，或计划包含需要按目标版本单独解释的访问类型",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "queryRef": "git:order-query.sql",
+        "parameterSampleRef": "archive://mysql/parameters",
+        "planRef": "archive://mysql/explain",
+        "targetPlanCaptured": true,
+        "completePlan": true,
+        "tableAccesses": [
+          {
+            "queryBlock": "select-1",
+            "table": "order_record",
+            "tableRows": 5000000,
+            "interpretationRef": "analysis://mysql/access/order",
+            "accessType": "index_merge"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0243d532-0ccc-4b77-8347-3228e69b86c9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-table-scale@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "6624d39efebe55ad2bd407f30144526470de010c",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-01-14",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.554515500Z",
+      "status": "PASS",
+      "reason": "单表统计未超过 500 万行或 2 GB 的评估阈值：5000000 行，2000000000 字节",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetTableMeasured": true,
+        "statisticsRef": "archive://mysql/table-statistics",
+        "measuredAt": "2026-12-03T02:27:58.324701+00:00",
+        "sizeMeasurementBasis": "目标物理表数据和索引字节",
+        "rowCountBasis": "受控环境精准计数",
+        "rowCount": 5000000,
+        "tableBytes": 2000000000
+      }
+    },
+    {
+      "evidenceId": "evidence-ed90b8c3-da50-4edd-a27b-c4e374563964",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-index-prefix@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "6624d39efebe55ad2bd407f30144526470de010c",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-03",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.558541100Z",
+      "status": "PASS",
+      "reason": "前缀统计和查询覆盖满足登记目标：前缀区分值 396/400，前缀 12 字符",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetIndexObserved": true,
+        "indexMetadataRef": "archive://mysql/indexes",
+        "columnType": "VARCHAR",
+        "columnLength": 100,
+        "prefixLength": 12,
+        "prefixStudyComplete": true,
+        "selectivityRef": "archive://mysql/prefix-study",
+        "targetPolicyRef": "policy://mysql/prefix-coverage",
+        "sampleRows": 1000,
+        "distinctFullValues": 400,
+        "distinctPrefixValues": 396,
+        "minimumSelectivityBasisPoints": 9900,
+        "requiredQueriesCovered": true
+      }
+    },
+    {
+      "evidenceId": "evidence-dc5535d5-a1c1-4ad7-87ba-37ebe93a5bcc",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-access-level@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "6624d39efebe55ad2bd407f30144526470de010c",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-08",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.586524800Z",
+      "status": "PASS",
+      "reason": "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "queryRef": "git:order-query.sql",
+        "parameterSampleRef": "archive://mysql/parameters",
+        "planRef": "archive://mysql/explain",
+        "targetPlanCaptured": true,
+        "completePlan": true,
+        "tableAccesses": [
+          {
+            "queryBlock": "select-1",
+            "table": "order_record",
+            "tableRows": 5000000,
+            "interpretationRef": "analysis://mysql/access/order",
+            "accessType": "range"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3e71b52d-e7c5-444b-869e-96a42bf02de6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-table-scale@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-01-14",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.599916100Z",
+      "status": "HIT",
+      "reason": "单表统计超过拆分评估阈值，请结合增长和跨分片成本核对：5000001 行，2000000000 字节",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetTableMeasured": true,
+        "statisticsRef": "archive://mysql/table-statistics",
+        "measuredAt": "2026-12-03T02:27:58.324701+00:00",
+        "sizeMeasurementBasis": "目标物理表数据和索引字节",
+        "rowCountBasis": "受控环境精准计数",
+        "rowCount": 5000001,
+        "tableBytes": 2000000000
+      }
+    },
+    {
+      "evidenceId": "evidence-f840b880-9cef-4509-9276-704c7e0b91bb",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-index-prefix@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-03",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.618304Z",
+      "status": "HIT",
+      "reason": "目标 VARCHAR 索引未指定前缀长度",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetIndexObserved": true,
+        "indexMetadataRef": "archive://mysql/indexes",
+        "columnType": "VARCHAR",
+        "columnLength": 100,
+        "prefixLength": null,
+        "prefixStudyComplete": true,
+        "selectivityRef": "archive://mysql/prefix-study",
+        "targetPolicyRef": "policy://mysql/prefix-coverage",
+        "sampleRows": 1000,
+        "distinctFullValues": 400,
+        "distinctPrefixValues": 396,
+        "minimumSelectivityBasisPoints": 9900,
+        "requiredQueriesCovered": true
+      }
+    },
+    {
+      "evidenceId": "evidence-85735fab-0252-4013-8840-64dd34ca0af0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-access-level@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c92c80e19a6d774dd6a78888073245439287eb9b",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-08",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:57:59.619327100Z",
+      "status": "HIT",
+      "reason": "计划中访问级别低于 range：select-1/order_record 的 all（表计数 5000000）",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "queryRef": "git:order-query.sql",
+        "parameterSampleRef": "archive://mysql/parameters",
+        "planRef": "archive://mysql/explain",
+        "targetPlanCaptured": true,
+        "completePlan": true,
+        "tableAccesses": [
+          {
+            "queryBlock": "select-1",
+            "table": "order_record",
+            "tableRows": 5000000,
+            "interpretationRef": "analysis://mysql/access/order",
+            "accessType": "ALL"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f17d2574-a2c1-4b43-b097-1ff2e7719bd2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-14",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-table-scale@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "4c2a13553c91074106255f153633161e8047b054",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-01-14",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:58:01.205438100Z",
+      "status": "PASS",
+      "reason": "单表统计未超过 500 万行或 2 GB 的评估阈值：5000000 行，2000000000 字节",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetTableMeasured": true,
+        "statisticsRef": "archive://mysql/table-statistics",
+        "measuredAt": "2026-12-03T02:27:58.324701+00:00",
+        "sizeMeasurementBasis": "目标物理表数据和索引字节",
+        "rowCountBasis": "受控环境精准计数",
+        "rowCount": 5000000,
+        "tableBytes": 2000000000
+      }
+    },
+    {
+      "evidenceId": "evidence-20022450-5036-4396-9027-d61f6a01f795",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-03",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-index-prefix@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "4c2a13553c91074106255f153633161e8047b054",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-03",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:58:01.220248100Z",
+      "status": "PASS",
+      "reason": "前缀统计和查询覆盖满足登记目标：前缀区分值 396/400，前缀 12 字符",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "targetIndexObserved": true,
+        "indexMetadataRef": "archive://mysql/indexes",
+        "columnType": "VARCHAR",
+        "columnLength": 100,
+        "prefixLength": 12,
+        "prefixStudyComplete": true,
+        "selectivityRef": "archive://mysql/prefix-study",
+        "targetPolicyRef": "policy://mysql/prefix-coverage",
+        "sampleRows": 1000,
+        "distinctFullValues": 400,
+        "distinctPrefixValues": 396,
+        "minimumSelectivityBasisPoints": 9900,
+        "requiredQueriesCovered": true
+      }
+    },
+    {
+      "evidenceId": "evidence-32715d0f-9724-4fbf-8bd9-cb9c0e4e2a0f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "mysql-access-level@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "4c2a13553c91074106255f153633161e8047b054",
+      "environment": "controlled-mysql-plan",
+      "subjectPath": "ledger-mybatis/metrics/order-query.sql",
+      "target": "orders-query",
+      "comparisonGroup": "orders-query",
+      "sourceRef": "archive://mysql/fixture/SS-05-02-08",
+      "collectedAt": "2026-12-03T02:27:58.324701Z",
+      "validUntil": "2026-12-03T03:57:58.324701Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:58:01.236452Z",
+      "status": "PASS",
+      "reason": "代表性计划的各表访问不低于 range，仍可按 ref 或 const 优化",
+      "material": {
+        "databaseScope": "orders-query",
+        "mysqlVersion": "8.0.36",
+        "queryRef": "git:order-query.sql",
+        "parameterSampleRef": "archive://mysql/parameters",
+        "planRef": "archive://mysql/explain",
+        "targetPlanCaptured": true,
+        "completePlan": true,
+        "tableAccesses": [
+          {
+            "queryBlock": "select-1",
+            "table": "order_recent",
+            "tableRows": 5000000,
+            "interpretationRef": "analysis://mysql/access/order",
+            "accessType": "ref"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheckRun": {
+    "runId": "run-2fcc9a2c-448e-4762-be53-c6f9880efc4c",
+    "headSha": "4c2a13553c91074106255f153633161e8047b054",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-14",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-0243d532-0ccc-4b77-8347-3228e69b86c9"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-02-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-ed90b8c3-da50-4edd-a27b-c4e374563964"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-02-08",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/metrics/order-query.sql",
+        "environment": "controlled-mysql-plan",
+        "target": "orders-query",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-dc5535d5-a1c1-4ad7-87ba-37ebe93a5bcc"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}
