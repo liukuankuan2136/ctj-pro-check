@@ -13,9 +13,14 @@ final class JavaRules {
             Output out = new Output();
             for (String path : input.paths()) {
                 if (!path.endsWith(".java")) continue;
+                if (!applicableSource(input, path)) {
+                    out.mark(path, "NOT_TRIGGERED", sourceScopeGap());
+                    continue;
+                }
                 try {
                     String previous = input.previousPath(path);
-                    var base = checkRevision(input, input.git().base(), previous);
+                    var base = applicableSource(input, previous)
+                            ? checkRevision(input, input.git().base(), previous) : new Check();
                     var head = checkRevision(input, input.git().head(), path);
                     boolean incomplete = base.unknown || head.unknown;
                     if (!incomplete || !head.hits.isEmpty()) {
@@ -39,6 +44,10 @@ final class JavaRules {
         }
 
         boolean requiresSymbols() { return false; }
+
+        boolean applicableSource(Input input, String path) { return true; }
+
+        String sourceScopeGap() { return "源码不在此规则适用范围"; }
 
         String coverageGap() { return "映射路径或映射声明无法静态确定"; }
 

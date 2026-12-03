@@ -18,6 +18,7 @@ import error_checklist_fixture
 import identifier_fixture
 import layout_fixture
 import logging_evidence_fixture
+import java_logging_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1741,6 +1742,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             mysql_plan_evidence_fixture.evidence(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-logging-") as directory:
+        app = Cloud(Path(directory), initializer=java_logging_fixture.initialize)
+        try:
+            app.start()
+            java_logging_fixture.logging_rules(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

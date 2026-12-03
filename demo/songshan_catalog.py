@@ -59,8 +59,29 @@ METHOD = {
     "TEST": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
+LOGGING_SOURCE_PARAMETERS = {
+    "productionSourcePaths": {"type": "PATHS", "required": False},
+    "sourceExceptions": {"type": "PATHS", "required": False},
+}
+
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-02-03-01": {
+        "detectorId": "java.logging-backend-api",
+        "triggerCondition": "生产 Java 源码增加或变更日志 API 调用",
+        "coverageBoundary": "按方法、构造器及方法引用的声明符号核对 Log4j 和 Logback 实现包。支持日志门面，并按确切路径排除适配层。固定源码中缺失日志实现类型时显示覆盖缺口。",
+        "examples": ["业务直接调用 Logback Logger 命中", "通过 SLF4J Logger 调用或处于指定适配层时通过范围核对"],
+        "verification": "将调用移至日志门面，复扫确认原调用已移除。",
+        "parameters": LOGGING_SOURCE_PARAMETERS,
+    },
+    "SS-02-03-08": {
+        "detectorId": "java.direct-console-log",
+        "triggerCondition": "生产 Java 源码增加或变更标准流输出及直接打印堆栈的调用",
+        "coverageBoundary": "解析直接访问 JDK 标准流的写入和绑定到 Throwable.printStackTrace 的调用及方法引用。默认 src/main/java，可登记生产根和确切源码例外。不分析标准流经变量传递后的流向。",
+        "examples": ["生产 System.err.println 或异常 printStackTrace 命中", "日志门面和登记的 CLI 入口允许各自的输出方式"],
+        "verification": "使用日志门面，并核对生产源码范围或 CLI 协议的例外。",
+        "parameters": LOGGING_SOURCE_PARAMETERS,
+    },
     "SS-01-01-01": {
         "detectorId": "java.identifier-ends",
         "triggerCondition": "本模块新增或修改 Java 的包段、类型、方法或变量声明",

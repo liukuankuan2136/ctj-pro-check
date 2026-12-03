@@ -1,0 +1,3702 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "title": "日志门面依赖",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志门面依赖」场景。",
+        "decision": "应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架（SLF4J、JCL--Jakarta Commons Logging）中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按方法、构造器及方法引用的声明符号核对 Log4j 和 Logback 实现包。支持日志门面，并按确切路径排除适配层。固定源码中缺失日志实现类型时显示覆盖缺口。",
+        "verification": "将调用移至日志门面，复扫确认原调用已移除。",
+        "triggerCondition": "生产 Java 源码增加或变更日志 API 调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "业务直接调用 Logback Logger 命中",
+          "通过 SLF4J Logger 调用或处于指定适配层时通过范围核对"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.logging-backend-api",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.logging-backend-api",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.logging-backend-api",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.logging-backend-api",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.logging-backend-api",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "title": "标准流与直接打印堆栈",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「标准流与直接打印堆栈」场景。",
+        "decision": "生产环境禁止直接使用 System.out 或 System.err 输出日志或使用e.printStackTrace()打印异常堆栈。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析直接访问 JDK 标准流的写入和绑定到 Throwable.printStackTrace 的调用及方法引用。默认 src/main/java，可登记生产根和确切源码例外。不分析标准流经变量传递后的流向。",
+        "verification": "使用日志门面，并核对生产源码范围或 CLI 协议的例外。",
+        "triggerCondition": "生产 Java 源码增加或变更标准流输出及直接打印堆栈的调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "生产 System.err.println 或异常 printStackTrace 命中",
+          "日志门面和登记的 CLI 入口允许各自的输出方式"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.direct-console-log",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.direct-console-log",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.direct-console-log",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.direct-console-log",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.direct-console-log",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-0fdb50d6-097f-4ea7-be96-c71262efc368",
+    "currentSnapshotId": "snapshot-0fdb50d6-097f-4ea7-be96-c71262efc368",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "productionSourcePaths": [
+            "app-web/src/main/java",
+            "app-web/jobs/java"
+          ],
+          "sourceExceptions": [
+            "app-web/src/main/java/logcase/Cli.java",
+            "app-web/src/main/java/logcase/Adapter.java"
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "productionSourcePaths": [
+            "app-web/src/main/java",
+            "app-web/jobs/java"
+          ],
+          "sourceExceptions": [
+            "app-web/src/main/java/logcase/Cli.java",
+            "app-web/src/main/java/logcase/Adapter.java"
+          ]
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "title": "日志门面依赖",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志门面依赖」场景。",
+        "decision": "应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架（SLF4J、JCL--Jakarta Commons Logging）中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按方法、构造器及方法引用的声明符号核对 Log4j 和 Logback 实现包。支持日志门面，并按确切路径排除适配层。固定源码中缺失日志实现类型时显示覆盖缺口。",
+        "verification": "将调用移至日志门面，复扫确认原调用已移除。",
+        "triggerCondition": "生产 Java 源码增加或变更日志 API 调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "业务直接调用 Logback Logger 命中",
+          "通过 SLF4J Logger 调用或处于指定适配层时通过范围核对"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "title": "标准流与直接打印堆栈",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「标准流与直接打印堆栈」场景。",
+        "decision": "生产环境禁止直接使用 System.out 或 System.err 输出日志或使用e.printStackTrace()打印异常堆栈。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "解析直接访问 JDK 标准流的写入和绑定到 Throwable.printStackTrace 的调用及方法引用。默认 src/main/java，可登记生产根和确切源码例外。不分析标准流经变量传递后的流向。",
+        "verification": "使用日志门面，并核对生产源码范围或 CLI 协议的例外。",
+        "triggerCondition": "生产 Java 源码增加或变更标准流输出及直接打印堆栈的调用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "生产 System.err.println 或异常 printStackTrace 命中",
+          "日志门面和登记的 CLI 入口允许各自的输出方式"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T03:05:04.702841Z"
+  },
+  "firstRun": {
+    "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+    "baseSha": "20a80b6956236e0d855eef6426d527d9f7e5bfdd",
+    "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+    "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 5,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "NOT_COVERED",
+        "reason": "日志实现的类型或调用无法在固定源码上下文解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "daf1548b226ae078a0d348a915727d8d4a79b6bf0f172d3cd17f2c938a8006ac",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dcbe58c7-3091-43eb-b998-b1dd4334c1ef",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "b728c628d10769f8178e2fb3b2c2012439a809a62c5c46fc619c35c8aa0330e4",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd22eeb-cda6-4567-ad20-cbe830c06488",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "6db9381e529cb3c88bb110b430b62f2638fec3d7de0142a38fcdbd97a3a03a19",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "d36fea5642a10524032adf068de3b73e1d8e5acfbedbe60185450c58caddb7c8",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/jobs/java/logcase/ExtraJob.java",
+        "identity": "1202def99bef6b628bc54ad19e8d27bf6f6a7f488ebf708364f647af35c7e6ca",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2b383158-cc3a-48bf-b406-453cb5c2e5e8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "ac34f2e81e9a185df2302e100df2991016fce2b9a835ad18bce22c601df8c748",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e58d315a-dbb1-477f-889a-c904226a75f4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "c77f9fd0c3eedc725f3e2ced0df9939b3362456964848674bf8d65d08043115d",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6b2b204b-9266-4a2c-8377-532b41c52382",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "88b616e815cdefd9ea7fd951be6e1e86d8176ac63ee30786aa4b992385622150",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "4da7cf8e1531bd69bdd78b6b48c3be3c148c614f93a2bd10a309abb308c1fd59",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "daf1548b226ae078a0d348a915727d8d4a79b6bf0f172d3cd17f2c938a8006ac",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dcbe58c7-3091-43eb-b998-b1dd4334c1ef",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "b728c628d10769f8178e2fb3b2c2012439a809a62c5c46fc619c35c8aa0330e4",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd22eeb-cda6-4567-ad20-cbe830c06488",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/jobs/java/logcase/ExtraJob.java",
+        "identity": "1202def99bef6b628bc54ad19e8d27bf6f6a7f488ebf708364f647af35c7e6ca",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2b383158-cc3a-48bf-b406-453cb5c2e5e8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "ac34f2e81e9a185df2302e100df2991016fce2b9a835ad18bce22c601df8c748",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e58d315a-dbb1-477f-889a-c904226a75f4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "c77f9fd0c3eedc725f3e2ced0df9939b3362456964848674bf8d65d08043115d",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6b2b204b-9266-4a2c-8377-532b41c52382",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+    "baseSha": "20a80b6956236e0d855eef6426d527d9f7e5bfdd",
+    "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+    "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "NOT_COVERED",
+        "reason": "日志实现的类型或调用无法在固定源码上下文解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "daf1548b226ae078a0d348a915727d8d4a79b6bf0f172d3cd17f2c938a8006ac",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dcbe58c7-3091-43eb-b998-b1dd4334c1ef",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "b728c628d10769f8178e2fb3b2c2012439a809a62c5c46fc619c35c8aa0330e4",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd22eeb-cda6-4567-ad20-cbe830c06488",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "6db9381e529cb3c88bb110b430b62f2638fec3d7de0142a38fcdbd97a3a03a19",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "d36fea5642a10524032adf068de3b73e1d8e5acfbedbe60185450c58caddb7c8",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/jobs/java/logcase/ExtraJob.java",
+        "identity": "1202def99bef6b628bc54ad19e8d27bf6f6a7f488ebf708364f647af35c7e6ca",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2b383158-cc3a-48bf-b406-453cb5c2e5e8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "ac34f2e81e9a185df2302e100df2991016fce2b9a835ad18bce22c601df8c748",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e58d315a-dbb1-477f-889a-c904226a75f4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "c77f9fd0c3eedc725f3e2ced0df9939b3362456964848674bf8d65d08043115d",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6b2b204b-9266-4a2c-8377-532b41c52382",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "88b616e815cdefd9ea7fd951be6e1e86d8176ac63ee30786aa4b992385622150",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "4da7cf8e1531bd69bdd78b6b48c3be3c148c614f93a2bd10a309abb308c1fd59",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "daf1548b226ae078a0d348a915727d8d4a79b6bf0f172d3cd17f2c938a8006ac",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dcbe58c7-3091-43eb-b998-b1dd4334c1ef",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "b728c628d10769f8178e2fb3b2c2012439a809a62c5c46fc619c35c8aa0330e4",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bcd22eeb-cda6-4567-ad20-cbe830c06488",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/jobs/java/logcase/ExtraJob.java",
+        "identity": "1202def99bef6b628bc54ad19e8d27bf6f6a7f488ebf708364f647af35c7e6ca",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/jobs/java/logcase/ExtraJob.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+            "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+            "anchorText": "        failure.printStackTrace();",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-2b383158-cc3a-48bf-b406-453cb5c2e5e8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "ac34f2e81e9a185df2302e100df2991016fce2b9a835ad18bce22c601df8c748",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e58d315a-dbb1-477f-889a-c904226a75f4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+        "identity": "c77f9fd0c3eedc725f3e2ced0df9939b3362456964848674bf8d65d08043115d",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+            "path": "app-web/src/main/java/logcase/NewJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/NewJob/run(IllegalStateException)",
+            "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6b2b204b-9266-4a2c-8377-532b41c52382",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+    "baseSha": "20a80b6956236e0d855eef6426d527d9f7e5bfdd",
+    "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+    "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "NOT_COVERED",
+        "reason": "日志实现的类型或调用无法在固定源码上下文解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "6db9381e529cb3c88bb110b430b62f2638fec3d7de0142a38fcdbd97a3a03a19",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "d36fea5642a10524032adf068de3b73e1d8e5acfbedbe60185450c58caddb7c8",
+        "title": "业务源码直接依赖日志实现 API",
+        "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+        "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+        "evidence": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "88b616e815cdefd9ea7fd951be6e1e86d8176ac63ee30786aa4b992385622150",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 System.err。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        java.lang.System.err.println(\"warning\");",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/logcase/OldJob.java",
+        "identity": "4da7cf8e1531bd69bdd78b6b48c3be3c148c614f93a2bd10a309abb308c1fd59",
+        "title": "生产代码直接输出日志或异常堆栈",
+        "description": "源码直接使用 Throwable.printStackTrace。",
+        "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+        "evidence": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "56387443d89f2957dfdc65211eaca9031977367c",
+            "path": "app-web/src/main/java/logcase/OldJob.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "logcase/OldJob/run(IllegalStateException)",
+            "fileDigest": "ae46aa2b129355950545d746909d449fdbf9b3286a560a91e32572295290d17a",
+            "anchorText": "        Runnable retry = failure::printStackTrace;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-2b383158-cc3a-48bf-b406-453cb5c2e5e8",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-08"
+      ],
+      "ruleId": "SS-02-03-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.direct-console-log",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "assignmentCommitShas": [
+        "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2"
+      ],
+      "subjectPath": "app-web/jobs/java/logcase/ExtraJob.java",
+      "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+      "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+      "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "title": "生产代码直接输出日志或异常堆栈",
+      "description": "源码直接使用 Throwable.printStackTrace。",
+      "impact": "生产环境禁止直接使用 System.out 或 System.err 输出日志或使用e.printStackTrace()打印异常堆栈。",
+      "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+      "evidence": [
+        {
+          "revision": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "path": "app-web/jobs/java/logcase/ExtraJob.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "logcase/ExtraJob/run(IllegalStateException)",
+          "fileDigest": "c5fdd4b3b87a61ce54d04000f9c3fb299e1c1bdd5c4286c3e5ba79fe3b1c6a64",
+          "anchorText": "        failure.printStackTrace();",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+      "resolvedHeadSha": "56387443d89f2957dfdc65211eaca9031977367c",
+      "resolvedSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:09.297206900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:13.548959800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:13.880922300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:17.815511500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:18.215406900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:21.999496200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6b2b204b-9266-4a2c-8377-532b41c52382",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-08"
+      ],
+      "ruleId": "SS-02-03-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.direct-console-log",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "assignmentCommitShas": [
+        "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2"
+      ],
+      "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+      "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+      "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+      "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "title": "生产代码直接输出日志或异常堆栈",
+      "description": "源码直接使用 Throwable.printStackTrace。",
+      "impact": "生产环境禁止直接使用 System.out 或 System.err 输出日志或使用e.printStackTrace()打印异常堆栈。",
+      "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+      "evidence": [
+        {
+          "revision": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "path": "app-web/src/main/java/logcase/NewJob.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "logcase/NewJob/run(IllegalStateException)",
+          "fileDigest": "fe56e81df5edb83f758fd3aaa9011c29d1f54e20dd997bd06458618827522a04",
+          "anchorText": "        Runnable retry = failure::printStackTrace;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+      "resolvedHeadSha": "56387443d89f2957dfdc65211eaca9031977367c",
+      "resolvedSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:09.297206900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:13.548959800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:13.880922300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:17.815511500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:18.215406900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:22.015253Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-bcd22eeb-cda6-4567-ad20-cbe830c06488",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-01"
+      ],
+      "ruleId": "SS-02-03-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.logging-backend-api",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "assignmentCommitShas": [
+        "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2"
+      ],
+      "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+      "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+      "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "title": "业务源码直接依赖日志实现 API",
+      "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+      "impact": "应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架（SLF4J、JCL--Jakarta Commons Logging）中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。",
+      "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+      "evidence": [
+        {
+          "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "path": "app-web/src/main/java/logcase/NewJob.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "logcase/NewJob/run(IllegalStateException)",
+          "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+          "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+      "resolvedHeadSha": "56387443d89f2957dfdc65211eaca9031977367c",
+      "resolvedSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:09.297206900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:13.548959800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:13.880922300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:22.015253Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-dcbe58c7-3091-43eb-b998-b1dd4334c1ef",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-01"
+      ],
+      "ruleId": "SS-02-03-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.logging-backend-api",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "assignmentCommitShas": [
+        "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2"
+      ],
+      "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+      "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+      "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "title": "业务源码直接依赖日志实现 API",
+      "description": "调用由 ch.qos.logback.classic.Logger 声明。",
+      "impact": "应用中不可直接使用日志系统（Log4j、Logback）中的 API，而应依赖使用日志框架（SLF4J、JCL--Jakarta Commons Logging）中的 API，使用门面模式的日志框架，有利于维护和各个类的日志处理方式统一。",
+      "verification": "将业务调用改为已登记的日志门面，保留实现配置在适配层。",
+      "evidence": [
+        {
+          "revision": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "path": "app-web/src/main/java/logcase/NewJob.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "logcase/NewJob/run(IllegalStateException)",
+          "fileDigest": "5a849715db946fe47ca591365360fea769ea857fd15a188f96a99a09102528de",
+          "anchorText": "        new ch.qos.logback.classic.Logger().warn(\"warning\");",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+      "resolvedHeadSha": "56387443d89f2957dfdc65211eaca9031977367c",
+      "resolvedSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:09.297206900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:13.548959800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:13.880922300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:22.015253Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-e58d315a-dbb1-477f-889a-c904226a75f4",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-08"
+      ],
+      "ruleId": "SS-02-03-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.direct-console-log",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+      "assignmentCommitShas": [
+        "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2"
+      ],
+      "subjectPath": "app-web/src/main/java/logcase/NewJob.java",
+      "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+      "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+      "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "title": "生产代码直接输出日志或异常堆栈",
+      "description": "源码直接使用 System.err。",
+      "impact": "生产环境禁止直接使用 System.out 或 System.err 输出日志或使用e.printStackTrace()打印异常堆栈。",
+      "verification": "使用项目日志门面记录必要上下文和异常因果信息。",
+      "evidence": [
+        {
+          "revision": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "path": "app-web/src/main/java/logcase/NewJob.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "logcase/NewJob/run(IllegalStateException)",
+          "fileDigest": "fe56e81df5edb83f758fd3aaa9011c29d1f54e20dd997bd06458618827522a04",
+          "anchorText": "        java.lang.System.err.println(\"warning\");",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+      "resolvedHeadSha": "56387443d89f2957dfdc65211eaca9031977367c",
+      "resolvedSnapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bced3ba4-e89c-4e38-867e-dcc206238fc3",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:09.297206900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b21d8e78-430a-486d-98e8-feca9c04701a",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "298c9d584c9abdc12bf13e3fd35685f4d5ca17e2",
+          "changedAt": "2026-12-03T03:05:13.548959800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:13.880922300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+          "changedAt": "2026-12-03T03:05:17.815511500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:18.215406900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-085c8d51-70c9-4fa7-9e07-535595c3260d",
+          "snapshotId": "snapshot-fa92b1b6-dc77-414b-be27-470378c0fdca",
+          "headSha": "56387443d89f2957dfdc65211eaca9031977367c",
+          "changedAt": "2026-12-03T03:05:22.015253Z"
+        }
+      ]
+    }
+  ],
+  "partialRecheck": {
+    "runId": "run-968e5aba-df2a-45f6-9c66-abc8627137bd",
+    "headSha": "cd6e7ec081e398e97e41bdd6e0cadba6c3e99ab5",
+    "status": "PARTIAL",
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "NOT_COVERED",
+        "reason": "日志实现的类型或调用无法在固定源码上下文解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "NOT_COVERED",
+        "reason": "日志实现的类型或调用无法在固定源码上下文解析",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "fc8735ecbb7a59e3d22458e9ccedf8f06a90c2e446f7cb17cd5f7766e3194e52",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.logging-backend-api",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/jobs/java/logcase/ExtraJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Adapter.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/Cli.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/GoodJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/NewJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/OldJob.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/logcase/UnknownJob.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/logcase/TestJob.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "文件位于生产源码范围之外，或已登记为命令行或适配层例外",
+        "activationStatus": "READY",
+        "detectorExecuted": false,
+        "fingerprint": "03c74f8c21acc6d22368960dd51055fbb932d3c5ef9f0d7a3a62684bf0f9d6ef",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.direct-console-log",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  }
+}
