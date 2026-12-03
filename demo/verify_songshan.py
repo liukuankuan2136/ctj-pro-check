@@ -15,6 +15,7 @@ from init import commit, git, write
 import code_checklist_fixture
 import design_checklist_fixture
 import error_checklist_fixture
+import identifier_fixture
 import layout_fixture
 import mysql_checklist_fixture
 import punctuation_fixture
@@ -31,7 +32,7 @@ FINALLY_RULE = "SS-02-02-07"
 RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
 ENUM_RULE = "SS-01-01-18"
 LONG_RULE = "SS-01-02-02"
-SOURCE_ONLY = "SS-01-01-01"
+SOURCE_ONLY = "SS-01-01-05"
 ENVIRONMENT = "SS-02-03-02"
 MYSQL_RULE = "SS-05-02-01"
 PARENT = "SS-01-01-17"
@@ -86,7 +87,8 @@ def verify_runtime_catalog(app):
             and single(app, PARENT + ".2")["handbook"]["parentRuleId"] == PARENT, "父子导航")
     require(single(app, SOURCE_ONLY)["evidenceKinds"] == ["SOURCE"]
             and module(single(app, SOURCE_ONLY), APP_WEB)["activationStatus"] == "NOT_ENABLED", "源码待实现")
-    require(single(app, "SS-01-01-02")["capability"] == "MANUAL_REVIEW"
+    require(single(app, "SS-01-01-03")["capability"] == "MANUAL_REVIEW"
+            and single(app, "SS-01-01-02")["capability"] == "AUTOMATED"
             and single(app, "SS-03-01-01")["capability"] == "TEST_REQUIRED"
             and single(app, ENVIRONMENT)["capability"] == "ENVIRONMENT_REQUIRED", "评审、测试和环境证据")
     require(module(single(app, MYSQL_RULE), "ledger-jdbc")["activationStatus"] == "NOT_APPLICABLE", "H2 上的 MySQL 规则")
@@ -1698,6 +1700,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             mysql_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-identifiers-") as directory:
+        app = Cloud(Path(directory), initializer=identifier_fixture.initialize)
+        try:
+            app.start()
+            identifier_fixture.checklists(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

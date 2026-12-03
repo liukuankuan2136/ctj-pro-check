@@ -1,0 +1,3155 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "标识符首尾符号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「标识符首尾符号」场景。",
+        "decision": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 声明名的首尾字符。中间的下划线或美元符可保留。字符串、注释和生成符号不作为声明。",
+        "verification": "定位声明名并调整首尾字符，同时更新相关引用。",
+        "triggerCondition": "本模块新增或修改 Java 的包段、类型、方法或变量声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "_field、order$ 和 $Service 命中",
+          "order$entry 通过本条首尾检查"
+        ],
+        "parameters": {},
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-ends",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-ends",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-ends",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-ends",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-ends",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "命名语言与通用专名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「命名语言与通用专名」场景。",
+        "decision": "所有编程相关的命名严禁使用拼音与英文混合的方式， 更不允许直接使用中文的方式。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从变更声明和引用语境核对拼音与英文是否混用，说明词语的业务含义。 对照团队术语或官方专名记录依据，无法确认的音译留待复核。",
+        "coverageBoundary": "源码检查识别汉字声明名。拼音、英文混用和已登记的专名由授权评审核对。",
+        "verification": "核对定位到的声明。源码通过后，仍需提交团队命名评审以验证用词。",
+        "triggerCondition": "本模块新增或修改 Java 声明，或收到同一范围的命名用词评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "变量 数量 命中源码检查",
+          "可解释的英文命名通过，团队专名按词表评审"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "mixed-language",
+            "fact": "从变更声明和引用语境核对拼音与英文是否混用，说明词语的业务含义。"
+          },
+          {
+            "criterionId": "approved-terms",
+            "fact": "对照团队术语或官方专名记录依据，无法确认的音译留待复核。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-han",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-han",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-han",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-han",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.identifier-han",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-88b200d1-8e72-4197-942d-18e9d95582f3",
+    "currentSnapshotId": "snapshot-88b200d1-8e72-4197-942d-18e9d95582f3",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/NewIdentifier.java",
+          "evidenceEnvironment": "controlled-vocabulary",
+          "evidenceTarget": "identifier-policy"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "标识符首尾符号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「标识符首尾符号」场景。",
+        "decision": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 Java 声明名的首尾字符。中间的下划线或美元符可保留。字符串、注释和生成符号不作为声明。",
+        "verification": "定位声明名并调整首尾字符，同时更新相关引用。",
+        "triggerCondition": "本模块新增或修改 Java 的包段、类型、方法或变量声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "_field、order$ 和 $Service 命中",
+          "order$entry 通过本条首尾检查"
+        ],
+        "parameters": {},
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "命名语言与通用专名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「命名语言与通用专名」场景。",
+        "decision": "所有编程相关的命名严禁使用拼音与英文混合的方式， 更不允许直接使用中文的方式。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从变更声明和引用语境核对拼音与英文是否混用，说明词语的业务含义。 对照团队术语或官方专名记录依据，无法确认的音译留待复核。",
+        "coverageBoundary": "源码检查识别汉字声明名。拼音、英文混用和已登记的专名由授权评审核对。",
+        "verification": "核对定位到的声明。源码通过后，仍需提交团队命名评审以验证用词。",
+        "triggerCondition": "本模块新增或修改 Java 声明，或收到同一范围的命名用词评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "变量 数量 命中源码检查",
+          "可解释的英文命名通过，团队专名按词表评审"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "mixed-language",
+            "fact": "从变更声明和引用语境核对拼音与英文是否混用，说明词语的业务含义。"
+          },
+          {
+            "criterionId": "approved-terms",
+            "fact": "对照团队术语或官方专名记录依据，无法确认的音译留待复核。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:24:31.392028500Z"
+  },
+  "firstRun": {
+    "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+    "baseSha": "51ff7e6aad7a3e1c177cc1cf49961c44cd075bef",
+    "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+    "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 6,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "63733237306cb2a71505e328161f9578f2372369369b96ab0f07ec143f9ffb2f",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _group 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ca3468f1-1059-49f9-85c9-fa652558617e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "16e64631ca6e560488289826fb1b603c1a0f414108f8ff0e48026051793cadd0",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 BadName$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09fd3485-3792-4b45-a042-0a3a5068308a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "9432f1d0b9594a87c5780313f8ae3dea7ed5c982785f7ccb0852a04f1f5c1787",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _field 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ffe1b5b-56a8-44b5-844c-d78f5b4cdb75",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "321c89b2a943d20805cdbd5f263d67a6bb8eef24e72defe92fae8fb2231f14a5",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 bad$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e37dddf-7f4b-49ff-be46-22428d5acbfb",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "145300cfde4b84b6f2c460374708ca04425c5ce9d7341efda1338fcbed73da8b",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $argument 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9501f6b0-797d-4ca7-9dc6-3db004c2fcd9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "350cf118b9da4ba571513ee303a9c4107c903cdb7cb36a3684bd76dd8b2e1da8",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $OldName 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "cb2a53b9992287095262d8de0ad49a39273e4f6127700ded83a1dd177e10fc41",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 old$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "bd2d2f15cb85de09054dfaf20029604612273ab94176a507411ed0090fc66952",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 数量 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-25f7e4c9-6761-48de-8c1e-4788ded5fcca",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "c4373a98ba8264b171c989fe5ebd2e715b62f08986e4b59a7c41bb5ca97fab53",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 次数 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "63733237306cb2a71505e328161f9578f2372369369b96ab0f07ec143f9ffb2f",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _group 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ca3468f1-1059-49f9-85c9-fa652558617e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "16e64631ca6e560488289826fb1b603c1a0f414108f8ff0e48026051793cadd0",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 BadName$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09fd3485-3792-4b45-a042-0a3a5068308a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "9432f1d0b9594a87c5780313f8ae3dea7ed5c982785f7ccb0852a04f1f5c1787",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _field 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ffe1b5b-56a8-44b5-844c-d78f5b4cdb75",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "321c89b2a943d20805cdbd5f263d67a6bb8eef24e72defe92fae8fb2231f14a5",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 bad$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e37dddf-7f4b-49ff-be46-22428d5acbfb",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "145300cfde4b84b6f2c460374708ca04425c5ce9d7341efda1338fcbed73da8b",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $argument 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9501f6b0-797d-4ca7-9dc6-3db004c2fcd9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "bd2d2f15cb85de09054dfaf20029604612273ab94176a507411ed0090fc66952",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 数量 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-25f7e4c9-6761-48de-8c1e-4788ded5fcca",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "environment": "controlled-vocabulary",
+        "target": "identifier-policy",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+    "baseSha": "51ff7e6aad7a3e1c177cc1cf49961c44cd075bef",
+    "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+    "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "63733237306cb2a71505e328161f9578f2372369369b96ab0f07ec143f9ffb2f",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _group 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ca3468f1-1059-49f9-85c9-fa652558617e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "16e64631ca6e560488289826fb1b603c1a0f414108f8ff0e48026051793cadd0",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 BadName$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09fd3485-3792-4b45-a042-0a3a5068308a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "9432f1d0b9594a87c5780313f8ae3dea7ed5c982785f7ccb0852a04f1f5c1787",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _field 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ffe1b5b-56a8-44b5-844c-d78f5b4cdb75",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "321c89b2a943d20805cdbd5f263d67a6bb8eef24e72defe92fae8fb2231f14a5",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 bad$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e37dddf-7f4b-49ff-be46-22428d5acbfb",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "145300cfde4b84b6f2c460374708ca04425c5ce9d7341efda1338fcbed73da8b",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $argument 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9501f6b0-797d-4ca7-9dc6-3db004c2fcd9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "350cf118b9da4ba571513ee303a9c4107c903cdb7cb36a3684bd76dd8b2e1da8",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $OldName 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "cb2a53b9992287095262d8de0ad49a39273e4f6127700ded83a1dd177e10fc41",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 old$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "bd2d2f15cb85de09054dfaf20029604612273ab94176a507411ed0090fc66952",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 数量 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-25f7e4c9-6761-48de-8c1e-4788ded5fcca",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "c4373a98ba8264b171c989fe5ebd2e715b62f08986e4b59a7c41bb5ca97fab53",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 次数 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "63733237306cb2a71505e328161f9578f2372369369b96ab0f07ec143f9ffb2f",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _group 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "package example._group;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ca3468f1-1059-49f9-85c9-fa652558617e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "16e64631ca6e560488289826fb1b603c1a0f414108f8ff0e48026051793cadd0",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 BadName$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "example._group",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "class BadName$ {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09fd3485-3792-4b45-a042-0a3a5068308a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "9432f1d0b9594a87c5780313f8ae3dea7ed5c982785f7ccb0852a04f1f5c1787",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 _field 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    int _field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0ffe1b5b-56a8-44b5-844c-d78f5b4cdb75",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "321c89b2a943d20805cdbd5f263d67a6bb8eef24e72defe92fae8fb2231f14a5",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 bad$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3e37dddf-7f4b-49ff-be46-22428d5acbfb",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "145300cfde4b84b6f2c460374708ca04425c5ce9d7341efda1338fcbed73da8b",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $argument 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "    void bad$(int $argument) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-9501f6b0-797d-4ca7-9dc6-3db004c2fcd9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+        "identity": "bd2d2f15cb85de09054dfaf20029604612273ab94176a507411ed0090fc66952",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 数量 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+            "path": "app-web/src/main/java/example/NewIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example._group/BadName$/bad$(int)",
+            "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+            "anchorText": "        int 数量 = $argument;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-25f7e4c9-6761-48de-8c1e-4788ded5fcca",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "environment": "controlled-vocabulary",
+        "target": "identifier-policy",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+    "baseSha": "51ff7e6aad7a3e1c177cc1cf49961c44cd075bef",
+    "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+    "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "67c184d3342a4e53bfbeb460ae1fd4b05f70d8217d0647bafe7124d9f8cc127a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-ends",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIdentifier.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "9fc747a6ef92a0d80860aed16cf925e3d44c1be0609337c372993997e4e879d6",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.identifier-han",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "350cf118b9da4ba571513ee303a9c4107c903cdb7cb36a3684bd76dd8b2e1da8",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 $OldName 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "class $OldName {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-01",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "cb2a53b9992287095262d8de0ad49a39273e4f6127700ded83a1dd177e10fc41",
+        "title": "声明标识符首尾使用下划线或美元符",
+        "description": "声明名称 old$ 与规则不符。",
+        "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+        "evidence": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/$OldName",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    int old$;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIdentifier.java",
+        "identity": "c4373a98ba8264b171c989fe5ebd2e715b62f08986e4b59a7c41bb5ca97fab53",
+        "title": "源码标识符使用汉字",
+        "description": "声明名称 次数 与规则不符。",
+        "verification": "使用能表达同一含义的英文命名，并同步引用。",
+        "evidence": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "de3b220e15622a52c3d15a665a6177b874d5849a",
+            "path": "app-web/src/main/java/example/OldIdentifier.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/$OldName/earlier(int)",
+            "fileDigest": "dfb16eab7d5d7430b3f628b77961ee5223cd5a9990d158d8710593de9df43044",
+            "anchorText": "    void earlier(int 次数) {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIdentifier.java",
+        "environment": "controlled-vocabulary",
+        "target": "identifier-policy",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-818e6fc7-2519-45b0-864d-20858953c2a4"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-09fd3485-3792-4b45-a042-0a3a5068308a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-01"
+      ],
+      "ruleId": "SS-01-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-ends",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "声明标识符首尾使用下划线或美元符",
+      "description": "声明名称 BadName$ 与规则不符。",
+      "impact": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+      "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 2,
+          "endLine": 2,
+          "symbol": "example._group",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "class BadName$ {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.800206500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.231404300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.447592Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-0ffe1b5b-56a8-44b5-844c-d78f5b4cdb75",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-01"
+      ],
+      "ruleId": "SS-01-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-ends",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "声明标识符首尾使用下划线或美元符",
+      "description": "声明名称 _field 与规则不符。",
+      "impact": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+      "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "example._group/BadName$",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "    int _field;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.800206500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.231404300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.447592Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-25f7e4c9-6761-48de-8c1e-4788ded5fcca",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-02"
+      ],
+      "ruleId": "SS-01-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-han",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "源码标识符使用汉字",
+      "description": "声明名称 数量 与规则不符。",
+      "impact": "所有编程相关的命名严禁使用拼音与英文混合的方式， 更不允许直接使用中文的方式。",
+      "verification": "使用能表达同一含义的英文命名，并同步引用。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example._group/BadName$/bad$(int)",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "        int 数量 = $argument;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.815982100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.231404300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.447592Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3e37dddf-7f4b-49ff-be46-22428d5acbfb",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-01"
+      ],
+      "ruleId": "SS-01-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-ends",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "声明标识符首尾使用下划线或美元符",
+      "description": "声明名称 bad$ 与规则不符。",
+      "impact": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+      "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "example._group/BadName$",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "    void bad$(int $argument) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.800206500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.231404300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.463574100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9501f6b0-797d-4ca7-9dc6-3db004c2fcd9",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-01"
+      ],
+      "ruleId": "SS-01-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-ends",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "声明标识符首尾使用下划线或美元符",
+      "description": "声明名称 $argument 与规则不符。",
+      "impact": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+      "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "example._group/BadName$/bad$(int)",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "    void bad$(int $argument) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.800206500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.231404300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.463574100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ca3468f1-1059-49f9-85c9-fa652558617e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-01"
+      ],
+      "ruleId": "SS-01-01-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.identifier-ends",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "assignmentCommitShas": [
+        "640c3e553645764cc980b33cc4e369d73cd5e03b"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+      "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+      "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "title": "声明标识符首尾使用下划线或美元符",
+      "description": "声明名称 _group 与规则不符。",
+      "impact": "代码中的命名均不能以下划线或美元符号开始，也不能以下划线或美元符号结束。",
+      "verification": "改写声明的首尾字符，并同步所有引用及对外契约。",
+      "evidence": [
+        {
+          "revision": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "path": "app-web/src/main/java/example/NewIdentifier.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "example._group",
+          "fileDigest": "36a74a6aa6aad640ecbcb02a123f4e2d095063cbbfb4f3953c9240696cbfa9f1",
+          "anchorText": "package example._group;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+      "resolvedHeadSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "resolvedSnapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ca1d243d-8b0b-4321-80bf-57c6f9dc5c0e",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:32.800206500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b3b3d9db-64dc-42f7-bae2-6b39c291fb78",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "640c3e553645764cc980b33cc4e369d73cd5e03b",
+          "changedAt": "2026-12-03T02:24:34.222733800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:34.610614600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0a50941a-afd1-4d13-8671-1a2e91d4ff4f",
+          "snapshotId": "snapshot-4fa64196-b73b-4ce7-972b-433e47aefb4c",
+          "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+          "changedAt": "2026-12-03T02:24:35.463574100Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-818e6fc7-2519-45b0-864d-20858953c2a4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "de3b220e15622a52c3d15a665a6177b874d5849a",
+      "environment": "controlled-vocabulary",
+      "subjectPath": "app-web/src/main/java/example/NewIdentifier.java",
+      "target": "identifier-policy",
+      "comparisonGroup": "identifier-policy",
+      "sourceRef": "review://fixture/identifier",
+      "collectedAt": "2026-12-03T02:24:34.523020Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:24:34.562917200Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "identifier-policy",
+        "reviewRef": "review://fixture/terminology",
+        "observations": [
+          {
+            "criterionId": "mixed-language",
+            "decision": "SATISFIED",
+            "reference": "review://fixture/names",
+            "observedFact": "quantity 和 amount 用英文表达业务含义。"
+          },
+          {
+            "criterionId": "approved-terms",
+            "decision": "SATISFIED",
+            "reference": "dictionary://fixture",
+            "observedFact": "当前变更没有依赖未登记的专名。"
+          }
+        ]
+      }
+    }
+  ]
+}

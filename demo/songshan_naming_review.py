@@ -56,3 +56,10 @@ NAMING_REVIEW_CHECKLISTS = {
                   "词典或协议值由外部扩展，已有开放性证据及未知值处理约定。"),
     ],
 }
+
+WORDING_REVIEW_CHECKLISTS = {
+    "SS-01-01-02": [
+        criterion("mixed-language", "从变更声明和引用语境核对拼音与英文是否混用，说明词语的业务含义。"),
+        criterion("approved-terms", "对照团队术语或官方专名记录依据，无法确认的音译留待复核。"),
+    ],
+}

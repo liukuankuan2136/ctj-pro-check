@@ -19,6 +19,7 @@ public final class StaticDetectors {
                 new JavaValueRules.WeekYearPattern(), new JavaValueRules.EmptyCollection(),
                 new JavaLayoutRules.ControlKeywordSpacing(), new JavaLayoutRules.LineCommentSpacing(),
                 new JavaLayoutRules.MethodLength(),
-                new JavaPunctuationRules.ParenthesesAndBlocks(), new JavaPunctuationRules.OperatorSpacing());
+                new JavaPunctuationRules.ParenthesesAndBlocks(), new JavaPunctuationRules.OperatorSpacing(),
+                new JavaIdentifierRules.ForbiddenEnds(), new JavaIdentifierRules.HanNames());
     }
 }

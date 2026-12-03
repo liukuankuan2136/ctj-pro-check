@@ -9,7 +9,7 @@ from songshan_design_review import DESIGN_REVIEW_CHECKLISTS
 from songshan_error_review import ERROR_REVIEW_CHECKLISTS
 from songshan_mysql_review import MYSQL_REVIEW_CHECKLISTS
 from songshan_review_checklists import REVIEW_CHECKLISTS
-from songshan_naming_review import NAMING_REVIEW_CHECKLISTS
+from songshan_naming_review import NAMING_REVIEW_CHECKLISTS, WORDING_REVIEW_CHECKLISTS
 from collections import Counter
 import hashlib
 import json
@@ -59,6 +59,20 @@ METHOD = {
     "ENVIRONMENT": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
 }
 AUTOMATION = {
+    "SS-01-01-01": {
+        "detectorId": "java.identifier-ends",
+        "triggerCondition": "本模块新增或修改 Java 的包段、类型、方法或变量声明",
+        "coverageBoundary": "检查 Java 声明名的首尾字符。中间的下划线或美元符可保留。字符串、注释和生成符号不作为声明。",
+        "examples": ["_field、order$ 和 $Service 命中", "order$entry 通过本条首尾检查"],
+        "verification": "定位声明名并调整首尾字符，同时更新相关引用。",
+    },
+    "SS-01-01-02": {
+        "detectorId": "java.identifier-han",
+        "triggerCondition": "本模块新增或修改 Java 声明，或收到同一范围的命名用词评审",
+        "coverageBoundary": "源码检查识别汉字声明名。拼音、英文混用和已登记的专名由授权评审核对。",
+        "examples": ["变量 数量 命中源码检查", "可解释的英文命名通过，团队专名按词表评审"],
+        "verification": "核对定位到的声明。源码通过后，仍需提交团队命名评审以验证用词。",
+    },
     "SS-06-02-06": {
         "detectorId": "maven.family-version-source",
         "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
@@ -280,11 +294,12 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "核验当前设计的评审记录、参与人、风险、遗留项和结论，未决评审保留未覆盖。",
     },
 }
-CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
+CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | WORDING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
               | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS)
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
-           "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。"}
+           "coverageBoundary": AUTOMATION.get(rule, {}).get(
+               "coverageBoundary", "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。")}
     for rule, criteria in CHECKLISTS.items()
 })
 MAPPINGS = {
@@ -449,6 +464,7 @@ def generate():
         if rule in EVIDENCE_PROFILES:
             evidence = EVIDENCE_PROFILES[rule]
             record.update(evidence, parameters={
+                **record.get("parameters", {}),
                 "evidenceEnvironment": {"type": "TEXT", "required": True},
                 "evidenceSubject": {"type": "TEXT", "required": True},
                 "evidenceTarget": {"type": "TEXT", "required": True},
