@@ -4,6 +4,10 @@ from songshan_review_checklists import criterion
 
 
 MYSQL_REVIEW_CHECKLISTS = {
+    "SS-05-04-03": [
+        criterion("projection-map", "核对查询投影与实体属性的显式对应，包括嵌套对象、字段别名和受控例外。"),
+        criterion("table-coverage", "核对适用业务表及其结果映射登记，确认标量、统计类查询的返回约定。"),
+    ],
     "SS-05-01-03": [
         criterion("table-role", "参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。"),
         criterion("singular-table-name", "核对表名使用单数。orders 这样的可确认普通复数名词提供修改依据。"),

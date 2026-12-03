@@ -1,0 +1,2899 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "title": "查询投影字段",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 42,
+          "physicalPage": 45,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「查询投影字段」场景。",
+        "decision": "在表查询中，一律不要使用 * 作为查询的字段列表，需要哪些字段必须明确写明。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "识别查询块中独立的 * 或限定通配投影，排除聚合、乘法和注释。支持静态 Mapper 查询及 MyBatis 绑定值，动态片段保留未覆盖。",
+        "verification": "列出调用方实际需要的列并验证结果映射。",
+        "triggerCondition": "新增或修改静态 SQL 或 Mapper 查询节点",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "SELECT t.* 命中",
+          "显式查询列、COUNT(*) 和算术表达式通过"
+        ],
+        "parameters": {},
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.select-wildcard",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.select-wildcard",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.select-wildcard",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.select-wildcard",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.select-wildcard",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "title": "显式结果映射",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「显式结果映射」场景。",
+        "decision": "不要用 resultClass 当返回参数，即使所有类属性名与数据库字段一一对应，也需要定义<resultMap>；反过来，每一个表也必然有一个<resultMap>与之对应。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 核对查询投影与实体属性的显式对应，包括嵌套对象、字段别名和受控例外。 核对适用业务表及其结果映射登记，确认标量、统计类查询的返回约定。",
+        "coverageBoundary": "核对 MyBatis resultType、iBATIS resultClass 及本文件的显式 resultMap。已知标量不要求实体结果映射。外部、继承或动态映射需要额外材料。",
+        "verification": "登记实体返回约定，检查显式结果映射并提交字段和表范围的评审。",
+        "triggerCondition": "Mapper 查询返回已登记实体，或提交显式字段和表覆盖的评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "以 resultType 返回已登记订单实体命中",
+          "本文件显式结果映射或标量 COUNT 通过源码分项"
+        ],
+        "parameters": {
+          "entityResultTypes": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "projection-map",
+            "fact": "核对查询投影与实体属性的显式对应，包括嵌套对象、字段别名和受控例外。"
+          },
+          {
+            "criterionId": "table-coverage",
+            "fact": "核对适用业务表及其结果映射登记，确认标量、统计类查询的返回约定。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mapper.explicit-return-map",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mapper.explicit-return-map",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mapper.explicit-return-map",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mapper.explicit-return-map",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mapper.explicit-return-map",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-3f550bfb-ec15-4127-b5ac-eb9f4b77bf3e",
+    "currentSnapshotId": "snapshot-3f550bfb-ec15-4127-b5ac-eb9f4b77bf3e",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "entityResultTypes": [
+            "demo.Order"
+          ],
+          "evidenceSubject": "ledger-mybatis/queries/OrderMapper.xml",
+          "evidenceTarget": "order-result",
+          "evidenceEnvironment": "controlled-mapper-review"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "title": "查询投影字段",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 42,
+          "physicalPage": 45,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「查询投影字段」场景。",
+        "decision": "在表查询中，一律不要使用 * 作为查询的字段列表，需要哪些字段必须明确写明。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "识别查询块中独立的 * 或限定通配投影，排除聚合、乘法和注释。支持静态 Mapper 查询及 MyBatis 绑定值，动态片段保留未覆盖。",
+        "verification": "列出调用方实际需要的列并验证结果映射。",
+        "triggerCondition": "新增或修改静态 SQL 或 Mapper 查询节点",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "SELECT t.* 命中",
+          "显式查询列、COUNT(*) 和算术表达式通过"
+        ],
+        "parameters": {},
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "title": "显式结果映射",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「显式结果映射」场景。",
+        "decision": "不要用 resultClass 当返回参数，即使所有类属性名与数据库字段一一对应，也需要定义<resultMap>；反过来，每一个表也必然有一个<resultMap>与之对应。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 核对查询投影与实体属性的显式对应，包括嵌套对象、字段别名和受控例外。 核对适用业务表及其结果映射登记，确认标量、统计类查询的返回约定。",
+        "coverageBoundary": "核对 MyBatis resultType、iBATIS resultClass 及本文件的显式 resultMap。已知标量不要求实体结果映射。外部、继承或动态映射需要额外材料。",
+        "verification": "登记实体返回约定，检查显式结果映射并提交字段和表范围的评审。",
+        "triggerCondition": "Mapper 查询返回已登记实体，或提交显式字段和表覆盖的评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "以 resultType 返回已登记订单实体命中",
+          "本文件显式结果映射或标量 COUNT 通过源码分项"
+        ],
+        "parameters": {
+          "entityResultTypes": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "projection-map",
+            "fact": "核对查询投影与实体属性的显式对应，包括嵌套对象、字段别名和受控例外。"
+          },
+          {
+            "criterionId": "table-coverage",
+            "fact": "核对适用业务表及其结果映射登记，确认标量、统计类查询的返回约定。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:48:38.503834100Z"
+  },
+  "firstRun": {
+    "runId": "run-bd77a67e-1231-4170-8386-94158b99cb31",
+    "baseSha": "44617f68d49a42e1471d4810e428b9d99ec83a88",
+    "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+    "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/legacy.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/orders.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "部分查询返回类型、别名或显式映射无法确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "5e9d6dde2fb652a92bb1aa83ecad1769acdd0c9ddfbfd07c25673aa7fa1215a5",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 *，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fb667712-eeee-4442-bd64-7371524c6012",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/legacy.sql",
+        "identity": "568e18e67e3f30b7267bc873bde52af19d82b8ef1a3754976324a83977af7118",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 customer.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/orders.sql",
+        "identity": "f5a28f38b9e3c5c1a9a10393cb8c9c1b410e2253fb865bb2bcc3bd4267256b60",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 o.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3bf69df6-0337-425a-ad12-70c97b0f5e40",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/LegacyOrder.xml",
+        "identity": "96b8e70e152b2560759ec339531c58d324986a1e2accde32900c08a208025830",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultClass 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-6988ab69-6009-46de-9899-8007dbb37764",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "51cbb81ebaa13bfdf2b5a74e53686f772ce42e8447e9252d13e6cee46369cc80",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultType 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-337e0c7d-9979-41a4-8e39-0b5d7491a64d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "5e9d6dde2fb652a92bb1aa83ecad1769acdd0c9ddfbfd07c25673aa7fa1215a5",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 *，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fb667712-eeee-4442-bd64-7371524c6012",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/orders.sql",
+        "identity": "f5a28f38b9e3c5c1a9a10393cb8c9c1b410e2253fb865bb2bcc3bd4267256b60",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 o.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3bf69df6-0337-425a-ad12-70c97b0f5e40",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/LegacyOrder.xml",
+        "identity": "96b8e70e152b2560759ec339531c58d324986a1e2accde32900c08a208025830",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultClass 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-6988ab69-6009-46de-9899-8007dbb37764",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "51cbb81ebaa13bfdf2b5a74e53686f772ce42e8447e9252d13e6cee46369cc80",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultType 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-337e0c7d-9979-41a4-8e39-0b5d7491a64d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "environment": "controlled-mapper-review",
+        "target": "order-result",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+    "baseSha": "44617f68d49a42e1471d4810e428b9d99ec83a88",
+    "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+    "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/legacy.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/orders.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "部分查询返回类型、别名或显式映射无法确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "5e9d6dde2fb652a92bb1aa83ecad1769acdd0c9ddfbfd07c25673aa7fa1215a5",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 *，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fb667712-eeee-4442-bd64-7371524c6012",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/legacy.sql",
+        "identity": "568e18e67e3f30b7267bc873bde52af19d82b8ef1a3754976324a83977af7118",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 customer.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/orders.sql",
+        "identity": "f5a28f38b9e3c5c1a9a10393cb8c9c1b410e2253fb865bb2bcc3bd4267256b60",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 o.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3bf69df6-0337-425a-ad12-70c97b0f5e40",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/LegacyOrder.xml",
+        "identity": "96b8e70e152b2560759ec339531c58d324986a1e2accde32900c08a208025830",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultClass 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-6988ab69-6009-46de-9899-8007dbb37764",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "51cbb81ebaa13bfdf2b5a74e53686f772ce42e8447e9252d13e6cee46369cc80",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultType 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-337e0c7d-9979-41a4-8e39-0b5d7491a64d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "5e9d6dde2fb652a92bb1aa83ecad1769acdd0c9ddfbfd07c25673aa7fa1215a5",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 *，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-fb667712-eeee-4442-bd64-7371524c6012",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/orders.sql",
+        "identity": "f5a28f38b9e3c5c1a9a10393cb8c9c1b410e2253fb865bb2bcc3bd4267256b60",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 o.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/orders.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "",
+            "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+            "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3bf69df6-0337-425a-ad12-70c97b0f5e40",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/LegacyOrder.xml",
+        "identity": "96b8e70e152b2560759ec339531c58d324986a1e2accde32900c08a208025830",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultClass 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/LegacyOrder.xml",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacyOrders#list",
+            "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+            "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-6988ab69-6009-46de-9899-8007dbb37764",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+        "identity": "51cbb81ebaa13bfdf2b5a74e53686f772ce42e8447e9252d13e6cee46369cc80",
+        "title": "实体查询缺少显式结果映射",
+        "description": "查询以 resultType 返回已登记的实体 demo.Order。",
+        "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+        "evidence": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+            "path": "ledger-mybatis/queries/OrderMapper.xml",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "demo.OrderMapper#lookup",
+            "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+            "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-07.mybatis-mapper-statement",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "语句 ID 与接口一致性的证据可辅助定位 Mapper，显式字段映射仍需独立检查。"
+          }
+        ],
+        "findingId": "finding-337e0c7d-9979-41a4-8e39-0b5d7491a64d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "environment": "controlled-mapper-review",
+        "target": "order-result",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+    "baseSha": "44617f68d49a42e1471d4810e428b9d99ec83a88",
+    "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+    "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/legacy.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/orders.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "部分查询返回类型、别名或显式映射无法确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-04-01",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/queries/legacy.sql",
+        "identity": "568e18e67e3f30b7267bc873bde52af19d82b8ef1a3754976324a83977af7118",
+        "title": "SELECT 使用通配列投影",
+        "description": "结果列包含 customer.*，调用方无法独立声明所需的列。",
+        "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+        "evidence": [
+          {
+            "revision": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+            "path": "ledger-mybatis/queries/legacy.sql",
+            "startLine": 2,
+            "endLine": 2,
+            "symbol": "",
+            "fileDigest": "5303f18e4213a1f3db7c8c59e05998346957c9197b92b68c81fd7fdb4f81e33b",
+            "anchorText": "SELECT customer.* FROM customer;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "environment": "controlled-mapper-review",
+        "target": "order-result",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-c101d688-3e6d-480a-a658-e8cb3fecaa36"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-337e0c7d-9979-41a4-8e39-0b5d7491a64d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-03"
+      ],
+      "ruleId": "SS-05-04-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mapper.explicit-return-map",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "assignmentCommitShas": [
+        "af70830c0f22834e2611fc1563b79673ddf21e52"
+      ],
+      "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+      "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+      "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "title": "实体查询缺少显式结果映射",
+      "description": "查询以 resultType 返回已登记的实体 demo.Order。",
+      "impact": "不要用 resultClass 当返回参数，即使所有类属性名与数据库字段一一对应，也需要定义<resultMap>；反过来，每一个表也必然有一个<resultMap>与之对应。",
+      "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+      "evidence": [
+        {
+          "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "path": "ledger-mybatis/queries/OrderMapper.xml",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "demo.OrderMapper#lookup",
+          "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+          "anchorText": "      id=\"lookup\" resultType=\"demo.Order\">",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+      "resolvedHeadSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+      "resolvedSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bd77a67e-1231-4170-8386-94158b99cb31",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:39.779322200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:41.130951600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "changedAt": "2026-12-03T07:48:41.346874200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+          "changedAt": "2026-12-03T07:48:43.627370300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3bf69df6-0337-425a-ad12-70c97b0f5e40",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-01"
+      ],
+      "ruleId": "SS-05-04-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.select-wildcard",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "assignmentCommitShas": [
+        "af70830c0f22834e2611fc1563b79673ddf21e52"
+      ],
+      "subjectPath": "ledger-mybatis/queries/orders.sql",
+      "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+      "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "title": "SELECT 使用通配列投影",
+      "description": "结果列包含 o.*，调用方无法独立声明所需的列。",
+      "impact": "在表查询中，一律不要使用 * 作为查询的字段列表，需要哪些字段必须明确写明。",
+      "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+      "evidence": [
+        {
+          "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "path": "ledger-mybatis/queries/orders.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "",
+          "fileDigest": "2c95f1f38e421ea860ac70da57e7f580f2d8c0f71a0de2b929dbcb29d244c4db",
+          "anchorText": "SELECT DISTINCT o.* FROM order_header AS o;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+      "resolvedHeadSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+      "resolvedSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bd77a67e-1231-4170-8386-94158b99cb31",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:39.779322200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:41.130951600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "changedAt": "2026-12-03T07:48:41.346874200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+          "changedAt": "2026-12-03T07:48:43.627370300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6988ab69-6009-46de-9899-8007dbb37764",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-03"
+      ],
+      "ruleId": "SS-05-04-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mapper.explicit-return-map",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "assignmentCommitShas": [
+        "af70830c0f22834e2611fc1563b79673ddf21e52"
+      ],
+      "subjectPath": "ledger-mybatis/queries/LegacyOrder.xml",
+      "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+      "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+      "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "title": "实体查询缺少显式结果映射",
+      "description": "查询以 resultClass 返回已登记的实体 demo.Order。",
+      "impact": "不要用 resultClass 当返回参数，即使所有类属性名与数据库字段一一对应，也需要定义<resultMap>；反过来，每一个表也必然有一个<resultMap>与之对应。",
+      "verification": "定义 resultMap，登记查询投影与实体属性的对应关系。",
+      "evidence": [
+        {
+          "revision": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "path": "ledger-mybatis/queries/LegacyOrder.xml",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "legacyOrders#list",
+          "fileDigest": "f78def07e9c7c8b0f4ba01fa60d685853c44a807205af421850ebb18b8cf55e2",
+          "anchorText": "  <select id=\"list\" resultClass=\"demo.Order\">SELECT id FROM order_header</select>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+      "resolvedHeadSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+      "resolvedSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bd77a67e-1231-4170-8386-94158b99cb31",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:39.779322200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:41.130951600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "changedAt": "2026-12-03T07:48:41.346874200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "changedAt": "2026-12-03T07:48:42.237106600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+          "changedAt": "2026-12-03T07:48:42.675505500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+          "changedAt": "2026-12-03T07:48:43.627370300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fb667712-eeee-4442-bd64-7371524c6012",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-01"
+      ],
+      "ruleId": "SS-05-04-01",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.select-wildcard",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "assignmentCommitShas": [
+        "af70830c0f22834e2611fc1563b79673ddf21e52"
+      ],
+      "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+      "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+      "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+      "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "title": "SELECT 使用通配列投影",
+      "description": "结果列包含 *，调用方无法独立声明所需的列。",
+      "impact": "在表查询中，一律不要使用 * 作为查询的字段列表，需要哪些字段必须明确写明。",
+      "verification": "明确列出当前查询需要的字段，并核对结果映射。",
+      "evidence": [
+        {
+          "revision": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "path": "ledger-mybatis/queries/OrderMapper.xml",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "demo.OrderMapper#lookup",
+          "fileDigest": "a3915260449b4fe91e74fe32d39f84a2397247921a119f48d5d5c9fae15cd3e4",
+          "anchorText": "    SELECT * FROM order_header WHERE customer = #{customerId}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+      "resolvedHeadSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+      "resolvedSnapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-bd77a67e-1231-4170-8386-94158b99cb31",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:39.779322200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-043a7788-013d-4427-95be-bf60e59810b3",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "af70830c0f22834e2611fc1563b79673ddf21e52",
+          "changedAt": "2026-12-03T07:48:41.130951600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+          "changedAt": "2026-12-03T07:48:41.346874200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2ba4ff3b-2944-4f93-92bd-064c94290f36",
+          "snapshotId": "snapshot-70087b1c-a6ae-4803-93ec-720e3b54e1dd",
+          "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+          "changedAt": "2026-12-03T07:48:43.627370300Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-c101d688-3e6d-480a-a658-e8cb3fecaa36",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "2a5d0c7aeb9089c2df879e6fc3b8a38b49c7c15c",
+      "environment": "controlled-mapper-review",
+      "subjectPath": "ledger-mybatis/queries/OrderMapper.xml",
+      "target": "order-result",
+      "comparisonGroup": "order-result",
+      "sourceRef": "review://mapper/order",
+      "collectedAt": "2026-12-03T07:48:42.596083Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:48:42.628164700Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "order-result",
+        "reviewRef": "review://mapper/order",
+        "observations": [
+          {
+            "criterionId": "projection-map",
+            "decision": "SATISFIED",
+            "reference": "review://mapper/order/projection",
+            "observedFact": "订单查询通过显式结果映射提供所需属性。"
+          },
+          {
+            "criterionId": "table-coverage",
+            "decision": "SATISFIED",
+            "reference": "review://mapper/order/table-inventory",
+            "observedFact": "已核对订单表和计数查询的返回约定。"
+          }
+        ]
+      }
+    }
+  ],
+  "incompleteRecheck": {
+    "runId": "run-236db4d7-3e2c-49f9-960c-ca78b95a9d37",
+    "headSha": "e5d8e1d44227f62760c55179e15c571cf583bb3f",
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/legacy.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/orders.sql",
+        "status": "NOT_COVERED",
+        "reason": "查询含动态片段或无法静态识别的投影",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/report.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3a6db0ff74d0c066f59431796eeccaf59422ac6ad34f9463dd8ad6f8f730547a",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.select-wildcard",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/DynamicMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "部分查询返回类型、别名或显式映射无法确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/LegacyOrder.xml",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "部分查询返回类型、别名或显式映射无法确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/queries/OrderMapper.xml",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cd4b571447ab1255101a43d2b8aab714831f6d4641e6fcbc08bbb75568aa4bbe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mapper.explicit-return-map",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  }
+}

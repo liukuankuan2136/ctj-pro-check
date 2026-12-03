@@ -79,6 +79,8 @@ MySQL 索引计划可提交 `SS-05-02-05` 的实际排序和有效索引顺序�
 
 MySQL 查询测试证据可核对 `SS-05-03-02` 的去重计数和 NULL 组、`SS-05-03-03` 的 SUM 与 Java 映射，以及 `SS-05-03-05` 总数为零的查询轨迹。测试材料引用实际目标环境和测试制品。验收使用受控报告模拟各类观测。[查询测试验收](../demo/api-examples/rule-executors-29-mysql-query-evidence.json)
 
+`SS-05-04-01` 检查 SQL 文件和可静态读取的 Mapper 查询投影。`SS-05-04-03` 可配置 `entityResultTypes` 登记查询实体类型及别名，并通过评审提供投影、实体字段与业务表的映射依据。[SQL 投影和映射样例](../demo/api-examples/rule-executors-35-mysql-projection.json)
+
 MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`mysqlKeywordSource` 和 `mysqlReservedWords`，按目标版本的材料核对 DDL 中的标识符。外键规则 `SS-05-03-06` 可通过 `externalSchemaTables` 登记经评审的外部模式物理表，参数使用确切的 `schema.table`，评审材料记录关联维护策略、适用范围和批准依据。[固定快照验收](../demo/api-examples/rule-executors-27-mysql-constraints.json)
 
 人工评审规则的目录与发布预览提供 `reviewChecklist`。评审报告以 `material.reviewScope` 匹配发布目标，以 `reviewRef` 指向完整评审。每项 `observations` 使用目录中的 `criterionId`、`observedFact`、`decision` 和对应的材料 `reference`。允许的结论为 `SATISFIED`、`VIOLATED`、`INSUFFICIENT`。目录有登记例外条件时还可提交 `APPROVED_EXCEPTION`，并提供 `approvalRef`。缺少判项保持未覆盖，只有有依据的明确违规进入待办。

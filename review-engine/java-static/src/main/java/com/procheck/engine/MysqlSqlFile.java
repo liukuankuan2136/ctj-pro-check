@@ -27,6 +27,10 @@ final class MysqlSqlFile {
     private MysqlSqlFile() {}
 
     static File read(String raw) {
+        return read(raw, false);
+    }
+
+    static File read(String raw, boolean mapperParameters) {
         String source = Review.normalize(raw);
         var statements = new ArrayList<List<Token>>();
         var current = new ArrayList<Token>();
@@ -37,6 +41,17 @@ final class MysqlSqlFile {
             if (Character.isWhitespace(character)) {
                 line += character == '\n' ? 1 : 0;
                 position++;
+                continue;
+            }
+            if (mapperParameters && source.startsWith("#{", position)) {
+                int closing = source.indexOf('}', position + 2);
+                if (closing < 0 || source.substring(position + 2, closing).isBlank()
+                        || source.substring(position + 2, closing).indexOf('{') >= 0) {
+                    return new File(List.copyOf(statements), true);
+                }
+                current.add(new Token("?", Kind.SYMBOL, line));
+                line += countLines(source, position, closing + 1);
+                position = closing + 1;
                 continue;
             }
             incomplete |= source.startsWith("${", position) || source.startsWith("#{", position)

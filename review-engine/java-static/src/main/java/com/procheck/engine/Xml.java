@@ -14,6 +14,7 @@ final class Xml {
     static final class Node {
         final String name;
         final int line;
+        int bodyLine;
         int end;
         final Map<String, String> attributes = new HashMap<>();
         final Map<String, Integer> attributeLines = new HashMap<>();
@@ -53,6 +54,7 @@ final class Xml {
                     int start = source.lastIndexOf('<', offset);
                     int index = Collections.binarySearch(lineStarts, start);
                     Node node = new Node(local, index >= 0 ? index + 1 : -index - 1);
+                    node.bodyLine = locator.getLineNumber();
                     if (start >= 0 && offset < source.length()) {
                         var attributes = ATTRIBUTE.matcher(source.substring(start, offset + 1));
                         while (attributes.find()) {

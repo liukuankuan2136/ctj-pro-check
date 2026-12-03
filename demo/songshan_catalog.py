@@ -66,6 +66,21 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-05-04-01": {
+        "detectorId": "mysql.select-wildcard",
+        "triggerCondition": "新增或修改静态 SQL 或 Mapper 查询节点",
+        "coverageBoundary": "识别查询块中独立的 * 或限定通配投影，排除聚合、乘法和注释。支持静态 Mapper 查询及 MyBatis 绑定值，动态片段保留未覆盖。",
+        "examples": ["SELECT t.* 命中", "显式查询列、COUNT(*) 和算术表达式通过"],
+        "verification": "列出调用方实际需要的列并验证结果映射。",
+    },
+    "SS-05-04-03": {
+        "detectorId": "mapper.explicit-return-map",
+        "triggerCondition": "Mapper 查询返回已登记实体，或提交显式字段和表覆盖的评审",
+        "coverageBoundary": "核对 MyBatis resultType、iBATIS resultClass 及本文件的显式 resultMap。已知标量不要求实体结果映射。外部、继承或动态映射需要额外材料。",
+        "examples": ["以 resultType 返回已登记订单实体命中", "本文件显式结果映射或标量 COUNT 通过源码分项"],
+        "verification": "登记实体返回约定，检查显式结果映射并提交字段和表范围的评审。",
+        "parameters": {"entityResultTypes": {"type": "TEXTS", "required": False}},
+    },
     "SS-01-04-05": {
         "detectorId": "java.deprecated-api-use",
         "triggerCondition": "新增或修改 Java 类型、方法或构造器的使用",
