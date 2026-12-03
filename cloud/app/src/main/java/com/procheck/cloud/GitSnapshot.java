@@ -50,7 +50,9 @@ final class GitSnapshot implements Review.Snapshot {
 
     @Override public Optional<String> read(String revision, String path) {
         var bytes = readBytes(revision, path);
-        if (bytes.isEmpty()) return Optional.empty();
+        if (bytes.isEmpty()) {
+            return Optional.empty();
+        }
         try { return Optional.of(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.get())).toString()); }
         catch (CharacterCodingException e) { throw new IllegalArgumentException("源码不是 UTF-8：" + path, e); }
     }
