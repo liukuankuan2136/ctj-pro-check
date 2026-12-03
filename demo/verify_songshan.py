@@ -14,6 +14,7 @@ from urllib.request import urlopen
 from init import commit, git, write
 import code_checklist_fixture
 import layout_fixture
+import punctuation_fixture
 import review_checklist_fixture
 from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
 from songshan_fixture import (AMOUNT, BRACES, EXTERNAL, EXTERNAL_POOL, FINALLY, JAVA, LOCAL_AMOUNT,
@@ -1665,6 +1666,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             layout_fixture.layout_rules(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-punctuation-") as directory:
+        app = Cloud(Path(directory), initializer=punctuation_fixture.initialize)
+        try:
+            app.start()
+            punctuation_fixture.punctuation_rules(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

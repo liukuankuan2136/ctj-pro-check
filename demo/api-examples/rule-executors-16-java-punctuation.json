@@ -1,0 +1,4926 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "圆括号内侧与调用间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「圆括号内侧与调用间距」场景。",
+        "decision": "左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 5 条下方正例提示。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查非空圆括号内侧的同行空白和语句块左花括号前的同行间距，支持 switch 语句及表达式。换行按折行口径独立核对。",
+        "verification": "调整圆括号内侧或语句块左花括号前的同行间距后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 的非空圆括号及语句块",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "call( value ) 和 if (ok){ 命中",
+          "call(value) 与 if (ok) { 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.parenthesis-block-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parenthesis-block-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parenthesis-block-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parenthesis-block-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.parenthesis-block-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "title": "运算符间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「运算符间距」场景。",
+        "decision": "任何二目、三目运算符的左右两边都需要加一个空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用 AST 区分一元、二元、三元及赋值语义。在原始 token 的同行相邻操作数之间检查运算符两侧各一个空格，折行边界独立核对。",
+        "verification": "在运算符同行的对应侧保留一个普通空格并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 二目、三目或赋值表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "a+b 和 condition ?x:y 命中",
+          "a + b、a + -b 和 condition ? x : y 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.operator-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.operator-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.operator-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.operator-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.operator-spacing",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-0e730970-ab88-4978-9b84-d5efd54588a6",
+    "currentSnapshotId": "snapshot-0e730970-ab88-4978-9b84-d5efd54588a6",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "圆括号内侧与调用间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「圆括号内侧与调用间距」场景。",
+        "decision": "左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 5 条下方正例提示。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查非空圆括号内侧的同行空白和语句块左花括号前的同行间距，支持 switch 语句及表达式。换行按折行口径独立核对。",
+        "verification": "调整圆括号内侧或语句块左花括号前的同行间距后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 的非空圆括号及语句块",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "call( value ) 和 if (ok){ 命中",
+          "call(value) 与 if (ok) { 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "title": "运算符间距",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「运算符间距」场景。",
+        "decision": "任何二目、三目运算符的左右两边都需要加一个空格。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用 AST 区分一元、二元、三元及赋值语义。在原始 token 的同行相邻操作数之间检查运算符两侧各一个空格，折行边界独立核对。",
+        "verification": "在运算符同行的对应侧保留一个普通空格并复扫。",
+        "triggerCondition": "本模块新增或修改 Java 二目、三目或赋值表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "a+b 和 condition ?x:y 命中",
+          "a + b、a + -b 和 condition ? x : y 通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-02T23:57:47.624658900Z"
+  },
+  "firstRun": {
+    "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+    "baseSha": "0303987825725256e87f4e91fe70e568b2ad5299",
+    "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+    "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 10,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "8921b57a0739486b3fb1ca0a44b44a0ffb2aad08ddb7814eaecb6b15a1d7573e",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-389571d4-fdf7-4397-b0ca-e7c83f94d790",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "af2475217517ceb7bf78d6dd60e5e409422b8b4fadab1d7f45dd644621d53eb2",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ae90c553-2b3e-4100-8de2-6439928d18d0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "3a8a53cb229c84b500197ab6c3b9bdc3d77d65827d68ddf414e6ed27624d081c",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3ca19f84-96b5-4ff9-9e87-08986462c85d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "80140b43bca2f0377ff05db476c28010deeaf94afc5e793aa64e2c4fedf7e876",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "ba33b8d90d9e08a68b9fa16adf3af9d743f8775d2431709fa2a9383a880b7d07",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "350787f513496fb8ac3d1393e05e3353a21eacb4f8cc7906ad031adf727f07d4",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "b0045a1561791b9bf3eb044c00fcce8d80b43f8faec575978cdb32b1689f88e6",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-73343cbf-38b4-41d9-9fec-8393fe132e8f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "5a888014c420db46f1e4da44c7a812c2a1d8fb78951c9837f7e7237b5a77da81",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09bad5c8-b281-478e-aada-31f26d807b3c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "91ffab5b277470262848de1dfa60715ac7e2f54bab995b2ab600ed58f111efd4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6dd1d3a3-6e3f-413a-a686-74df02234ca9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "a613467903a99e0f058f560dc62aa8f9c3d827ebbc0c8e9de7e040be02d8a6ab",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-7d7413d0-ae6d-448a-af72-2bd36cddd4c5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "67257bf35bf67cc8bd2f5c9ebfb4833d4ef0da274a613e443089ecf35d656b88",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0576f504-e635-44e8-af97-82beeeb0255d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "896ec325c4208325b8e957e06fa368fee29fe036f01fb07c3970fc5232ecf74a",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-15572740-3ad6-43f3-b9b5-2f8ba33ffa0b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "4c727a9cb77f3ef72fae21a7ce1abb9180c385a352b74098dc999bd8265c569f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0aa6bdd4-e505-4b85-a09f-286e34db69c0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "8d5dcb73937241fcb81ba2371b87e017874fde6a8b10f91e95a0d1a2c873da5f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "88915d6052733ef08a72589f7b52fcc5923766b1ed64be98d5d243c5a6ac0183",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "1651b7ef5587834e654d56b5241fd8517d64f77fb947a1c02ed14eeac41db8fa",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "e0555cb2f2b65061a05228a0d3b25b8d4a6db99a7068a924cb567e99432767f4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "294910250822b41928317a9a0b553d69a8dbfb1002fa32c13e63bcced27ce4ff",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "67469791a916c5fe18292b7f8d4da3521e147d041c313ab0aa48dcf65dabbb4c",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "77e77684e8322742a5655b160833278c9bcb1af611a2bd87c419f20ec0245b78",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "8921b57a0739486b3fb1ca0a44b44a0ffb2aad08ddb7814eaecb6b15a1d7573e",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-389571d4-fdf7-4397-b0ca-e7c83f94d790",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "af2475217517ceb7bf78d6dd60e5e409422b8b4fadab1d7f45dd644621d53eb2",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ae90c553-2b3e-4100-8de2-6439928d18d0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "3a8a53cb229c84b500197ab6c3b9bdc3d77d65827d68ddf414e6ed27624d081c",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3ca19f84-96b5-4ff9-9e87-08986462c85d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "b0045a1561791b9bf3eb044c00fcce8d80b43f8faec575978cdb32b1689f88e6",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-73343cbf-38b4-41d9-9fec-8393fe132e8f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "5a888014c420db46f1e4da44c7a812c2a1d8fb78951c9837f7e7237b5a77da81",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09bad5c8-b281-478e-aada-31f26d807b3c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "91ffab5b277470262848de1dfa60715ac7e2f54bab995b2ab600ed58f111efd4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6dd1d3a3-6e3f-413a-a686-74df02234ca9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "a613467903a99e0f058f560dc62aa8f9c3d827ebbc0c8e9de7e040be02d8a6ab",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-7d7413d0-ae6d-448a-af72-2bd36cddd4c5",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "67257bf35bf67cc8bd2f5c9ebfb4833d4ef0da274a613e443089ecf35d656b88",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0576f504-e635-44e8-af97-82beeeb0255d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "896ec325c4208325b8e957e06fa368fee29fe036f01fb07c3970fc5232ecf74a",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-15572740-3ad6-43f3-b9b5-2f8ba33ffa0b",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "4c727a9cb77f3ef72fae21a7ce1abb9180c385a352b74098dc999bd8265c569f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0aa6bdd4-e505-4b85-a09f-286e34db69c0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+    "baseSha": "0303987825725256e87f4e91fe70e568b2ad5299",
+    "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+    "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "8921b57a0739486b3fb1ca0a44b44a0ffb2aad08ddb7814eaecb6b15a1d7573e",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-389571d4-fdf7-4397-b0ca-e7c83f94d790",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "af2475217517ceb7bf78d6dd60e5e409422b8b4fadab1d7f45dd644621d53eb2",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ae90c553-2b3e-4100-8de2-6439928d18d0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "3a8a53cb229c84b500197ab6c3b9bdc3d77d65827d68ddf414e6ed27624d081c",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3ca19f84-96b5-4ff9-9e87-08986462c85d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "80140b43bca2f0377ff05db476c28010deeaf94afc5e793aa64e2c4fedf7e876",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "ba33b8d90d9e08a68b9fa16adf3af9d743f8775d2431709fa2a9383a880b7d07",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "350787f513496fb8ac3d1393e05e3353a21eacb4f8cc7906ad031adf727f07d4",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "b0045a1561791b9bf3eb044c00fcce8d80b43f8faec575978cdb32b1689f88e6",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-73343cbf-38b4-41d9-9fec-8393fe132e8f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "5a888014c420db46f1e4da44c7a812c2a1d8fb78951c9837f7e7237b5a77da81",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09bad5c8-b281-478e-aada-31f26d807b3c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "91ffab5b277470262848de1dfa60715ac7e2f54bab995b2ab600ed58f111efd4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6dd1d3a3-6e3f-413a-a686-74df02234ca9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "a613467903a99e0f058f560dc62aa8f9c3d827ebbc0c8e9de7e040be02d8a6ab",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-7d7413d0-ae6d-448a-af72-2bd36cddd4c5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "67257bf35bf67cc8bd2f5c9ebfb4833d4ef0da274a613e443089ecf35d656b88",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0576f504-e635-44e8-af97-82beeeb0255d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "896ec325c4208325b8e957e06fa368fee29fe036f01fb07c3970fc5232ecf74a",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-15572740-3ad6-43f3-b9b5-2f8ba33ffa0b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "4c727a9cb77f3ef72fae21a7ce1abb9180c385a352b74098dc999bd8265c569f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0aa6bdd4-e505-4b85-a09f-286e34db69c0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "8d5dcb73937241fcb81ba2371b87e017874fde6a8b10f91e95a0d1a2c873da5f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "88915d6052733ef08a72589f7b52fcc5923766b1ed64be98d5d243c5a6ac0183",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "1651b7ef5587834e654d56b5241fd8517d64f77fb947a1c02ed14eeac41db8fa",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "e0555cb2f2b65061a05228a0d3b25b8d4a6db99a7068a924cb567e99432767f4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "294910250822b41928317a9a0b553d69a8dbfb1002fa32c13e63bcced27ce4ff",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "67469791a916c5fe18292b7f8d4da3521e147d041c313ab0aa48dcf65dabbb4c",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "77e77684e8322742a5655b160833278c9bcb1af611a2bd87c419f20ec0245b78",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "8921b57a0739486b3fb1ca0a44b44a0ffb2aad08ddb7814eaecb6b15a1d7573e",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-389571d4-fdf7-4397-b0ca-e7c83f94d790",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "af2475217517ceb7bf78d6dd60e5e409422b8b4fadab1d7f45dd644621d53eb2",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-ae90c553-2b3e-4100-8de2-6439928d18d0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "3a8a53cb229c84b500197ab6c3b9bdc3d77d65827d68ddf414e6ed27624d081c",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3ca19f84-96b5-4ff9-9e87-08986462c85d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "b0045a1561791b9bf3eb044c00fcce8d80b43f8faec575978cdb32b1689f88e6",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-73343cbf-38b4-41d9-9fec-8393fe132e8f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "5a888014c420db46f1e4da44c7a812c2a1d8fb78951c9837f7e7237b5a77da81",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-09bad5c8-b281-478e-aada-31f26d807b3c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "91ffab5b277470262848de1dfa60715ac7e2f54bab995b2ab600ed58f111efd4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-6dd1d3a3-6e3f-413a-a686-74df02234ca9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "a613467903a99e0f058f560dc62aa8f9c3d827ebbc0c8e9de7e040be02d8a6ab",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-7d7413d0-ae6d-448a-af72-2bd36cddd4c5",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "67257bf35bf67cc8bd2f5c9ebfb4833d4ef0da274a613e443089ecf35d656b88",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0576f504-e635-44e8-af97-82beeeb0255d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "896ec325c4208325b8e957e06fa368fee29fe036f01fb07c3970fc5232ecf74a",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-15572740-3ad6-43f3-b9b5-2f8ba33ffa0b",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+        "identity": "4c727a9cb77f3ef72fae21a7ce1abb9180c385a352b74098dc999bd8265c569f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+            "path": "app-web/src/main/java/example/NewPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-0aa6bdd4-e505-4b85-a09f-286e34db69c0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+    "baseSha": "0303987825725256e87f4e91fe70e568b2ad5299",
+    "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+    "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2b3d9972366ade19094003435de5edf53b30d866504b60cd03c293ac8cb753c8",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.parenthesis-block-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewPunctuation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldPunctuation.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodePunctuation.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "5efe59b55fa0533e0d9a298e0bda8b5e38a28d8e676c38b68cebd6c5ea64cbd6",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.operator-spacing",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "80140b43bca2f0377ff05db476c28010deeaf94afc5e793aa64e2c4fedf7e876",
+        "title": "左圆括号内侧多余空格",
+        "description": "移除左圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "ba33b8d90d9e08a68b9fa16adf3af9d743f8775d2431709fa2a9383a880b7d07",
+        "title": "右圆括号内侧多余空格",
+        "description": "移除右圆括号内侧的同行空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "350787f513496fb8ac3d1393e05e3353a21eacb4f8cc7906ad031adf727f07d4",
+        "title": "代码块左花括号前缺少空格",
+        "description": "在语句块的左花括号前保留空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "8d5dcb73937241fcb81ba2371b87e017874fde6a8b10f91e95a0d1a2c873da5f",
+        "title": "运算符间距不规范",
+        "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        if ( value>limit ){}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "88915d6052733ef08a72589f7b52fcc5923766b1ed64be98d5d243c5a6ac0183",
+        "title": "运算符间距不规范",
+        "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "1651b7ef5587834e654d56b5241fd8517d64f77fb947a1c02ed14eeac41db8fa",
+        "title": "运算符间距不规范",
+        "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        int selected=value +  -1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "e0555cb2f2b65061a05228a0d3b25b8d4a6db99a7068a924cb567e99432767f4",
+        "title": "运算符间距不规范",
+        "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        selected+=1;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "294910250822b41928317a9a0b553d69a8dbfb1002fa32c13e63bcced27ce4ff",
+        "title": "运算符间距不规范",
+        "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "67469791a916c5fe18292b7f8d4da3521e147d041c313ab0aa48dcf65dabbb4c",
+        "title": "运算符间距不规范",
+        "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldPunctuation.java",
+        "identity": "77e77684e8322742a5655b160833278c9bcb1af611a2bd87c419f20ec0245b78",
+        "title": "运算符间距不规范",
+        "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+        "verification": "修正源码间距后复扫。",
+        "evidence": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+            "path": "app-web/src/main/java/example/OldPunctuation.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": null,
+            "fileDigest": "84ec5d194e006a39a16456114286c5d5825f53e9c81c3412b41028ca5ebfa83f",
+            "anchorText": "        return selected<0 ?true:false;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-0576f504-e635-44e8-af97-82beeeb0255d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 ? 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        return selected<0 ?true:false;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-09bad5c8-b281-478e-aada-31f26d807b3c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 = 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        int selected=value +  -1;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-0aa6bdd4-e505-4b85-a09f-286e34db69c0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 < 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        return selected<0 ?true:false;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-15572740-3ad6-43f3-b9b5-2f8ba33ffa0b",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 : 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        return selected<0 ?true:false;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-389571d4-fdf7-4397-b0ca-e7c83f94d790",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-02"
+      ],
+      "ruleId": "SS-01-03-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parenthesis-block-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "左圆括号内侧多余空格",
+      "description": "移除左圆括号内侧的同行空格。",
+      "impact": "左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 5 条下方正例提示。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        if ( value>limit ){}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3ca19f84-96b5-4ff9-9e87-08986462c85d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-02"
+      ],
+      "ruleId": "SS-01-03-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parenthesis-block-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "代码块左花括号前缺少空格",
+      "description": "在语句块的左花括号前保留空格。",
+      "impact": "左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 5 条下方正例提示。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        if ( value>limit ){}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.437926100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6dd1d3a3-6e3f-413a-a686-74df02234ca9",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 + 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        int selected=value +  -1;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.442990100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-73343cbf-38b4-41d9-9fec-8393fe132e8f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 > 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        if ( value>limit ){}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.442990100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-7d7413d0-ae6d-448a-af72-2bd36cddd4c5",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-04"
+      ],
+      "ruleId": "SS-01-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.operator-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "运算符间距不规范",
+      "description": "在运算符 += 同行的对应侧保留一个普通空格。",
+      "impact": "任何二目、三目运算符的左右两边都需要加一个空格。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        selected+=1;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.442990100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ae90c553-2b3e-4100-8de2-6439928d18d0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-02"
+      ],
+      "ruleId": "SS-01-03-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.parenthesis-block-spacing",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "assignmentCommitShas": [
+        "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewPunctuation.java",
+      "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+      "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+      "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "title": "右圆括号内侧多余空格",
+      "description": "移除右圆括号内侧的同行空格。",
+      "impact": "左小括号和右边相邻字符之间不出现空格；右小括号和左边相邻字符之间也不出现空格；而左大括号前需要加空格。详见第 5 条下方正例提示。",
+      "verification": "修正源码间距后复扫。",
+      "evidence": [
+        {
+          "revision": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "path": "app-web/src/main/java/example/NewPunctuation.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": null,
+          "fileDigest": "06fa3c29661c21efde8166e359f4c27a4eaac063e00649b720d1f4b1088a16eb",
+          "anchorText": "        if ( value>limit ){}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+      "resolvedHeadSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+      "resolvedSnapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-695cadb0-2686-4822-88b2-23f245684acc",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:49.066815700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9d6e393f-f711-4840-839a-1d800057d04f",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "92e0524e753d6a2a16d05bd9a32eaaa5cacd99fd",
+          "changedAt": "2026-12-02T23:57:50.571195400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:50.792589700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3874de57-faac-4851-bc30-81c287b06eb4",
+          "snapshotId": "snapshot-a3c9fa83-2b5e-415a-9f98-e125d7499d20",
+          "headSha": "4e12251f2f365b703579caa18ecb8ea81c824e14",
+          "changedAt": "2026-12-02T23:57:51.442990100Z"
+        }
+      ]
+    }
+  ]
+}

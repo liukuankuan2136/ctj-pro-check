@@ -97,6 +97,13 @@ AUTOMATION = {
         "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
         "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
     },
+    "SS-01-03-02": {
+        "detectorId": "java.parenthesis-block-spacing",
+        "triggerCondition": "本模块新增或修改 Java 的非空圆括号及语句块",
+        "coverageBoundary": "检查非空圆括号内侧的同行空白和语句块左花括号前的同行间距，支持 switch 语句及表达式。换行按折行口径独立核对。",
+        "examples": ["call( value ) 和 if (ok){ 命中", "call(value) 与 if (ok) { 通过"],
+        "verification": "调整圆括号内侧或语句块左花括号前的同行间距后复扫。",
+    },
     "SS-01-03-03": {
         "detectorId": "java.control-keyword-spacing",
         "triggerCondition": "本模块新增或修改包含 Java 控制结构的源码",
@@ -111,6 +118,13 @@ AUTOMATION = {
         "examples": ["//说明 和 //  说明 命中", "// 说明 通过，字符串中的双斜线保留其字面含义"],
         "verification": "检查对应源码行，调整注释内容前的空格并复扫。",
         "parameters": {"commentDirectivePrefixes": {"type": "TEXTS", "required": False}},
+    },
+    "SS-01-03-04": {
+        "detectorId": "java.operator-spacing",
+        "triggerCondition": "本模块新增或修改 Java 二目、三目或赋值表达式",
+        "coverageBoundary": "使用 AST 区分一元、二元、三元及赋值语义。在原始 token 的同行相邻操作数之间检查运算符两侧各一个空格，折行边界独立核对。",
+        "examples": ["a+b 和 condition ?x:y 命中", "a + b、a + -b 和 condition ? x : y 通过"],
+        "verification": "在运算符同行的对应侧保留一个普通空格并复扫。",
     },
     "SS-01-03-07": {
         "detectorId": "java.cast-spacing",
