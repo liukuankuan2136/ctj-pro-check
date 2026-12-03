@@ -432,6 +432,14 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-01-05-05": {
+        "evidenceProfile": "calendar-year-length@1",
+        "summary": "用同一固定时钟测试平年、闰年及两个世纪边界，核对公历年长或非闰日周年实测结果。",
+    },
+    "SS-01-05-06": {
+        "evidenceProfile": "calendar-leap-day@1",
+        "summary": "输入闰日跨入目标平年的实际结果，引用业务约定的月底、次日或明确指定日期。",
+    },
     "SS-01-03-10": {
         "evidenceProfile": "effective-editor-format@1",
         "summary": "引用同一提交的有效编辑器设置、配置来源和未经过 Git 转换的代表性文件保存样本。",

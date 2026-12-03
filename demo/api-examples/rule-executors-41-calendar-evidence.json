@@ -1,0 +1,2174 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "title": "年份长度的边界",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「年份长度的边界」场景。",
+        "decision": "不要在程序中写死一年为 365 天，避免在公历闰年时出现日期转换错误或程序逻辑错误。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及日期时间 API、格式、时区与边界日期中的「年份长度的边界」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "calendar-year-length@1",
+        "summary": "用同一固定时钟测试平年、闰年及两个世纪边界，核对公历年长或非闰日周年实测结果。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "title": "闰日跨年结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "RECOMMENDED",
+          "page": 12,
+          "physicalPage": 15,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「闰日跨年结果」场景。",
+        "decision": "避免公历闰年 2 月问题。闰年的 2 月份有 29 天，一年后的那一天不可能是 2 月 29日。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及日期时间 API、格式、时区与边界日期中的「闰日跨年结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "calendar-leap-day@1",
+        "summary": "输入闰日跨入目标平年的实际结果，引用业务约定的月底、次日或明确指定日期。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-613ff37c-ed2c-4b21-a287-75304b4c1c88",
+    "currentSnapshotId": "snapshot-613ff37c-ed2c-4b21-a287-75304b4c1c88",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/RenewalCalendar.java",
+          "evidenceEnvironment": "controlled-calendar-ci",
+          "evidenceTarget": "utc-renewal"
+        }
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/RenewalCalendar.java",
+          "evidenceEnvironment": "controlled-calendar-ci",
+          "evidenceTarget": "utc-renewal"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "title": "年份长度的边界",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "MANDATORY",
+          "page": 11,
+          "physicalPage": 14,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「年份长度的边界」场景。",
+        "decision": "不要在程序中写死一年为 365 天，避免在公历闰年时出现日期转换错误或程序逻辑错误。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及日期时间 API、格式、时区与边界日期中的「年份长度的边界」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "calendar-year-length@1",
+        "summary": "用同一固定时钟测试平年、闰年及两个世纪边界，核对公历年长或非闰日周年实测结果。"
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "title": "闰日跨年结果",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.05",
+          "section": "日期时间",
+          "level": "RECOMMENDED",
+          "page": 12,
+          "physicalPage": 15,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及日期时间 API、格式、时区与边界日期中的「闰日跨年结果」场景。",
+        "decision": "避免公历闰年 2 月问题。闰年的 2 月份有 29 天，一年后的那一天不可能是 2 月 29日。",
+        "evidenceRequirement": "主要材料为日期时间 API、格式、时区与边界日期。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及日期时间 API、格式、时区与边界日期中的「闰日跨年结果」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "calendar-leap-day@1",
+        "summary": "输入闰日跨入目标平年的实际结果，引用业务约定的月底、次日或明确指定日期。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T08:49:36.205219700Z"
+  },
+  "firstRun": {
+    "runId": "run-81ef347e-79ca-4947-8163-5adf78ed4b79",
+    "baseSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+    "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+    "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "HIT",
+        "reason": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f81297e348a05e27a954d4f90e4e033d508d281410d11f39131a9b11ec038d07",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "HIT",
+        "reason": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0bc0ff79436f2a59da37e533b525e1e087ec7dbd4f4e3a01fcb8758c05064349",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "b66adf4e3bc638cbb7e938ac086612b80d4fefc0a5c99d5087b06ea3c7750c6d",
+        "title": "年份长度的边界",
+        "description": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+            "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d1fa4f39-d22c-4ec0-a6b2-00cf6b5233f7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "6cd13327e4ed32d187ab924210ed10245c3acf3a0314605c65157be6b492e265",
+        "title": "闰日跨年结果",
+        "description": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+            "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eab80670-3079-4abd-888d-9cde6c707209",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "b66adf4e3bc638cbb7e938ac086612b80d4fefc0a5c99d5087b06ea3c7750c6d",
+        "title": "年份长度的边界",
+        "description": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+            "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d1fa4f39-d22c-4ec0-a6b2-00cf6b5233f7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "6cd13327e4ed32d187ab924210ed10245c3acf3a0314605c65157be6b492e265",
+        "title": "闰日跨年结果",
+        "description": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+            "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eab80670-3079-4abd-888d-9cde6c707209",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "HIT",
+        "reason": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "baselineEvidenceIds": [
+          "evidence-23d32c87-7c66-483f-b06c-73764d6a9ebd"
+        ],
+        "headEvidenceIds": [
+          "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+          "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+        ]
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "HIT",
+        "reason": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "baselineEvidenceIds": [
+          "evidence-a40a9d65-8d18-426c-9cfb-887c2fcdd9df"
+        ],
+        "headEvidenceIds": [
+          "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+          "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-faf0182a-b33b-4531-8871-4e1c13b6d0a2",
+    "baseSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+    "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+    "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "HIT",
+        "reason": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f81297e348a05e27a954d4f90e4e033d508d281410d11f39131a9b11ec038d07",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "HIT",
+        "reason": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0bc0ff79436f2a59da37e533b525e1e087ec7dbd4f4e3a01fcb8758c05064349",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "b66adf4e3bc638cbb7e938ac086612b80d4fefc0a5c99d5087b06ea3c7750c6d",
+        "title": "年份长度的边界",
+        "description": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+            "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d1fa4f39-d22c-4ec0-a6b2-00cf6b5233f7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "6cd13327e4ed32d187ab924210ed10245c3acf3a0314605c65157be6b492e265",
+        "title": "闰日跨年结果",
+        "description": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+            "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eab80670-3079-4abd-888d-9cde6c707209",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "b66adf4e3bc638cbb7e938ac086612b80d4fefc0a5c99d5087b06ea3c7750c6d",
+        "title": "年份长度的边界",
+        "description": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+            "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d1fa4f39-d22c-4ec0-a6b2-00cf6b5233f7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+        "identity": "6cd13327e4ed32d187ab924210ed10245c3acf3a0314605c65157be6b492e265",
+        "title": "闰日跨年结果",
+        "description": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+            "path": "app-web/src/main/java/example/RenewalCalendar.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+            "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eab80670-3079-4abd-888d-9cde6c707209",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "HIT",
+        "reason": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+        "baselineEvidenceIds": [
+          "evidence-23d32c87-7c66-483f-b06c-73764d6a9ebd"
+        ],
+        "headEvidenceIds": [
+          "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+          "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+        ]
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "HIT",
+        "reason": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+        "baselineEvidenceIds": [
+          "evidence-a40a9d65-8d18-426c-9cfb-887c2fcdd9df"
+        ],
+        "headEvidenceIds": [
+          "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+          "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-78ffd0da-c574-4e00-ad9f-0f7215f105e3",
+    "baseSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+    "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+    "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "PASS",
+        "reason": "已核对固定日期的公历年长或周年计算",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f81297e348a05e27a954d4f90e4e033d508d281410d11f39131a9b11ec038d07",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "status": "PASS",
+        "reason": "闰日周年结果符合登记的业务约定",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "0bc0ff79436f2a59da37e533b525e1e087ec7dbd4f4e3a01fcb8758c05064349",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "PASS",
+        "reason": "已核对固定日期的公历年长或周年计算",
+        "baselineEvidenceIds": [
+          "evidence-23d32c87-7c66-483f-b06c-73764d6a9ebd"
+        ],
+        "headEvidenceIds": [
+          "evidence-d9c22285-e108-4006-b049-6d9ef79d0efa"
+        ]
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "PASS",
+        "reason": "闰日周年结果符合登记的业务约定",
+        "baselineEvidenceIds": [
+          "evidence-a40a9d65-8d18-426c-9cfb-887c2fcdd9df"
+        ],
+        "headEvidenceIds": [
+          "evidence-e28a93a9-8e0f-4963-81f9-4a40885b123c"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-d1fa4f39-d22c-4ec0-a6b2-00cf6b5233f7",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-05"
+      ],
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "runId": "run-faf0182a-b33b-4531-8871-4e1c13b6d0a2",
+      "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "title": "年份长度的边界",
+      "description": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+      "impact": "不要在程序中写死一年为 365 天，避免在公历闰年时出现日期转换错误或程序逻辑错误。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "path": "app-web/src/main/java/example/RenewalCalendar.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+          "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-78ffd0da-c574-4e00-ad9f-0f7215f105e3",
+      "resolvedHeadSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+      "resolvedSnapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-81ef347e-79ca-4947-8163-5adf78ed4b79",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "changedAt": "2026-12-03T08:49:39.081347800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-faf0182a-b33b-4531-8871-4e1c13b6d0a2",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "changedAt": "2026-12-03T08:49:39.494236200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-622313e5-ea3c-47b7-803e-77ecc6994aba",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+          "changedAt": "2026-12-03T08:49:39.845768900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-78ffd0da-c574-4e00-ad9f-0f7215f105e3",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+          "changedAt": "2026-12-03T08:49:41.135433500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-eab80670-3079-4abd-888d-9cde6c707209",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-05-06"
+      ],
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "runId": "run-faf0182a-b33b-4531-8871-4e1c13b6d0a2",
+      "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "title": "闰日跨年结果",
+      "description": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+      "impact": "避免公历闰年 2 月问题。闰年的 2 月份有 29 天，一年后的那一天不可能是 2 月 29日。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "path": "app-web/src/main/java/example/RenewalCalendar.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "79091b9082e8428d0f026d1c3a4fcc057af83093361152081dadf0ab7c469032",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+          "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-78ffd0da-c574-4e00-ad9f-0f7215f105e3",
+      "resolvedHeadSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+      "resolvedSnapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-81ef347e-79ca-4947-8163-5adf78ed4b79",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "changedAt": "2026-12-03T08:49:39.081347800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-faf0182a-b33b-4531-8871-4e1c13b6d0a2",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+          "changedAt": "2026-12-03T08:49:39.494236200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-622313e5-ea3c-47b7-803e-77ecc6994aba",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+          "changedAt": "2026-12-03T08:49:39.845768900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-78ffd0da-c574-4e00-ad9f-0f7215f105e3",
+          "snapshotId": "snapshot-11c68a18-6e9a-422f-818a-861df96a3693",
+          "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+          "changedAt": "2026-12-03T08:49:41.135433500Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-b5305bcd-d800-48ba-861f-d81e4627a347",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:37.926453Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:37.957391200Z",
+      "status": "NOT_COVERED",
+      "reason": "需要平年、闰年、整百平年和四百年闰年的样本，周年还须覆盖跨闰日",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-df889d22526b",
+        "artifact": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "ANNIVERSARY",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2023-01-26",
+            "yearDelta": 1,
+            "observedDate": "2024-01-26"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-11e05709-bfae-40fc-a18a-02656ce1ad16",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:37.957391Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:37.971341200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少闰日周年的业务约定与依据",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "leapDayPolicy": "MARCH_START",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-9101e03d-859b-43d5-a189-ae7194c50fa8",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+      "environment": "length-only-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.534533Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.550516400Z",
+      "status": "PASS",
+      "reason": "已核对固定日期的公历年长或周年计算",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-df889d22526b",
+        "artifact": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "YEAR_LENGTH",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2023-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "2024-01-26",
+            "inputDate": "2024-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2024-01-26",
+            "observedDays": 366
+          },
+          {
+            "caseKey": "1900-01-26",
+            "inputDate": "1900-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/1900-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "2000-01-26",
+            "inputDate": "2000-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2000-01-26",
+            "observedDays": 366
+          },
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2024-02-29",
+            "observedDays": 366
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-62a3dcba-d83e-43a1-9a88-3c3b318e5b6e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "length-only-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.550516Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.550516400Z",
+      "status": "HIT",
+      "reason": "2024-01-26 实测 365 天，公历年长 366 天；2000-01-26 实测 365 天，公历年长 366 天；2024-02-29 实测 365 天，公历年长 366 天",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "YEAR_LENGTH",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2023-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "2024-01-26",
+            "inputDate": "2024-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "1900-01-26",
+            "inputDate": "1900-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/1900-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "2000-01-26",
+            "inputDate": "2000-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2000-01-26",
+            "observedDays": 365
+          },
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "observedDays": 365
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5991d9aa-f9ba-4d6d-90ad-7a6ed1c0a61b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "month-end-contract",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.550516Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.550516400Z",
+      "status": "PASS",
+      "reason": "闰日周年结果符合登记的业务约定",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "policyRef": "contract://renewal/leap-day-to-march-1",
+        "leapDayPolicy": "FEBRUARY_END",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-4997b42f-5da3-42b4-9c4b-9a918f39922a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "approved-specified-date",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.550516Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.550516400Z",
+      "status": "PASS",
+      "reason": "闰日周年结果符合登记的业务约定",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "policyRef": "contract://renewal/leap-day-to-march-1",
+        "leapDayPolicy": "SPECIFIED_DATE",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28",
+            "contractDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-23d32c87-7c66-483f-b06c-73764d6a9ebd",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.550516Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.567626800Z",
+      "status": "PASS",
+      "reason": "已核对固定日期的公历年长或周年计算",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-df889d22526b",
+        "artifact": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "ANNIVERSARY",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2023-01-26",
+            "yearDelta": 1,
+            "observedDate": "2024-01-26"
+          },
+          {
+            "caseKey": "2024-01-26",
+            "inputDate": "2024-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2024-01-26",
+            "yearDelta": 1,
+            "observedDate": "2025-01-26"
+          },
+          {
+            "caseKey": "1900-01-26",
+            "inputDate": "1900-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/1900-01-26",
+            "yearDelta": 1,
+            "observedDate": "1901-01-26"
+          },
+          {
+            "caseKey": "2000-01-26",
+            "inputDate": "2000-01-26",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2000-01-26",
+            "yearDelta": 1,
+            "observedDate": "2001-01-26"
+          },
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-a40a9d65-8d18-426c-9cfb-887c2fcdd9df",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "df889d22526b85277a20f157516c1c0fa2b0a268",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.568645Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.583828300Z",
+      "status": "PASS",
+      "reason": "闰日周年结果符合登记的业务约定",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-df889d22526b",
+        "artifact": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "policyRef": "contract://renewal/leap-day-to-march-1",
+        "leapDayPolicy": "MARCH_START",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/df889d22526b85277a20f157516c1c0fa2b0a268/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-03-01"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-9bf67fda-986a-49a6-88f9-5f63e882edc9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.584907Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.613769600Z",
+      "status": "HIT",
+      "reason": "2024-01-26 实测 2025-01-25，公历周年 2025-01-26；2000-01-26 实测 2001-01-25，公历周年 2001-01-26",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "ANNIVERSARY",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2023-01-26",
+            "yearDelta": 1,
+            "observedDate": "2024-01-26"
+          },
+          {
+            "caseKey": "2024-01-26",
+            "inputDate": "2024-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-01-26",
+            "yearDelta": 1,
+            "observedDate": "2025-01-25"
+          },
+          {
+            "caseKey": "1900-01-26",
+            "inputDate": "1900-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/1900-01-26",
+            "yearDelta": 1,
+            "observedDate": "1901-01-26"
+          },
+          {
+            "caseKey": "2000-01-26",
+            "inputDate": "2000-01-26",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2000-01-26",
+            "yearDelta": 1,
+            "observedDate": "2001-01-25"
+          },
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-1f4a0540-7ad5-406d-b82e-696d12c50e98",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "abd121a8e8c4b64b8b0825bafc5aeab320cb4808",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:38.613769Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:38.629756100Z",
+      "status": "HIT",
+      "reason": "2024-02-29 实测 2025-02-28，业务约定 2025-03-01",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-abd121a8e8c4",
+        "artifact": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "policyRef": "contract://renewal/leap-day-to-march-1",
+        "leapDayPolicy": "MARCH_START",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/abd121a8e8c4b64b8b0825bafc5aeab320cb4808/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d9c22285-e108-4006-b049-6d9ef79d0efa",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-05",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-year-length@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:40.681447Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:40.705443700Z",
+      "status": "PASS",
+      "reason": "已核对固定日期的公历年长或周年计算",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-1444169dfc82",
+        "artifact": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "operation": "ANNIVERSARY",
+        "samples": [
+          {
+            "caseKey": "2023-01-26",
+            "inputDate": "2023-01-26",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/2023-01-26",
+            "yearDelta": 1,
+            "observedDate": "2024-01-26"
+          },
+          {
+            "caseKey": "2024-01-26",
+            "inputDate": "2024-01-26",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/2024-01-26",
+            "yearDelta": 1,
+            "observedDate": "2025-01-26"
+          },
+          {
+            "caseKey": "1900-01-26",
+            "inputDate": "1900-01-26",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/1900-01-26",
+            "yearDelta": 1,
+            "observedDate": "1901-01-26"
+          },
+          {
+            "caseKey": "2000-01-26",
+            "inputDate": "2000-01-26",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/2000-01-26",
+            "yearDelta": 1,
+            "observedDate": "2001-01-26"
+          },
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-02-28"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e28a93a9-8e0f-4963-81f9-4a40885b123c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-05-06",
+      "ruleVersion": "1.7.0",
+      "profile": "calendar-leap-day@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+      "environment": "controlled-calendar-ci",
+      "subjectPath": "app-web/src/main/java/example/RenewalCalendar.java",
+      "target": "utc-renewal",
+      "comparisonGroup": "d68fd8b517634ca4ff28cdc545e49259cb4b466565a90ee6f1f9e14750081774",
+      "sourceRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock",
+      "collectedAt": "2026-12-03T08:49:40.705443Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:49:40.721105900Z",
+      "status": "PASS",
+      "reason": "闰日周年结果符合登记的业务约定",
+      "material": {
+        "testCase": "utc-renewal",
+        "jobId": "calendar-fixture-1444169dfc82",
+        "artifact": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "renewal",
+        "inputBoundary": "Gregorian dates in UTC",
+        "assertion": "calendar year length and declared leap-day policy",
+        "executed": true,
+        "fixedClock": true,
+        "policyRef": "contract://renewal/leap-day-to-march-1",
+        "leapDayPolicy": "MARCH_START",
+        "samples": [
+          {
+            "caseKey": "2024-02-29",
+            "inputDate": "2024-02-29",
+            "observationRef": "ci://calendar-fixture/1444169dfc82d03c0a1c84e500deb964aa3951ee/fixed-clock/2024-02-29",
+            "yearDelta": 1,
+            "observedDate": "2025-03-01"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-622313e5-ea3c-47b7-803e-77ecc6994aba",
+    "headSha": "1444169dfc82d03c0a1c84e500deb964aa3951ee",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-05-05",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-23d32c87-7c66-483f-b06c-73764d6a9ebd"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-01-05-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/RenewalCalendar.java",
+        "environment": "controlled-calendar-ci",
+        "target": "utc-renewal",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-a40a9d65-8d18-426c-9cfb-887c2fcdd9df"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

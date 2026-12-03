@@ -29,6 +29,8 @@ final class EvidenceChecks {
             Map.entry("ci-core-increment@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, CiEvidence::coreIncrement)),
             Map.entry("ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation)),
             Map.entry("ci-db-cleanup@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databaseCleanup)),
+            Map.entry("calendar-year-length@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CalendarEvidence::yearLength)),
+            Map.entry("calendar-leap-day@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CalendarEvidence::leapDay)),
             Map.entry("effective-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::retention)),
             Map.entry("sensitive-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::sensitiveOperationRetention)),
             Map.entry("effective-log-file-names@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::extensionFileNames)),
