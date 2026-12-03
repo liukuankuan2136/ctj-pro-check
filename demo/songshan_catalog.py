@@ -66,6 +66,14 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-03-01-07": {
+        "detectorId": "java.unit-test-directory",
+        "triggerCondition": "Java 测试类或测试方法被加入、改动或移动",
+        "coverageBoundary": "检查显式 JUnit 4、JUnit Jupiter 测试方法及显式 TestNG 测试类或方法。使用符号或唯一单类型导入核对身份，支持登记测试源码根。仅按命名猜测测试或依赖未解析时不会派发。",
+        "examples": ["src/main/java 下的 JUnit Jupiter 参数化测试命中", "src/test/java 或登记测试源码根中的测试通过"],
+        "verification": "按证据迁移测试声明到测试源码根，保留测试框架和工作流。",
+        "parameters": {"approvedTestSourcePaths": {"type": "PATHS", "required": False}},
+    },
     "SS-02-03-01": {
         "detectorId": "java.logging-backend-api",
         "triggerCondition": "生产 Java 源码增加或变更日志 API 调用",
@@ -284,6 +292,10 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-03-01-06": {
+        "evidenceProfile": "ci-core-increment@1",
+        "summary": "根据已登记的核心范围、基准到待审变更映射和同一待审提交的实际执行清单核对测试结果。记录核心用例断言失败，材料不完整时保留未覆盖。",
+    },
     "SS-05-01-14": {
         "evidenceProfile": "mysql-table-scale@1",
         "coverageBoundary": "核对目标物理表的实测行数、字节数及统计口径。超过 500 万行或 2 GB 时提出拆分评估。",

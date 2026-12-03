@@ -24,6 +24,7 @@ final class EvidenceChecks {
     private static final Map<String, Profile> PROFILES = Map.ofEntries(
             Map.entry("ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation)),
             Map.entry("ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability)),
+            Map.entry("ci-core-increment@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, CiEvidence::coreIncrement)),
             Map.entry("ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation)),
             Map.entry("ci-db-cleanup@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databaseCleanup)),
             Map.entry("effective-log-retention@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "logScope", LoggingEvidence::retention)),

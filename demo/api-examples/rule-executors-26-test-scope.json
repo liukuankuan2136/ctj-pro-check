@@ -1,0 +1,2112 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "title": "核心增量通过测试",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「核心增量通过测试」场景。",
+        "decision": "核心业务、核心应用、核心模块的增量代码确保单元测试通过。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「核心增量通过测试」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-core-increment@1",
+        "summary": "根据已登记的核心范围、基准到待审变更映射和同一待审提交的实际执行清单核对测试结果。记录核心用例断言失败，材料不完整时保留未覆盖。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "测试源码目录",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「测试源码目录」场景。",
+        "decision": "单元测试代码必须写在如下工程目录：src/test/java，不允许写在业务代码目录下。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查显式 JUnit 4、JUnit Jupiter 测试方法及显式 TestNG 测试类或方法。使用符号或唯一单类型导入核对身份，支持登记测试源码根。仅按命名猜测测试或依赖未解析时不会派发。",
+        "verification": "按证据迁移测试声明到测试源码根，保留测试框架和工作流。",
+        "triggerCondition": "Java 测试类或测试方法被加入、改动或移动",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "src/main/java 下的 JUnit Jupiter 参数化测试命中",
+          "src/test/java 或登记测试源码根中的测试通过"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-directory",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-directory",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-directory",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-directory",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-directory",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-4aa20c45-5745-4f89-ae18-2eeaee229c0c",
+    "currentSnapshotId": "snapshot-4aa20c45-5745-4f89-ae18-2eeaee229c0c",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/product/Order.java",
+          "evidenceEnvironment": "controlled-ci",
+          "evidenceTarget": "core-order-cases"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "approvedTestSourcePaths": [
+            "app-web/quality/sources"
+          ]
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "title": "核心增量通过测试",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「核心增量通过测试」场景。",
+        "decision": "核心业务、核心应用、核心模块的增量代码确保单元测试通过。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「核心增量通过测试」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-core-increment@1",
+        "summary": "根据已登记的核心范围、基准到待审变更映射和同一待审提交的实际执行清单核对测试结果。记录核心用例断言失败，材料不完整时保留未覆盖。"
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "测试源码目录",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「测试源码目录」场景。",
+        "decision": "单元测试代码必须写在如下工程目录：src/test/java，不允许写在业务代码目录下。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查显式 JUnit 4、JUnit Jupiter 测试方法及显式 TestNG 测试类或方法。使用符号或唯一单类型导入核对身份，支持登记测试源码根。仅按命名猜测测试或依赖未解析时不会派发。",
+        "verification": "按证据迁移测试声明到测试源码根，保留测试框架和工作流。",
+        "triggerCondition": "Java 测试类或测试方法被加入、改动或移动",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "src/main/java 下的 JUnit Jupiter 参数化测试命中",
+          "src/test/java 或登记测试源码根中的测试通过"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T03:11:19.807289300Z"
+  },
+  "firstRun": {
+    "runId": "run-627fa8e2-7ce3-42ee-9f6e-b0fb3c62f649",
+    "baseSha": "4ac19d4b5734255717f26447a922952f14837055",
+    "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+    "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "HIT",
+        "reason": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5bcbc8a7cf460176a490b9c3876e2d7d661b3b4b3562e7b5d25793a438c0053e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/quality/sources/product/Custom.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Example.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/NewTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/OldTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Wildcard.java",
+        "status": "NOT_COVERED",
+        "reason": "不能确认候选注解所属的测试框架",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/product/Approved.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/Order.java",
+        "identity": "179cdf908646ae8d536a92752c991fa19708ca904896e3176cbf5bd8be74ef8d",
+        "title": "核心增量通过测试",
+        "description": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/Order.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c7b76782c88f84b3efd58c2a6ff711cd4981dd38109e77a5db789cf42feb6a17",
+            "anchorText": "package product; class Order { int minimum() { return 2; } }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+            "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-96af627e-1e44-4848-8d14-3d2f83466423",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/NewTest.java",
+        "identity": "1761403d0d7742f2b95e00fa321f8a41abee665b4a603049d3e2815f38864fbc",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/NewTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e3f1de46-2bd9-43c3-a269-79e79540cffa",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/OldTest.java",
+        "identity": "7a02b8d8f6ac374bec70c6fadb2d9da209af54490d9ee9175372be3576f5a085",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/OldTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/Order.java",
+        "identity": "179cdf908646ae8d536a92752c991fa19708ca904896e3176cbf5bd8be74ef8d",
+        "title": "核心增量通过测试",
+        "description": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/Order.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c7b76782c88f84b3efd58c2a6ff711cd4981dd38109e77a5db789cf42feb6a17",
+            "anchorText": "package product; class Order { int minimum() { return 2; } }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+            "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-96af627e-1e44-4848-8d14-3d2f83466423",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/NewTest.java",
+        "identity": "1761403d0d7742f2b95e00fa321f8a41abee665b4a603049d3e2815f38864fbc",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/NewTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e3f1de46-2bd9-43c3-a269-79e79540cffa",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "environment": "controlled-ci",
+        "target": "core-order-cases",
+        "status": "HIT",
+        "reason": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+          "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+        ],
+        "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-031efbc3-1d05-4994-9837-22a98275941b",
+    "baseSha": "4ac19d4b5734255717f26447a922952f14837055",
+    "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+    "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "HIT",
+        "reason": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5bcbc8a7cf460176a490b9c3876e2d7d661b3b4b3562e7b5d25793a438c0053e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/quality/sources/product/Custom.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Example.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/NewTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/OldTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Wildcard.java",
+        "status": "NOT_COVERED",
+        "reason": "不能确认候选注解所属的测试框架",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/product/Approved.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/Order.java",
+        "identity": "179cdf908646ae8d536a92752c991fa19708ca904896e3176cbf5bd8be74ef8d",
+        "title": "核心增量通过测试",
+        "description": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/Order.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c7b76782c88f84b3efd58c2a6ff711cd4981dd38109e77a5db789cf42feb6a17",
+            "anchorText": "package product; class Order { int minimum() { return 2; } }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+            "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-96af627e-1e44-4848-8d14-3d2f83466423",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/NewTest.java",
+        "identity": "1761403d0d7742f2b95e00fa321f8a41abee665b4a603049d3e2815f38864fbc",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/NewTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e3f1de46-2bd9-43c3-a269-79e79540cffa",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/OldTest.java",
+        "identity": "7a02b8d8f6ac374bec70c6fadb2d9da209af54490d9ee9175372be3576f5a085",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/OldTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/Order.java",
+        "identity": "179cdf908646ae8d536a92752c991fa19708ca904896e3176cbf5bd8be74ef8d",
+        "title": "核心增量通过测试",
+        "description": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/Order.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c7b76782c88f84b3efd58c2a6ff711cd4981dd38109e77a5db789cf42feb6a17",
+            "anchorText": "package product; class Order { int minimum() { return 2; } }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+            "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-96af627e-1e44-4848-8d14-3d2f83466423",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/NewTest.java",
+        "identity": "1761403d0d7742f2b95e00fa321f8a41abee665b4a603049d3e2815f38864fbc",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/NewTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+            "path": "app-web/src/main/java/product/NewTest.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "product/NewTest/testOrder(String)",
+            "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-e3f1de46-2bd9-43c3-a269-79e79540cffa",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "environment": "controlled-ci",
+        "target": "core-order-cases",
+        "status": "HIT",
+        "reason": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+          "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+        ],
+        "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+    "baseSha": "4ac19d4b5734255717f26447a922952f14837055",
+    "headSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+    "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "PASS",
+        "reason": "所有已登记核心变更对应的单元测试均实际通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5bcbc8a7cf460176a490b9c3876e2d7d661b3b4b3562e7b5d25793a438c0053e",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/quality/sources/product/Custom.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Example.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/OldTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Wildcard.java",
+        "status": "NOT_COVERED",
+        "reason": "不能确认候选注解所属的测试框架",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/product/Approved.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/product/NewTest.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "8382bbebf9d05a69e5207b4cf396ad4cfce5154c3b1e2b953dbf84f7524d1101",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-directory",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/product/OldTest.java",
+        "identity": "7a02b8d8f6ac374bec70c6fadb2d9da209af54490d9ee9175372be3576f5a085",
+        "title": "单元测试声明位于测试源码目录外",
+        "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/OldTest.java。",
+        "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+        "evidence": [
+          {
+            "revision": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+            "path": "app-web/src/main/java/product/OldTest.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "product/OldTest/testOrder(String)",
+            "fileDigest": "ee6cf61d4e62f378b6b31376ceb9033a72cf3c36e28cb7266976bb87eec25467",
+            "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "environment": "controlled-ci",
+        "target": "core-order-cases",
+        "status": "PASS",
+        "reason": "所有已登记核心变更对应的单元测试均实际通过",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-a716e0f0-dc60-4719-b0d8-481d881ee405"
+        ],
+        "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-96af627e-1e44-4848-8d14-3d2f83466423",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-06"
+      ],
+      "ruleId": "SS-03-01-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/product/Order.java",
+      "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+      "runId": "run-031efbc3-1d05-4994-9837-22a98275941b",
+      "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "title": "核心增量通过测试",
+      "description": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+      "impact": "核心业务、核心应用、核心模块的增量代码确保单元测试通过。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "3075019be02aa88f117e99202a9f5f275b9914b5",
+          "path": "app-web/src/main/java/product/Order.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "c7b76782c88f84b3efd58c2a6ff711cd4981dd38109e77a5db789cf42feb6a17",
+          "anchorText": "package product; class Order { int minimum() { return 2; } }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+          "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+      "resolvedHeadSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+      "resolvedSnapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-627fa8e2-7ce3-42ee-9f6e-b0fb3c62f649",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+          "changedAt": "2026-12-03T03:11:22.668865700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-031efbc3-1d05-4994-9837-22a98275941b",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+          "changedAt": "2026-12-03T03:11:25.156237200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-7eb3c403-0d96-4c60-9956-d85435cc35c7",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "37548b47f724af8294ab27b45caf5b94427c0c06",
+          "changedAt": "2026-12-03T03:11:25.561964400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+          "changedAt": "2026-12-03T03:11:30.544633700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-e3f1de46-2bd9-43c3-a269-79e79540cffa",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-07"
+      ],
+      "ruleId": "SS-03-01-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.unit-test-directory",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+      "assignmentCommitShas": [
+        "3075019be02aa88f117e99202a9f5f275b9914b5"
+      ],
+      "subjectPath": "app-web/src/main/java/product/NewTest.java",
+      "headSha": "37548b47f724af8294ab27b45caf5b94427c0c06",
+      "runId": "run-7eb3c403-0d96-4c60-9956-d85435cc35c7",
+      "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "title": "单元测试声明位于测试源码目录外",
+      "description": "测试框架注解 org.junit.jupiter.params.ParameterizedTest 位于 app-web/src/main/java/product/NewTest.java。",
+      "impact": "单元测试代码必须写在如下工程目录：src/test/java，不允许写在业务代码目录下。",
+      "verification": "将单元测试迁移到 src/test/java，或登记已批准的测试源码根后复验。",
+      "evidence": [
+        {
+          "revision": "37548b47f724af8294ab27b45caf5b94427c0c06",
+          "path": "app-web/src/main/java/product/NewTest.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "product/NewTest/testOrder(String)",
+          "fileDigest": "750e698b44e97db68a8dd3d5bef5b8521b879055d031498bb296eeb219de8511",
+          "anchorText": "    @ParameterizedTest void testOrder(String value) { }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+      "resolvedHeadSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+      "resolvedSnapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-627fa8e2-7ce3-42ee-9f6e-b0fb3c62f649",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+          "changedAt": "2026-12-03T03:11:22.668865700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-031efbc3-1d05-4994-9837-22a98275941b",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+          "changedAt": "2026-12-03T03:11:25.156237200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7eb3c403-0d96-4c60-9956-d85435cc35c7",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "37548b47f724af8294ab27b45caf5b94427c0c06",
+          "changedAt": "2026-12-03T03:11:25.562963100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7eb3c403-0d96-4c60-9956-d85435cc35c7",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "37548b47f724af8294ab27b45caf5b94427c0c06",
+          "changedAt": "2026-12-03T03:11:27.878354900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+          "changedAt": "2026-12-03T03:11:28.294960400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-30e660fc-39e4-4ebb-bf0e-ae330bd1b2d4",
+          "snapshotId": "snapshot-1edaec6a-604b-4641-b669-b987cd5f1f1f",
+          "headSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+          "changedAt": "2026-12-03T03:11:30.544633700Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-b7e48597-a0c2-4bdb-9f72-779cdb850e95",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-06",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-core-increment@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/main/java/product/Order.java",
+      "target": "core-order-cases",
+      "comparisonGroup": "0bf96e3c5389126210f3dde13253bfca28999bd6c30e288a5f18da5855e132f2",
+      "sourceRef": "ci://unit-11/core-increment",
+      "collectedAt": "2026-12-03T03:11:19.854951Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:11:19.854951900Z",
+      "status": "PASS",
+      "reason": "所有已登记核心变更对应的单元测试均实际通过",
+      "material": {
+        "testCase": "core-order-cases",
+        "scenario": "核心订单规则",
+        "inputBoundary": "最小数量和零数量",
+        "assertion": "最小请求行为及非法数量的异常",
+        "coreRegistryRef": "policy://core-modules/orders",
+        "changeMapRef": "ci://unit-11/commit-to-cases.json",
+        "executionManifestRef": "ci://unit-11/manifest.json",
+        "coverageMappingComplete": true,
+        "coreChanges": [
+          {
+            "changeKey": "order-guard",
+            "mappingRef": "ci://unit-11/mapping/order-guard",
+            "requiredCases": [
+              {
+                "caseKey": "order-min"
+              },
+              {
+                "caseKey": "zero-order"
+              }
+            ]
+          }
+        ],
+        "executions": [
+          {
+            "caseKey": "order-min",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          },
+          {
+            "caseKey": "zero-order",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          }
+        ]
+      },
+      "comparisonBaseSha": "3075019be02aa88f117e99202a9f5f275b9914b5"
+    },
+    {
+      "evidenceId": "evidence-d78d5268-74d1-4aa6-9f6a-c32618e4c9e7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-06",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-core-increment@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/main/java/product/Order.java",
+      "target": "core-order-cases",
+      "comparisonGroup": "0bf96e3c5389126210f3dde13253bfca28999bd6c30e288a5f18da5855e132f2",
+      "sourceRef": "ci://unit-11/core-increment",
+      "collectedAt": "2026-12-03T03:11:19.854951Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:11:19.870961900Z",
+      "status": "NOT_COVERED",
+      "reason": "核心变更缺少测试映射或同一提交的有效执行记录",
+      "material": {
+        "testCase": "core-order-cases",
+        "scenario": "核心订单规则",
+        "inputBoundary": "最小数量和零数量",
+        "assertion": "最小请求行为及非法数量的异常",
+        "coreRegistryRef": "policy://core-modules/orders",
+        "changeMapRef": "ci://unit-11/commit-to-cases.json",
+        "executionManifestRef": "ci://unit-11/manifest.json",
+        "coverageMappingComplete": true,
+        "coreChanges": [
+          {
+            "changeKey": "order-guard",
+            "mappingRef": "ci://unit-11/mapping/order-guard",
+            "requiredCases": [
+              {
+                "caseKey": "order-min"
+              },
+              {
+                "caseKey": "zero-order"
+              }
+            ]
+          }
+        ],
+        "executions": [
+          {
+            "caseKey": "order-min",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          }
+        ]
+      },
+      "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+    },
+    {
+      "evidenceId": "evidence-0be10f93-f433-40b8-8ac5-7a160aa7b5d0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-06",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-core-increment@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "3075019be02aa88f117e99202a9f5f275b9914b5",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/main/java/product/Order.java",
+      "target": "core-order-cases",
+      "comparisonGroup": "0bf96e3c5389126210f3dde13253bfca28999bd6c30e288a5f18da5855e132f2",
+      "sourceRef": "ci://unit-11/core-increment",
+      "collectedAt": "2026-12-03T03:11:19.870961Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:11:19.886767600Z",
+      "status": "HIT",
+      "reason": "核心增量对应的单元测试断言失败：zero-order（ci://unit-11/junit.xml）",
+      "material": {
+        "testCase": "core-order-cases",
+        "scenario": "核心订单规则",
+        "inputBoundary": "最小数量和零数量",
+        "assertion": "最小请求行为及非法数量的异常",
+        "coreRegistryRef": "policy://core-modules/orders",
+        "changeMapRef": "ci://unit-11/commit-to-cases.json",
+        "executionManifestRef": "ci://unit-11/manifest.json",
+        "coverageMappingComplete": true,
+        "coreChanges": [
+          {
+            "changeKey": "order-guard",
+            "mappingRef": "ci://unit-11/mapping/order-guard",
+            "requiredCases": [
+              {
+                "caseKey": "order-min"
+              },
+              {
+                "caseKey": "zero-order"
+              }
+            ]
+          }
+        ],
+        "executions": [
+          {
+            "caseKey": "order-min",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          },
+          {
+            "caseKey": "zero-order",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "ASSERTION_FAILURE"
+          }
+        ]
+      },
+      "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+    },
+    {
+      "evidenceId": "evidence-a716e0f0-dc60-4719-b0d8-481d881ee405",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-06",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-core-increment@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "62ee632aa1bfd6a76f5ef9ef3984739ef00e093c",
+      "environment": "controlled-ci",
+      "subjectPath": "app-web/src/main/java/product/Order.java",
+      "target": "core-order-cases",
+      "comparisonGroup": "0bf96e3c5389126210f3dde13253bfca28999bd6c30e288a5f18da5855e132f2",
+      "sourceRef": "ci://unit-11/core-increment",
+      "collectedAt": "2026-12-03T03:11:28.239546Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:11:28.251372400Z",
+      "status": "PASS",
+      "reason": "所有已登记核心变更对应的单元测试均实际通过",
+      "material": {
+        "testCase": "core-order-cases",
+        "scenario": "核心订单规则",
+        "inputBoundary": "最小数量和零数量",
+        "assertion": "最小请求行为及非法数量的异常",
+        "coreRegistryRef": "policy://core-modules/orders",
+        "changeMapRef": "ci://unit-11/commit-to-cases.json",
+        "executionManifestRef": "ci://unit-11/manifest.json",
+        "coverageMappingComplete": true,
+        "coreChanges": [
+          {
+            "changeKey": "order-guard",
+            "mappingRef": "ci://unit-11/mapping/order-guard",
+            "requiredCases": [
+              {
+                "caseKey": "order-min"
+              },
+              {
+                "caseKey": "zero-order"
+              }
+            ]
+          }
+        ],
+        "executions": [
+          {
+            "caseKey": "order-min",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          },
+          {
+            "caseKey": "zero-order",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "PASSED"
+          },
+          {
+            "caseKey": "unrelated-case",
+            "jobId": "unit-11",
+            "artifact": "ci://unit-11/junit.xml",
+            "outcome": "ASSERTION_FAILURE"
+          }
+        ]
+      },
+      "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-7eb3c403-0d96-4c60-9956-d85435cc35c7",
+    "headSha": "37548b47f724af8294ab27b45caf5b94427c0c06",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-06",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/product/Order.java",
+        "environment": "controlled-ci",
+        "target": "core-order-cases",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [],
+        "comparisonBaseSha": "4ac19d4b5734255717f26447a922952f14837055"
+      }
+    ]
+  }
+}

@@ -20,6 +20,51 @@ final class CiEvidence {
 
     private CiEvidence() {}
 
+    static Verdict coreIncrement(Map<String, Object> material) {
+        text(material, "coreRegistryRef");
+        text(material, "changeMapRef");
+        text(material, "executionManifestRef");
+        var changes = objects(material.get("coreChanges"));
+        if (!flag(material, "coverageMappingComplete") || changes.isEmpty()) {
+            return uncovered("需要已登记核心范围与本次变更到测试用例的完整映射");
+        }
+        var required = new HashSet<String>();
+        var mappedChanges = new HashSet<String>();
+        boolean incomplete = false;
+        for (var change : changes) {
+            if (!mappedChanges.add(text(change, "changeKey"))) {
+                throw Problem.bad("增量测试映射含重复的变更标识");
+            }
+            text(change, "mappingRef");
+            var mapped = objects(change.get("requiredCases"));
+            incomplete |= mapped.isEmpty();
+            mapped.forEach(test -> required.add(text(test, "caseKey")));
+        }
+        var executions = new HashMap<String, List<String>>();
+        for (var execution : objects(material.get("executions"))) {
+            String key = text(execution, "caseKey");
+            var record = List.of(outcome(execution), text(execution, "jobId"), text(execution, "artifact"));
+            var existing = executions.putIfAbsent(key, record);
+            if (existing != null && !existing.equals(record)) {
+                throw Problem.bad("增量测试报告应选定同一用例的一次实际执行");
+            }
+        }
+        var failed = new ArrayList<String>();
+        for (String key : required.stream().sorted().toList()) {
+            var execution = executions.get(key);
+            if (execution == null || execution.get(0).equals("INFRASTRUCTURE_FAILURE")) {
+                incomplete = true;
+            } else if (execution.get(0).equals("ASSERTION_FAILURE")) {
+                failed.add(key + "（" + execution.get(2) + "）");
+            }
+        }
+        if (!failed.isEmpty()) {
+            return new Verdict("HIT", "核心增量对应的单元测试断言失败：" + String.join("、", failed.stream().limit(5).toList()));
+        }
+        return incomplete ? uncovered("核心变更缺少测试映射或同一提交的有效执行记录")
+                : new Verdict("PASS", "所有已登记核心变更对应的单元测试均实际通过");
+    }
+
     static Verdict repeatability(Map<String, Object> material) {
         String isolation = text(material, "isolationManifestRef");
         var runs = objects(material.get("executions"));
