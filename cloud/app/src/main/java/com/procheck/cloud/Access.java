@@ -36,10 +36,12 @@ final class Access {
     Access(Environment env, ObjectMapper json) {
         demo = env.acceptsProfiles(Profiles.of("demo"));
         if (demo) {
+            var mapperStacks = env.getProperty("PROCHECK_DEMO_MYSQL", Boolean.class, false)
+                    ? Set.of("MYBATIS_INTERFACE", "MYSQL") : Set.of("MYBATIS_INTERFACE");
             repos.put(DEMO_REPO, new Repo(DEMO_REPO, "Pro Check 演示产品", "demo-fixture", Set.of("main"),
                     Set.of(normalize(DEMO_REMOTE)), Path.of(env.getProperty("PROCHECK_DEMO_REPO", "demo/fixture-repo")).toAbsolutePath(),
                     List.of(new Module("app-web", "app-web", Set.of("SPRING_MVC")),
-                            new Module("ledger-mybatis", "ledger-mybatis", Set.of("MYBATIS_INTERFACE")),
+                            new Module("ledger-mybatis", "ledger-mybatis", mapperStacks),
                             new Module("ledger-jdbc", "ledger-jdbc", Set.of("JDBC", "H2")),
                             new Module("shared-util", "shared-util", Set.of("JAVA")),
                             new Module("root", "", Set.of("INFRASTRUCTURE"))), "https://gitlab.example.test", 1L));

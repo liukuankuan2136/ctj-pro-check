@@ -7,6 +7,7 @@ import argparse
 from songshan_code_review import CODE_REVIEW_CHECKLISTS
 from songshan_design_review import DESIGN_REVIEW_CHECKLISTS
 from songshan_error_review import ERROR_REVIEW_CHECKLISTS
+from songshan_mysql_review import MYSQL_REVIEW_CHECKLISTS
 from songshan_review_checklists import REVIEW_CHECKLISTS
 from songshan_naming_review import NAMING_REVIEW_CHECKLISTS
 from collections import Counter
@@ -280,7 +281,7 @@ EVIDENCE_PROFILES = {
     },
 }
 CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
-              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS)
+              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS)
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。"}

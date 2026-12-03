@@ -16,6 +16,7 @@ import code_checklist_fixture
 import design_checklist_fixture
 import error_checklist_fixture
 import layout_fixture
+import mysql_checklist_fixture
 import punctuation_fixture
 import review_checklist_fixture
 from songshan_catalog import AUTOMATION, PDF_DIGEST, verify_catalog
@@ -1689,6 +1690,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             error_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-mysql-review-") as directory:
+        app = Cloud(Path(directory), initializer=mysql_checklist_fixture.initialize,
+                    extra_environment={"PROCHECK_DEMO_MYSQL": "true"})
+        try:
+            app.start()
+            mysql_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

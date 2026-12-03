@@ -54,13 +54,14 @@ def repair_testing_and_library(repo):
     return commit(repo, "fix review criteria", 9)
 
 
-def exercise(app, binding, preview, record_batch, checklists, subjects, repair, sample, examples):
+def exercise(app, binding, preview, record_batch, checklists, subjects, repair, sample, examples, module_key="app-web"):
     rules = list(checklists)
     environment = "review-design"
     scope = "reviewed-change"
     original = app.snapshot()
-    bindings = [dict(binding(rule), parameters={"evidenceSubject": subjects[rule], "evidenceEnvironment": environment,
-                                               "evidenceTarget": scope}) for rule in rules]
+    bindings = [dict(binding(rule, module=module_key),
+                     parameters={"evidenceSubject": subjects[rule], "evidenceEnvironment": environment,
+                                 "evidenceTarget": scope}) for rule in rules]
     trial = preview(app, original, bindings)
     require(not trial["conflicts"] and trial["triggerableRuleCount"] == len(rules), trial)
     for definition in trial["rules"]:
@@ -71,7 +72,7 @@ def exercise(app, binding, preview, record_batch, checklists, subjects, repair, 
 
     def submit(rule, observations, head=None, expected=201, **properties):
         token = properties.pop("token", None)
-        request = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": "app-web", "headSha": head or app.head,
+        request = {"ruleId": rule, "ruleVersion": "1.7.0", "moduleKey": module_key, "headSha": head or app.head,
                    "subjectPath": subjects[rule], "environment": environment, "sourceRef": "review://fixture/" + rule,
                    "collectedAt": (stamp - timedelta(minutes=10)).isoformat(),
                    "material": {"reviewScope": scope, "reviewRef": "review://fixture/verdict",

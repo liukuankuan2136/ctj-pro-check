@@ -1,0 +1,5443 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 6,
+    "triggerableRuleCount": 6,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "表名语义与单复数",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「表名语义与单复数」场景。",
+        "decision": "表名不使用复数名词。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。 核对表名使用单数。orders 这样的可确认普通复数名词提供修改依据。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「表名语义与单复数」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "table-role",
+            "fact": "参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "fact": "核对表名使用单数。orders 这样的可确认普通复数名词提供修改依据。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "定长文本选择",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「定长文本选择」场景。",
+        "decision": "如果存储的字符串长度几乎相等，使用 char 定长字符串类型。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以业务约束或经脱敏的分布说明取值的常见长度和字符集。 核对接近定长的字段采用 CHAR，真实变长的字段根据实际分布另行设计。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「定长文本选择」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "character-length-profile",
+            "fact": "以业务约束或经脱敏的分布说明取值的常见长度和字符集。"
+          },
+          {
+            "criterionId": "fixed-text-type",
+            "fact": "核对接近定长的字段采用 CHAR，真实变长的字段根据实际分布另行设计。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "业务表命名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「业务表命名」场景。",
+        "decision": "表的命名最好是遵循“业务名称_表的作用”。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从业务域和主表、明细、历史关系确定表的归属与作用。 核对名称能够同时识别业务名称和表用途，同域表体现可读的关联。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「业务表命名」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "business-domain",
+            "fact": "从业务域和主表、明细、历史关系确定表的归属与作用。"
+          },
+          {
+            "criterionId": "table-purpose-name",
+            "fact": "核对名称能够同时识别业务名称和表用途，同域表体现可读的关联。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "title": "库名与应用对应",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库名与应用对应」场景。",
+        "decision": "库名与应用名称尽量一致。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从部署与归属登记列出数据库所服务的应用。 核对库名能帮助定位对应应用。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库名与应用对应」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "schema-consumers",
+            "fact": "从部署与归属登记列出数据库所服务的应用。"
+          },
+          {
+            "criterionId": "schema-name",
+            "fact": "核对库名能帮助定位对应应用。",
+            "exceptionCondition": "确有多个应用共库或历史库名，已登记消费者清单和保留原因。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "title": "字段注释与状态演进",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字段注释与状态演进」场景。",
+        "decision": "如果修改字段含义或对字段表示的状态追加时，需要及时更新字段注释。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。 核对语义变化和新增状态已同步更新列注释；仅默认值变化时确认已有注释仍成立。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字段注释与状态演进」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "field-evolution",
+            "fact": "比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。"
+          },
+          {
+            "criterionId": "column-comment",
+            "fact": "核对语义变化和新增状态已同步更新列注释；仅默认值变化时确认已有注释仍成立。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "title": "字符列长度与业务上界",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "REFERENCE",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字符列长度与业务上界」场景。",
+        "decision": "合适的字符存储长度，不但节约数据库表空间、节约索引存储，更重要的是提升检索速度。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。 检验列可完整容纳合法最大值，记录过宽列对空间和索引的影响。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字符列长度与业务上界」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "business-length",
+            "fact": "以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。"
+          },
+          {
+            "criterionId": "storage-tradeoff",
+            "fact": "检验列可完整容纳合法最大值，记录过宽列对空间和索引的影响。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-75ed2d18-5b93-448a-b297-f0c2fbf9b3b5",
+    "currentSnapshotId": "snapshot-75ed2d18-5b93-448a-b297-f0c2fbf9b3b5",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "evidenceEnvironment": "review-design",
+          "evidenceTarget": "reviewed-change"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "表名语义与单复数",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「表名语义与单复数」场景。",
+        "decision": "表名不使用复数名词。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。 核对表名使用单数。orders 这样的可确认普通复数名词提供修改依据。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「表名语义与单复数」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "table-role",
+            "fact": "参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "fact": "核对表名使用单数。orders 这样的可确认普通复数名词提供修改依据。"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "定长文本选择",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「定长文本选择」场景。",
+        "decision": "如果存储的字符串长度几乎相等，使用 char 定长字符串类型。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以业务约束或经脱敏的分布说明取值的常见长度和字符集。 核对接近定长的字段采用 CHAR，真实变长的字段根据实际分布另行设计。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「定长文本选择」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "character-length-profile",
+            "fact": "以业务约束或经脱敏的分布说明取值的常见长度和字符集。"
+          },
+          {
+            "criterionId": "fixed-text-type",
+            "fact": "核对接近定长的字段采用 CHAR，真实变长的字段根据实际分布另行设计。"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "title": "业务表命名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「业务表命名」场景。",
+        "decision": "表的命名最好是遵循“业务名称_表的作用”。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从业务域和主表、明细、历史关系确定表的归属与作用。 核对名称能够同时识别业务名称和表用途，同域表体现可读的关联。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「业务表命名」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "business-domain",
+            "fact": "从业务域和主表、明细、历史关系确定表的归属与作用。"
+          },
+          {
+            "criterionId": "table-purpose-name",
+            "fact": "核对名称能够同时识别业务名称和表用途，同域表体现可读的关联。"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "title": "库名与应用对应",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库名与应用对应」场景。",
+        "decision": "库名与应用名称尽量一致。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 从部署与归属登记列出数据库所服务的应用。 核对库名能帮助定位对应应用。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「库名与应用对应」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "schema-consumers",
+            "fact": "从部署与归属登记列出数据库所服务的应用。"
+          },
+          {
+            "criterionId": "schema-name",
+            "fact": "核对库名能帮助定位对应应用。",
+            "exceptionCondition": "确有多个应用共库或历史库名，已登记消费者清单和保留原因。"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "title": "字段注释与状态演进",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "RECOMMENDED",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字段注释与状态演进」场景。",
+        "decision": "如果修改字段含义或对字段表示的状态追加时，需要及时更新字段注释。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。 核对语义变化和新增状态已同步更新列注释；仅默认值变化时确认已有注释仍成立。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字段注释与状态演进」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "field-evolution",
+            "fact": "比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。"
+          },
+          {
+            "criterionId": "column-comment",
+            "fact": "核对语义变化和新增状态已同步更新列注释；仅默认值变化时确认已有注释仍成立。"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "title": "字符列长度与业务上界",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "REFERENCE",
+          "page": 39,
+          "physicalPage": 42,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字符列长度与业务上界」场景。",
+        "decision": "合适的字符存储长度，不但节约数据库表空间、节约索引存储，更重要的是提升检索速度。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。 检验列可完整容纳合法最大值，记录过宽列对空间和索引的影响。",
+        "coverageBoundary": "授权评审逐项提交观察、材料引用和结论。缺少判项或无法支持结论时留待复核。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "triggerCondition": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「字符列长度与业务上界」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "business-length",
+            "fact": "以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。"
+          },
+          {
+            "criterionId": "storage-tradeoff",
+            "fact": "检验列可完整容纳合法最大值，记录过宽列对空间和索引的影响。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:19:17.488685300Z"
+  },
+  "firstRun": {
+    "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+    "baseSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+    "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+    "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+    "status": "COMPLETE",
+    "executedRuleCount": 6,
+    "createdFindingCount": 6,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a9d6bde8a52ef700f2e5fc481b7f7e41b5fa9c86ce09bd61fd59c36cfe333943",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fca192aef25cadf56891b2f960c3546aca57a2140e68de96dacba9a845888cb3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f9ae60023f9844dec109a6334f94d9a4ba4986c8ced8f15c5fa4be241809d8f9",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5525d6ac53b29475e307c9c705ecabdc88be26be15ccc5130c92ef51888553b0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f3fd851d5da9ee33a2e13ffd328f957a7771158acb7916f4ccb31d94c5fbccc3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e7046b165d8264c6dea306e84e61091509d36c655462a96c832b3c3c94de0f05",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "321f282d3a808d34a1145cfcd75c54dfdd26abc0a3966671d150e8029b235367",
+        "title": "表名语义与单复数",
+        "description": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+            "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+            "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ae0957ec-01ef-42e9-8c43-392170dd5b3a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "01377e5a879285be66da0c6e38387aeccd48646cfa8154cde63aa8c353cab415",
+        "title": "定长文本选择",
+        "description": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+            "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a326975f-d84c-48e0-b30b-abbf8a7ab79c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "548e2ed2ae51b8d53440b7fdb1a660a36b99b0fa1a735adaa1d19113e96902ec",
+        "title": "业务表命名",
+        "description": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+            "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b165eb7d-4528-4d84-9858-653add5df51d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "41c62c6845e69ccace0df28de56b704681598393c69042e5b7c861fa8088f4e5",
+        "title": "库名与应用对应",
+        "description": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+            "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a737bffc-19f3-4b85-b575-98967d5ae081",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "20cabc4530ffd89f6106b79fd6257816b80ff17043f86f5bb040ec11bb2f8f2e",
+        "title": "字段注释与状态演进",
+        "description": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+            "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2ac55b74-b58f-4ba3-bd1a-85b03c90a84c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "a58e3709802a43cb70f261e293537829663f98264842d8c852e15dcd9a6f03d5",
+        "title": "字符列长度与业务上界",
+        "description": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+            "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d6d81b1a-a821-407e-85e3-7484b6643fcc",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "321f282d3a808d34a1145cfcd75c54dfdd26abc0a3966671d150e8029b235367",
+        "title": "表名语义与单复数",
+        "description": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+            "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+            "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ae0957ec-01ef-42e9-8c43-392170dd5b3a",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "01377e5a879285be66da0c6e38387aeccd48646cfa8154cde63aa8c353cab415",
+        "title": "定长文本选择",
+        "description": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+            "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a326975f-d84c-48e0-b30b-abbf8a7ab79c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "548e2ed2ae51b8d53440b7fdb1a660a36b99b0fa1a735adaa1d19113e96902ec",
+        "title": "业务表命名",
+        "description": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+            "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b165eb7d-4528-4d84-9858-653add5df51d",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "41c62c6845e69ccace0df28de56b704681598393c69042e5b7c861fa8088f4e5",
+        "title": "库名与应用对应",
+        "description": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+            "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a737bffc-19f3-4b85-b575-98967d5ae081",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "20cabc4530ffd89f6106b79fd6257816b80ff17043f86f5bb040ec11bb2f8f2e",
+        "title": "字段注释与状态演进",
+        "description": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+            "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2ac55b74-b58f-4ba3-bd1a-85b03c90a84c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "a58e3709802a43cb70f261e293537829663f98264842d8c852e15dcd9a6f03d5",
+        "title": "字符列长度与业务上界",
+        "description": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+            "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d6d81b1a-a821-407e-85e3-7484b6643fcc",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-928976eb-fff3-4b5a-834b-f10966b84e6a"
+        ],
+        "headEvidenceIds": [
+          "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+          "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+          "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-7f3b42dd-8d71-4779-baf2-2b6e887bd9e4"
+        ],
+        "headEvidenceIds": [
+          "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+          "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-83ed7096-f171-49f5-83eb-4a16fd951ba6"
+        ],
+        "headEvidenceIds": [
+          "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+          "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-660cb9f5-8bd6-4e88-9a43-956be92fa873"
+        ],
+        "headEvidenceIds": [
+          "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+          "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-8258b3cd-486d-4f43-a413-f0219bcca8a9"
+        ],
+        "headEvidenceIds": [
+          "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+          "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-17a8260a-bf85-417c-be11-439fc0a83ae1"
+        ],
+        "headEvidenceIds": [
+          "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+          "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+    "baseSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+    "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+    "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+    "status": "COMPLETE",
+    "executedRuleCount": 6,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a9d6bde8a52ef700f2e5fc481b7f7e41b5fa9c86ce09bd61fd59c36cfe333943",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fca192aef25cadf56891b2f960c3546aca57a2140e68de96dacba9a845888cb3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f9ae60023f9844dec109a6334f94d9a4ba4986c8ced8f15c5fa4be241809d8f9",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5525d6ac53b29475e307c9c705ecabdc88be26be15ccc5130c92ef51888553b0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f3fd851d5da9ee33a2e13ffd328f957a7771158acb7916f4ccb31d94c5fbccc3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e7046b165d8264c6dea306e84e61091509d36c655462a96c832b3c3c94de0f05",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "321f282d3a808d34a1145cfcd75c54dfdd26abc0a3966671d150e8029b235367",
+        "title": "表名语义与单复数",
+        "description": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+            "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+            "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ae0957ec-01ef-42e9-8c43-392170dd5b3a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "01377e5a879285be66da0c6e38387aeccd48646cfa8154cde63aa8c353cab415",
+        "title": "定长文本选择",
+        "description": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+            "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a326975f-d84c-48e0-b30b-abbf8a7ab79c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "548e2ed2ae51b8d53440b7fdb1a660a36b99b0fa1a735adaa1d19113e96902ec",
+        "title": "业务表命名",
+        "description": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+            "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b165eb7d-4528-4d84-9858-653add5df51d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "41c62c6845e69ccace0df28de56b704681598393c69042e5b7c861fa8088f4e5",
+        "title": "库名与应用对应",
+        "description": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+            "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a737bffc-19f3-4b85-b575-98967d5ae081",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "20cabc4530ffd89f6106b79fd6257816b80ff17043f86f5bb040ec11bb2f8f2e",
+        "title": "字段注释与状态演进",
+        "description": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+            "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2ac55b74-b58f-4ba3-bd1a-85b03c90a84c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "a58e3709802a43cb70f261e293537829663f98264842d8c852e15dcd9a6f03d5",
+        "title": "字符列长度与业务上界",
+        "description": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+            "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d6d81b1a-a821-407e-85e3-7484b6643fcc",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "321f282d3a808d34a1145cfcd75c54dfdd26abc0a3966671d150e8029b235367",
+        "title": "表名语义与单复数",
+        "description": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+            "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+            "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ae0957ec-01ef-42e9-8c43-392170dd5b3a",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "01377e5a879285be66da0c6e38387aeccd48646cfa8154cde63aa8c353cab415",
+        "title": "定长文本选择",
+        "description": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+            "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a326975f-d84c-48e0-b30b-abbf8a7ab79c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "548e2ed2ae51b8d53440b7fdb1a660a36b99b0fa1a735adaa1d19113e96902ec",
+        "title": "业务表命名",
+        "description": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+            "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-b165eb7d-4528-4d84-9858-653add5df51d",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "41c62c6845e69ccace0df28de56b704681598393c69042e5b7c861fa8088f4e5",
+        "title": "库名与应用对应",
+        "description": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+            "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-a737bffc-19f3-4b85-b575-98967d5ae081",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "20cabc4530ffd89f6106b79fd6257816b80ff17043f86f5bb040ec11bb2f8f2e",
+        "title": "字段注释与状态演进",
+        "description": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+            "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-2ac55b74-b58f-4ba3-bd1a-85b03c90a84c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "identity": "a58e3709802a43cb70f261e293537829663f98264842d8c852e15dcd9a6f03d5",
+        "title": "字符列长度与业务上界",
+        "description": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+        "evidence": [
+          {
+            "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+            "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+            "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+            "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-d6d81b1a-a821-407e-85e3-7484b6643fcc",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-928976eb-fff3-4b5a-834b-f10966b84e6a"
+        ],
+        "headEvidenceIds": [
+          "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+          "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+          "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-7f3b42dd-8d71-4779-baf2-2b6e887bd9e4"
+        ],
+        "headEvidenceIds": [
+          "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+          "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-83ed7096-f171-49f5-83eb-4a16fd951ba6"
+        ],
+        "headEvidenceIds": [
+          "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+          "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-660cb9f5-8bd6-4e88-9a43-956be92fa873"
+        ],
+        "headEvidenceIds": [
+          "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+          "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-8258b3cd-486d-4f43-a413-f0219bcca8a9"
+        ],
+        "headEvidenceIds": [
+          "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+          "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "HIT",
+        "reason": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+        "baselineEvidenceIds": [
+          "evidence-17a8260a-bf85-417c-be11-439fc0a83ae1"
+        ],
+        "headEvidenceIds": [
+          "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+          "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+    "baseSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+    "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+    "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+    "status": "COMPLETE",
+    "executedRuleCount": 6,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "a9d6bde8a52ef700f2e5fc481b7f7e41b5fa9c86ce09bd61fd59c36cfe333943",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fca192aef25cadf56891b2f960c3546aca57a2140e68de96dacba9a845888cb3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f9ae60023f9844dec109a6334f94d9a4ba4986c8ced8f15c5fa4be241809d8f9",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5525d6ac53b29475e307c9c705ecabdc88be26be15ccc5130c92ef51888553b0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f3fd851d5da9ee33a2e13ffd328f957a7771158acb7916f4ccb31d94c5fbccc3",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "e7046b165d8264c6dea306e84e61091509d36c655462a96c832b3c3c94de0f05",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-928976eb-fff3-4b5a-834b-f10966b84e6a"
+        ],
+        "headEvidenceIds": [
+          "evidence-25a6bb63-6e56-4629-86e1-e6b1f1017cbe"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-7f3b42dd-8d71-4779-baf2-2b6e887bd9e4"
+        ],
+        "headEvidenceIds": [
+          "evidence-3570ed32-31bc-4fae-9db9-6d4dac7666b9"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-83ed7096-f171-49f5-83eb-4a16fd951ba6"
+        ],
+        "headEvidenceIds": [
+          "evidence-6a58ef15-ffe3-4a47-8ac3-0062aec9ada0"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-660cb9f5-8bd6-4e88-9a43-956be92fa873"
+        ],
+        "headEvidenceIds": [
+          "evidence-efe5f44a-5d99-4482-8c67-88bfb6743292"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-8258b3cd-486d-4f43-a413-f0219bcca8a9"
+        ],
+        "headEvidenceIds": [
+          "evidence-3733555d-d8cd-4a68-ae56-0d411e5b2ed5"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [
+          "evidence-17a8260a-bf85-417c-be11-439fc0a83ae1"
+        ],
+        "headEvidenceIds": [
+          "evidence-67871aa0-8033-4dfb-9505-ecd00e4302e1"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-2ac55b74-b58f-4ba3-bd1a-85b03c90a84c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-12"
+      ],
+      "ruleId": "SS-05-01-12",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "字段注释与状态演进",
+      "description": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+      "impact": "如果修改字段含义或对字段表示的状态追加时，需要及时更新字段注释。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+          "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.933650300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.551048200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.783946700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.997255800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a326975f-d84c-48e0-b30b-abbf8a7ab79c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-07"
+      ],
+      "ruleId": "SS-05-01-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "定长文本选择",
+      "description": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+      "impact": "如果存储的字符串长度几乎相等，使用 char 定长字符串类型。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+          "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.932649500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.548045800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.783946700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.998257300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a737bffc-19f3-4b85-b575-98967d5ae081",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-11"
+      ],
+      "ruleId": "SS-05-01-11",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "库名与应用对应",
+      "description": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+      "impact": "库名与应用名称尽量一致。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+          "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.933650300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.550046500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.784954700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.998257300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-ae0957ec-01ef-42e9-8c43-392170dd5b3a",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-03"
+      ],
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "表名语义与单复数",
+      "description": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+      "impact": "表名不使用复数名词。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+          "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+          "evidence-d91c6689-9923-42af-9491-4d7094e3fe74"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.931654700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.545569300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.784954700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.998257300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b165eb7d-4528-4d84-9858-653add5df51d",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-10"
+      ],
+      "ruleId": "SS-05-01-10",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "业务表命名",
+      "description": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+      "impact": "表的命名最好是遵循“业务名称_表的作用”。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+          "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.933650300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.549047400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.784954700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.999255200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-d6d81b1a-a821-407e-85e3-7484b6643fcc",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-15"
+      ],
+      "ruleId": "SS-05-01-15",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+      "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "title": "字符列长度与业务上界",
+      "description": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+      "impact": "合适的字符存储长度，不但节约数据库表空间、节约索引存储，更重要的是提升检索速度。",
+      "verification": "结合调用方、模块职责和设计约束人工判定，保留评审依据。",
+      "evidence": [
+        {
+          "revision": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "a36f13b312c4cdd23cc46a8587fd41b8288ffff3d14e584a4083223c6c5a31b1",
+          "anchorText": "CREATE TABLE orders (status VARCHAR(4096) COMMENT 'N=New');",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+          "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+      "resolvedHeadSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "resolvedSnapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-e3861fd0-21c5-45e3-b987-726c9cfc3704",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:19.934650300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-be0fac59-83cf-469e-8482-3f386e0b0777",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+          "changedAt": "2026-12-03T02:19:20.552045900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:20.785954900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cfe08390-4df1-4e29-965d-1a90a0faf41b",
+          "snapshotId": "snapshot-0a4b345c-88da-497a-b557-61c2ba57b9c6",
+          "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+          "changedAt": "2026-12-03T02:19:21.999255200Z"
+        }
+      ]
+    }
+  ],
+  "incompleteRun": {
+    "runId": "run-bfa092f1-c0e7-4194-acea-65621562e882",
+    "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：table-role、singular-table-name",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+          "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：character-length-profile、fixed-text-type",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-00856339-1673-4160-b966-5b1f88a463fe"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：business-domain、table-purpose-name",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：schema-consumers、schema-name",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：field-evolution、column-comment",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4"
+        ]
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "尚缺评审材料：business-length、storage-tradeoff",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3"
+        ]
+      }
+    ]
+  },
+  "missingRecheckRun": {
+    "runId": "run-5f65ef36-1950-4b53-bf11-8e3fddf154dd",
+    "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-01-03",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-928976eb-fff3-4b5a-834b-f10966b84e6a"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-01-07",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-7f3b42dd-8d71-4779-baf2-2b6e887bd9e4"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-01-10",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-83ed7096-f171-49f5-83eb-4a16fd951ba6"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-01-11",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-660cb9f5-8bd6-4e88-9a43-956be92fa873"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-01-12",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-8258b3cd-486d-4f43-a413-f0219bcca8a9"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-01-15",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/order-schema.sql",
+        "environment": "review-design",
+        "target": "reviewed-change",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-17a8260a-bf85-417c-be11-439fc0a83ae1"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "reports": [
+    {
+      "evidenceId": "evidence-64705e36-a6fb-4a28-ba82-02f6b315e70d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-03",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": "2026-12-03T02:16:17.492685Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.396291100Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "table-role",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-role",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/singular-table-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-94f433e0-238d-4632-8bc5-d814ccbd91c6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-03",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.424004300Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：table-role、singular-table-name",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "table-role",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/table-role",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-00856339-1673-4160-b966-5b1f88a463fe",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-07",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.439008300Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：character-length-profile、fixed-text-type",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "character-length-profile",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/character-length-profile",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e50e147b-4437-4fa3-a609-1d540c227cf7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-10",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.456009300Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：business-domain、table-purpose-name",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-domain",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/business-domain",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2919a5c6-542a-43e7-b5fa-29c8b1b338f4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-11",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.471328300Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：schema-consumers、schema-name",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "schema-consumers",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/schema-consumers",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5ee85139-c0e4-4f7a-a4eb-3967445cc5b4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-12",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-12",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.475419Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：field-evolution、column-comment",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "field-evolution",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/field-evolution",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-61455e71-1523-4fe1-85bb-48a58dc998a3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-15",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-15",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:18.501551700Z",
+      "status": "NOT_COVERED",
+      "reason": "尚缺评审材料：business-length、storage-tradeoff",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-length",
+            "decision": "INSUFFICIENT",
+            "reference": "archive://fixture/business-length",
+            "observedFact": "评审材料缺失"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-928976eb-fff3-4b5a-834b-f10966b84e6a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-03",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.259232900Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "table-role",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-role",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/singular-table-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-7f3b42dd-8d71-4779-baf2-2b6e887bd9e4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-07",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.265238600Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "character-length-profile",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/character-length-profile",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "fixed-text-type",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/fixed-text-type",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-83ed7096-f171-49f5-83eb-4a16fd951ba6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-10",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.270238100Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-domain",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/business-domain",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "table-purpose-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-purpose-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-660cb9f5-8bd6-4e88-9a43-956be92fa873",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-11",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.275242600Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "schema-consumers",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/schema-consumers",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "schema-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/schema-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-8258b3cd-486d-4f43-a413-f0219bcca8a9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-12",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-12",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.298432800Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "field-evolution",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/field-evolution",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "column-comment",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/column-comment",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-17a8260a-bf85-417c-be11-439fc0a83ae1",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-15",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "06b0f6d0dd29c17894e3d66a314ae08cd94912b9",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-15",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.314531700Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-length",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/business-length",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "storage-tradeoff",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/storage-tradeoff",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d91c6689-9923-42af-9491-4d7094e3fe74",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-03",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.329404500Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：table-role 参考 DDL 和领域词表解释表名所指的业务实体，区分专名、缩写和普通名词。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "table-role",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/table-role",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/singular-table-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-4a4a435f-6ba6-454c-a704-287287ec94f3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-07",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.344278500Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：character-length-profile 以业务约束或经脱敏的分布说明取值的常见长度和字符集。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "character-length-profile",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/character-length-profile",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "fixed-text-type",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/fixed-text-type",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6126365d-3ff1-4fac-8868-c6d3c0aebc54",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-10",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.374413Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：business-domain 从业务域和主表、明细、历史关系确定表的归属与作用。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-domain",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/business-domain",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "table-purpose-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-purpose-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-11e098eb-49b1-4d59-9e23-7797716e46ff",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-11",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.389604400Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：schema-consumers 从部署与归属登记列出数据库所服务的应用。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "schema-consumers",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/schema-consumers",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "schema-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/schema-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-86dfc752-00c7-48c8-a458-9179c3e0fc76",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-12",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-12",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.393595100Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：field-evolution 比较迁移前后的字段职责及状态字典，列出含义、状态值或默认值的变更。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "field-evolution",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/field-evolution",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "column-comment",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/column-comment",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6d53f37c-5d74-443c-bb70-2b2751dc2116",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-15",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "435ddb6dd719823749bc41d22c6540f1913acfb2",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-15",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:19.420875200Z",
+      "status": "HIT",
+      "reason": "评审确认需要修改：business-length 以业务输入上界、字符集和实际长度分布核对列的字符及字节容量。：评审确认该判项的观察不符合要求。",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-length",
+            "decision": "VIOLATED",
+            "reference": "archive://fixture/business-length",
+            "observedFact": "评审确认该判项的观察不符合要求。"
+          },
+          {
+            "criterionId": "storage-tradeoff",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/storage-tradeoff",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-25a6bb63-6e56-4629-86e1-e6b1f1017cbe",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-03",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.407173500Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "table-role",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-role",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "singular-table-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/singular-table-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3570ed32-31bc-4fae-9db9-6d4dac7666b9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-07",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-07",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.411179500Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "character-length-profile",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/character-length-profile",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "fixed-text-type",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/fixed-text-type",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6a58ef15-ffe3-4a47-8ac3-0062aec9ada0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-10",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-10",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.418181700Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-domain",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/business-domain",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "table-purpose-name",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/table-purpose-name",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-efe5f44a-5d99-4482-8c67-88bfb6743292",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-11",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-11",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.434173200Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "schema-consumers",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/schema-consumers",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "schema-name",
+            "decision": "APPROVED_EXCEPTION",
+            "reference": "archive://fixture/schema-name",
+            "observedFact": "确有多个应用共库或历史库名，已登记消费者清单和保留原因。",
+            "approvalRef": "review://scope-exception"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3733555d-d8cd-4a68-ae56-0d411e5b2ed5",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-12",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-12",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.450172400Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "field-evolution",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/field-evolution",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "column-comment",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/column-comment",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-67871aa0-8033-4dfb-9505-ecd00e4302e1",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-01-15",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "c7c6ef42155f5a33c07cfc79d754481a3eb9df93",
+      "environment": "review-design",
+      "subjectPath": "ledger-mybatis/src/main/resources/order-schema.sql",
+      "target": "reviewed-change",
+      "comparisonGroup": "reviewed-change",
+      "sourceRef": "review://fixture/SS-05-01-15",
+      "collectedAt": "2026-12-03T02:09:17.492685Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:19:21.454173800Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "reviewed-change",
+        "reviewRef": "review://fixture/verdict",
+        "observations": [
+          {
+            "criterionId": "business-length",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/business-length",
+            "observedFact": "模拟观察已覆盖该事实。"
+          },
+          {
+            "criterionId": "storage-tradeoff",
+            "decision": "SATISFIED",
+            "reference": "archive://fixture/storage-tradeoff",
+            "observedFact": "模拟观察已覆盖该事实。"
+          }
+        ]
+      }
+    }
+  ]
+}
