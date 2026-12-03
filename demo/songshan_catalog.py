@@ -263,6 +263,18 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-02-03-02": {
+        "evidenceProfile": "effective-log-retention@1",
+        "coverageBoundary": "核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+    },
+    "SS-02-03-04": {
+        "evidenceProfile": "effective-log-file-names@1",
+        "coverageBoundary": "按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+    },
+    "SS-02-03-07": {
+        "evidenceProfile": "effective-log-duplicates@1",
+        "coverageBoundary": "以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+    },
     "SS-06-02-03": {
         "evidenceProfile": "maven-release-lock@1",
         "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",

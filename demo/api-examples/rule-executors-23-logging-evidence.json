@@ -1,0 +1,2680 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 3,
+    "triggerableRuleCount": 3,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "常规日志保留与归档",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「常规日志保留与归档」场景。",
+        "decision": "所有日志文件至少保存 15 天，因为有些异常具备以“周”为频次发生的特点。对于当天日志，以“应用名.log”来保存，保存在/home/admin/应用名/logs/目录下，过往日志格式为: {logname}.log.{保存日期}，日期格式：yyyy-MM-dd",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「常规日志保留与归档」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-retention@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "title": "扩展日志文件名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「扩展日志文件名」场景。",
+        "decision": "应用中的扩展日志（如打点、临时监控、访问日志等）命名方式：appName_logType_logName.log。logType:日志类型，如 stats/monitor/access 等；logName:日志描述。这种命名的好处：通过文件名就可知道日志文件属于什么应用，什么类型，什么目的，也有利于归类查找。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「扩展日志文件名」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-file-names@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "title": "日志重复输出",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志重复输出」场景。",
+        "decision": "避免重复打印日志，浪费磁盘空间，务必在日志配置文件中设置 additivity=false。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志重复输出」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-duplicates@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-65b93a85-fe80-409a-916c-6c8f3e970fbe",
+    "currentSnapshotId": "snapshot-65b93a85-fe80-409a-916c-6c8f3e970fbe",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/ops/logging.properties",
+          "evidenceEnvironment": "controlled-logging",
+          "evidenceTarget": "orders-logs"
+        }
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/ops/logging.properties",
+          "evidenceEnvironment": "controlled-logging",
+          "evidenceTarget": "orders-logs"
+        }
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/ops/logging.properties",
+          "evidenceEnvironment": "controlled-logging",
+          "evidenceTarget": "orders-logs"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "title": "常规日志保留与归档",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「常规日志保留与归档」场景。",
+        "decision": "所有日志文件至少保存 15 天，因为有些异常具备以“周”为频次发生的特点。对于当天日志，以“应用名.log”来保存，保存在/home/admin/应用名/logs/目录下，过往日志格式为: {logname}.log.{保存日期}，日期格式：yyyy-MM-dd",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「常规日志保留与归档」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-retention@1"
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "title": "扩展日志文件名",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「扩展日志文件名」场景。",
+        "decision": "应用中的扩展日志（如打点、临时监控、访问日志等）命名方式：appName_logType_logName.log。logType:日志类型，如 stats/monitor/access 等；logName:日志描述。这种命名的好处：通过文件名就可知道日志文件属于什么应用，什么类型，什么目的，也有利于归类查找。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「扩展日志文件名」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-file-names@1"
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "title": "日志重复输出",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志重复输出」场景。",
+        "decision": "避免重复打印日志，浪费磁盘空间，务必在日志配置文件中设置 additivity=false。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「日志重复输出」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "effective-log-duplicates@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:47:59.099787800Z"
+  },
+  "firstRun": {
+    "runId": "run-cafab48f-933a-4f66-8d36-5d0016df59c1",
+    "baseSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+    "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+    "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d90cb0571c14de598275776a25520bd42992209f279d6b2ed43ead01fbf4b8af",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc48f2f50d84e1eb751b0747f3691b89fe8939ab77ff05ea665d3b9962b0afed",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "同一日志事件重复写入目标：[orders-file]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6466b3c541617265a6eb8fc72ace0d59f27ea47d6dd77be618b8597ac9dac796",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "870faa8c5f209912d77e8519c036b396bef5e2c154847edec0d5d1eabea71373",
+        "title": "常规日志保留与归档",
+        "description": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+            "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f722179b-682e-4d66-a4b5-ab16d20147b1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "28c1b59d73188bea8aa0870728e9120363a0e0acb80763d26a99e7821d95b17b",
+        "title": "扩展日志文件名",
+        "description": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+            "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-0ea771a3-0891-40d7-a656-a03c95333ee1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "493456210d4ec21d734a982be4141dd3baa8c665b8a5605708903f9ac1bdecae",
+        "title": "日志重复输出",
+        "description": "同一日志事件重复写入目标：[orders-file]",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+            "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b8658a8-1724-4f2b-8e32-3b2e5ae1c211",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "870faa8c5f209912d77e8519c036b396bef5e2c154847edec0d5d1eabea71373",
+        "title": "常规日志保留与归档",
+        "description": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+            "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f722179b-682e-4d66-a4b5-ab16d20147b1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "28c1b59d73188bea8aa0870728e9120363a0e0acb80763d26a99e7821d95b17b",
+        "title": "扩展日志文件名",
+        "description": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+            "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-0ea771a3-0891-40d7-a656-a03c95333ee1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "493456210d4ec21d734a982be4141dd3baa8c665b8a5605708903f9ac1bdecae",
+        "title": "日志重复输出",
+        "description": "同一日志事件重复写入目标：[orders-file]",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+            "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b8658a8-1724-4f2b-8e32-3b2e5ae1c211",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "baselineEvidenceIds": [
+          "evidence-1d4197a5-6c5f-408b-a451-9047bd21d72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+          "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "baselineEvidenceIds": [
+          "evidence-4437a3a1-99ce-45e8-b4ec-937708556c0a"
+        ],
+        "headEvidenceIds": [
+          "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+          "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "同一日志事件重复写入目标：[orders-file]",
+        "baselineEvidenceIds": [
+          "evidence-ea458743-e391-4d0f-a749-687cceb8b1f1"
+        ],
+        "headEvidenceIds": [
+          "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+          "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+    "baseSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+    "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+    "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d90cb0571c14de598275776a25520bd42992209f279d6b2ed43ead01fbf4b8af",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc48f2f50d84e1eb751b0747f3691b89fe8939ab77ff05ea665d3b9962b0afed",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "HIT",
+        "reason": "同一日志事件重复写入目标：[orders-file]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6466b3c541617265a6eb8fc72ace0d59f27ea47d6dd77be618b8597ac9dac796",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "870faa8c5f209912d77e8519c036b396bef5e2c154847edec0d5d1eabea71373",
+        "title": "常规日志保留与归档",
+        "description": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+            "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f722179b-682e-4d66-a4b5-ab16d20147b1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "28c1b59d73188bea8aa0870728e9120363a0e0acb80763d26a99e7821d95b17b",
+        "title": "扩展日志文件名",
+        "description": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+            "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-0ea771a3-0891-40d7-a656-a03c95333ee1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "493456210d4ec21d734a982be4141dd3baa8c665b8a5605708903f9ac1bdecae",
+        "title": "日志重复输出",
+        "description": "同一日志事件重复写入目标：[orders-file]",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+            "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b8658a8-1724-4f2b-8e32-3b2e5ae1c211",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "870faa8c5f209912d77e8519c036b396bef5e2c154847edec0d5d1eabea71373",
+        "title": "常规日志保留与归档",
+        "description": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+            "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f722179b-682e-4d66-a4b5-ab16d20147b1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "28c1b59d73188bea8aa0870728e9120363a0e0acb80763d26a99e7821d95b17b",
+        "title": "扩展日志文件名",
+        "description": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+            "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-0ea771a3-0891-40d7-a656-a03c95333ee1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/ops/logging.properties",
+        "identity": "493456210d4ec21d734a982be4141dd3baa8c665b8a5605708903f9ac1bdecae",
+        "title": "日志重复输出",
+        "description": "同一日志事件重复写入目标：[orders-file]",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+            "path": "app-web/ops/logging.properties",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+            "anchorText": "retention=14",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+            "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3b8658a8-1724-4f2b-8e32-3b2e5ae1c211",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+        "baselineEvidenceIds": [
+          "evidence-1d4197a5-6c5f-408b-a451-9047bd21d72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+          "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+        "baselineEvidenceIds": [
+          "evidence-4437a3a1-99ce-45e8-b4ec-937708556c0a"
+        ],
+        "headEvidenceIds": [
+          "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+          "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "HIT",
+        "reason": "同一日志事件重复写入目标：[orders-file]",
+        "baselineEvidenceIds": [
+          "evidence-ea458743-e391-4d0f-a749-687cceb8b1f1"
+        ],
+        "headEvidenceIds": [
+          "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+          "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+    "baseSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+    "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+    "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+    "status": "COMPLETE",
+    "executedRuleCount": 3,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "PASS",
+        "reason": "已核对活动日志、滚动命名及至少 15 天留存",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "d90cb0571c14de598275776a25520bd42992209f279d6b2ed43ead01fbf4b8af",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对实际活动日志、归档名与留存天数。验证不少于 15 天及 yyyy-MM-dd 命名。目录例外使用管理员审批依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "PASS",
+        "reason": "扩展日志文件名均与登记的应用、类型及用途相符",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bc48f2f50d84e1eb751b0747f3691b89fe8939ab77ff05ea665d3b9962b0afed",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按实际产出文件核对应用、登记的日志类型和用途。材料只有配置声明或文件覆盖不完整时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "status": "PASS",
+        "reason": "同一事件在各目标各输出一次",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6466b3c541617265a6eb8fc72ace0d59f27ea47d6dd77be618b8597ac9dac796",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "PASS",
+        "reason": "已核对活动日志、滚动命名及至少 15 天留存",
+        "baselineEvidenceIds": [
+          "evidence-1d4197a5-6c5f-408b-a451-9047bd21d72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-3e50366f-fd39-4844-8411-cf4a5fdea8b8"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "PASS",
+        "reason": "扩展日志文件名均与登记的应用、类型及用途相符",
+        "baselineEvidenceIds": [
+          "evidence-4437a3a1-99ce-45e8-b4ec-937708556c0a"
+        ],
+        "headEvidenceIds": [
+          "evidence-48b400d6-b698-482e-ab60-9ad0f2bc77e8"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "PASS",
+        "reason": "同一事件在各目标各输出一次",
+        "baselineEvidenceIds": [
+          "evidence-ea458743-e391-4d0f-a749-687cceb8b1f1"
+        ],
+        "headEvidenceIds": [
+          "evidence-259a22c8-154a-4d86-924b-de8ca94f8347"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-0ea771a3-0891-40d7-a656-a03c95333ee1",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-04"
+      ],
+      "ruleId": "SS-02-03-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/ops/logging.properties",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+      "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "title": "扩展日志文件名",
+      "description": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+      "impact": "应用中的扩展日志（如打点、临时监控、访问日志等）命名方式：appName_logType_logName.log。logType:日志类型，如 stats/monitor/access 等；logName:日志描述。这种命名的好处：通过文件名就可知道日志文件属于什么应用，什么类型，什么目的，也有利于归类查找。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+          "path": "app-web/ops/logging.properties",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+          "anchorText": "retention=14",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+          "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+      "resolvedHeadSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "resolvedSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cafab48f-933a-4f66-8d36-5d0016df59c1",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:00.812210Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:01.443136500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d87d894b-cb17-4950-b3d1-c0c97432ed48",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:01.702633900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:02.672480Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-3b8658a8-1724-4f2b-8e32-3b2e5ae1c211",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-07"
+      ],
+      "ruleId": "SS-02-03-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/ops/logging.properties",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+      "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "title": "日志重复输出",
+      "description": "同一日志事件重复写入目标：[orders-file]",
+      "impact": "避免重复打印日志，浪费磁盘空间，务必在日志配置文件中设置 additivity=false。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+          "path": "app-web/ops/logging.properties",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+          "anchorText": "retention=14",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+          "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+      "resolvedHeadSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "resolvedSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cafab48f-933a-4f66-8d36-5d0016df59c1",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:00.812210Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:01.444136Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d87d894b-cb17-4950-b3d1-c0c97432ed48",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:01.702633900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:02.673478Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-f722179b-682e-4d66-a4b5-ab16d20147b1",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-02"
+      ],
+      "ruleId": "SS-02-03-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/ops/logging.properties",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+      "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "title": "常规日志保留与归档",
+      "description": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+      "impact": "所有日志文件至少保存 15 天，因为有些异常具备以“周”为频次发生的特点。对于当天日志，以“应用名.log”来保存，保存在/home/admin/应用名/logs/目录下，过往日志格式为: {logname}.log.{保存日期}，日期格式：yyyy-MM-dd",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "2c93b682f8e367a4d030979196101f13325541b7",
+          "path": "app-web/ops/logging.properties",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "c0e517c7bf2e18429e48fc5165af27ef684543ca8858d456c1fcca5bd9bf6db4",
+          "anchorText": "retention=14",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+          "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+      "resolvedHeadSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "resolvedSnapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cafab48f-933a-4f66-8d36-5d0016df59c1",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:00.811209900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0ae7f41e-7d35-47f0-9892-67a8f4221f7c",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+          "changedAt": "2026-12-03T02:48:01.442136500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d87d894b-cb17-4950-b3d1-c0c97432ed48",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:01.702633900Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-48ade9a3-4bc0-403c-9172-963b3581d0dc",
+          "snapshotId": "snapshot-e0bb6589-6733-4ff7-a03c-41f3f63ef6d4",
+          "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+          "changedAt": "2026-12-03T02:48:02.673478Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-4b7d0aa3-cfff-4568-9d67-0d5a19cf13c8",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-02",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:47:59.786490600Z",
+      "status": "NOT_COVERED",
+      "reason": "需要实测日志文件和滚动归档，现有材料仅说明声明配置",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "CONFIGURATION_ONLY",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "activeFileName": "orders.log",
+        "activeDirectory": "/home/admin/orders/logs/",
+        "observedRetentionDays": 15,
+        "archiveFileNames": [
+          "orders.log.2026-12-01"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-b17970d7-3dce-49d3-b08c-5a854b4efb1b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-04",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-file-names@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-04",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:47:59.803181800Z",
+      "status": "NOT_COVERED",
+      "reason": "需要目标环境生成的扩展日志文件清单",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "CONFIGURATION_ONLY",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "registeredTypesRef": "policy://fixture/log-types",
+        "registeredTypes": [
+          "access",
+          "monitor"
+        ],
+        "files": [
+          {
+            "fileName": "orders_access_gateway.log",
+            "logType": "access",
+            "logName": "gateway"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-03f99e93-12c9-43bf-9672-372eb17513bd",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-07",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-duplicates@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-07",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:47:59.818427300Z",
+      "status": "NOT_COVERED",
+      "reason": "无法确认输出记录来自同一次独立日志事件",
+      "material": {
+        "logScope": "orders-logs",
+        "effectiveLoggerGraphRef": "archive://fixture/log-graph",
+        "controlledEventRef": "archive://fixture/log-event",
+        "eventId": "fixture-event",
+        "singleEmissionVerified": false,
+        "observationsComplete": true,
+        "additivityEnabled": false,
+        "deliveries": [
+          {
+            "destinationKey": "orders-file",
+            "recordRef": "archive://fixture/record1",
+            "eventId": "fixture-event"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-1d4197a5-6c5f-408b-a451-9047bd21d72f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-02",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.375197400Z",
+      "status": "PASS",
+      "reason": "已核对活动日志、滚动命名及至少 15 天留存",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "activeFileName": "orders.log",
+        "activeDirectory": "/home/admin/orders/logs/",
+        "observedRetentionDays": 15,
+        "archiveFileNames": [
+          "orders.log.2026-12-01"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-4437a3a1-99ce-45e8-b4ec-937708556c0a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-04",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-file-names@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-04",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.391850700Z",
+      "status": "PASS",
+      "reason": "扩展日志文件名均与登记的应用、类型及用途相符",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "registeredTypesRef": "policy://fixture/log-types",
+        "registeredTypes": [
+          "access",
+          "monitor"
+        ],
+        "files": [
+          {
+            "fileName": "orders_access_gateway.log",
+            "logType": "access",
+            "logName": "gateway"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-ea458743-e391-4d0f-a749-687cceb8b1f1",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-07",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-duplicates@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "ed1d6272b8697f17aabc710482d00de7b4f13916",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-07",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.395970500Z",
+      "status": "PASS",
+      "reason": "同一事件在各目标各输出一次",
+      "material": {
+        "logScope": "orders-logs",
+        "effectiveLoggerGraphRef": "archive://fixture/log-graph",
+        "controlledEventRef": "archive://fixture/log-event",
+        "eventId": "fixture-event",
+        "singleEmissionVerified": true,
+        "observationsComplete": true,
+        "additivityEnabled": false,
+        "deliveries": [
+          {
+            "destinationKey": "orders-file",
+            "recordRef": "archive://fixture/record1",
+            "eventId": "fixture-event"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2a79da54-314f-4d7c-9d47-f6b6cb58341d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-02",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.398866200Z",
+      "status": "HIT",
+      "reason": "归档名未使用应用日志名与 yyyy-MM-dd 日期：orders.log.12-01-2026。实测保留 14 天，低于 15 天",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "activeFileName": "orders.log",
+        "activeDirectory": "/home/admin/orders/logs/",
+        "observedRetentionDays": 14,
+        "archiveFileNames": [
+          "orders.log.12-01-2026"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-1f2a59e0-5a1f-407b-95f0-78a61e28689e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-04",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-file-names@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-04",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.412842100Z",
+      "status": "HIT",
+      "reason": "扩展日志文件名未体现登记的应用、类型或用途：orders_gateway.log",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "registeredTypesRef": "policy://fixture/log-types",
+        "registeredTypes": [
+          "access",
+          "monitor"
+        ],
+        "files": [
+          {
+            "fileName": "orders_gateway.log",
+            "logType": "access",
+            "logName": "gateway"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2cef69ab-678d-4bc9-a523-4bd7087d7269",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-07",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-duplicates@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2c93b682f8e367a4d030979196101f13325541b7",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-07",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:00.427901400Z",
+      "status": "HIT",
+      "reason": "同一日志事件重复写入目标：[orders-file]",
+      "material": {
+        "logScope": "orders-logs",
+        "effectiveLoggerGraphRef": "archive://fixture/log-graph",
+        "controlledEventRef": "archive://fixture/log-event",
+        "eventId": "fixture-event",
+        "singleEmissionVerified": true,
+        "observationsComplete": true,
+        "additivityEnabled": true,
+        "deliveries": [
+          {
+            "destinationKey": "orders-file",
+            "recordRef": "archive://fixture/record1",
+            "eventId": "fixture-event"
+          },
+          {
+            "destinationKey": "orders-file",
+            "recordRef": "archive://fixture/record2",
+            "eventId": "fixture-event"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3e50366f-fd39-4844-8411-cf4a5fdea8b8",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-02",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-02",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:02.213962100Z",
+      "status": "PASS",
+      "reason": "已核对活动日志、滚动命名及至少 15 天留存",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "activeFileName": "orders.log",
+        "activeDirectory": "/var/log/orders",
+        "observedRetentionDays": 15,
+        "archiveFileNames": [
+          "orders.log.2026-12-01"
+        ],
+        "directoryApprovalRef": "ops://fixture/log-location"
+      }
+    },
+    {
+      "evidenceId": "evidence-48b400d6-b698-482e-ab60-9ad0f2bc77e8",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-04",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-file-names@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-04",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:02.220113300Z",
+      "status": "PASS",
+      "reason": "扩展日志文件名均与登记的应用、类型及用途相符",
+      "material": {
+        "logScope": "orders-logs",
+        "configurationRef": "archive://fixture/effective-log-config",
+        "observationMethod": "LIVE",
+        "inventoryRef": "archive://fixture/log-files",
+        "inventoryComplete": true,
+        "applicationName": "orders",
+        "registeredTypesRef": "policy://fixture/log-types",
+        "registeredTypes": [
+          "access",
+          "monitor"
+        ],
+        "files": [
+          {
+            "fileName": "orders_access_gateway.log",
+            "logType": "access",
+            "logName": "gateway"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-259a22c8-154a-4d86-924b-de8ca94f8347",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-07",
+      "ruleVersion": "1.7.0",
+      "profile": "effective-log-duplicates@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+      "environment": "controlled-logging",
+      "subjectPath": "app-web/ops/logging.properties",
+      "target": "orders-logs",
+      "comparisonGroup": "orders-logs",
+      "sourceRef": "archive://fixture/SS-02-03-07",
+      "collectedAt": "2026-12-03T02:17:59.103493Z",
+      "validUntil": "2026-12-03T03:47:59.103493Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T02:48:02.224132600Z",
+      "status": "PASS",
+      "reason": "同一事件在各目标各输出一次",
+      "material": {
+        "logScope": "orders-logs",
+        "effectiveLoggerGraphRef": "archive://fixture/log-graph",
+        "controlledEventRef": "archive://fixture/log-event",
+        "eventId": "fixture-event",
+        "singleEmissionVerified": true,
+        "observationsComplete": true,
+        "additivityEnabled": true,
+        "deliveries": [
+          {
+            "destinationKey": "orders-file",
+            "recordRef": "archive://fixture/record1",
+            "eventId": "fixture-event"
+          },
+          {
+            "destinationKey": "orders-analytics",
+            "recordRef": "archive://fixture/record2",
+            "eventId": "fixture-event"
+          }
+        ],
+        "distinctDestinationsRef": "ops://fixture/intentional-targets"
+      }
+    }
+  ],
+  "missingRecheckRun": {
+    "runId": "run-d87d894b-cb17-4950-b3d1-c0c97432ed48",
+    "headSha": "3a2899dfec00b98da969fbcb2576be6157f6c371",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-02",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-1d4197a5-6c5f-408b-a451-9047bd21d72f"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-02-03-04",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-4437a3a1-99ce-45e8-b4ec-937708556c0a"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-02-03-07",
+        "moduleKey": "app-web",
+        "path": "app-web/ops/logging.properties",
+        "environment": "controlled-logging",
+        "target": "orders-logs",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-ea458743-e391-4d0f-a749-687cceb8b1f1"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

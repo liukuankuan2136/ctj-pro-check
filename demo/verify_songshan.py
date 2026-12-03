@@ -17,6 +17,7 @@ import design_checklist_fixture
 import error_checklist_fixture
 import identifier_fixture
 import layout_fixture
+import logging_evidence_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -35,7 +36,7 @@ RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
 ENUM_RULE = "SS-01-01-18"
 LONG_RULE = "SS-01-02-02"
 SOURCE_ONLY = "SS-01-01-05"
-ENVIRONMENT = "SS-02-03-02"
+ENVIRONMENT = "SS-02-03-03"
 MYSQL_RULE = "SS-05-02-01"
 PARENT = "SS-01-01-17"
 DEV_SECOND = "local-verification-second-developer"
@@ -1724,6 +1725,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             mysql_ddl_fixture.ddl_rules(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-logging-evidence-") as directory:
+        app = Cloud(Path(directory), initializer=logging_evidence_fixture.initialize)
+        try:
+            app.start()
+            logging_evidence_fixture.evidence(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

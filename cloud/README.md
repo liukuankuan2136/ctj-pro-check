@@ -63,6 +63,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 | `SS-03-01-14` | 以候选提交的 `releaseGate` 匹配发布目标，提供 `handoffAt`、提测记录、任务历史和 `successfulUnitTest.completedAt`。晚到样本若想确认违规，需要完整的提测前任务历史。 |
 | `SS-06-03-03` | 提供目标实例、实际 JVM 或受控演练引用、生效的堆转储开关，以及 `targetDirectory` 的写入、授权和可用容量。容量判定使用报告引用的运维策略。 |
 
+日志环境证据以 `material.logScope` 匹配发布目标。`SS-02-03-02` 接受实际活动目录、活动文件、归档清单及生效留存天数。`SS-02-03-04` 接受实际扩展文件、登记类型和用途。`SS-02-03-07` 接受实际 logger 拓扑及单次事件的输出记录，目标使用稳定的 `destinationKey`，记录位置使用唯一的 `recordRef`。
+
 人工评审规则的目录与发布预览提供 `reviewChecklist`。评审报告以 `material.reviewScope` 匹配发布目标，以 `reviewRef` 指向完整评审。每项 `observations` 使用目录中的 `criterionId`、`observedFact`、`decision` 和对应的材料 `reference`。允许的结论为 `SATISFIED`、`VIOLATED`、`INSUFFICIENT`。目录有登记例外条件时还可提交 `APPROVED_EXCEPTION`，并提供 `approvalRef`。缺少判项保持未覆盖，只有有依据的明确违规进入待办。
 
 管理员可以提交三类报告。CI、环境采集和人工评审账号在仓库权限登记中分别使用 `EVIDENCE_CI`、`EVIDENCE_ENVIRONMENT` 和 `REVIEWER`。系统记录认证后的提交人，依据已登记验证器解释结构化结果。报告引用由提交方保留，系统只读取已提交的字段和固定 Git 对象。原始报告可由提交人、仓库管理员或评审调用 `GET /api/v1/repositories/{repositoryId}/evidence/{evidenceId}` 查看。
