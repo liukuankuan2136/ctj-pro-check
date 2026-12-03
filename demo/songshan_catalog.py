@@ -223,6 +223,13 @@ AUTOMATION = {
         "examples": ["变量 数量 命中源码检查", "可解释的英文命名通过，团队专名按词表评审"],
         "verification": "核对定位到的声明。源码通过后，仍需提交团队命名评审以验证用词。",
     },
+    "SS-01-01-05": {
+        "detectorId": "java.lower-camel-names",
+        "triggerCondition": "本模块新增或修改 Java 方法、参数、字段或局部变量",
+        "coverageBoundary": "检查手写声明的小写英文字母起首、内部字母和数字形式。公开或受保护的实际覆写保留继承契约，无法确认契约时未覆盖。常量、枚举项、首尾符号和汉字由各自规约处理。",
+        "examples": ["read_value、user_id 和 LocalValue 命中", "readValue、userId、inputV2 及实际覆写的已有名称通过"],
+        "verification": "调正声明名称及调用引用，使用相同发布绑定和原代码范围复扫。",
+    },
     "SS-01-04-20": {
         "detectorId": "java.overload-grouping",
         "triggerCondition": "本模块新增或修改同一类型的构造器或方法声明",

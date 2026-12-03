@@ -12,8 +12,14 @@ import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.NewClassTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.tree.VariableTree;
+import com.sun.source.util.TreePath;
 
+import javax.lang.model.element.ElementKind;
+import javax.lang.model.element.ExecutableElement;
+import javax.lang.model.element.Modifier;
+import javax.lang.model.element.TypeElement;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 final class JavaIdentifierRules {
     private JavaIdentifierRules() {}
@@ -25,20 +31,26 @@ final class JavaIdentifierRules {
         abstract String title();
         abstract String guidance();
 
+        boolean examinesTypesAndPackages() { return true; }
+        boolean applies(JavaSource source, TreePath declaration, Check result) { return true; }
+        String memberIdentity(JavaSource source, TreePath declaration, String name) { return name; }
+
         @Override void inspect(Input input, JavaSource source, String revision, String path,
                                JavaLexical lexical, Check result) {
-            Tree part = source.unit.getPackageName();
-            while (part instanceof MemberSelectTree selector) {
-                reportPackageSegment(source, revision, path, result, selector, selector.getIdentifier().toString());
-                part = selector.getExpression();
-            }
-            if (part instanceof IdentifierTree leading) {
-                reportPackageSegment(source, revision, path, result, leading, leading.getName().toString());
+            if (examinesTypesAndPackages()) {
+                Tree part = source.unit.getPackageName();
+                while (part instanceof MemberSelectTree selector) {
+                    reportPackageSegment(source, revision, path, result, selector, selector.getIdentifier().toString());
+                    part = selector.getExpression();
+                }
+                if (part instanceof IdentifierTree leading) {
+                    reportPackageSegment(source, revision, path, result, leading, leading.getName().toString());
+                }
             }
             new Symbols(source) {
                 @Override public Void visitClass(ClassTree tree, Void unused) {
                     String declared = tree.getSimpleName().toString();
-                    if (invalid(declared)) {
+                    if (examinesTypesAndPackages() && invalid(declared)) {
                         long modifiersEnd = end(tree.getModifiers());
                         long declaredStart = Math.max(start(tree), modifiersEnd);
                         var keyword = lexical.firstCodeAtOrAfter(declaredStart);
@@ -53,7 +65,8 @@ final class JavaIdentifierRules {
 
                 @Override public Void visitMethod(MethodTree tree, Void unused) {
                     String declared = tree.getName().toString();
-                    if (tree.getReturnType() != null && invalid(declared)) {
+                    if (tree.getReturnType() != null && invalid(declared)
+                            && applies(source, getCurrentPath(), result)) {
                         long start = Math.max(start(tree), end(tree.getModifiers()));
                         Tree next = !tree.getParameters().isEmpty() ? tree.getParameters().get(0) : tree.getBody();
                         long limit = next == null ? end(tree) : start(next);
@@ -68,7 +81,7 @@ final class JavaIdentifierRules {
 
                 @Override public Void visitVariable(VariableTree tree, Void unused) {
                     String declared = tree.getName().toString();
-                    if (invalid(declared)) {
+                    if (invalid(declared) && applies(source, getCurrentPath(), result)) {
                         long start = Math.max(start(tree), end(tree.getModifiers()));
                         // 声明末端可含变量名后的数组维度。用受初始化器限制的范围寻找名称。
                         Tree initializer = tree.getInitializer();
@@ -87,7 +100,8 @@ final class JavaIdentifierRules {
                         result.unknown = true;
                         return;
                     }
-                    report(source, revision, path, result, kind, declared, symbol(), source.line(token.start()));
+                    report(source, revision, path, result, kind, declared, symbol(), source.line(token.start()),
+                            memberIdentity(source, getCurrentPath(), declared));
                 }
 
                 private long start(Tree tree) { return source.positions.getStartPosition(source.unit, tree); }
@@ -98,13 +112,13 @@ final class JavaIdentifierRules {
         private void reportPackageSegment(JavaSource source, String revision, String path, Check result,
                                           Tree node, String segment) {
             if (invalid(segment)) {
-                report(source, revision, path, result, "package", segment, source.packageName(), source.end(node));
+                report(source, revision, path, result, "package", segment, source.packageName(), source.end(node), segment);
             }
         }
 
         private void report(JavaSource source, String revision, String path, Check result,
-                            String kind, String name, String owner, int line) {
-            result.hits.add(new Hit(kind + ":" + owner + ":" + name, title(),
+                            String kind, String name, String owner, int line, String identity) {
+            result.hits.add(new Hit(kind + ":" + owner + ":" + identity, title(),
                     "声明名称 " + name + " 与规则不符。", guidance(),
                     Review.evidence(revision, path, source.text, line, line, owner)));
         }
@@ -135,7 +149,7 @@ final class JavaIdentifierRules {
         @Override public String id() { return "java.identifier-ends"; }
 
         @Override boolean invalid(String name) {
-            return name.startsWith("_") || name.startsWith("$") || name.endsWith("_") || name.endsWith("$");
+            return forbiddenEnds(name);
         }
 
         @Override String title() { return "声明标识符首尾使用下划线或美元符"; }
@@ -146,10 +160,70 @@ final class JavaIdentifierRules {
         @Override public String id() { return "java.identifier-han"; }
 
         @Override boolean invalid(String name) {
-            return name.codePoints().anyMatch(character -> Character.UnicodeScript.of(character) == Character.UnicodeScript.HAN);
+            return containsHan(name);
         }
 
         @Override String title() { return "源码标识符使用汉字"; }
         @Override String guidance() { return "使用能表达同一含义的英文命名，并同步引用。"; }
+    }
+
+    static final class LowerCamel extends DeclarationNames {
+        private static final Pattern SHAPE = Pattern.compile("[a-z][A-Za-z0-9]*");
+
+        @Override public String id() { return "java.lower-camel-names"; }
+        @Override boolean requiresSymbols() { return true; }
+        @Override boolean examinesTypesAndPackages() { return false; }
+        @Override String coverageGap() { return "无法定位声明名称或确认公开方法的继承契约"; }
+
+        @Override boolean invalid(String name) {
+            return !forbiddenEnds(name) && !containsHan(name) && !SHAPE.matcher(name).matches();
+        }
+
+        @Override boolean applies(JavaSource source, TreePath path, Check result) {
+            if (source.positions.getEndPosition(source.unit, path.getLeaf()) < 0) {
+                return false;
+            }
+            var symbol = source.element(path);
+            if (symbol == null) {
+                result.unknown = true;
+                return false;
+            }
+            var modifiers = symbol.getModifiers();
+            if (symbol.getKind() == ElementKind.ENUM_CONSTANT
+                    || symbol.getKind() == ElementKind.FIELD && modifiers.containsAll(Set.of(Modifier.STATIC, Modifier.FINAL))) {
+                return false;
+            }
+            if (symbol instanceof ExecutableElement method && method.getEnclosingElement() instanceof TypeElement owner
+                    && !modifiers.contains(Modifier.STATIC)
+                    && (modifiers.contains(Modifier.PUBLIC) || modifiers.contains(Modifier.PROTECTED))) {
+                var inherited = JavaMemberRules.overriddenMethod(source, method, owner);
+                if (inherited.owner() != null) {
+                    return false;
+                }
+                if (inherited.incomplete()) {
+                    result.unknown = true;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override String memberIdentity(JavaSource source, TreePath path, String name) {
+            if (source.element(path) instanceof ExecutableElement method) {
+                return method.toString();
+            }
+            return name;
+        }
+
+        @Override String title() { return "Java 声明未使用小驼峰命名"; }
+        @Override String guidance() { return "采用小写字母起首的小驼峰名称，并同步调用方和引用。"; }
+    }
+
+    private static boolean containsHan(String name) {
+        return name.codePoints().anyMatch(character -> Character.UnicodeScript.of(character) == Character.UnicodeScript.HAN);
+    }
+
+    private static boolean forbiddenEnds(String name) {
+        return name.startsWith("_") || name.startsWith("$") || name.endsWith("_") || name.endsWith("$");
     }
 }

@@ -1,0 +1,2917 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "title": "方法和变量的小驼峰",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「方法和变量的小驼峰」场景。",
+        "decision": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查手写声明的小写英文字母起首、内部字母和数字形式。公开或受保护的实际覆写保留继承契约，无法确认契约时未覆盖。常量、枚举项、首尾符号和汉字由各自规约处理。",
+        "verification": "调正声明名称及调用引用，使用相同发布绑定和原代码范围复扫。",
+        "triggerCondition": "本模块新增或修改 Java 方法、参数、字段或局部变量",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "read_value、user_id 和 LocalValue 命中",
+          "readValue、userId、inputV2 及实际覆写的已有名称通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.lower-camel-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.lower-camel-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.lower-camel-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.lower-camel-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.lower-camel-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-bf38657a-5b51-4d22-8993-b04a3fcfddf9",
+    "currentSnapshotId": "snapshot-bf38657a-5b51-4d22-8993-b04a3fcfddf9",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "title": "方法和变量的小驼峰",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.01",
+          "section": "命名风格",
+          "level": "MANDATORY",
+          "page": 1,
+          "physicalPage": 4,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及标识符声明、命名上下文和团队术语中的「方法和变量的小驼峰」场景。",
+        "decision": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+        "evidenceRequirement": "主要材料为标识符声明、命名上下文和团队术语。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查手写声明的小写英文字母起首、内部字母和数字形式。公开或受保护的实际覆写保留继承契约，无法确认契约时未覆盖。常量、枚举项、首尾符号和汉字由各自规约处理。",
+        "verification": "调正声明名称及调用引用，使用相同发布绑定和原代码范围复扫。",
+        "triggerCondition": "本模块新增或修改 Java 方法、参数、字段或局部变量",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "read_value、user_id 和 LocalValue 命中",
+          "readValue、userId、inputV2 及实际覆写的已有名称通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T09:04:53.482515300Z"
+  },
+  "firstRun": {
+    "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+    "baseSha": "63b962b31e29b1f3049cede5f14bfda79a360f83",
+    "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+    "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 6,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodCamel.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewCamel.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCamel.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownCamel.java",
+        "status": "NOT_COVERED",
+        "reason": "无法定位声明名称或确认公开方法的继承契约",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "bdfca0a69c428229cedf3f0638f92e779f7a5ccc25b00c78630d08c5f5b76b9a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5cb43306-62a0-40d2-b0a2-68749ade0dbd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "f9588c4856285cb731a3cd7eb2885f6b4d37f1440ebe04b3870d1c121f683652",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3abe8827-1ea0-40d9-8178-a31eb7ad3352",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "565aebc87c0e5a39dba77c2b04b7f62a2855a226f2e9c1184b18df6918a824cd",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bf53c93a-d1ae-45e2-bda0-8260f62f6d79",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "41d2ab708558e2101dd2b2441801973f8b7f1d1c7fe468bad738466fefe149a3",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-aebd73a8-8d83-431a-a4c1-7d030fdad3df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "001c6eaefed7aab00cccee3d929e102054bbc466c037358b3a4feb0d45194b63",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-99ff44ff-fe0f-43e6-8ee2-92baa7d37211",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "63dc93c41e45dd62b5629dc5a38ca3f0432cd909c289e631e1b74f29fc75622c",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dea9f010-22a2-457b-9005-090d48843d36",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "e285998a29a2f8cfd67e40a15801c64c22ce12950ba66b7982a2e4af959e9515",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "32e97a8d0f4cb3786f4481d6654a016b09f6afd34e54cdc108d6ccd0763c4d3a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "96260e47e963dad693c178cb1b9c4b8bd7ced8ca20d37fa0da28974c24bdf8f6",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "ef12ed861acd5e77d0830358adc4721cf25cdbfa53bebd86aaeb18e6c8d73898",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "01a6aded879aa10fda7cdeee687c2cb1bbc1343a19c495ffe7c536d73edc6e15",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "7e0657e8902f2e0544e17efb2e72ca80bc6c5850a7c067926e19b93eff89a20a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "bdfca0a69c428229cedf3f0638f92e779f7a5ccc25b00c78630d08c5f5b76b9a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5cb43306-62a0-40d2-b0a2-68749ade0dbd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "f9588c4856285cb731a3cd7eb2885f6b4d37f1440ebe04b3870d1c121f683652",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3abe8827-1ea0-40d9-8178-a31eb7ad3352",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "565aebc87c0e5a39dba77c2b04b7f62a2855a226f2e9c1184b18df6918a824cd",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bf53c93a-d1ae-45e2-bda0-8260f62f6d79",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "41d2ab708558e2101dd2b2441801973f8b7f1d1c7fe468bad738466fefe149a3",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-aebd73a8-8d83-431a-a4c1-7d030fdad3df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "001c6eaefed7aab00cccee3d929e102054bbc466c037358b3a4feb0d45194b63",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-99ff44ff-fe0f-43e6-8ee2-92baa7d37211",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "63dc93c41e45dd62b5629dc5a38ca3f0432cd909c289e631e1b74f29fc75622c",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dea9f010-22a2-457b-9005-090d48843d36",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+    "baseSha": "63b962b31e29b1f3049cede5f14bfda79a360f83",
+    "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+    "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodCamel.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewCamel.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCamel.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownCamel.java",
+        "status": "NOT_COVERED",
+        "reason": "无法定位声明名称或确认公开方法的继承契约",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "bdfca0a69c428229cedf3f0638f92e779f7a5ccc25b00c78630d08c5f5b76b9a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5cb43306-62a0-40d2-b0a2-68749ade0dbd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "f9588c4856285cb731a3cd7eb2885f6b4d37f1440ebe04b3870d1c121f683652",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3abe8827-1ea0-40d9-8178-a31eb7ad3352",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "565aebc87c0e5a39dba77c2b04b7f62a2855a226f2e9c1184b18df6918a824cd",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bf53c93a-d1ae-45e2-bda0-8260f62f6d79",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "41d2ab708558e2101dd2b2441801973f8b7f1d1c7fe468bad738466fefe149a3",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-aebd73a8-8d83-431a-a4c1-7d030fdad3df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "001c6eaefed7aab00cccee3d929e102054bbc466c037358b3a4feb0d45194b63",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-99ff44ff-fe0f-43e6-8ee2-92baa7d37211",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "63dc93c41e45dd62b5629dc5a38ca3f0432cd909c289e631e1b74f29fc75622c",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dea9f010-22a2-457b-9005-090d48843d36",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "e285998a29a2f8cfd67e40a15801c64c22ce12950ba66b7982a2e4af959e9515",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "32e97a8d0f4cb3786f4481d6654a016b09f6afd34e54cdc108d6ccd0763c4d3a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "96260e47e963dad693c178cb1b9c4b8bd7ced8ca20d37fa0da28974c24bdf8f6",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "ef12ed861acd5e77d0830358adc4721cf25cdbfa53bebd86aaeb18e6c8d73898",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "01a6aded879aa10fda7cdeee687c2cb1bbc1343a19c495ffe7c536d73edc6e15",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "7e0657e8902f2e0544e17efb2e72ca80bc6c5850a7c067926e19b93eff89a20a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "bdfca0a69c428229cedf3f0638f92e779f7a5ccc25b00c78630d08c5f5b76b9a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-5cb43306-62a0-40d2-b0a2-68749ade0dbd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "f9588c4856285cb731a3cd7eb2885f6b4d37f1440ebe04b3870d1c121f683652",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-3abe8827-1ea0-40d9-8178-a31eb7ad3352",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "565aebc87c0e5a39dba77c2b04b7f62a2855a226f2e9c1184b18df6918a824cd",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-bf53c93a-d1ae-45e2-bda0-8260f62f6d79",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "41d2ab708558e2101dd2b2441801973f8b7f1d1c7fe468bad738466fefe149a3",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-aebd73a8-8d83-431a-a4c1-7d030fdad3df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "001c6eaefed7aab00cccee3d929e102054bbc466c037358b3a4feb0d45194b63",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewCamel/read_value(int)",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-99ff44ff-fe0f-43e6-8ee2-92baa7d37211",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+        "identity": "63dc93c41e45dd62b5629dc5a38ca3f0432cd909c289e631e1b74f29fc75622c",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+            "path": "app-web/src/main/java/example/NewCamel.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewCamel",
+            "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-dea9f010-22a2-457b-9005-090d48843d36",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+    "baseSha": "63b962b31e29b1f3049cede5f14bfda79a360f83",
+    "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+    "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodCamel.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewCamel.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldCamel.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnknownCamel.java",
+        "status": "NOT_COVERED",
+        "reason": "无法定位声明名称或确认公开方法的继承契约",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "d0f0f601249ec1432ebeed54cfb68d89cfc137568f2eb4295487ff860449d640",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.lower-camel-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "e285998a29a2f8cfd67e40a15801c64c22ce12950ba66b7982a2e4af959e9515",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 bad_field 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int bad_field;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "32e97a8d0f4cb3786f4481d6654a016b09f6afd34e54cdc108d6ccd0763c4d3a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "96260e47e963dad693c178cb1b9c4b8bd7ced8ca20d37fa0da28974c24bdf8f6",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 user_id 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(int user_id) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "ef12ed861acd5e77d0830358adc4721cf25cdbfa53bebd86aaeb18e6c8d73898",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 LocalValue 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        int LocalValue = user_id;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "01a6aded879aa10fda7cdeee687c2cb1bbc1343a19c495ffe7c536d73edc6e15",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 arg_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldCamel/read_value(int)",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-01-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldCamel.java",
+        "identity": "7e0657e8902f2e0544e17efb2e72ca80bc6c5850a7c067926e19b93eff89a20a",
+        "title": "Java 声明未使用小驼峰命名",
+        "description": "声明名称 read_value 与规则不符。",
+        "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+        "evidence": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+            "path": "app-web/src/main/java/example/OldCamel.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldCamel",
+            "fileDigest": "e993e5e71866b87efde64e36ed39c204f4740794dfc89b87f717d8d107cc7a98",
+            "anchorText": "    int read_value(long userId) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-3abe8827-1ea0-40d9-8178-a31eb7ad3352",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 read_value 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/NewCamel",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "    int read_value(int user_id) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.969952Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:55.985315800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.897848900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-5cb43306-62a0-40d2-b0a2-68749ade0dbd",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 bad_field 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "example/NewCamel",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "    int bad_field;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.969952Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:55.985315800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.897848900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-99ff44ff-fe0f-43e6-8ee2-92baa7d37211",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 arg_value 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "example/NewCamel/read_value(int)",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "        java.util.function.IntUnaryOperator operation = arg_value -> arg_value + LocalValue;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.977425200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:56.000234300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.898855800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-aebd73a8-8d83-431a-a4c1-7d030fdad3df",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 LocalValue 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example/NewCamel/read_value(int)",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "        int LocalValue = user_id;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.977425200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:56.000234300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.898855800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-bf53c93a-d1ae-45e2-bda0-8260f62f6d79",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 user_id 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/NewCamel/read_value(int)",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "    int read_value(int user_id) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.977425200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:56.000234300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.898855800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-dea9f010-22a2-457b-9005-090d48843d36",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-01-05"
+      ],
+      "ruleId": "SS-01-01-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.lower-camel-names",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "assignmentCommitShas": [
+        "dc2d896fbf851c3c5692d89436896e804fd2ae91"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewCamel.java",
+      "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+      "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+      "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "title": "Java 声明未使用小驼峰命名",
+      "description": "声明名称 read_value 与规则不符。",
+      "impact": "方法名、参数名、成员变量、局部变量都统一使用 lowerCamelCase 风格。",
+      "verification": "采用小写字母起首的小驼峰名称，并同步调用方和引用。",
+      "evidence": [
+        {
+          "revision": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "path": "app-web/src/main/java/example/NewCamel.java",
+          "startLine": 11,
+          "endLine": 11,
+          "symbol": "example/NewCamel",
+          "fileDigest": "b821840e33b8fbc6897f190e096038588d5ef52804d28b6582c2fbd4fe4b229f",
+          "anchorText": "    int read_value(long userId) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+      "resolvedHeadSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+      "resolvedSnapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-068b3277-bc00-45d5-b8d6-0570ee59934f",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:54.977425200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-ea3c67c8-1109-46f7-8c5d-5fc1c8052bcd",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "dc2d896fbf851c3c5692d89436896e804fd2ae91",
+          "changedAt": "2026-12-03T09:04:56.000234300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.275399400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-39f31487-7090-48f4-bc0e-5b3c97f46796",
+          "snapshotId": "snapshot-b672e98c-7edf-4b01-b3d5-7b2083e4cfb4",
+          "headSha": "a499b3ec50582736272ed273d1c5c4a8ba698df5",
+          "changedAt": "2026-12-03T09:04:56.899855300Z"
+        }
+      ]
+    }
+  ]
+}

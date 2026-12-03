@@ -98,38 +98,10 @@ final class JavaMemberRules {
                                     && !unresolved(annotation.getAnnotationType()))) {
                         return;
                     }
-                    if (incompleteSignature(method)) {
-                        result.unknown = true;
-                        return;
-                    }
-                    var ancestors = new ArrayDeque<TypeMirror>();
-                    var seen = new HashSet<TypeElement>();
-                    addParents(owner, ancestors);
-                    while (!ancestors.isEmpty()) {
-                        var current = ancestors.removeFirst();
-                        if (incompleteType(current)) {
-                            result.unknown = true;
-                            continue;
-                        }
-                        if (!(current instanceof DeclaredType declared)
-                                || !(declared.asElement() instanceof TypeElement parent) || !seen.add(parent)) {
-                            continue;
-                        }
-                        for (var possible : parent.getEnclosedElements()) {
-                            if (!(possible instanceof ExecutableElement candidate) || candidate.getKind() != ElementKind.METHOD
-                                    || !candidate.getSimpleName().equals(method.getSimpleName())
-                                    || candidate.getModifiers().contains(Modifier.STATIC)
-                                    || candidate.getModifiers().contains(Modifier.PRIVATE)) {
-                                continue;
-                            }
-                            if (incompleteSignature(candidate)) {
-                                result.unknown = true;
-                            } else if (source.elements.overrides(method, candidate, owner)) {
-                                report(tree, method, parent);
-                                return;
-                            }
-                        }
-                        addParents(parent, ancestors);
+                    var inherited = overriddenMethod(source, method, owner);
+                    result.unknown |= inherited.incomplete();
+                    if (inherited.owner() != null) {
+                        report(tree, method, inherited.owner());
                     }
                 }
 
@@ -142,6 +114,45 @@ final class JavaMemberRules {
             }.scan(source.unit, null);
             return result;
         }
+    }
+
+    record OverriddenMethod(TypeElement owner, boolean incomplete) {}
+
+    /** 在固定 Git 快照的类型层级中区分已知覆写、可确认无覆写和缺少依赖。 */
+    static OverriddenMethod overriddenMethod(JavaSource source, ExecutableElement method, TypeElement owner) {
+        if (incompleteSignature(method)) {
+            return new OverriddenMethod(null, true);
+        }
+        boolean incomplete = false;
+        var ancestors = new ArrayDeque<TypeMirror>();
+        var seen = new HashSet<TypeElement>();
+        addParents(owner, ancestors);
+        while (!ancestors.isEmpty()) {
+            var current = ancestors.removeFirst();
+            if (incompleteType(current)) {
+                incomplete = true;
+                continue;
+            }
+            if (!(current instanceof DeclaredType declared)
+                    || !(declared.asElement() instanceof TypeElement parent) || !seen.add(parent)) {
+                continue;
+            }
+            for (var possible : parent.getEnclosedElements()) {
+                if (!(possible instanceof ExecutableElement candidate) || candidate.getKind() != ElementKind.METHOD
+                        || !candidate.getSimpleName().equals(method.getSimpleName())
+                        || candidate.getModifiers().contains(Modifier.STATIC)
+                        || candidate.getModifiers().contains(Modifier.PRIVATE)) {
+                    continue;
+                }
+                if (incompleteSignature(candidate)) {
+                    incomplete = true;
+                } else if (source.elements.overrides(method, candidate, owner)) {
+                    return new OverriddenMethod(parent, incomplete);
+                }
+            }
+            addParents(parent, ancestors);
+        }
+        return new OverriddenMethod(null, incomplete);
     }
 
     private static void addParents(TypeElement type, ArrayDeque<TypeMirror> ancestors) {
