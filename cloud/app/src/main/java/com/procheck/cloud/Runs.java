@@ -254,7 +254,10 @@ final class Runs {
         var executed = new LinkedHashSet<String>();
         var evidenceInputs = objects(run.getOrDefault("evidenceInputs", List.of()));
         List<Module> modules = Rules.modules(snapshot);
-        for (var plan : rules.plans(snapshot, Instant.parse(str(run, "createdAt")))) {
+        // 分项验证在前，汇总读取本次运行的结果，保持与绑定顺序无关。
+        var plans = rules.plans(snapshot, Instant.parse(str(run, "createdAt"))).stream()
+                .sorted(Comparator.comparing(plan -> plan.activation() == Rules.Activation.SUMMARY_READY)).toList();
+        for (var plan : plans) {
             String rule = str(plan.definition(), "ruleId");
             String module = plan.module().moduleKey();
             var changes = git.changes().stream().filter(c -> module.equals(owner(modules, c.path()))
@@ -282,7 +285,9 @@ final class Runs {
                 continue;
             }
             var input = new Input(git, plan.module(), changes, List.copyOf(paths), followUp, Rules.params(plan.binding()), modules);
-            Result result = evaluate(plan, input, evidenceInputs);
+            Result result = plan.activation() == Rules.Activation.SUMMARY_READY
+                    ? EvidenceRollup.evaluate(plan, input, summaries.getOrDefault("evidenceReviews", List.of()))
+                    : evaluate(plan, input, evidenceInputs);
             String fingerprint = fingerprint(plan);
             for (Coverage row : result.coverage()) {
                 if (!row.status().equals("NOT_TRIGGERED")) executed.add(rule);
@@ -328,6 +333,10 @@ final class Runs {
                 ? new Coverage(row.path(), row.status(), row.reason(), "source") : row).toList(),
                 source.rawHits().stream().map(hit -> scopeSource(hit, sharedKey, sharedPath)).toList(),
                 source.newHits().stream().map(hit -> scopeSource(hit, sharedKey, sharedPath)).toList(), source.summaries());
+        if (sharedKey != null && scoped.rawHits().stream().anyMatch(hit -> sharedHit(hit, sharedKey, sharedPath))) {
+            evidenceResult.summaries().getOrDefault("evidenceReviews", List.of())
+                    .forEach(summary -> summary.put("sourceStatus", "HIT"));
+        }
         return merge(scoped, evidenceResult, sharedKey, sharedPath);
     }
 

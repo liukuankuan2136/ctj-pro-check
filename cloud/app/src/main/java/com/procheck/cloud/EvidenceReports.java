@@ -178,7 +178,8 @@ final class EvidenceReports {
         var before = assess(baseline);
         var after = assess(head);
         out.mark(subject, after.status(), after.reason(), "evidence");
-        var summary = map("ruleId", plan.definition().get("ruleId"), "moduleKey", input.module().moduleKey(),
+        var summary = map("ruleId", plan.definition().get("ruleId"), "ruleVersion", plan.definition().get("ruleVersion"),
+                        "moduleKey", input.module().moduleKey(),
                         "path", subject, "environment", input.parameters().get("evidenceEnvironment"),
                         "target", input.parameters().get("evidenceTarget"),
                         "status", after.status(), "reason", after.reason(),

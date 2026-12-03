@@ -46,7 +46,9 @@ def verify():
         assert resolved and resolved == {hit["findingId"] for hit in first["newHits"]}, sample
         listed_rules = {rule for rule, status in ledger_rows if status == f"批次 {batch}"}
         bound_rules = {binding["ruleId"] for binding in release["bindings"]}
-        assert listed_rules == bound_rules, sample
+        supporting = {component["ruleId"] for definition in release["definitions"]
+                      if definition["ruleId"] in listed_rules for component in definition.get("evidenceComponents", [])}
+        assert listed_rules <= bound_rules <= listed_rules | supporting, sample
         checked_batches.add(f"批次 {batch}")
     assert checked_batches == {status for status in ledger.values() if status.startswith("批次 ")}, "Missing batch sample"
     print(dict(Counter(ledger.values())))

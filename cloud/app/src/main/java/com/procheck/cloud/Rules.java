@@ -47,7 +47,8 @@ final class Rules {
     enum Activation {
         NAVIGATION("NOT_TRIGGERED"), NOT_APPLICABLE("NOT_TRIGGERED"), NOT_ENABLED("NOT_TRIGGERED"),
         EXCEPTED("NOT_TRIGGERED"), STACK_UNKNOWN("NOT_COVERED"), INVALID_PARAMETERS("NOT_COVERED"),
-        MISSING_DETECTOR("NOT_COVERED"), EVIDENCE_REQUIRED("NOT_COVERED"), READY("READY"), EVIDENCE_READY("NOT_COVERED");
+        MISSING_DETECTOR("NOT_COVERED"), EVIDENCE_REQUIRED("NOT_COVERED"), READY("READY"), EVIDENCE_READY("NOT_COVERED"),
+        SUMMARY_READY("NOT_COVERED");
 
         final String coverage;
 
@@ -59,7 +60,10 @@ final class Rules {
     record Plan(Map<String, Object> definition, Map<String, Object> binding, Module module,
                 Detector detector, Activation activation, String reason) {
         String status() { return activation.coverage; }
-        boolean canTrigger() { return activation == Activation.READY || activation == Activation.EVIDENCE_READY; }
+        boolean canTrigger() {
+            return activation == Activation.READY || activation == Activation.EVIDENCE_READY
+                    || activation == Activation.SUMMARY_READY;
+        }
     }
 
     record CatalogQuery(String q, String chapter, String section, String level, String capability, boolean handbookOnly) { }
@@ -300,7 +304,7 @@ final class Rules {
                 reason = "例外需要填写原因和有效的 ISO 8601 到期时间";
             } else {
                 reason = validateParams(d, b);
-                if (reason == null && EvidenceChecks.find(d) != null && Boolean.TRUE.equals(b.get("enabled"))
+                if (reason == null && usesEvidenceScope(d) && Boolean.TRUE.equals(b.get("enabled"))
                         && !Objects.equals(module, Runs.owner(repo.modules(), str(params(b), "evidenceSubject")))) {
                     reason = "证据规则需要绑定证据对象所属的具体模块";
                 }
@@ -354,8 +358,12 @@ final class Rules {
             };
             if (!valid) return "无效参数 " + entry.getKey();
         }
-        return EvidenceChecks.find(definition) != null && Boolean.TRUE.equals(binding.get("enabled"))
+        return usesEvidenceScope(definition) && Boolean.TRUE.equals(binding.get("enabled"))
                 ? EvidenceReports.bindingError(parameters) : null;
+    }
+
+    private static boolean usesEvidenceScope(Map<String, Object> definition) {
+        return EvidenceChecks.find(definition) != null || EvidenceRollup.supports(definition);
     }
 
     private static boolean validPolicy(Object coordinate, Object data) {
@@ -448,6 +456,9 @@ final class Rules {
         String params = validateParams(d, b);
         if (params != null) {
             return new Plan(d, b, module, detector, Activation.INVALID_PARAMETERS, params);
+        }
+        if (EvidenceRollup.supports(d)) {
+            return new Plan(d, b, module, null, Activation.SUMMARY_READY, "已启用，汇总同一范围的分项证据");
         }
         if (EvidenceChecks.find(d) != null) {
             String reason = detector == null ? "已启用，按当前版本和环境验证结构化证据" : "已启用，分别执行源码检查和证据验证";

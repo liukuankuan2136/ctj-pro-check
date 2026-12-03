@@ -580,6 +580,14 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
     },
     "SS-01-01-10": {"evidenceProfile": "package-vocabulary@1"},
+    "SS-03-01-01": {
+        "evidenceComponents": [{"dimension": dimension, "ruleId": rule, "ruleVersion": VERSION}
+                               for dimension, rule in (("AUTOMATIC", "SS-03-01-02"),
+                                                       ("INDEPENDENT", "SS-03-01-03"),
+                                                       ("REPEATABLE", "SS-03-01-04"))],
+        "coverageBoundary": "汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "verification": "给当前用例补齐三个分项的测试记录。待办及其复验归分项。",
+    },
     "SS-03-01-02": {
         "evidenceProfile": "ci-test-automation@1",
         "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。",
@@ -693,6 +701,9 @@ def verify_catalog(records):
         assert record["capability"] == capability(row), rule
         assert record.get("relatedRules", []) == MAPPINGS.get(rule, []), rule
         assert record.get("evidenceProfile") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceProfile"), rule
+        assert record.get("evidenceComponents") == EVIDENCE_PROFILES.get(rule, {}).get("evidenceComponents"), rule
+        for component in record.get("evidenceComponents", []):
+            assert component["ruleVersion"] == VERSION and EVIDENCE_PROFILES[component["ruleId"]].get("evidenceProfile"), rule
         assert record.get("reviewChecklist") == CHECKLISTS.get(rule), rule
         if record.get("detectorId"):
             assert record["detectorVersion"] and len(record["examples"]) >= 2, rule

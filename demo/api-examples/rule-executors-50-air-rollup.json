@@ -1,0 +1,3001 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 4,
+    "triggerableRuleCount": 4,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "自动化、独立和可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「自动化、独立和可重复」场景。",
+        "decision": "好的单元测试必须遵守 AIR 原则。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "verification": "给当前用例补齐三个分项的测试记录。待办及其复验归分项。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「自动化、独立和可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0"
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0"
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "SUMMARY_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，汇总同一范围的分项证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "无交互执行",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "decision": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "检查 Java 测试目录中的 JUnit/TestNG 测试、直接输入与可追踪别名、普通分支和自动断言。无法解析的控制流或框架行为留给对应 CI 证据。",
+        "verification": "移除人工输入和核对，增加自动断言并上传对应提交的 CI 记录。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只打印计算结果，需人工核对",
+          "使用 assertThrows 并记录实际非交互执行"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "evidenceProfile": "ci-test-automation@1",
+        "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "用例间隔离",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「用例间隔离」场景。",
+        "decision": "保持单元测试的独立性。为了保证单元测试稳定可靠且便于维护，单元测试用例之间决不能互相调用，也不能依赖执行的先后次序。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「用例间隔离」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-isolation@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部环境可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "decision": "单元测试是可以重复执行的，不能受到外界环境的影响。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-repeatability@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-a90c32cd-3a87-4540-aa88-36337cbae916",
+    "currentSnapshotId": "snapshot-a90c32cd-3a87-4540-aa88-36337cbae916",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/AutomationTest.java",
+          "evidenceEnvironment": "air-demo-jvm",
+          "evidenceTarget": "example.AutomationTest#exercise()"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/AutomationTest.java",
+          "evidenceEnvironment": "air-demo-jvm",
+          "evidenceTarget": "example.AutomationTest#exercise()"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/AutomationTest.java",
+          "evidenceEnvironment": "air-demo-jvm",
+          "evidenceTarget": "example.AutomationTest#exercise()"
+        }
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/AutomationTest.java",
+          "evidenceEnvironment": "air-demo-jvm",
+          "evidenceTarget": "example.AutomationTest#exercise()"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "title": "自动化、独立和可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「自动化、独立和可重复」场景。",
+        "decision": "好的单元测试必须遵守 AIR 原则。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "verification": "给当前用例补齐三个分项的测试记录。待办及其复验归分项。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「自动化、独立和可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0"
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0"
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0"
+          }
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "无交互执行",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "decision": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "检查 Java 测试目录中的 JUnit/TestNG 测试、直接输入与可追踪别名、普通分支和自动断言。无法解析的控制流或框架行为留给对应 CI 证据。",
+        "verification": "移除人工输入和核对，增加自动断言并上传对应提交的 CI 记录。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只打印计算结果，需人工核对",
+          "使用 assertThrows 并记录实际非交互执行"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "evidenceProfile": "ci-test-automation@1",
+        "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "title": "用例间隔离",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「用例间隔离」场景。",
+        "decision": "保持单元测试的独立性。为了保证单元测试稳定可靠且便于维护，单元测试用例之间决不能互相调用，也不能依赖执行的先后次序。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「用例间隔离」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-isolation@1"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部环境可重复",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "decision": "单元测试是可以重复执行的，不能受到外界环境的影响。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「外部环境可重复」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "ci-repeatability@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:30:44.195257400Z"
+  },
+  "firstRun": {
+    "runId": "run-c70580ff-3433-43a6-adfe-a1840942b6b3",
+    "baseSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+    "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+    "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+    "status": "PARTIAL",
+    "executedRuleCount": 4,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ad36d1f7d86dbdf7b068deb1eae383cdf7bb16622bc5733767b2e93bcaeca679",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "NOT_COVERED",
+        "reason": "匹配的证据已失效",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8b5382a7665a39cfe8e649e0249395038c59ff1835fcd356ebee7e7f57cfb125",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "NOT_COVERED",
+        "reason": "分项覆盖 1/3，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8fd9acf7c35da1efbee794609fc3459432c50b6cb443c372583f9c578a4107d6",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-dc7a3c6a-55fe-4d4f-be3d-9fb79b4e1329",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-dc7a3c6a-55fe-4d4f-be3d-9fb79b4e1329",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "HIT",
+        "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+        ],
+        "headEvidenceIds": [
+          "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+        ],
+        "sourceStatus": "HIT"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "匹配的证据已失效",
+        "baselineEvidenceIds": [
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-f3c574a3-550d-4544-a086-d41c532be82e"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "分项覆盖 1/3，已确认违规分项 1",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790",
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54",
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc",
+          "evidence-f3c574a3-550d-4544-a086-d41c532be82e"
+        ],
+        "components": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": "HIT",
+            "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对。同一用例仍有源码命中",
+            "baselineEvidenceIds": [
+              "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+            ],
+            "headEvidenceIds": [
+              "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+            ]
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0",
+            "status": "NOT_COVERED",
+            "evidenceStatus": "NOT_COVERED",
+            "sourceStatus": null,
+            "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+            "baselineEvidenceIds": [
+              "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+            ],
+            "headEvidenceIds": []
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0",
+            "status": "NOT_COVERED",
+            "evidenceStatus": "NOT_COVERED",
+            "sourceStatus": null,
+            "reason": "匹配的证据已失效",
+            "baselineEvidenceIds": [
+              "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+            ],
+            "headEvidenceIds": [
+              "evidence-f3c574a3-550d-4544-a086-d41c532be82e"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-7481bd0e-d53a-44d0-8e52-010a1d92feb8",
+    "baseSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+    "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+    "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+    "status": "COMPLETE",
+    "executedRuleCount": 4,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "该用例独立、随机顺序及整批执行均通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ad36d1f7d86dbdf7b068deb1eae383cdf7bb16622bc5733767b2e93bcaeca679",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8b5382a7665a39cfe8e649e0249395038c59ff1835fcd356ebee7e7f57cfb125",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "分项覆盖 3/3，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8fd9acf7c35da1efbee794609fc3459432c50b6cb443c372583f9c578a4107d6",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-dc7a3c6a-55fe-4d4f-be3d-9fb79b4e1329",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-dc7a3c6a-55fe-4d4f-be3d-9fb79b4e1329",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "HIT",
+        "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+        ],
+        "headEvidenceIds": [
+          "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+        ],
+        "sourceStatus": "HIT"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "该用例独立、随机顺序及整批执行均通过",
+        "baselineEvidenceIds": [
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+        ],
+        "headEvidenceIds": [
+          "evidence-96ec24ea-8b1a-4ab1-8c0c-31765e01c684"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "baselineEvidenceIds": [
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-f3c574a3-550d-4544-a086-d41c532be82e",
+          "evidence-e940de3a-ddc3-472b-9367-e74062608e59"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "HIT",
+        "reason": "分项覆盖 3/3，已确认违规分项 1",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790",
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54",
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc",
+          "evidence-96ec24ea-8b1a-4ab1-8c0c-31765e01c684",
+          "evidence-f3c574a3-550d-4544-a086-d41c532be82e",
+          "evidence-e940de3a-ddc3-472b-9367-e74062608e59"
+        ],
+        "components": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": "HIT",
+            "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对。同一用例仍有源码命中",
+            "baselineEvidenceIds": [
+              "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+            ],
+            "headEvidenceIds": [
+              "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+            ]
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "该用例独立、随机顺序及整批执行均通过",
+            "baselineEvidenceIds": [
+              "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+            ],
+            "headEvidenceIds": [
+              "evidence-96ec24ea-8b1a-4ab1-8c0c-31765e01c684"
+            ]
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+            "baselineEvidenceIds": [
+              "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+            ],
+            "headEvidenceIds": [
+              "evidence-f3c574a3-550d-4544-a086-d41c532be82e",
+              "evidence-e940de3a-ddc3-472b-9367-e74062608e59"
+            ]
+          }
+        ],
+        "coveredComponents": 3,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-2747c677-4889-4b63-9f62-ffb1aa66e1ed",
+    "baseSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+    "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+    "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+    "status": "COMPLETE",
+    "executedRuleCount": 4,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 汇总同一发布和运行中已验证且具有相同模块、用例、提交及环境的三个分项，保留缺证据和已确认违规。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "584b2fcd8e333307688f1f9638017018f8a7b41f21da80cd0cb6ad74e318c0d1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "该用例独立、随机顺序及整批执行均通过",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "ad36d1f7d86dbdf7b068deb1eae383cdf7bb16622bc5733767b2e93bcaeca679",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8b5382a7665a39cfe8e649e0249395038c59ff1835fcd356ebee7e7f57cfb125",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 校验等价隔离条件下的独立执行。核对受控输入和断言摘要，不同结论或断言摘要可说明复现差异。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "分项覆盖 3/3，已确认违规分项 0",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "8fd9acf7c35da1efbee794609fc3459432c50b6cb443c372583f9c578a4107d6",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+        ],
+        "headEvidenceIds": [
+          "evidence-f4807583-c3c4-4dfc-a163-909d76d6f8bd"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "该用例独立、随机顺序及整批执行均通过",
+        "baselineEvidenceIds": [
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+        ],
+        "headEvidenceIds": [
+          "evidence-275ebd41-6316-4421-b55c-9505b74ca7a4"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+        "baselineEvidenceIds": [
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-37766ab5-17b1-401d-b7e5-001b40945654"
+        ]
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "分项覆盖 3/3，已确认违规分项 0",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790",
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54",
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [
+          "evidence-f4807583-c3c4-4dfc-a163-909d76d6f8bd",
+          "evidence-275ebd41-6316-4421-b55c-9505b74ca7a4",
+          "evidence-37766ab5-17b1-401d-b7e5-001b40945654"
+        ],
+        "components": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+            "baselineEvidenceIds": [
+              "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+            ],
+            "headEvidenceIds": [
+              "evidence-f4807583-c3c4-4dfc-a163-909d76d6f8bd"
+            ]
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "该用例独立、随机顺序及整批执行均通过",
+            "baselineEvidenceIds": [
+              "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+            ],
+            "headEvidenceIds": [
+              "evidence-275ebd41-6316-4421-b55c-9505b74ca7a4"
+            ]
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+            "baselineEvidenceIds": [
+              "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+            ],
+            "headEvidenceIds": [
+              "evidence-37766ab5-17b1-401d-b7e5-001b40945654"
+            ]
+          }
+        ],
+        "coveredComponents": 3,
+        "violatingComponents": 0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-dc7a3c6a-55fe-4d4f-be3d-9fb79b4e1329",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-02"
+      ],
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.unit-test-automation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "assignmentCommitShas": [
+        "d8886915283d8cd9bca83697cc03dcfe7b335d14"
+      ],
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "runId": "run-7481bd0e-d53a-44d0-8e52-010a1d92feb8",
+      "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+      "title": "单元测试依赖交互或缺少自动断言",
+      "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+      "impact": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+      "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+      "evidence": [
+        {
+          "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 5,
+          "endLine": 7,
+          "symbol": "example.AutomationTest#exercise()",
+          "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+          "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+          "sourceUrl": null
+        },
+        {
+          "revision": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "example.AutomationTest#exercise()",
+          "fileDigest": "14c3b638d89d2a8beeec530e8afb43b1547e635447f0d355bca9449f46be007b",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc"
+        ]
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-2747c677-4889-4b63-9f62-ffb1aa66e1ed",
+      "resolvedHeadSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "resolvedSnapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c70580ff-3433-43a6-adfe-a1840942b6b3",
+          "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+          "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+          "changedAt": "2026-12-03T13:30:49.963732800Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7481bd0e-d53a-44d0-8e52-010a1d92feb8",
+          "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+          "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+          "changedAt": "2026-12-03T13:30:50.789791400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-757a7073-5fd2-492b-95dc-33928f95fdc6",
+          "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+          "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+          "changedAt": "2026-12-03T13:30:51.174624400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-2747c677-4889-4b63-9f62-ffb1aa66e1ed",
+          "snapshotId": "snapshot-3fa7aadd-be2f-4e28-8173-eb6ecf714712",
+          "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+          "changedAt": "2026-12-03T13:30:54.712125400Z"
+        }
+      ]
+    }
+  ],
+  "evidenceReports": [
+    {
+      "evidenceId": "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "collectedAt": "2026-12-03T13:30:48.866948Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:48.871940700Z",
+      "status": "PASS",
+      "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "4ae139a40762",
+        "artifact": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "executions": [
+          {
+            "traceRef": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5/isolated",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": false,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 1
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-isolation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "collectedAt": "2026-12-03T13:30:48.875947Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:48.891876100Z",
+      "status": "PASS",
+      "reason": "该用例独立、随机顺序及整批执行均通过",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "4ae139a40762",
+        "artifact": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolatedPassed": true,
+        "randomizedPassed": true,
+        "suitePassed": true
+      }
+    },
+    {
+      "evidenceId": "evidence-696c2eb0-198b-4dab-b899-09438d2e658e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+      "collectedAt": "2026-12-03T13:30:48.895072Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:48.922470600Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "4ae139a40762",
+        "artifact": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolationManifestRef": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5/harness",
+        "executions": [
+          {
+            "jobId": "4ae139a40762-0",
+            "artifact": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5/isolated-0",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "e211daf1a20898641acdea6c62de7364b1d20876a2dc1dad8b36b649c3d5ced0"
+          },
+          {
+            "jobId": "4ae139a40762-1",
+            "artifact": "ci://air-fixture/4ae139a40762e5469361c41804cb95657cf8d5d5/isolated-1",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "e211daf1a20898641acdea6c62de7364b1d20876a2dc1dad8b36b649c3d5ced0"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-c0e85b08-a88a-4226-b6f3-7ed50e2a10a5",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-isolation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "environment": "another-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "collectedAt": "2026-12-03T13:30:48.985979Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:48.999850900Z",
+      "status": "PASS",
+      "reason": "该用例独立、随机顺序及整批执行均通过",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "d8886915283d",
+        "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolatedPassed": true,
+        "randomizedPassed": true,
+        "suitePassed": true
+      }
+    },
+    {
+      "evidenceId": "evidence-f3c574a3-550d-4544-a086-d41c532be82e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "collectedAt": "2026-12-01T13:30:49.002860Z",
+      "validUntil": "2026-12-02T13:30:49.002860Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:49.031669200Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "d8886915283d",
+        "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolationManifestRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/harness",
+        "executions": [
+          {
+            "jobId": "d8886915283d-0",
+            "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated-0",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "4e865b61458071ff1ee6b54fa48f487f5da78dd00b97272477fe86c4d2dbf5dc"
+          },
+          {
+            "jobId": "d8886915283d-1",
+            "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated-1",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "4e865b61458071ff1ee6b54fa48f487f5da78dd00b97272477fe86c4d2dbf5dc"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-a572e8a3-e479-4be1-8487-b6e9c638d3fc",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "collectedAt": "2026-12-03T13:30:49.034678Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:49.063143500Z",
+      "status": "HIT",
+      "reason": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated 仍依赖人工输入或结果核对",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "d8886915283d",
+        "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "executions": [
+          {
+            "traceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": true,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 0
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-96ec24ea-8b1a-4ab1-8c0c-31765e01c684",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-isolation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "collectedAt": "2026-12-03T13:30:49.972254Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:49.999333600Z",
+      "status": "PASS",
+      "reason": "该用例独立、随机顺序及整批执行均通过",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "d8886915283d",
+        "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolatedPassed": true,
+        "randomizedPassed": true,
+        "suitePassed": true
+      }
+    },
+    {
+      "evidenceId": "evidence-e940de3a-ddc3-472b-9367-e74062608e59",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+      "collectedAt": "2026-12-03T13:30:50.002340Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:50.030580500Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "d8886915283d",
+        "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolationManifestRef": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/harness",
+        "executions": [
+          {
+            "jobId": "d8886915283d-0",
+            "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated-0",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "4e865b61458071ff1ee6b54fa48f487f5da78dd00b97272477fe86c4d2dbf5dc"
+          },
+          {
+            "jobId": "d8886915283d-1",
+            "artifact": "ci://air-fixture/d8886915283d8cd9bca83697cc03dcfe7b335d14/isolated-1",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "4e865b61458071ff1ee6b54fa48f487f5da78dd00b97272477fe86c4d2dbf5dc"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f4807583-c3c4-4dfc-a163-909d76d6f8bd",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "collectedAt": "2026-12-03T13:30:54.065242Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:54.068237500Z",
+      "status": "PASS",
+      "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "ece18c3c09f5",
+        "artifact": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "executions": [
+          {
+            "traceRef": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404/isolated",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": false,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 1
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-275ebd41-6316-4421-b55c-9505b74ca7a4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-03",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-isolation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "collectedAt": "2026-12-03T13:30:54.070236Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:54.087102900Z",
+      "status": "PASS",
+      "reason": "该用例独立、随机顺序及整批执行均通过",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "ece18c3c09f5",
+        "artifact": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolatedPassed": true,
+        "randomizedPassed": true,
+        "suitePassed": true
+      }
+    },
+    {
+      "evidenceId": "evidence-37766ab5-17b1-401d-b7e5-001b40945654",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-repeatability@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "environment": "air-demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "52f08f280b0c67ce064e95dae53bcb06a0feded6a5f2185343db8d02587633fb",
+      "sourceRef": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+      "collectedAt": "2026-12-03T13:30:54.089102Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:30:54.091103200Z",
+      "status": "PASS",
+      "reason": "等价隔离条件下多次执行通过，断言摘要一致",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "scenario": "fixed sample",
+        "inputBoundary": "unchanged harness",
+        "assertion": "automatic result from exercise",
+        "jobId": "ece18c3c09f5",
+        "artifact": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "isolationManifestRef": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404/harness",
+        "executions": [
+          {
+            "jobId": "ece18c3c09f5-0",
+            "artifact": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404/isolated-0",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "e211daf1a20898641acdea6c62de7364b1d20876a2dc1dad8b36b649c3d5ced0"
+          },
+          {
+            "jobId": "ece18c3c09f5-1",
+            "artifact": "ci://air-fixture/ece18c3c09f5a581fb42cdd2164f6800e35f6404/isolated-1",
+            "isolated": true,
+            "controlledInputSha256": "947f187506f7629c81c81879a2cb2256455038e4ac770091d897fa0a8b945e3b",
+            "outcome": "PASSED",
+            "assertionResultSha256": "e211daf1a20898641acdea6c62de7364b1d20876a2dc1dad8b36b649c3d5ced0"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-757a7073-5fd2-492b-95dc-33928f95fdc6",
+    "headSha": "ece18c3c09f5a581fb42cdd2164f6800e35f6404",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-03-01-01",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "air-demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "分项覆盖 0/3，已确认违规分项 0",
+        "baselineEvidenceIds": [
+          "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790",
+          "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54",
+          "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+        ],
+        "headEvidenceIds": [],
+        "components": [
+          {
+            "dimension": "AUTOMATIC",
+            "ruleId": "SS-03-01-02",
+            "ruleVersion": "1.7.0",
+            "status": "NOT_COVERED",
+            "evidenceStatus": "NOT_COVERED",
+            "sourceStatus": null,
+            "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+            "baselineEvidenceIds": [
+              "evidence-5dc54bbe-9fcb-434d-9d74-6980b4f24790"
+            ],
+            "headEvidenceIds": []
+          },
+          {
+            "dimension": "INDEPENDENT",
+            "ruleId": "SS-03-01-03",
+            "ruleVersion": "1.7.0",
+            "status": "NOT_COVERED",
+            "evidenceStatus": "NOT_COVERED",
+            "sourceStatus": null,
+            "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+            "baselineEvidenceIds": [
+              "evidence-7162e6db-1bd5-4d2b-814b-bd5890b17f54"
+            ],
+            "headEvidenceIds": []
+          },
+          {
+            "dimension": "REPEATABLE",
+            "ruleId": "SS-03-01-04",
+            "ruleVersion": "1.7.0",
+            "status": "NOT_COVERED",
+            "evidenceStatus": "NOT_COVERED",
+            "sourceStatus": null,
+            "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+            "baselineEvidenceIds": [
+              "evidence-696c2eb0-198b-4dab-b899-09438d2e658e"
+            ],
+            "headEvidenceIds": []
+          }
+        ],
+        "coveredComponents": 0,
+        "violatingComponents": 0
+      }
+    ]
+  }
+}

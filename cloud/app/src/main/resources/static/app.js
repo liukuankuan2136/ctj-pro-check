@@ -16,6 +16,7 @@ const catalogLabels = {
   APPLICABLE:"适用", NOT_APPLICABLE:"不适用", UNKNOWN:"技术栈未确认", NOT_ENABLED:"未启用",
   EXCEPTED:"例外生效", STACK_UNKNOWN:"技术栈未确认", INVALID_PARAMETERS:"参数无效",
   MISSING_DETECTOR:"缺少检测器", EVIDENCE_REQUIRED:"需要补充证据", READY:"可触发", EVIDENCE_READY:"按证据验证",
+  SUMMARY_READY:"汇总分项证据",
   CREATED:"新建待办", EXISTING:"已有待办", REOPENED:"重新打开原待办", NOT_DISPATCHED:"未产生待办"
 };
 const label = value => statusText[value] ?? value ?? "—";
@@ -352,6 +353,13 @@ async function openRun(id) {
     evidence.append(table(["规则","模块","环境","对象","结论","基准证据","目标证据","原因"],
       r.evidenceReviews.map(row=>[row.ruleId,row.moduleKey,row.environment,row.target,label(row.status),
         row.baselineEvidenceIds.join("、"),row.headEvidenceIds.join("、"),row.reason])));
+    const dimensions = {AUTOMATIC:"自动化",INDEPENDENT:"独立性",REPEATABLE:"可重复性"};
+    for (const row of r.evidenceReviews.filter(item=>item.components?.length)) {
+      proof(row.ruleId+" · "+row.moduleKey+" · "+row.target,evidence).append(
+        table(["维度","规则版本","结论","目标证据","原因"],row.components.map(item=>[
+          dimensions[item.dimension] ?? item.dimension,item.ruleId+" @"+item.ruleVersion,label(item.status),
+          item.headEvidenceIds.join("、"),item.reason])));
+    }
   }
   const deps=section("直接依赖变更",target);
   if (!r.dependencyChanges.length) deps.append(el("p","本次没有直接依赖变更。"));
