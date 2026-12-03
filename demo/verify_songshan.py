@@ -42,6 +42,7 @@ import collection_behavior_fixture
 import error_code_fixture
 import error_delivery_fixture
 import transaction_result_fixture
+import test_automation_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1948,6 +1949,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             transaction_result_fixture.verify_transaction(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-test-automation-") as directory:
+        app = Cloud(Path(directory), initializer=test_automation_fixture.initialize)
+        try:
+            app.start()
+            test_automation_fixture.verify_automation(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

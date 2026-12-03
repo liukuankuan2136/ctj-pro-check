@@ -322,11 +322,13 @@ final class Runs {
             return merge(new Result(List.of(source), List.of(), List.of(), Map.of()), evidenceResult);
         }
         var source = safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", "source");
+        String sharedKey = EvidenceChecks.find(plan.definition()).scopedHitKey(input.parameters().get("evidenceTarget"));
+        String sharedPath = str(input.parameters(), "evidenceSubject");
         var scoped = new Result(source.coverage().stream().map(row -> row.aspect() == null
                 ? new Coverage(row.path(), row.status(), row.reason(), "source") : row).toList(),
-                source.rawHits().stream().map(Runs::sourceAspect).toList(),
-                source.newHits().stream().map(Runs::sourceAspect).toList(), source.summaries());
-        return merge(scoped, evidenceResult);
+                source.rawHits().stream().map(hit -> scopeSource(hit, sharedKey, sharedPath)).toList(),
+                source.newHits().stream().map(hit -> scopeSource(hit, sharedKey, sharedPath)).toList(), source.summaries());
+        return merge(scoped, evidenceResult, sharedKey, sharedPath);
     }
 
     private static Result safelyEvaluate(Supplier<Result> evaluation, String message, String aspect) {
@@ -344,6 +346,14 @@ final class Runs {
                 hit.commitSha(), hit.insufficientEvidenceReason(), details);
     }
 
+    private static boolean sharedHit(Hit hit, String key, String path) {
+        return hit.key().equals(key) && path.equals(hit.evidence().get(0).path());
+    }
+
+    private static Hit scopeSource(Hit hit, String sharedKey, String sharedPath) {
+        return sharedHit(hit, sharedKey, sharedPath) ? hit : sourceAspect(hit);
+    }
+
     private static Result merge(Result source, Result evidence) {
         var coverage = new ArrayList<>(source.coverage());
         coverage.addAll(evidence.coverage());
@@ -356,6 +366,34 @@ final class Runs {
             result.summaries().forEach((key, rows) -> summaries.computeIfAbsent(key, ignored -> new ArrayList<>()).addAll(rows));
         }
         return new Result(coverage, raw, added, summaries);
+    }
+
+    private static Result merge(Result source, Result evidence, String sharedKey, String sharedPath) {
+        var result = merge(source, evidence);
+        if (sharedKey == null) {
+            return result;
+        }
+        var code = source.rawHits().stream().filter(hit -> sharedHit(hit, sharedKey, sharedPath)).findFirst();
+        var report = evidence.rawHits().stream().filter(hit -> sharedHit(hit, sharedKey, sharedPath)).findFirst();
+        if (code.isEmpty() || report.isEmpty()) {
+            return result;
+        }
+        var original = code.get();
+        var observed = report.get();
+        var details = new LinkedHashMap<>(original.details());
+        details.putAll(observed.details());
+        var locations = new ArrayList<>(original.evidence());
+        locations.addAll(observed.evidence());
+        var combined = new Hit(original.key(), original.title(), original.description() + "；" + observed.description(),
+                original.verification(), locations, original.causes(), original.commitSha(), null, details);
+        var raw = result.rawHits();
+        raw.set(raw.indexOf(original), combined);
+        raw.remove(observed);
+        var added = result.newHits();
+        if (added.remove(original) | added.remove(observed)) {
+            added.add(combined);
+        }
+        return result;
     }
 
     private Map<String, Object> coverage(Rules.Plan p, String path, String status, String reason, boolean detectorExecuted) {

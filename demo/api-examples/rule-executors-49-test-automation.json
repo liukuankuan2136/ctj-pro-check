@@ -1,0 +1,1938 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "无交互执行",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "decision": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "检查 Java 测试目录中的 JUnit/TestNG 测试、直接输入与可追踪别名、普通分支和自动断言。无法解析的控制流或框架行为留给对应 CI 证据。",
+        "verification": "移除人工输入和核对，增加自动断言并上传对应提交的 CI 记录。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只打印计算结果，需人工核对",
+          "使用 assertThrows 并记录实际非交互执行"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "evidenceProfile": "ci-test-automation@1",
+        "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.unit-test-automation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-91cc49e9-6661-4099-9166-5f217dcbab57",
+    "currentSnapshotId": "snapshot-91cc49e9-6661-4099-9166-5f217dcbab57",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/test/java/example/AutomationTest.java",
+          "evidenceEnvironment": "demo-jvm",
+          "evidenceTarget": "example.AutomationTest#exercise()"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "title": "无交互执行",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 3,
+          "chapter": "单元测试",
+          "sectionCode": "3.01",
+          "section": "单元测试",
+          "level": "MANDATORY",
+          "page": 35,
+          "physicalPage": 38,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "decision": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+        "evidenceRequirement": "主要材料为被测单元、测试源码、断言与可复现结果。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "检查 Java 测试目录中的 JUnit/TestNG 测试、直接输入与可追踪别名、普通分支和自动断言。无法解析的控制流或框架行为留给对应 CI 证据。",
+        "verification": "移除人工输入和核对，增加自动断言并上传对应提交的 CI 记录。",
+        "triggerCondition": "变更涉及被测单元、测试源码、断言与可复现结果中的「无交互执行」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只打印计算结果，需人工核对",
+          "使用 assertThrows 并记录实际非交互执行"
+        ],
+        "parameters": {
+          "approvedTestSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "evidenceProfile": "ci-test-automation@1",
+        "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:25:13.920401300Z"
+  },
+  "firstRun": {
+    "runId": "run-943be8d6-f84b-4289-8f4b-3add35ccece0",
+    "baseSha": "609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+    "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+    "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Unrelated.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "源码不在 Java 测试源码目录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": false,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/CustomAnnotation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/UnknownFlow.java",
+        "status": "NOT_COVERED",
+        "reason": "测试框架、调用或控制流无法完整解析，需当前用例的 CI 断言和交互记录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cd5a7183-ebf7-46de-bc54-07a6f341ba9c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "6934b5bd028c667952c60a854db6658c4128f2a253bd9735bd4ffb4aa42469c4",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "测试读取控制台或标准输入",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bb3093a8-63ad-435a-9f89-84b02ecb8d6f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "4b7a50c1e8bc7a7408763a4fd84346e97e1cd56b596fb16ad3fbe41caae0fcce",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c26a24db-6dac-4653-acc2-7ef3e0ab616c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "81eba6027cb69289e9ee7f6c2334d17d341644c514cb716145972b01258cc256",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 23,
+            "endLine": 25,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 23,
+            "endLine": 25,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-cd5a7183-ebf7-46de-bc54-07a6f341ba9c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "6934b5bd028c667952c60a854db6658c4128f2a253bd9735bd4ffb4aa42469c4",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "测试读取控制台或标准输入",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bb3093a8-63ad-435a-9f89-84b02ecb8d6f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "4b7a50c1e8bc7a7408763a4fd84346e97e1cd56b596fb16ad3fbe41caae0fcce",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c26a24db-6dac-4653-acc2-7ef3e0ab616c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-e769cf1b-b9e0-42d9-b844-5694c194d779"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-3c62b5ca-7b1c-4032-8657-6cd7bd698deb",
+    "baseSha": "609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+    "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+    "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Unrelated.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "源码不在 Java 测试源码目录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": false,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/CustomAnnotation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/UnknownFlow.java",
+        "status": "NOT_COVERED",
+        "reason": "测试框架、调用或控制流无法完整解析，需当前用例的 CI 断言和交互记录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-6be96620-aa82-4cd6-9277-39a44c01f582"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd5a7183-ebf7-46de-bc54-07a6f341ba9c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "6934b5bd028c667952c60a854db6658c4128f2a253bd9735bd4ffb4aa42469c4",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "测试读取控制台或标准输入",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bb3093a8-63ad-435a-9f89-84b02ecb8d6f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "4b7a50c1e8bc7a7408763a4fd84346e97e1cd56b596fb16ad3fbe41caae0fcce",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c26a24db-6dac-4653-acc2-7ef3e0ab616c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "81eba6027cb69289e9ee7f6c2334d17d341644c514cb716145972b01258cc256",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 23,
+            "endLine": 25,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 23,
+            "endLine": 25,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "41c17c79c385eeffdd3a6c20f50e1ac792875383f11beb5628e93e69a19f642f",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 5,
+            "endLine": 7,
+            "symbol": "example.AutomationTest#exercise()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "evidenceIds": [
+            "evidence-6be96620-aa82-4cd6-9277-39a44c01f582"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd5a7183-ebf7-46de-bc54-07a6f341ba9c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "6934b5bd028c667952c60a854db6658c4128f2a253bd9735bd4ffb4aa42469c4",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "测试读取控制台或标准输入",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 8,
+            "endLine": 11,
+            "symbol": "example.AutomationTest#readsInput()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bb3093a8-63ad-435a-9f89-84b02ecb8d6f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "4b7a50c1e8bc7a7408763a4fd84346e97e1cd56b596fb16ad3fbe41caae0fcce",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 12,
+            "endLine": 18,
+            "symbol": "example.AutomationTest#checksBothBranches()",
+            "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+            "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-c26a24db-6dac-4653-acc2-7ef3e0ab616c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "HIT",
+        "reason": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+        "baselineEvidenceIds": [
+          "evidence-e769cf1b-b9e0-42d9-b844-5694c194d779"
+        ],
+        "headEvidenceIds": [
+          "evidence-6be96620-aa82-4cd6-9277-39a44c01f582"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+    "baseSha": "609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+    "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+    "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/Unrelated.java",
+        "status": "NOT_TRIGGERED",
+        "reason": "源码不在 Java 测试源码目录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": false,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/CustomAnnotation.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/UnknownFlow.java",
+        "status": "NOT_COVERED",
+        "reason": "测试框架、调用或控制流无法完整解析，需当前用例的 CI 断言和交互记录",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "status": "PASS",
+        "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "3b2e1ed65d81fa809a47e8cdf44333533f95d6078642c94f5d0ead8e8509d831",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-03-01-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.unit-test-automation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+        "identity": "81eba6027cb69289e9ee7f6c2334d17d341644c514cb716145972b01258cc256",
+        "title": "单元测试依赖交互或缺少自动断言",
+        "description": "存在执行到返回或方法结束仍未自动断言的路径",
+        "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+        "evidence": [
+          {
+            "revision": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 22,
+            "endLine": 24,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "94e868fac7ca6aa5b77d8c68c194c2d01dcb04fc660c3eb2b00368852ca2d724",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+            "path": "app-web/src/test/java/example/AutomationTest.java",
+            "startLine": 22,
+            "endLine": 24,
+            "symbol": "example.AutomationTest#existingManual()",
+            "fileDigest": "94e868fac7ca6aa5b77d8c68c194c2d01dcb04fc660c3eb2b00368852ca2d724",
+            "anchorText": "    @Test void existingManual() {\n        System.out.println(4);\n    }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "PASS",
+        "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+        "baselineEvidenceIds": [
+          "evidence-e769cf1b-b9e0-42d9-b844-5694c194d779"
+        ],
+        "headEvidenceIds": [
+          "evidence-cbef7c1f-bf81-49d0-952a-b992c2876770"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-bb3093a8-63ad-435a-9f89-84b02ecb8d6f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-02"
+      ],
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.unit-test-automation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "3f5005602610436f22e56a33047a24a0604b397b",
+      "assignmentCommitShas": [
+        "3f5005602610436f22e56a33047a24a0604b397b"
+      ],
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+      "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+      "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "title": "单元测试依赖交互或缺少自动断言",
+      "description": "测试读取控制台或标准输入",
+      "impact": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+      "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+      "evidence": [
+        {
+          "revision": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 8,
+          "endLine": 11,
+          "symbol": "example.AutomationTest#readsInput()",
+          "fileDigest": "61249f9b325c41720f9ff6da8ff40ebe339372f05f6a405564dee5791e32d755",
+          "anchorText": "    @Test void readsInput() {\n        var input = new java.util.Scanner(System.in);\n        assertEquals(4, input.nextInt());\n    }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+      "resolvedHeadSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+      "resolvedSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-943be8d6-f84b-4289-8f4b-3add35ccece0",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:16.528864Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3c62b5ca-7b1c-4032-8657-6cd7bd698deb",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:17.620707Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "changedAt": "2026-12-03T13:25:17.878952100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "changedAt": "2026-12-03T13:25:18.850034900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+          "changedAt": "2026-12-03T13:25:19.783951800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+          "changedAt": "2026-12-03T13:25:20.500773100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-c26a24db-6dac-4653-acc2-7ef3e0ab616c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-02"
+      ],
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.unit-test-automation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "3f5005602610436f22e56a33047a24a0604b397b",
+      "assignmentCommitShas": [
+        "3f5005602610436f22e56a33047a24a0604b397b"
+      ],
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+      "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+      "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "title": "单元测试依赖交互或缺少自动断言",
+      "description": "存在执行到返回或方法结束仍未自动断言的路径",
+      "impact": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+      "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+      "evidence": [
+        {
+          "revision": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 12,
+          "endLine": 18,
+          "symbol": "example.AutomationTest#checksBothBranches()",
+          "fileDigest": "61249f9b325c41720f9ff6da8ff40ebe339372f05f6a405564dee5791e32d755",
+          "anchorText": "    @Test void checksBothBranches() {\n        if (System.nanoTime() > 0) {\n            assertEquals(4, 2 + 2);\n            return;\n        }\n        System.out.println(4);\n    }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+      "resolvedHeadSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+      "resolvedSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-943be8d6-f84b-4289-8f4b-3add35ccece0",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:16.528864Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3c62b5ca-7b1c-4032-8657-6cd7bd698deb",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:17.622016100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "changedAt": "2026-12-03T13:25:17.879952400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "changedAt": "2026-12-03T13:25:18.851035100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+          "changedAt": "2026-12-03T13:25:19.783951800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+          "changedAt": "2026-12-03T13:25:20.500773100Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-cd5a7183-ebf7-46de-bc54-07a6f341ba9c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-03-01-02"
+      ],
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.unit-test-automation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "3f5005602610436f22e56a33047a24a0604b397b",
+      "assignmentCommitShas": [
+        "3f5005602610436f22e56a33047a24a0604b397b"
+      ],
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+      "runId": "run-3c62b5ca-7b1c-4032-8657-6cd7bd698deb",
+      "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "title": "单元测试依赖交互或缺少自动断言",
+      "description": "存在执行到返回或方法结束仍未自动断言的路径；ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+      "impact": "单元测试应该是全自动执行的，并且非交互式的。测试用例通常是被定期执行的，执行过程必须完全自动化才有意义。 输出结果需要人工检查的测试不是一个好的单元测试。 单元测试中不准使用 System.out 来进行人肉验证，必须使用 assert 来验证。",
+      "verification": "使用可控输入和自动断言，在无交互 CI 验证此用例。",
+      "evidence": [
+        {
+          "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 5,
+          "endLine": 7,
+          "symbol": "example.AutomationTest#exercise()",
+          "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+          "anchorText": "    @Test void exercise() {\n        System.out.println(2 + 2);\n    }",
+          "sourceUrl": null
+        },
+        {
+          "revision": "3f5005602610436f22e56a33047a24a0604b397b",
+          "path": "app-web/src/test/java/example/AutomationTest.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "example.AutomationTest#exercise()",
+          "fileDigest": "24f466545a051b28b20b9179a8f8867e73d06266590dc0a15d07cc8302ad9921",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-6be96620-aa82-4cd6-9277-39a44c01f582"
+        ]
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+      "resolvedHeadSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+      "resolvedSnapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-943be8d6-f84b-4289-8f4b-3add35ccece0",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:16.526864200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3c62b5ca-7b1c-4032-8657-6cd7bd698deb",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+          "changedAt": "2026-12-03T13:25:17.620707Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+          "changedAt": "2026-12-03T13:25:17.879952400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-539efb98-eb22-4a53-b964-868f94ef4850",
+          "snapshotId": "snapshot-53be77ad-3390-4d8e-835e-9610e6fa818b",
+          "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+          "changedAt": "2026-12-03T13:25:20.501774300Z"
+        }
+      ]
+    }
+  ],
+  "evidenceReports": [
+    {
+      "evidenceId": "evidence-e769cf1b-b9e0-42d9-b844-5694c194d779",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+      "environment": "demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "599044854f38ea6de2c6fd4ca45d0b2520274f678c917ea62c2d059a24d86409",
+      "sourceRef": "ci://test-automation/609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+      "collectedAt": "2026-12-03T13:25:14.692881Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:25:14.697888400Z",
+      "status": "PASS",
+      "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "jobId": "609d3786a916",
+        "artifact": "ci://test-automation/609d3786a916960bc8bfd87ae705df9b7b05a2b9",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "scenario": "example.AutomationTest#exercise()",
+        "inputBoundary": "fixed invocation",
+        "assertion": "record automatic checks",
+        "executions": [
+          {
+            "traceRef": "ci://test-automation/609d3786a916960bc8bfd87ae705df9b7b05a2b9#exercise",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": false,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 1
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6be96620-aa82-4cd6-9277-39a44c01f582",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "3f5005602610436f22e56a33047a24a0604b397b",
+      "environment": "demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "599044854f38ea6de2c6fd4ca45d0b2520274f678c917ea62c2d059a24d86409",
+      "sourceRef": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b",
+      "collectedAt": "2026-12-03T13:25:16.687782Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:25:16.716512300Z",
+      "status": "HIT",
+      "reason": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise 仍依赖人工输入或结果核对",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "jobId": "3f5005602610",
+        "artifact": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "scenario": "example.AutomationTest#exercise()",
+        "inputBoundary": "fixed invocation",
+        "assertion": "record automatic checks",
+        "executions": [
+          {
+            "traceRef": "ci://test-automation/3f5005602610436f22e56a33047a24a0604b397b#exercise",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": true,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 0
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-cbef7c1f-bf81-49d0-952a-b992c2876770",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-03-01-02",
+      "ruleVersion": "1.7.0",
+      "profile": "ci-test-automation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "873b877eb1cfc40f3cac27bb066d062a7720db13",
+      "environment": "demo-jvm",
+      "subjectPath": "app-web/src/test/java/example/AutomationTest.java",
+      "target": "example.AutomationTest#exercise()",
+      "comparisonGroup": "599044854f38ea6de2c6fd4ca45d0b2520274f678c917ea62c2d059a24d86409",
+      "sourceRef": "ci://test-automation/873b877eb1cfc40f3cac27bb066d062a7720db13",
+      "collectedAt": "2026-12-03T13:25:19.693719Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:25:19.715229500Z",
+      "status": "PASS",
+      "reason": "CI 执行无需人工输入或核对，且观察到自动断言",
+      "material": {
+        "testCase": "example.AutomationTest#exercise()",
+        "jobId": "873b877eb1cf",
+        "artifact": "ci://test-automation/873b877eb1cfc40f3cac27bb066d062a7720db13",
+        "frameworkVersion": "synthetic-junit-adapter-1",
+        "scenario": "example.AutomationTest#exercise()",
+        "inputBoundary": "fixed invocation",
+        "assertion": "record automatic checks",
+        "executions": [
+          {
+            "traceRef": "ci://test-automation/873b877eb1cfc40f3cac27bb066d062a7720db13#exercise",
+            "outcome": "EXECUTED",
+            "interactionTraceComplete": true,
+            "assertionTraceComplete": true,
+            "requiresInteractiveInput": false,
+            "requiresManualOutputCheck": false,
+            "automaticAssertions": 0,
+            "frameworkExceptionAssertions": 1
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-a3ae58da-c7f4-49c7-85b1-abd2bea2296b",
+    "headSha": "6d70cd475385f8bd97a3e37a2c77cbb2dbcf66f6",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-03-01-02",
+        "moduleKey": "app-web",
+        "path": "app-web/src/test/java/example/AutomationTest.java",
+        "environment": "demo-jvm",
+        "target": "example.AutomationTest#exercise()",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-e769cf1b-b9e0-42d9-b844-5694c194d779"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

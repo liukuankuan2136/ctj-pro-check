@@ -182,6 +182,13 @@ AUTOMATION = {
         "verification": "把说明写在相应语句上一行，并对齐后续语句。",
         "parameters": {"commentDirectivePrefixes": {"type": "TEXTS", "required": False}},
     },
+    "SS-03-01-02": {
+        "detectorId": "java.unit-test-automation",
+        "coverageBoundary": "检查 Java 测试目录中的 JUnit/TestNG 测试、直接输入与可追踪别名、普通分支和自动断言。无法解析的控制流或框架行为留给对应 CI 证据。",
+        "parameters": {"approvedTestSourcePaths": {"type": "PATHS", "required": False}},
+        "examples": ["只打印计算结果，需人工核对", "使用 assertThrows 并记录实际非交互执行"],
+        "verification": "移除人工输入和核对，增加自动断言并上传对应提交的 CI 记录。",
+    },
     "SS-03-01-07": {
         "detectorId": "java.unit-test-directory",
         "triggerCondition": "Java 测试类或测试方法被加入、改动或移动",
@@ -573,6 +580,10 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
     },
     "SS-01-01-10": {"evidenceProfile": "package-vocabulary@1"},
+    "SS-03-01-02": {
+        "evidenceProfile": "ci-test-automation@1",
+        "summary": "核对目标用例实际执行的交互、人工核对、自动断言和框架异常断言记录。",
+    },
     "SS-03-01-03": {
         "evidenceProfile": "ci-isolation@1",
         "coverageBoundary": "验证同一用例在隔离运行、随机顺序和整批执行中的报告，整批失败时保留未覆盖。",

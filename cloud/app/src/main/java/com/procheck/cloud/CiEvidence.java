@@ -20,6 +20,55 @@ final class CiEvidence {
 
     private CiEvidence() {}
 
+    static Verdict nonInteractive(Map<String, Object> material) {
+        text(material, "jobId");
+        text(material, "artifact");
+        text(material, "frameworkVersion");
+        var executions = objects(material.get("executions"));
+        if (executions.isEmpty()) {
+            return uncovered("缺少该用例的非交互执行和自动断言记录");
+        }
+        var failures = new ArrayList<String>();
+        var seen = new HashSet<String>();
+        boolean incomplete = false;
+        for (var execution : executions) {
+            String trace = text(execution, "traceRef");
+            if (!seen.add(trace)) {
+                throw Problem.bad("重复引用同一次测试执行");
+            }
+            String outcome = text(execution, "outcome");
+            switch (outcome) {
+                case "NOT_EXECUTED", "INFRASTRUCTURE_FAILURE" -> incomplete = true;
+                case "EXECUTED" -> {
+                    if (!flag(execution, "interactionTraceComplete") || !flag(execution, "assertionTraceComplete")) {
+                        incomplete = true;
+                        continue;
+                    }
+                    if (flag(execution, "requiresInteractiveInput") || flag(execution, "requiresManualOutputCheck")) {
+                        failures.add(trace + " 仍依赖人工输入或结果核对");
+                    } else if (count(execution, "automaticAssertions") == 0
+                            && count(execution, "frameworkExceptionAssertions") == 0) {
+                        failures.add(trace + " 已执行但没有自动断言");
+                    }
+                }
+                default -> throw Problem.bad("未知的单元测试执行结果");
+            }
+        }
+        if (!failures.isEmpty()) {
+            return new Verdict("HIT", String.join("；", failures));
+        }
+        return incomplete ? uncovered("测试未执行成功或无法确认交互和断言轨迹")
+                : new Verdict("PASS", "CI 执行无需人工输入或核对，且观察到自动断言");
+    }
+
+    private static int count(Map<String, Object> row, String name) {
+        Object value = row.get(name);
+        if (value instanceof Integer number && number >= 0) {
+            return number;
+        }
+        throw Problem.bad("证据字段必须为非负整数 " + name);
+    }
+
     static Verdict coreIncrement(Map<String, Object> material) {
         text(material, "coreRegistryRef");
         text(material, "changeMapRef");

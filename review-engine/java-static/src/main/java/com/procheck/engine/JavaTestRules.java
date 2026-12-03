@@ -13,11 +13,11 @@ import java.util.List;
 import java.util.Set;
 
 final class JavaTestRules {
-    private static final String TESTNG = "org.testng.annotations.Test";
-    private static final Set<String> TEST_ANNOTATIONS = Set.of("org.junit.Test", "org.junit.jupiter.api.Test",
+    static final String TESTNG = "org.testng.annotations.Test";
+    static final Set<String> TEST_ANNOTATIONS = Set.of("org.junit.Test", "org.junit.jupiter.api.Test",
             "org.junit.jupiter.api.RepeatedTest", "org.junit.jupiter.api.TestFactory",
             "org.junit.jupiter.api.TestTemplate", "org.junit.jupiter.params.ParameterizedTest", TESTNG);
-    private static final Set<String> TEST_NAMES = Set.of("Test", "RepeatedTest", "TestFactory",
+    static final Set<String> TEST_NAMES = Set.of("Test", "RepeatedTest", "TestFactory",
             "TestTemplate", "ParameterizedTest");
 
     private JavaTestRules() {}
@@ -66,16 +66,17 @@ final class JavaTestRules {
             return result;
         }
 
-        private static boolean allowedPath(Input input, String path) {
-            if (("/" + path).contains("/src/test/java/")) {
-                return true;
-            }
-            List<?> roots = (List<?>) input.parameters().getOrDefault("approvedTestSourcePaths", List.of());
-            return roots.stream().anyMatch(root -> path.startsWith(root + "/"));
-        }
     }
 
-    private static String annotationName(JavaSource source, TreePath parent, AnnotationTree annotation) {
+    static boolean allowedPath(Input input, String path) {
+        if (("/" + path).contains("/src/test/java/")) {
+            return true;
+        }
+        List<?> roots = (List<?>) input.parameters().getOrDefault("approvedTestSourcePaths", List.of());
+        return roots.stream().anyMatch(root -> path.startsWith(root + "/"));
+    }
+
+    static String annotationName(JavaSource source, TreePath parent, AnnotationTree annotation) {
         var annotationPath = new TreePath(parent, annotation);
         var typePath = new TreePath(annotationPath, annotation.getAnnotationType());
         var attributedType = source.type(typePath);

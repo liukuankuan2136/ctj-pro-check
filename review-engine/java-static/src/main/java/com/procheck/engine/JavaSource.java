@@ -57,6 +57,7 @@ final class JavaSource {
     }
 
     Element element(TreePath path) { return trees.getElement(path); }
+    TreePath declaration(Element element) { return trees.getPath(element); }
     javax.lang.model.type.TypeMirror type(TreePath path) { return trees.getTypeMirror(path); }
 
     int line(long offset) { return (int) unit.getLineMap().getLineNumber(Math.max(0, offset)); }

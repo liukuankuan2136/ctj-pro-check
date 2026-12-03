@@ -171,7 +171,8 @@ final class EvidenceReports {
             return out.result();
         }
         var base = reports(frozen, plan, input.git().base());
-        boolean paired = EvidenceChecks.find(plan.definition()).paired();
+        var profile = EvidenceChecks.find(plan.definition());
+        boolean paired = profile.paired();
         var baseline = base.stream().filter(report -> head.stream().anyMatch(current -> Boolean.TRUE.equals(current.get("validAtEnqueue"))
                 && "HIT".equals(current.get("status")) && Objects.equals(current.get("comparisonGroup"), report.get("comparisonGroup")))).toList();
         var before = assess(baseline);
@@ -187,11 +188,16 @@ final class EvidenceReports {
         }
         out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>()).add(summary);
         if ("HIT".equals(after.status())) {
-            var location = Review.evidence(input.git().head(), subject, source.get(), 1, 1, null);
-            var hit = new Hit("evidence:" + plan.definition().get("evidenceProfile"),
+            String sharedKey = profile.scopedHitKey(summary.get("target"));
+            var location = Review.evidence(input.git().head(), subject, source.get(), 1, 1,
+                    sharedKey == null ? null : str(summary, "target"));
+            var details = map("evidenceIds", evidenceIds(head));
+            if (sharedKey == null) {
+                details.put("coverageAspect", "evidence");
+            }
+            var hit = new Hit(sharedKey == null ? "evidence:" + plan.definition().get("evidenceProfile") : sharedKey,
                     str(plan.definition(), "title"), after.reason(), str(plan.definition(), "verification"),
-                    List.of(location), List.of(), null, null,
-                    map("evidenceIds", evidenceIds(head), "coverageAspect", "evidence"));
+                    List.of(location), List.of(), null, null, details);
             out.raw.add(hit);
             if (paired || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
                 out.added.add(hit);

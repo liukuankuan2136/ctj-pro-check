@@ -15,9 +15,17 @@ final class EvidenceChecks {
         Verdict assess(Map<String, Object> material);
     }
 
-    record Profile(String kind, String submitRole, String targetField, boolean paired, Check check) {
+    record Profile(String kind, String submitRole, String targetField, boolean paired, String sharedHitPrefix, Check check) {
         Profile(String kind, String submitRole, String targetField, Check check) {
             this(kind, submitRole, targetField, false, check);
+        }
+
+        Profile(String kind, String submitRole, String targetField, boolean paired, Check check) {
+            this(kind, submitRole, targetField, paired, null, check);
+        }
+
+        String scopedHitKey(Object target) {
+            return sharedHitPrefix == null ? null : sharedHitPrefix + target;
         }
     }
 
@@ -25,6 +33,8 @@ final class EvidenceChecks {
             Map.entry("effective-editor-format@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT",
                     "editorProfile", EditorFormatEvidence::assess)),
             Map.entry("ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation)),
+            Map.entry("ci-test-automation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", false,
+                    "unit-test-automation:", CiEvidence::nonInteractive)),
             Map.entry("ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability)),
             Map.entry("ci-core-increment@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, CiEvidence::coreIncrement)),
             Map.entry("ci-db-preparation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::databasePreparation)),
