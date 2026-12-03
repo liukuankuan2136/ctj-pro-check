@@ -73,6 +73,20 @@ AUTOMATION = {
         "examples": ["变量 数量 命中源码检查", "可解释的英文命名通过，团队专名按词表评审"],
         "verification": "核对定位到的声明。源码通过后，仍需提交团队命名评审以验证用词。",
     },
+    "SS-01-04-20": {
+        "detectorId": "java.overload-grouping",
+        "triggerCondition": "本模块新增或修改同一类型的构造器或方法声明",
+        "coverageBoundary": "按 Java AST 的成员顺序检查同名方法及构造器，以其他方法声明作为分隔。注释与注解可以保留在同一组中。",
+        "examples": ["两个 write 声明之间插入 load 时命中", "同名方法之间有文档注释仍可相邻"],
+        "verification": "根据起始和分隔位置调整同名声明，然后复扫。",
+    },
+    "SS-01-04-21": {
+        "detectorId": "java.method-reading-order",
+        "triggerCondition": "本模块新增或修改类型内具有可识别职责的方法",
+        "coverageBoundary": "核对公开或受保护方法、私有方法和对应已声明字段的属性读写方法的顺序。保持同名组的优先级，普通包可见方法按原有作用域保留。",
+        "examples": ["将私有辅助方法放在 getValue 后面时命中", "公开方法、私有辅助方法和属性读写方法顺次摆放时通过"],
+        "verification": "核对两处声明，调整阅读顺序且保持同名方法相邻。",
+    },
     "SS-06-02-06": {
         "detectorId": "maven.family-version-source",
         "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",

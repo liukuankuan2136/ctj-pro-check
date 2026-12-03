@@ -20,6 +20,7 @@ public final class StaticDetectors {
                 new JavaLayoutRules.ControlKeywordSpacing(), new JavaLayoutRules.LineCommentSpacing(),
                 new JavaLayoutRules.MethodLength(),
                 new JavaPunctuationRules.ParenthesesAndBlocks(), new JavaPunctuationRules.OperatorSpacing(),
-                new JavaIdentifierRules.ForbiddenEnds(), new JavaIdentifierRules.HanNames());
+                new JavaIdentifierRules.ForbiddenEnds(), new JavaIdentifierRules.HanNames(),
+                new JavaMethodOrder.OverloadGrouping(), new JavaMethodOrder.ReadingOrder());
     }
 }

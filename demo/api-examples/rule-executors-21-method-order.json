@@ -1,0 +1,2650 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "title": "重载方法的摆放",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「重载方法的摆放」场景。",
+        "decision": "当一个类有多个构造方法，或者多个同名方法，这些方法应该按顺序放置在一起，便于阅读，此条规则优先于下一条。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按 Java AST 的成员顺序检查同名方法及构造器，以其他方法声明作为分隔。注释与注解可以保留在同一组中。",
+        "verification": "根据起始和分隔位置调整同名声明，然后复扫。",
+        "triggerCondition": "本模块新增或修改同一类型的构造器或方法声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "两个 write 声明之间插入 load 时命中",
+          "同名方法之间有文档注释仍可相邻"
+        ],
+        "parameters": {},
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.overload-grouping",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.overload-grouping",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.overload-grouping",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.overload-grouping",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.overload-grouping",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "title": "类内方法的阅读顺序",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「类内方法的阅读顺序」场景。",
+        "decision": "类内方法定义的顺序依次是：公有方法或保护方法 > 私有方法 > getter / setter方法。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对公开或受保护方法、私有方法和对应已声明字段的属性读写方法的顺序。保持同名组的优先级，普通包可见方法按原有作用域保留。",
+        "verification": "核对两处声明，调整阅读顺序且保持同名方法相邻。",
+        "triggerCondition": "本模块新增或修改类型内具有可识别职责的方法",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "将私有辅助方法放在 getValue 后面时命中",
+          "公开方法、私有辅助方法和属性读写方法顺次摆放时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.method-reading-order",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-reading-order",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-reading-order",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-reading-order",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.method-reading-order",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-dd696de7-e83c-4c28-b919-951f39336c54",
+    "currentSnapshotId": "snapshot-dd696de7-e83c-4c28-b919-951f39336c54",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "title": "重载方法的摆放",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「重载方法的摆放」场景。",
+        "decision": "当一个类有多个构造方法，或者多个同名方法，这些方法应该按顺序放置在一起，便于阅读，此条规则优先于下一条。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按 Java AST 的成员顺序检查同名方法及构造器，以其他方法声明作为分隔。注释与注解可以保留在同一组中。",
+        "verification": "根据起始和分隔位置调整同名声明，然后复扫。",
+        "triggerCondition": "本模块新增或修改同一类型的构造器或方法声明",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "两个 write 声明之间插入 load 时命中",
+          "同名方法之间有文档注释仍可相邻"
+        ],
+        "parameters": {},
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "title": "类内方法的阅读顺序",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「类内方法的阅读顺序」场景。",
+        "decision": "类内方法定义的顺序依次是：公有方法或保护方法 > 私有方法 > getter / setter方法。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "核对公开或受保护方法、私有方法和对应已声明字段的属性读写方法的顺序。保持同名组的优先级，普通包可见方法按原有作用域保留。",
+        "verification": "核对两处声明，调整阅读顺序且保持同名方法相邻。",
+        "triggerCondition": "本模块新增或修改类型内具有可识别职责的方法",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "将私有辅助方法放在 getValue 后面时命中",
+          "公开方法、私有辅助方法和属性读写方法顺次摆放时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T02:34:38.054964400Z"
+  },
+  "firstRun": {
+    "runId": "run-c5f90e77-ed11-4f91-a413-ee29d52486c7",
+    "baseSha": "7edd5e74d02e2152f1887c5bb577cec6d9e3075f",
+    "headSha": "2180d612c02347b8162365173871da90c452f25a",
+    "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 3,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "ac6092769d133ebf6e6972a303db5dcf4c2c66b50f6788b07177a71f8eff0c3a",
+        "title": "同名方法或构造器未相邻",
+        "description": "NewMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "NewMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fd86cc7b-db83-4d1a-ba68-10bd83f55e10",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "6a29fcc3d1e8405ef7c725348b437ac5f018e4e5d1229bc6ef0cca6ac9a86e0b",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7aaab9f0-4f06-41eb-b0d1-190c81b36703",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6f1b398f40217b37776d8e4e47dacf0459d3abd51857eab86d0634fe702ef44d",
+        "title": "同名方法或构造器未相邻",
+        "description": "OldMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "OldMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6abeea141d7e34e0c274c8b87635de47931bbdd47c5e8594e1781b06068858a0",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "4fb6936cc21986eaffe9b6cf0a8f44415c06c5ca431e055c8bac135f3d692771",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-59ff4c8a-7e9b-434e-9f3c-8b1bfa604783",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "0ae69a036e17336ae6509eb6e6a76059349e10fbc5b3340021f50697e4e987ac",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "ac6092769d133ebf6e6972a303db5dcf4c2c66b50f6788b07177a71f8eff0c3a",
+        "title": "同名方法或构造器未相邻",
+        "description": "NewMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "NewMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fd86cc7b-db83-4d1a-ba68-10bd83f55e10",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "6a29fcc3d1e8405ef7c725348b437ac5f018e4e5d1229bc6ef0cca6ac9a86e0b",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7aaab9f0-4f06-41eb-b0d1-190c81b36703",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "4fb6936cc21986eaffe9b6cf0a8f44415c06c5ca431e055c8bac135f3d692771",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-59ff4c8a-7e9b-434e-9f3c-8b1bfa604783",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+    "baseSha": "7edd5e74d02e2152f1887c5bb577cec6d9e3075f",
+    "headSha": "2180d612c02347b8162365173871da90c452f25a",
+    "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "ac6092769d133ebf6e6972a303db5dcf4c2c66b50f6788b07177a71f8eff0c3a",
+        "title": "同名方法或构造器未相邻",
+        "description": "NewMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "NewMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fd86cc7b-db83-4d1a-ba68-10bd83f55e10",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "6a29fcc3d1e8405ef7c725348b437ac5f018e4e5d1229bc6ef0cca6ac9a86e0b",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7aaab9f0-4f06-41eb-b0d1-190c81b36703",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6f1b398f40217b37776d8e4e47dacf0459d3abd51857eab86d0634fe702ef44d",
+        "title": "同名方法或构造器未相邻",
+        "description": "OldMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "OldMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6abeea141d7e34e0c274c8b87635de47931bbdd47c5e8594e1781b06068858a0",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "4fb6936cc21986eaffe9b6cf0a8f44415c06c5ca431e055c8bac135f3d692771",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-59ff4c8a-7e9b-434e-9f3c-8b1bfa604783",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "0ae69a036e17336ae6509eb6e6a76059349e10fbc5b3340021f50697e4e987ac",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "ac6092769d133ebf6e6972a303db5dcf4c2c66b50f6788b07177a71f8eff0c3a",
+        "title": "同名方法或构造器未相邻",
+        "description": "NewMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "NewMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fd86cc7b-db83-4d1a-ba68-10bd83f55e10",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "6a29fcc3d1e8405ef7c725348b437ac5f018e4e5d1229bc6ef0cca6ac9a86e0b",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7aaab9f0-4f06-41eb-b0d1-190c81b36703",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+        "identity": "4fb6936cc21986eaffe9b6cf0a8f44415c06c5ca431e055c8bac135f3d692771",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "2180d612c02347b8162365173871da90c452f25a",
+            "path": "app-web/src/main/java/example/NewMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/NewMethodOrder",
+            "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-59ff4c8a-7e9b-434e-9f3c-8b1bfa604783",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+    "baseSha": "7edd5e74d02e2152f1887c5bb577cec6d9e3075f",
+    "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+    "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "2643f0fb6c50e1169492ca8a32f670cbc22cfda6315ce59a514446d57027106d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.overload-grouping",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewMethodOrder.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldMethodOrder.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9a5171ec13eba0934c46b3d939261327d1ea0ebfc5fbf192bd334171792642fb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.method-reading-order",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6f1b398f40217b37776d8e4e47dacf0459d3abd51857eab86d0634fe702ef44d",
+        "title": "同名方法或构造器未相邻",
+        "description": "OldMethodOrder 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder() {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    OldMethodOrder(String value) { this.value = value; }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void refresh() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "OldMethodOrder"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "6abeea141d7e34e0c274c8b87635de47931bbdd47c5e8594e1781b06068858a0",
+        "title": "同名方法或构造器未相邻",
+        "description": "write 的声明之间有其他方法。",
+        "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+        "evidence": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(int value) {}",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void write(String value) {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public void load() {}",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "declaredName": "write"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-21",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldMethodOrder.java",
+        "identity": "0ae69a036e17336ae6509eb6e6a76059349e10fbc5b3340021f50697e4e987ac",
+        "title": "类内方法的摆放顺序不一致",
+        "description": "helper 位于应当靠后的方法组之后。",
+        "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+        "evidence": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 12,
+            "endLine": 12,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    private void helper() {}",
+            "sourceUrl": null
+          },
+          {
+            "revision": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+            "path": "app-web/src/main/java/example/OldMethodOrder.java",
+            "startLine": 11,
+            "endLine": 11,
+            "symbol": "example/OldMethodOrder",
+            "fileDigest": "73ced4af9ddf8c44548728b453ab0e8bb16daf3d2d7d318834baee4cd6115cbc",
+            "anchorText": "    public String getValue() { return value; }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-59ff4c8a-7e9b-434e-9f3c-8b1bfa604783",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-21"
+      ],
+      "ruleId": "SS-01-04-21",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.method-reading-order",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "2180d612c02347b8162365173871da90c452f25a",
+      "assignmentCommitShas": [
+        "2180d612c02347b8162365173871da90c452f25a"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+      "headSha": "2180d612c02347b8162365173871da90c452f25a",
+      "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+      "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "title": "类内方法的摆放顺序不一致",
+      "description": "helper 位于应当靠后的方法组之后。",
+      "impact": "类内方法定义的顺序依次是：公有方法或保护方法 > 私有方法 > getter / setter方法。",
+      "verification": "按公开或受保护方法、私有方法、属性读写方法的顺序调整，同名组保持相邻。",
+      "evidence": [
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 11,
+          "endLine": 11,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    private void helper() {}",
+          "sourceUrl": null
+        },
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 10,
+          "endLine": 10,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    public String getValue() { return value; }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+      "resolvedHeadSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+      "resolvedSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c5f90e77-ed11-4f91-a413-ee29d52486c7",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:39.357240500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:40.408208300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:40.683379100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:41.463731200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-7aaab9f0-4f06-41eb-b0d1-190c81b36703",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-20"
+      ],
+      "ruleId": "SS-01-04-20",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.overload-grouping",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "2180d612c02347b8162365173871da90c452f25a",
+      "assignmentCommitShas": [
+        "2180d612c02347b8162365173871da90c452f25a"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+      "headSha": "2180d612c02347b8162365173871da90c452f25a",
+      "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+      "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "title": "同名方法或构造器未相邻",
+      "description": "write 的声明之间有其他方法。",
+      "impact": "当一个类有多个构造方法，或者多个同名方法，这些方法应该按顺序放置在一起，便于阅读，此条规则优先于下一条。",
+      "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+      "evidence": [
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    public void write(String value) {}",
+          "sourceUrl": null
+        },
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 7,
+          "endLine": 7,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    public void write(int value) {}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "declaredName": "write"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+      "resolvedHeadSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+      "resolvedSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c5f90e77-ed11-4f91-a413-ee29d52486c7",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:39.357240500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:40.408208300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:40.683379100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:41.463731200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fd86cc7b-db83-4d1a-ba68-10bd83f55e10",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-20"
+      ],
+      "ruleId": "SS-01-04-20",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.overload-grouping",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "2180d612c02347b8162365173871da90c452f25a",
+      "assignmentCommitShas": [
+        "2180d612c02347b8162365173871da90c452f25a"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewMethodOrder.java",
+      "headSha": "2180d612c02347b8162365173871da90c452f25a",
+      "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+      "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "title": "同名方法或构造器未相邻",
+      "description": "NewMethodOrder 的声明之间有其他方法。",
+      "impact": "当一个类有多个构造方法，或者多个同名方法，这些方法应该按顺序放置在一起，便于阅读，此条规则优先于下一条。",
+      "verification": "将同名声明相邻摆放，保留各签名的职责和文档。",
+      "evidence": [
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    NewMethodOrder(String value) { this.value = value; }",
+          "sourceUrl": null
+        },
+        {
+          "revision": "2180d612c02347b8162365173871da90c452f25a",
+          "path": "app-web/src/main/java/example/NewMethodOrder.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "example/NewMethodOrder",
+          "fileDigest": "cba11ee6406fdd7c9cf717d1b51fe301b6e432a1d61ba2bb3fd5e7b519bf5e78",
+          "anchorText": "    NewMethodOrder() {}",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "declaredName": "NewMethodOrder"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+      "resolvedHeadSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+      "resolvedSnapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c5f90e77-ed11-4f91-a413-ee29d52486c7",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:39.357240500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-328ece18-5386-4ae5-9fce-9398ad97f434",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "2180d612c02347b8162365173871da90c452f25a",
+          "changedAt": "2026-12-03T02:34:40.408208300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:40.683379100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-5151accf-e13b-499c-97e5-c4eb7dd28a7d",
+          "snapshotId": "snapshot-7438b024-864a-4549-8a4b-adfd4fb6e1b4",
+          "headSha": "40da91b760f2c0051f9477723a3d0eab8e7a2d37",
+          "changedAt": "2026-12-03T02:34:41.463731200Z"
+        }
+      ]
+    }
+  ]
+}
