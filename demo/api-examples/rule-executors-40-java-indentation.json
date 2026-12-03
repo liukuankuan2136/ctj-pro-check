@@ -1,0 +1,3937 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "四空格缩进",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「四空格缩进」场景。",
+        "decision": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "用语法树检查模块、类、方法、代码块、分支和控制体的四空格层级。在非空物理行定位实际 Tab，包括续行。文本块内部和结束分隔符按字面量保留，续行相对列差由折行规则核对。Unicode 转义使原始 token 无法确认时未覆盖。",
+        "verification": "按语法层级将行首缩进改成普通空格后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 源文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "方法内直接语句两个或六个空格缩进时命中，行首实际 Tab 命中",
+          "方法内直接语句八空格且文本块包含实际 Tab 时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.four-space-indentation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.four-space-indentation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.four-space-indentation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.four-space-indentation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.four-space-indentation",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-267c2a19-361b-4908-9beb-1bf6797a38ad",
+    "currentSnapshotId": "snapshot-267c2a19-361b-4908-9beb-1bf6797a38ad",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "四空格缩进",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.03",
+          "section": "代码格式",
+          "level": "MANDATORY",
+          "page": 5,
+          "physicalPage": 8,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 源码与格式配置中的「四空格缩进」场景。",
+        "decision": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+        "evidenceRequirement": "主要材料为Java 源码与格式配置。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "用语法树检查模块、类、方法、代码块、分支和控制体的四空格层级。在非空物理行定位实际 Tab，包括续行。文本块内部和结束分隔符按字面量保留，续行相对列差由折行规则核对。Unicode 转义使原始 token 无法确认时未覆盖。",
+        "verification": "按语法层级将行首缩进改成普通空格后复扫。",
+        "triggerCondition": "本模块新增或修改 Java 源文件",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "方法内直接语句两个或六个空格缩进时命中，行首实际 Tab 命中",
+          "方法内直接语句八空格且文本块包含实际 Tab 时通过"
+        ],
+        "parameters": {},
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T08:41:35.366341200Z"
+  },
+  "firstRun": {
+    "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+    "baseSha": "3e612b467ac5f6194614d24c58728991009ebb1a",
+    "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+    "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 8,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIndent.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIndent.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIndent.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodeIndent.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "85fa5208a03f0079c1ea649958bdf240b8ba8f33722e18c9a30b3a8b70216926",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6a2078b7-f9e9-4898-b209-525bf868cee8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "8b801e6d1e46f4ab1862616b1ccfb6c6f41a7e25a076b4642c8864745eaebd3e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-a7dee6f1-0b39-4797-a963-7c56748d6eef",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "79f1ce187eedae4e956203a21d5ff8bd5a738ed5607a0a8b6db16ef35085c1ac",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-b75ef575-feba-4dd8-a090-ccafe161256e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "2d4a7ff4be996399aa7a4f3d64aa7ce0217a4c04a527e90398c2f35ed144b611",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-5c90d194-8d7b-40ca-9730-74f1d82609b9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "62fbce7d2db28931a7205a4e842fc3f46697d735e87f85e935bc5e42e6a9f04b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-e7df5ed8-59bf-4c82-9ffd-4ccd9181b2f2",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "efe04dbb4795f8fba7ae23a8b72a44ccb3ba9280eeb5482b367b1fefbdbe39c5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-9cd11f5b-4b2b-49a4-8957-f4c6323d7201",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "67104eefa6c5fb4681e09ad9a5d7402a8feb64739ca78bb331b7a33f004c48f5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-39298835-0f8d-4d91-84bd-ac24037231c2",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "069fe2b7f30df3a2884174d30374504c09481bfc1c191ad04dc64a97153deef4",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6eb2b922-f137-44ee-9a15-70dbb07278df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2a4fb420574ef401045b8da953b86ff0eab9b7682f20e4a7e95cd862610bfbc7",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ef2fc6c99e13c834c11ac6b42316bd9aa7ded4bbc70b412e92065072f59c1a85",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "1d63509badb1fba404121e47dc33a6c706617a8e0872055a3de55162d80bcaea",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "082e50de6dd3a0e8c2d64ffccd7fcbdb85682889275eedf885b054506bfb605b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2355675c7d8ba6d1f491ab33b23aadf4c387ce3e989d86429c3ad2b7e47f9305",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "9b233841eb7536fac37a8ef8580d8aced65145782742beb567d0807113ceda8f",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ac6ae5647f1757672c3de8111fd5ea725ecc0868c7cd080650ec9d8caaae8364",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "6ff4687172d3e819f89310650fa0c121b2f34295eed0f0ca0914e96a9131c78e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "85fa5208a03f0079c1ea649958bdf240b8ba8f33722e18c9a30b3a8b70216926",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6a2078b7-f9e9-4898-b209-525bf868cee8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "8b801e6d1e46f4ab1862616b1ccfb6c6f41a7e25a076b4642c8864745eaebd3e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-a7dee6f1-0b39-4797-a963-7c56748d6eef",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "79f1ce187eedae4e956203a21d5ff8bd5a738ed5607a0a8b6db16ef35085c1ac",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-b75ef575-feba-4dd8-a090-ccafe161256e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "2d4a7ff4be996399aa7a4f3d64aa7ce0217a4c04a527e90398c2f35ed144b611",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-5c90d194-8d7b-40ca-9730-74f1d82609b9",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "62fbce7d2db28931a7205a4e842fc3f46697d735e87f85e935bc5e42e6a9f04b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-e7df5ed8-59bf-4c82-9ffd-4ccd9181b2f2",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "efe04dbb4795f8fba7ae23a8b72a44ccb3ba9280eeb5482b367b1fefbdbe39c5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-9cd11f5b-4b2b-49a4-8957-f4c6323d7201",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "67104eefa6c5fb4681e09ad9a5d7402a8feb64739ca78bb331b7a33f004c48f5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-39298835-0f8d-4d91-84bd-ac24037231c2",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "069fe2b7f30df3a2884174d30374504c09481bfc1c191ad04dc64a97153deef4",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6eb2b922-f137-44ee-9a15-70dbb07278df",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+    "baseSha": "3e612b467ac5f6194614d24c58728991009ebb1a",
+    "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+    "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIndent.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIndent.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIndent.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodeIndent.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "85fa5208a03f0079c1ea649958bdf240b8ba8f33722e18c9a30b3a8b70216926",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6a2078b7-f9e9-4898-b209-525bf868cee8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "8b801e6d1e46f4ab1862616b1ccfb6c6f41a7e25a076b4642c8864745eaebd3e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-a7dee6f1-0b39-4797-a963-7c56748d6eef",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "79f1ce187eedae4e956203a21d5ff8bd5a738ed5607a0a8b6db16ef35085c1ac",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-b75ef575-feba-4dd8-a090-ccafe161256e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "2d4a7ff4be996399aa7a4f3d64aa7ce0217a4c04a527e90398c2f35ed144b611",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-5c90d194-8d7b-40ca-9730-74f1d82609b9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "62fbce7d2db28931a7205a4e842fc3f46697d735e87f85e935bc5e42e6a9f04b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-e7df5ed8-59bf-4c82-9ffd-4ccd9181b2f2",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "efe04dbb4795f8fba7ae23a8b72a44ccb3ba9280eeb5482b367b1fefbdbe39c5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-9cd11f5b-4b2b-49a4-8957-f4c6323d7201",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "67104eefa6c5fb4681e09ad9a5d7402a8feb64739ca78bb331b7a33f004c48f5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-39298835-0f8d-4d91-84bd-ac24037231c2",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "069fe2b7f30df3a2884174d30374504c09481bfc1c191ad04dc64a97153deef4",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6eb2b922-f137-44ee-9a15-70dbb07278df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2a4fb420574ef401045b8da953b86ff0eab9b7682f20e4a7e95cd862610bfbc7",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ef2fc6c99e13c834c11ac6b42316bd9aa7ded4bbc70b412e92065072f59c1a85",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "1d63509badb1fba404121e47dc33a6c706617a8e0872055a3de55162d80bcaea",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "082e50de6dd3a0e8c2d64ffccd7fcbdb85682889275eedf885b054506bfb605b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2355675c7d8ba6d1f491ab33b23aadf4c387ce3e989d86429c3ad2b7e47f9305",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "9b233841eb7536fac37a8ef8580d8aced65145782742beb567d0807113ceda8f",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ac6ae5647f1757672c3de8111fd5ea725ecc0868c7cd080650ec9d8caaae8364",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "6ff4687172d3e819f89310650fa0c121b2f34295eed0f0ca0914e96a9131c78e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "85fa5208a03f0079c1ea649958bdf240b8ba8f33722e18c9a30b3a8b70216926",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6a2078b7-f9e9-4898-b209-525bf868cee8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "8b801e6d1e46f4ab1862616b1ccfb6c6f41a7e25a076b4642c8864745eaebd3e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-a7dee6f1-0b39-4797-a963-7c56748d6eef",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "79f1ce187eedae4e956203a21d5ff8bd5a738ed5607a0a8b6db16ef35085c1ac",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-b75ef575-feba-4dd8-a090-ccafe161256e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "2d4a7ff4be996399aa7a4f3d64aa7ce0217a4c04a527e90398c2f35ed144b611",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-5c90d194-8d7b-40ca-9730-74f1d82609b9",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "62fbce7d2db28931a7205a4e842fc3f46697d735e87f85e935bc5e42e6a9f04b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 13,
+            "endLine": 13,
+            "symbol": "example/NewIndent/calculate(boolean,int)",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-e7df5ed8-59bf-4c82-9ffd-4ccd9181b2f2",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "efe04dbb4795f8fba7ae23a8b72a44ccb3ba9280eeb5482b367b1fefbdbe39c5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 21,
+            "endLine": 21,
+            "symbol": null,
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": "finding-9cd11f5b-4b2b-49a4-8957-f4c6323d7201",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "67104eefa6c5fb4681e09ad9a5d7402a8feb64739ca78bb331b7a33f004c48f5",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 23,
+            "endLine": 23,
+            "symbol": "example/NewIndent",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-39298835-0f8d-4d91-84bd-ac24037231c2",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+        "identity": "069fe2b7f30df3a2884174d30374504c09481bfc1c191ad04dc64a97153deef4",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+            "path": "app-web/src/main/java/example/NewIndent.java",
+            "startLine": 26,
+            "endLine": 26,
+            "symbol": "example/NewIndent/Nested",
+            "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": "finding-6eb2b922-f137-44ee-9a15-70dbb07278df",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+    "baseSha": "3e612b467ac5f6194614d24c58728991009ebb1a",
+    "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+    "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/GoodIndent.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/NewIndent.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/OldIndent.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/UnicodeIndent.java",
+        "status": "NOT_COVERED",
+        "reason": "Unicode 转义使原始标点或注释边界无法核对",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "a4c74c8a1c10e6c39abeb3bb2ded54b356f295c75cddc7a80195b4f39e158878",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.four-space-indentation",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2a4fb420574ef401045b8da953b86ff0eab9b7682f20e4a7e95cd862610bfbc7",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 4 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "  int calculate(boolean flag, int value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 2,
+          "expectedSpaces": 4,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ef2fc6c99e13c834c11ac6b42316bd9aa7ded4bbc70b412e92065072f59c1a85",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        value++;",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "1d63509badb1fba404121e47dc33a6c706617a8e0872055a3de55162d80bcaea",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    value = switch (value) {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": 8,
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "082e50de6dd3a0e8c2d64ffccd7fcbdb85682889275eedf885b054506bfb605b",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 12 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "        case 0 -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 8,
+          "expectedSpaces": 12,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "2355675c7d8ba6d1f491ab33b23aadf4c387ce3e989d86429c3ad2b7e47f9305",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 14,
+            "endLine": 14,
+            "symbol": "example/OldIndent/calculate(boolean,int)",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "9b233841eb7536fac37a8ef8580d8aced65145782742beb567d0807113ceda8f",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "行首缩进包含实际 Tab 字符。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 22,
+            "endLine": 22,
+            "symbol": null,
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "\t    () -> {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 5,
+          "expectedSpaces": "CONTINUATION_OR_COMMENT",
+          "containsTab": true
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "ac6ae5647f1757672c3de8111fd5ea725ecc0868c7cd080650ec9d8caaae8364",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 24,
+            "endLine": 24,
+            "symbol": "example/OldIndent",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    };",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/OldIndent.java",
+        "identity": "6ff4687172d3e819f89310650fa0c121b2f34295eed0f0ca0914e96a9131c78e",
+        "title": "Java 缩进不符合四空格规范",
+        "description": "此语法层级需要 8 个普通空格缩进。",
+        "verification": "按每个语法层级四个普通空格调整行首缩进。",
+        "evidence": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+            "path": "app-web/src/main/java/example/OldIndent.java",
+            "startLine": 27,
+            "endLine": 27,
+            "symbol": "example/OldIndent/Nested",
+            "fileDigest": "044b874facae82062ff500c1690982e15aa8c9930e4b55d295b81f31019efa78",
+            "anchorText": "    int read() {",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "prefixCharacters": 4,
+          "expectedSpaces": 8,
+          "containsTab": false
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-39298835-0f8d-4d91-84bd-ac24037231c2",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 8 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 23,
+          "endLine": 23,
+          "symbol": "example/NewIndent",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "    };",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 4,
+        "expectedSpaces": 8,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.462322300Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-5c90d194-8d7b-40ca-9730-74f1d82609b9",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 12 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "example/NewIndent/calculate(boolean,int)",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "        case 0 -> {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 8,
+        "expectedSpaces": 12,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.463321500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6a2078b7-f9e9-4898-b209-525bf868cee8",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 4 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "example/NewIndent",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "  int calculate(boolean flag, int value) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 2,
+        "expectedSpaces": 4,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.621916400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.463321500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6eb2b922-f137-44ee-9a15-70dbb07278df",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 8 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 26,
+          "endLine": 26,
+          "symbol": "example/NewIndent/Nested",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "    int read() {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 4,
+        "expectedSpaces": 8,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.463321500Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-9cd11f5b-4b2b-49a4-8957-f4c6323d7201",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "行首缩进包含实际 Tab 字符。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 21,
+          "endLine": 21,
+          "symbol": null,
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "\t    () -> {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 5,
+        "expectedSpaces": "CONTINUATION_OR_COMMENT",
+        "containsTab": true
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.464321900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-a7dee6f1-0b39-4797-a963-7c56748d6eef",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 12 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "example/NewIndent/calculate(boolean,int)",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "        value++;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 8,
+        "expectedSpaces": 12,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.464321900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-b75ef575-feba-4dd8-a090-ccafe161256e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "行首缩进包含实际 Tab 字符。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "example/NewIndent/calculate(boolean,int)",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "\t    value = switch (value) {",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 5,
+        "expectedSpaces": 8,
+        "containsTab": true
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.464321900Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-e7df5ed8-59bf-4c82-9ffd-4ccd9181b2f2",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-03-05"
+      ],
+      "ruleId": "SS-01-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.four-space-indentation",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "assignmentCommitShas": [
+        "ac927552a7cd69fc851ba4d797332a3d24afec7f"
+      ],
+      "subjectPath": "app-web/src/main/java/example/NewIndent.java",
+      "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+      "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+      "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "title": "Java 缩进不符合四空格规范",
+      "description": "此语法层级需要 8 个普通空格缩进。",
+      "impact": "采用 4 个空格缩进，禁止使用 Tab 字符。",
+      "verification": "按每个语法层级四个普通空格调整行首缩进。",
+      "evidence": [
+        {
+          "revision": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "path": "app-web/src/main/java/example/NewIndent.java",
+          "startLine": 13,
+          "endLine": 13,
+          "symbol": "example/NewIndent/calculate(boolean,int)",
+          "fileDigest": "b0394851db287572b27cb11251494746ce6fc944163d3417a620969f30e17014",
+          "anchorText": "    };",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "prefixCharacters": 4,
+        "expectedSpaces": 8,
+        "containsTab": false
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+      "resolvedHeadSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+      "resolvedSnapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-9cd73338-a5db-4dc3-80dc-205b35b24c45",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:36.549718700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-475a2e42-dab5-4fe1-a04e-f123942ee563",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "ac927552a7cd69fc851ba4d797332a3d24afec7f",
+          "changedAt": "2026-12-03T08:41:37.627544900Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:37.860933Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a5597a7d-fbed-407a-8ada-d5b13771bbfe",
+          "snapshotId": "snapshot-9bbe8519-d038-4d2e-883d-79c9ed97a932",
+          "headSha": "495b28233a5c00f7bee44e8ca1962b954bcfc176",
+          "changedAt": "2026-12-03T08:41:38.464321900Z"
+        }
+      ]
+    }
+  ]
+}

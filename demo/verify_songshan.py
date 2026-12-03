@@ -32,6 +32,7 @@ import mysql_projection_fixture
 import java_switch_fixture
 import editor_format_fixture
 import java_iteration_fixture
+import java_indent_fixture
 import java_layout_fixture
 import method_order_fixture
 import mysql_checklist_fixture
@@ -1866,6 +1867,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             java_layout_fixture.verify_layout(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-java-indent-") as directory:
+        app = Cloud(Path(directory), initializer=java_indent_fixture.initialize)
+        try:
+            app.start()
+            java_indent_fixture.verify_indent(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

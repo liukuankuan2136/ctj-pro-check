@@ -299,6 +299,13 @@ AUTOMATION = {
         "examples": ["if(ok) 和 do{...} while(ok) 命中", "if (ok) 和 do {...} while (ok) 通过"],
         "verification": "在对应关键字与后续括号或语句体之间加入空格并复扫。",
     },
+    "SS-01-03-05": {
+        "detectorId": "java.four-space-indentation",
+        "triggerCondition": "本模块新增或修改 Java 源文件",
+        "coverageBoundary": "用语法树检查模块、类、方法、代码块、分支和控制体的四空格层级。在非空物理行定位实际 Tab，包括续行。文本块内部和结束分隔符按字面量保留，续行相对列差由折行规则核对。Unicode 转义使原始 token 无法确认时未覆盖。",
+        "examples": ["方法内直接语句两个或六个空格缩进时命中，行首实际 Tab 命中", "方法内直接语句八空格且文本块包含实际 Tab 时通过"],
+        "verification": "按语法层级将行首缩进改成普通空格后复扫。",
+    },
     "SS-01-03-08": {
         "detectorId": "java.line-wrapping",
         "triggerCondition": "本模块新增或修改 Java 源文件",
