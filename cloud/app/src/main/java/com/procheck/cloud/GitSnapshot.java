@@ -59,8 +59,12 @@ final class GitSnapshot implements Review.Snapshot {
 
     @Override public Optional<byte[]> readBytes(String revision, String path) {
         Blob entry = tree(revision).get(path);
-        if (entry == null) return Optional.empty();
-        if (!Set.of("100644", "100755").contains(entry.mode())) throw new IllegalArgumentException("文件类型无法作为源文件读取：" + path);
+        if (entry == null) {
+            return Optional.empty();
+        }
+        if (!Set.of("100644", "100755").contains(entry.mode())) {
+            throw new IllegalArgumentException("文件类型无法作为源文件读取：" + path);
+        }
         return Optional.of(git(repo, "cat-file", "blob", entry.oid()));
     }
 
