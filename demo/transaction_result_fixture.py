@@ -2,14 +2,11 @@
 
 from datetime import datetime, timezone
 import json
-from pathlib import Path
-import tempfile
-import zipfile
 
 from init import commit, git, write
-from java_evidence_probe import JavaEvidenceProbe
+from java_evidence_probe import JavaEvidenceProbe, demo_h2
 from songshan_fixture import JAVA
-from verify import DEV, JAR, REPO, require
+from verify import DEV, REPO, require
 
 RULE = "SS-02-02-05"
 SUBJECT = JAVA + "OrderTransaction.java"
@@ -110,14 +107,7 @@ def initialize(repo):
 
 def observe(repo, revision, probe):
     # 只使用 Pro Check 自身构建内的演示数据库，不读取被审项目的 Maven 和依赖。
-    with tempfile.TemporaryDirectory(prefix="procheck-h2-test-driver-") as directory:
-        root = Path(directory)
-        with zipfile.ZipFile(JAR) as artifact:
-            names = [name for name in artifact.namelist()
-                     if name.startswith("BOOT-INF/lib/h2-") and name.endswith(".jar")]
-            require(len(names) == 1, names)
-            jar = root / Path(names[0]).name
-            jar.write_bytes(artifact.read(names[0]))
+    with demo_h2() as jar:
         return probe.observe(repo, revision, (SUBJECT, PROBE), "example.OrderTransactionProbe", libraries=(jar,))
 
 

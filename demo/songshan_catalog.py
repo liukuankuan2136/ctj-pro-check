@@ -531,6 +531,14 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "mysql-zero-pagination@1",
         "summary": "使用隔离 MySQL 分页测试的关联 SQL 轨迹和实际返回核对总数为零的提前返回与非零首页对照。",
     },
+    "SS-05-04-07": {
+        "evidenceProfile": "orm-update-time@1",
+        "summary": "根据当前提交的 ORM 写入和隔离读回，核对实际更新后的时间落入应用、自动填充或数据库的时钟契约窗口。",
+    },
+    "SS-05-04-08": {
+        "evidenceProfile": "orm-partial-update@1",
+        "summary": "比较部分更新、显式清空与交错写入的实际 SET 列及提交后的行值，核对非请求业务字段保持其最新值。",
+    },
     "SS-05-02-05": {
         "evidenceProfile": "mysql-sort-order@1",
         "summary": "核对代表查询的 ORDER BY、等值过滤与实际索引方向，按计划是否额外排序和已批准的小数据例外判定。",

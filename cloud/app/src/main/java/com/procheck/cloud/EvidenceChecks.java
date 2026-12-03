@@ -65,6 +65,8 @@ final class EvidenceChecks {
             Map.entry("mysql-distinct-nulls@1", new Profile("TEST", "EVIDENCE_CI", "testCase", MysqlQueryEvidence::distinctNulls)),
             Map.entry("mysql-nullable-sum@1", new Profile("TEST", "EVIDENCE_CI", "testCase", MysqlQueryEvidence::nullableSum)),
             Map.entry("mysql-zero-pagination@1", new Profile("TEST", "EVIDENCE_CI", "testCase", MysqlQueryEvidence::zeroPagination)),
+            Map.entry("orm-update-time@1", new Profile("TEST", "EVIDENCE_CI", "testCase", OrmUpdateEvidence::updateTime)),
+            Map.entry("orm-partial-update@1", new Profile("TEST", "EVIDENCE_CI", "testCase", OrmUpdateEvidence::partialUpdate)),
             Map.entry("ci-coverage@1", new Profile("TEST", "EVIDENCE_CI", "coverageScope", OperationalEvidence::coverage)),
             Map.entry("unit-test-handoff@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "releaseGate", OperationalEvidence::unitTestHandoff)),
             Map.entry("effective-heap-dump@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", OperationalEvidence::heapDump)),

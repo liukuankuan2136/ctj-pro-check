@@ -1,0 +1,2993 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "title": "更新时间同步",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「更新时间同步」场景。",
+        "decision": "更新数据表记录时，必须同时更新记录对应的 update_time 字段值为当前时间。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「更新时间同步」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "evidenceProfile": "orm-update-time@1",
+        "summary": "根据当前提交的 ORM 写入和隔离读回，核对实际更新后的时间落入应用、自动填充或数据库的时钟契约窗口。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "title": "部分更新与字段责任",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "RECOMMENDED",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「部分更新与字段责任」场景。",
+        "decision": "不要写一个大而全的数据更新接口。传入为 POJO 类， 不管是不是自己的目标更新字段， 都进行update table set c1=value1,c2=value2,c3=value3; 这是不对的。 执行SQL 时，不要更新无改动的字段，一是易出错；二是效率低；三是增加 binlog 存储。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「部分更新与字段责任」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "evidenceProfile": "orm-partial-update@1",
+        "summary": "比较部分更新、显式清空与交错写入的实际 SET 列及提交后的行值，核对非请求业务字段保持其最新值。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-8a2e24f8-a9a0-494d-b685-1d9df1a38c89",
+    "currentSnapshotId": "snapshot-8a2e24f8-a9a0-494d-b685-1d9df1a38c89",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+          "evidenceEnvironment": "controlled-mybatis-h2-ci",
+          "evidenceTarget": "patch-contact-phone"
+        }
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+          "evidenceEnvironment": "controlled-mybatis-h2-ci",
+          "evidenceTarget": "patch-contact-phone"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "title": "更新时间同步",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "MANDATORY",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「更新时间同步」场景。",
+        "decision": "更新数据表记录时，必须同时更新记录对应的 update_time 字段值为当前时间。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「更新时间同步」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "evidenceProfile": "orm-update-time@1",
+        "summary": "根据当前提交的 ORM 写入和隔离读回，核对实际更新后的时间落入应用、自动填充或数据库的时钟契约窗口。"
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "title": "部分更新与字段责任",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.04",
+          "section": "ORM 映射",
+          "level": "RECOMMENDED",
+          "page": 43,
+          "physicalPage": 46,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「部分更新与字段责任」场景。",
+        "decision": "不要写一个大而全的数据更新接口。传入为 POJO 类， 不管是不是自己的目标更新字段， 都进行update table set c1=value1,c2=value2,c3=value3; 这是不对的。 执行SQL 时，不要更新无改动的字段，一是易出错；二是效率低；三是增加 binlog 存储。",
+        "evidenceRequirement": "主要材料为ORM 配置、映射定义、模型与数据库行为。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "模块采用 ORM 或相关对象映射，且变更涉及ORM 配置、映射定义、模型与数据库行为中的「部分更新与字段责任」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stackAlternatives": [
+          "MYBATIS_INTERFACE",
+          "MYBATIS",
+          "ORM",
+          "JPA",
+          "HIBERNATE"
+        ],
+        "evidenceProfile": "orm-partial-update@1",
+        "summary": "比较部分更新、显式清空与交错写入的实际 SET 列及提交后的行值，核对非请求业务字段保持其最新值。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T13:53:09.099770Z"
+  },
+  "firstRun": {
+    "runId": "run-30247a8f-d3dc-4867-9dbb-4fd91e404310",
+    "baseSha": "745402915c82a8588a6cd5bdd68b404457b7c4c6",
+    "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+    "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5ae7cde4cdd49dcbbfc97afb31208c5c9efa3ffa39f76d882b1e849d21cd7bda",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22515ce9912b6fc748ecf1b7c51c559b2dccc8f403d919461a3d048426eb6553",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-04-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "aa158b60bdfca8145602ef888dc52fda4063b13c10ee7440155683cf3ef0e182",
+        "title": "更新时间同步",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+            "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+            "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ce76012f-b5be-4085-b6fc-f3c4814caf87",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "8b16eedf397eb82741bebfe2744e673dd02f38a9df6b191d3eab2fc5aac59763",
+        "title": "部分更新与字段责任",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+            "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fb38342f-0033-4f54-a732-344064ed0e7c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-04-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "aa158b60bdfca8145602ef888dc52fda4063b13c10ee7440155683cf3ef0e182",
+        "title": "更新时间同步",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+            "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+            "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ce76012f-b5be-4085-b6fc-f3c4814caf87",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "8b16eedf397eb82741bebfe2744e673dd02f38a9df6b191d3eab2fc5aac59763",
+        "title": "部分更新与字段责任",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+            "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fb38342f-0033-4f54-a732-344064ed0e7c",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "baselineEvidenceIds": [
+          "evidence-5786ceb2-b6bd-40af-adc3-e5fbd03e69a2"
+        ],
+        "headEvidenceIds": [
+          "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+          "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+          "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+        ]
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "baselineEvidenceIds": [
+          "evidence-fc49250b-a45e-47fb-8256-9db2d14ea22d"
+        ],
+        "headEvidenceIds": [
+          "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+          "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-d0c32eb7-a04c-4c59-abd2-6ff2d611613d",
+    "baseSha": "745402915c82a8588a6cd5bdd68b404457b7c4c6",
+    "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+    "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5ae7cde4cdd49dcbbfc97afb31208c5c9efa3ffa39f76d882b1e849d21cd7bda",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22515ce9912b6fc748ecf1b7c51c559b2dccc8f403d919461a3d048426eb6553",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-04-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "aa158b60bdfca8145602ef888dc52fda4063b13c10ee7440155683cf3ef0e182",
+        "title": "更新时间同步",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+            "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+            "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ce76012f-b5be-4085-b6fc-f3c4814caf87",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "8b16eedf397eb82741bebfe2744e673dd02f38a9df6b191d3eab2fc5aac59763",
+        "title": "部分更新与字段责任",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+            "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fb38342f-0033-4f54-a732-344064ed0e7c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-04-07",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "aa158b60bdfca8145602ef888dc52fda4063b13c10ee7440155683cf3ef0e182",
+        "title": "更新时间同步",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+            "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+            "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-ce76012f-b5be-4085-b6fc-f3c4814caf87",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "identity": "8b16eedf397eb82741bebfe2744e673dd02f38a9df6b191d3eab2fc5aac59763",
+        "title": "部分更新与字段责任",
+        "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+            "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+            "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+            "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-fb38342f-0033-4f54-a732-344064ed0e7c",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+        "baselineEvidenceIds": [
+          "evidence-5786ceb2-b6bd-40af-adc3-e5fbd03e69a2"
+        ],
+        "headEvidenceIds": [
+          "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+          "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+          "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+        ]
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "HIT",
+        "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+        "baselineEvidenceIds": [
+          "evidence-fc49250b-a45e-47fb-8256-9db2d14ea22d"
+        ],
+        "headEvidenceIds": [
+          "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+          "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-52c4a3ca-95b8-4e29-a290-fc263c4c109a",
+    "baseSha": "745402915c82a8588a6cd5bdd68b404457b7c4c6",
+    "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+    "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "PASS",
+        "reason": "实际业务更新后的时间在当前时钟契约窗口内",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5ae7cde4cdd49dcbbfc97afb31208c5c9efa3ffa39f76d882b1e849d21cd7bda",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "status": "PASS",
+        "reason": "部分更新、显式清空及交错写入的实际 SET 和读回结果符合字段契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "22515ce9912b6fc748ecf1b7c51c559b2dccc8f403d919461a3d048426eb6553",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "PASS",
+        "reason": "实际业务更新后的时间在当前时钟契约窗口内",
+        "baselineEvidenceIds": [
+          "evidence-5786ceb2-b6bd-40af-adc3-e5fbd03e69a2"
+        ],
+        "headEvidenceIds": [
+          "evidence-4d9658f1-0718-4f97-8426-199e0763b3cf"
+        ]
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "PASS",
+        "reason": "部分更新、显式清空及交错写入的实际 SET 和读回结果符合字段契约",
+        "baselineEvidenceIds": [
+          "evidence-fc49250b-a45e-47fb-8256-9db2d14ea22d"
+        ],
+        "headEvidenceIds": [
+          "evidence-413b5c26-7b62-4025-b0ca-5124890bf033"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-ce76012f-b5be-4085-b6fc-f3c4814caf87",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-07"
+      ],
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "runId": "run-d0c32eb7-a04c-4c59-abd2-6ff2d611613d",
+      "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "title": "更新时间同步",
+      "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+      "impact": "更新数据表记录时，必须同时更新记录对应的 update_time 字段值为当前时间。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+          "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+          "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+          "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-52c4a3ca-95b8-4e29-a290-fc263c4c109a",
+      "resolvedHeadSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+      "resolvedSnapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-30247a8f-d3dc-4867-9dbb-4fd91e404310",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "changedAt": "2026-12-03T13:53:12.768315600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d0c32eb7-a04c-4c59-abd2-6ff2d611613d",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "changedAt": "2026-12-03T13:53:13.142154800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-97c9ca6c-9042-4d15-a58f-20b390e0b6b3",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+          "changedAt": "2026-12-03T13:53:13.473998200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-52c4a3ca-95b8-4e29-a290-fc263c4c109a",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+          "changedAt": "2026-12-03T13:53:15.514857800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-fb38342f-0033-4f54-a732-344064ed0e7c",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-04-08"
+      ],
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "runId": "run-d0c32eb7-a04c-4c59-abd2-6ff2d611613d",
+      "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "title": "部分更新与字段责任",
+      "description": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+      "impact": "不要写一个大而全的数据更新接口。传入为 POJO 类， 不管是不是自己的目标更新字段， 都进行update table set c1=value1,c2=value2,c3=value3; 这是不对的。 执行SQL 时，不要更新无改动的字段，一是易出错；二是效率低；三是增加 binlog 存储。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "d560ecf1ffa245a130ea7f49013270bfee62013ca68070d65c58f27fc23e051f",
+          "anchorText": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+          "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-52c4a3ca-95b8-4e29-a290-fc263c4c109a",
+      "resolvedHeadSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+      "resolvedSnapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-30247a8f-d3dc-4867-9dbb-4fd91e404310",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "changedAt": "2026-12-03T13:53:12.768315600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d0c32eb7-a04c-4c59-abd2-6ff2d611613d",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+          "changedAt": "2026-12-03T13:53:13.142154800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-97c9ca6c-9042-4d15-a58f-20b390e0b6b3",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+          "changedAt": "2026-12-03T13:53:13.473998200Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-52c4a3ca-95b8-4e29-a290-fc263c4c109a",
+          "snapshotId": "snapshot-a25eaa6f-acb1-4e3b-814e-04a499f7ce1a",
+          "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+          "changedAt": "2026-12-03T13:53:15.514857800Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-5786ceb2-b6bd-40af-adc3-e5fbd03e69a2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "collectedAt": "2026-12-03T13:53:11.878991Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:11.894872100Z",
+      "status": "PASS",
+      "reason": "实际业务更新后的时间在当前时钟契约窗口内",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-745402915c82",
+        "artifact": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:745402915c82a8588a6cd5bdd68b404457b7c4c6:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "newer",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-66c0be46-c879-426f-ae59-145b806611e3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+      "collectedAt": "2026-12-03T13:53:11.898885Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:11.924815100Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整的 ORM 更新执行轨迹",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-dbb9d9b85a51",
+        "artifact": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:dbb9d9b85a5184538704012ad0a362656f295d37:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": false,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f10ca265-49f1-4109-9a07-5655d9949a7f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "other-environment",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "collectedAt": "2026-12-03T13:53:11.927733Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:11.941719800Z",
+      "status": "PASS",
+      "reason": "实际业务更新后的时间在当前时钟契约窗口内",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-745402915c82",
+        "artifact": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:745402915c82a8588a6cd5bdd68b404457b7c4c6:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-92c26f93-9caf-48e7-ad08-ff472196bdd3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+      "collectedAt": "2026-12-03T13:53:11.941719Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:11.947571600Z",
+      "status": "NOT_COVERED",
+      "reason": "需要发生业务字段变化的真实写入、可区分的旧时间和独立读回",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-dbb9d9b85a51",
+        "artifact": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:dbb9d9b85a5184538704012ad0a362656f295d37:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-fc49250b-a45e-47fb-8256-9db2d14ea22d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-partial-update@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "collectedAt": "2026-12-03T13:53:11.978683Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:11.981142500Z",
+      "status": "PASS",
+      "reason": "部分更新、显式清空及交错写入的实际 SET 和读回结果符合字段契约",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-745402915c82",
+        "artifact": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:745402915c82a8588a6cd5bdd68b404457b7c4c6:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "newer",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-ff85ce60-e3b2-426f-8f49-123238b43ce1",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-partial-update@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+      "collectedAt": "2026-12-03T13:53:11.983151Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:12.003702400Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整的 ORM 更新执行轨迹",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-dbb9d9b85a51",
+        "artifact": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:dbb9d9b85a5184538704012ad0a362656f295d37:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": false,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d04c253d-0bb7-4d07-8227-1a0af2b87c3e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-partial-update@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "other-environment",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+      "collectedAt": "2026-12-03T13:53:12.003702Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:12.019405800Z",
+      "status": "NOT_COVERED",
+      "reason": "需要常规部分更新、显式清空和先提交无关字段的交错写入三个有效用例",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-745402915c82",
+        "artifact": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:745402915c82a8588a6cd5bdd68b404457b7c4c6:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/745402915c82a8588a6cd5bdd68b404457b7c4c6/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-4c00519e-5eaa-4756-aa9a-a6c0b3082705",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+      "collectedAt": "2026-12-03T13:53:12.397748Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:12.399756Z",
+      "status": "HIT",
+      "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化后 update_time 为 2020-01-01T00:00:00Z，超出契约采集窗口",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-dbb9d9b85a51",
+        "artifact": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:dbb9d9b85a5184538704012ad0a362656f295d37:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-50cdbf7e-29a0-45b8-bdeb-e42b57441e22",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-partial-update@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "dbb9d9b85a5184538704012ad0a362656f295d37",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+      "collectedAt": "2026-12-03T13:53:12.399756Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:12.416924600Z",
+      "status": "HIT",
+      "reason": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 的实际 SET 包含非请求列 [name]；ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT 持久化结果与字段契约不符 [name]",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-dbb9d9b85a51",
+        "artifact": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:dbb9d9b85a5184538704012ad0a362656f295d37:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/dbb9d9b85a5184538704012ad0a362656f295d37/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, name = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "name"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2020-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-4d9658f1-0718-4f97-8426-199e0763b3cf",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-07",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-update-time@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c",
+      "collectedAt": "2026-12-03T13:53:14.963889Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:14.987032500Z",
+      "status": "PASS",
+      "reason": "实际业务更新后的时间在当前时钟契约窗口内",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-1c3d958886e3",
+        "artifact": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:1c3d958886e30e427b808321dcc8c500514fc47c:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "newer",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-413b5c26-7b62-4025-b0ca-5124890bf033",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-04-08",
+      "ruleVersion": "1.7.0",
+      "profile": "orm-partial-update@1",
+      "kind": "TEST",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+      "environment": "controlled-mybatis-h2-ci",
+      "subjectPath": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+      "target": "patch-contact-phone",
+      "comparisonGroup": "56f32a07310dd95fded4c30271fd100b50fefde88687d0e5a9d6ba80db7a5875",
+      "sourceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c",
+      "collectedAt": "2026-12-03T13:53:14.991554Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T13:53:15.003042700Z",
+      "status": "PASS",
+      "reason": "部分更新、显式清空及交错写入的实际 SET 和读回结果符合字段契约",
+      "material": {
+        "testCase": "patch-contact-phone",
+        "jobId": "orm-fixture-1c3d958886e3",
+        "artifact": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c",
+        "ormVersion": "3.5.19",
+        "databaseVersion": "H2 2.3.232 (2024-08-11)",
+        "updateEntry": "example.ContactMapper.patchPhone",
+        "scenario": "patch existing contact",
+        "inputBoundary": "replacement, null, interleaved independent update",
+        "assertion": "verify prepared SET columns and independently read the committed row",
+        "fixtureRef": "git:1c3d958886e30e427b808321dcc8c500514fc47c:ledger-mybatis/src/test/java/example/OrmUpdateProbe.java",
+        "updateTraceComplete": true,
+        "clockContractRef": "contract://contact/fixed-application-clock",
+        "timestampColumn": "update_time",
+        "timestampSource": "APPLICATION",
+        "fieldOwnershipRef": "contract://contact/patch-phone",
+        "systemManagedColumns": [
+          "update_time"
+        ],
+        "samples": [
+          {
+            "caseKind": "CHANGE",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CHANGE",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CLEAR",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CLEAR",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": null,
+              "name": "before",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": null
+            },
+            "concurrentValues": {},
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          },
+          {
+            "caseKind": "CONCURRENT",
+            "traceRef": "ci://orm-update/1c3d958886e30e427b808321dcc8c500514fc47c/CONCURRENT",
+            "observedSql": "UPDATE contacts SET phone = ?, update_time = ? WHERE id = ?",
+            "affectedRows": 1,
+            "committed": true,
+            "readOutsideWriteTransaction": true,
+            "rowImageComplete": true,
+            "observedSetColumns": [
+              "phone",
+              "update_time"
+            ],
+            "before": {
+              "phone": "original",
+              "name": "before",
+              "update_time": "2020-01-01T00:00:00Z"
+            },
+            "after": {
+              "phone": "changed",
+              "name": "newer",
+              "update_time": "2040-01-02T03:04:05Z"
+            },
+            "requestedValues": {
+              "phone": "changed"
+            },
+            "concurrentValues": {
+              "name": "newer"
+            },
+            "businessValueChanged": true,
+            "clockWindowStart": "2040-01-02T03:04:05Z",
+            "clockWindowEnd": "2040-01-02T03:04:05Z",
+            "timestampBefore": "2020-01-01T00:00:00Z",
+            "timestampAfter": "2040-01-02T03:04:05Z"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-97c9ca6c-9042-4d15-a58f-20b390e0b6b3",
+    "headSha": "1c3d958886e30e427b808321dcc8c500514fc47c",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-04-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-5786ceb2-b6bd-40af-adc3-e5fbd03e69a2"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-05-04-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/src/main/resources/ContactMapper.xml",
+        "environment": "controlled-mybatis-h2-ci",
+        "target": "patch-contact-phone",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-fc49250b-a45e-47fb-8256-9db2d14ea22d"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}
