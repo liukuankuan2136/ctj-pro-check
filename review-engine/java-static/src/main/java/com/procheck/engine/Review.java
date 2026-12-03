@@ -13,6 +13,8 @@ public final class Review {
         String head();
         List<String> paths(String revision);
         Optional<String> read(String revision, String path);
+        // 原始字节能力可选。调用方需要区分能力缺失和文件删除时，结合固定版本的 paths 判断。
+        default Optional<byte[]> readBytes(String revision, String path) { return Optional.empty(); }
         List<Change> changes();
         String commitFor(String path, int line);
         String commitForFile(String path);

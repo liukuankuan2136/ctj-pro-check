@@ -51,6 +51,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 
 测试证据使用 `material.testCase` 匹配发布目标，并登记 `scenario`、`inputBoundary` 与 `assertion` 以核对基准和待审样本的可比性。
 
+`SS-01-03-10` 分别显示 Java 文件的 Git 原始字节检查和实际编辑器设置证据。编辑器报告以 `material.editorProfile` 匹配发布目标，携带配置来源、生效编码和换行符，以及保存后尚未经 Git 转换的样本。[编码与换行验收](../demo/api-examples/rule-executors-37-editor-format.json)
+
 核心增量测试 `SS-03-01-06` 要求请求提供 `comparisonBaseSha`，报告引用模块核心范围登记、变更至用例的映射和待审提交 CI 执行清单。执行清单缺少必要用例时显示未覆盖。另可为单测目录检查 `SS-03-01-07` 配置已批准的仓库相对源码根 `approvedTestSourcePaths`。[两条规则的完整验收](../demo/api-examples/rule-executors-26-test-scope.json)
 
 | 规则 | CI 提交的材料 |

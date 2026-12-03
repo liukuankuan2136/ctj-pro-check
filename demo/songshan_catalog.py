@@ -66,6 +66,13 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-03-10": {
+        "detectorId": "repo.blob-text-format",
+        "triggerCondition": "Java 源文件的固定 Git 对象或目标编辑器的生效设置发生变化",
+        "coverageBoundary": "独立核对 Java 原始 Git 字节的 UTF-8 与 LF，以及目标编辑器配置和实际保存样本。仅有仓库或声明配置时，编辑器分项仍未覆盖。",
+        "examples": ["Git 对象中 CRLF、混合换行或非法 UTF-8 命中", "有效 UTF-8/LF 与生效配置及保存样本一致时通过"],
+        "verification": "分别核对 Git 原始对象、EditorConfig 或 IDE 的实际设置及文件保存样本。",
+    },
     "SS-01-08-01": {
         "detectorId": "java.switch-branch-control",
         "triggerCondition": "新增或修改 Java switch 的分支或退出路径",
@@ -390,6 +397,10 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-01-03-10": {
+        "evidenceProfile": "effective-editor-format@1",
+        "summary": "引用同一提交的有效编辑器设置、配置来源和未经过 Git 转换的代表性文件保存样本。",
+    },
     "SS-02-03-03": {
         "evidenceProfile": "sensitive-log-retention@1",
         "summary": "按合规登记的日志范围、目标环境实测留存及组织策略核对至少六个月、异机备份、恢复抽检与访问控制。",

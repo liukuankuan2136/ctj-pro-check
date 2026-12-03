@@ -49,12 +49,17 @@ final class GitSnapshot implements Review.Snapshot {
     @Override public List<String> paths(String revision) { return List.copyOf(tree(revision).keySet()); }
 
     @Override public Optional<String> read(String revision, String path) {
+        var bytes = readBytes(revision, path);
+        if (bytes.isEmpty()) return Optional.empty();
+        try { return Optional.of(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.get())).toString()); }
+        catch (CharacterCodingException e) { throw new IllegalArgumentException("源码不是 UTF-8：" + path, e); }
+    }
+
+    @Override public Optional<byte[]> readBytes(String revision, String path) {
         Blob entry = tree(revision).get(path);
         if (entry == null) return Optional.empty();
         if (!Set.of("100644", "100755").contains(entry.mode())) throw new IllegalArgumentException("文件类型无法作为源文件读取：" + path);
-        byte[] bytes = git(repo, "cat-file", "blob", entry.oid());
-        try { return Optional.of(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()); }
-        catch (CharacterCodingException e) { throw new IllegalArgumentException("源码不是 UTF-8：" + path, e); }
+        return Optional.of(git(repo, "cat-file", "blob", entry.oid()));
     }
 
     @Override public String commitFor(String path, int line) {

@@ -22,6 +22,8 @@ final class EvidenceChecks {
     }
 
     private static final Map<String, Profile> PROFILES = Map.ofEntries(
+            Map.entry("effective-editor-format@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT",
+                    "editorProfile", EditorFormatEvidence::assess)),
             Map.entry("ci-isolation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", EvidenceChecks::testIsolation)),
             Map.entry("ci-repeatability@1", new Profile("TEST", "EVIDENCE_CI", "testCase", CiEvidence::repeatability)),
             Map.entry("ci-core-increment@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, CiEvidence::coreIncrement)),
