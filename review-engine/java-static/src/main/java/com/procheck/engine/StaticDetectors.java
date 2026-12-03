@@ -30,6 +30,6 @@ public final class StaticDetectors {
                 new JavaArrayDeclarations(), new JavaDocumentationRules.DeclarationComment(),
                 new JavaDocumentationRules.MethodCommentPosition(),
                 new JavaApiRules.BoxedIntegralComparison(), new JavaApiRules.SubListArrayCast(),
-                new JavaApiRules.RepeatedRegexCompilation());
+                new JavaApiRules.RepeatedRegexCompilation(), new JavaDeprecatedApi(), new JavaCollectionDiamond());
     }
 }

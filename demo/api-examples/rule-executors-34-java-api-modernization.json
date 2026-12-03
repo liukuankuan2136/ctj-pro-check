@@ -1,0 +1,2854 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "title": "弃用 API 的使用",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「弃用 API 的使用」场景。",
+        "decision": "不能使用过时的类或方法。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用固定快照和扫描 JDK 的已解析符号核对弃用声明。可登记目标 Java 版本，版本不匹配或依赖材料缺失时保留覆盖缺口。",
+        "verification": "根据目标版本弃用文档选择替代 API 并核对兼容性。",
+        "triggerCondition": "新增或修改 Java 类型、方法或构造器的使用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "使用 java.util.Date.getYear() 命中",
+          "同名但未弃用的方法通过"
+        ],
+        "parameters": {
+          "targetJavaFeature": {
+            "type": "TEXT",
+            "required": false
+          }
+        },
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.deprecated-api-use",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.deprecated-api-use",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.deprecated-api-use",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.deprecated-api-use",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.deprecated-api-use",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "title": "泛型类型推断语法",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 15,
+          "physicalPage": 18,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「泛型类型推断语法」场景。",
+        "decision": "集合泛型定义时，在 JDK7 及以上，使用 diamond 语法或全省略。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "确认 JDK Collection 或 Map 构造的实际类型参数已由精确赋值目标全部约束。原始类型、通配、var、匿名类和需要构造器独立推断的用法保留。",
+        "verification": "改用 <> 并保持变量声明及构造参数。",
+        "triggerCondition": "已声明具体类型的 Java 变量新增集合构造表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "List<String> rows = new ArrayList<String>() 命中",
+          "List<String> rows = new ArrayList<>() 通过"
+        ],
+        "parameters": {
+          "targetJavaFeature": {
+            "type": "TEXT",
+            "required": false
+          }
+        },
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.collection-diamond",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-diamond",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-diamond",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-diamond",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.collection-diamond",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-913d474e-e560-4bc7-af40-4f7c9ddfaa38",
+    "currentSnapshotId": "snapshot-913d474e-e560-4bc7-af40-4f7c9ddfaa38",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "title": "弃用 API 的使用",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 7,
+          "physicalPage": 10,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「弃用 API 的使用」场景。",
+        "decision": "不能使用过时的类或方法。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "使用固定快照和扫描 JDK 的已解析符号核对弃用声明。可登记目标 Java 版本，版本不匹配或依赖材料缺失时保留覆盖缺口。",
+        "verification": "根据目标版本弃用文档选择替代 API 并核对兼容性。",
+        "triggerCondition": "新增或修改 Java 类型、方法或构造器的使用",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "使用 java.util.Date.getYear() 命中",
+          "同名但未弃用的方法通过"
+        ],
+        "parameters": {
+          "targetJavaFeature": {
+            "type": "TEXT",
+            "required": false
+          }
+        },
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "title": "泛型类型推断语法",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 15,
+          "physicalPage": 18,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「泛型类型推断语法」场景。",
+        "decision": "集合泛型定义时，在 JDK7 及以上，使用 diamond 语法或全省略。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "确认 JDK Collection 或 Map 构造的实际类型参数已由精确赋值目标全部约束。原始类型、通配、var、匿名类和需要构造器独立推断的用法保留。",
+        "verification": "改用 <> 并保持变量声明及构造参数。",
+        "triggerCondition": "已声明具体类型的 Java 变量新增集合构造表达式",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [
+          "List<String> rows = new ArrayList<String>() 命中",
+          "List<String> rows = new ArrayList<>() 通过"
+        ],
+        "parameters": {
+          "targetJavaFeature": {
+            "type": "TEXT",
+            "required": false
+          }
+        },
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:41:56.927639500Z"
+  },
+  "firstRun": {
+    "runId": "run-49e4799b-8238-40a7-adf5-d6ff09980b4f",
+    "baseSha": "6d2120697f1d4fcf5a9e40bd77bea335543ab5df",
+    "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+    "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 4,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "集合构造器类型、赋值目标或 Java 语言级别无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "49a5c75bfb617d55db5787bd0b641f6e4d408643baa6b849f2579d0f8a5c0e7a",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05fe8534-fce1-430b-9669-4a963cccd028",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "f02a68fb85fbd73d9c43571e53d5727505cf85752255aa3281555c43ac5f3a2d",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": "finding-843b442f-95b3-41ea-a554-1da78d2e91c0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "6664f976fc382d465689997eb77cec8b8b8459ffedb5b935fc4ad2a84bfc8f87",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1065880e-e304-4d85-91e4-31cc49289fa4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "ba20b3fc214b728bb32444c6413654ed7bc2a30af94e157a896b6eff093d3995",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "849a3fdcaadc5cf5f65240698bdeee621b274cdbab1a0a7344f461413b126d48",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "5dab5cabbdd57af3e5a88d99cf63afcd5f97eb80ab2f07f5a08d76dfd15552ef",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "86bddb349d2193c76a734632caba9105b680b5dd927eed4e455a26564b54c405",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2b23a1a-e377-477c-9275-56fa11cd0aae",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "0483b2391f410d391b251dce927ab52ac3cccec576543bbb8495fc4633854310",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "49a5c75bfb617d55db5787bd0b641f6e4d408643baa6b849f2579d0f8a5c0e7a",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05fe8534-fce1-430b-9669-4a963cccd028",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "f02a68fb85fbd73d9c43571e53d5727505cf85752255aa3281555c43ac5f3a2d",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": "finding-843b442f-95b3-41ea-a554-1da78d2e91c0",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "6664f976fc382d465689997eb77cec8b8b8459ffedb5b935fc4ad2a84bfc8f87",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1065880e-e304-4d85-91e4-31cc49289fa4",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "86bddb349d2193c76a734632caba9105b680b5dd927eed4e455a26564b54c405",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2b23a1a-e377-477c-9275-56fa11cd0aae",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+    "baseSha": "6d2120697f1d4fcf5a9e40bd77bea335543ab5df",
+    "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+    "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "集合构造器类型、赋值目标或 Java 语言级别无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "49a5c75bfb617d55db5787bd0b641f6e4d408643baa6b849f2579d0f8a5c0e7a",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05fe8534-fce1-430b-9669-4a963cccd028",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "f02a68fb85fbd73d9c43571e53d5727505cf85752255aa3281555c43ac5f3a2d",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": "finding-843b442f-95b3-41ea-a554-1da78d2e91c0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "6664f976fc382d465689997eb77cec8b8b8459ffedb5b935fc4ad2a84bfc8f87",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1065880e-e304-4d85-91e4-31cc49289fa4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "ba20b3fc214b728bb32444c6413654ed7bc2a30af94e157a896b6eff093d3995",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "849a3fdcaadc5cf5f65240698bdeee621b274cdbab1a0a7344f461413b126d48",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "5dab5cabbdd57af3e5a88d99cf63afcd5f97eb80ab2f07f5a08d76dfd15552ef",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "86bddb349d2193c76a734632caba9105b680b5dd927eed4e455a26564b54c405",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2b23a1a-e377-477c-9275-56fa11cd0aae",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "0483b2391f410d391b251dce927ab52ac3cccec576543bbb8495fc4633854310",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "49a5c75bfb617d55db5787bd0b641f6e4d408643baa6b849f2579d0f8a5c0e7a",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05fe8534-fce1-430b-9669-4a963cccd028",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "f02a68fb85fbd73d9c43571e53d5727505cf85752255aa3281555c43ac5f3a2d",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/NewUsage/tool()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": "finding-843b442f-95b3-41ea-a554-1da78d2e91c0",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "6664f976fc382d465689997eb77cec8b8b8459ffedb5b935fc4ad2a84bfc8f87",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/NewUsage/process()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": "finding-1065880e-e304-4d85-91e4-31cc49289fa4",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+        "identity": "86bddb349d2193c76a734632caba9105b680b5dd927eed4e455a26564b54c405",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+            "path": "app-web/src/main/java/legacy/NewUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/NewUsage/list()",
+            "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-c2b23a1a-e377-477c-9275-56fa11cd0aae",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+    "baseSha": "6d2120697f1d4fcf5a9e40bd77bea335543ab5df",
+    "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+    "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "e08738a7f7d95866f8f2270f6d91ec58f3cede162d9c3ce6a82a1a69269f5f9b",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "集合构造器类型、赋值目标或 Java 语言级别无法确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "3e472833316a6583f0dc0ff49d23c7d4139cc8a7ffc73660ba8decad872090cb",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.collection-diamond",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "ba20b3fc214b728bb32444c6413654ed7bc2a30af94e157a896b6eff093d3995",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "legacy/OldUsage/calendarYear(java.util.Date)",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "java.util.Date"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "849a3fdcaadc5cf5f65240698bdeee621b274cdbab1a0a7344f461413b126d48",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "legacy/OldUsage/tool()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static Object tool() { return new OldTool(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.OldTool"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "5dab5cabbdd57af3e5a88d99cf63afcd5f97eb80ab2f07f5a08d76dfd15552ef",
+        "title": "使用已弃用的 Java API",
+        "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+        "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+        "evidence": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "legacy/OldUsage/process()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void process() { Service.readOld(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "jdkFeature": "18",
+          "declaringType": "legacy.Service"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-16",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/legacy/OldUsage.java",
+        "identity": "0483b2391f410d391b251dce927ab52ac3cccec576543bbb8495fc4633854310",
+        "title": "集合构造器重复填写可推断的类型参数",
+        "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+        "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+        "evidence": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+            "path": "app-web/src/main/java/legacy/OldUsage.java",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "legacy/OldUsage/list()",
+            "fileDigest": "ea99ad7373ed36251580fb586d4d6e4b87016f11eef5eabd5e11f0841b52daab",
+            "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": []
+  },
+  "findings": [
+    {
+      "findingId": "finding-05fe8534-fce1-430b-9669-4a963cccd028",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-05"
+      ],
+      "ruleId": "SS-01-04-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.deprecated-api-use",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "assignmentCommitShas": [
+        "7f59c9b5c24289efb980f00d5d7da80d703d0622"
+      ],
+      "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+      "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+      "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "title": "使用已弃用的 Java API",
+      "description": "已解析的声明 java.util.Date#getYear() 标记为弃用。",
+      "impact": "不能使用过时的类或方法。",
+      "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+      "evidence": [
+        {
+          "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "path": "app-web/src/main/java/legacy/NewUsage.java",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "legacy/NewUsage/calendarYear(java.util.Date)",
+          "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+          "anchorText": "    static int calendarYear(java.util.Date date) { return date.getYear(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "jdkFeature": "18",
+        "declaringType": "java.util.Date"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+      "resolvedHeadSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+      "resolvedSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-49e4799b-8238-40a7-adf5-d6ff09980b4f",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:41:59.961401700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:42:02.761051100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:03.098381300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:05.491334700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-1065880e-e304-4d85-91e4-31cc49289fa4",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-05"
+      ],
+      "ruleId": "SS-01-04-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.deprecated-api-use",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "assignmentCommitShas": [
+        "7f59c9b5c24289efb980f00d5d7da80d703d0622"
+      ],
+      "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+      "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+      "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "title": "使用已弃用的 Java API",
+      "description": "已解析的声明 legacy.Service#readOld() 标记为弃用。",
+      "impact": "不能使用过时的类或方法。",
+      "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+      "evidence": [
+        {
+          "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "path": "app-web/src/main/java/legacy/NewUsage.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "legacy/NewUsage/process()",
+          "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+          "anchorText": "    static void process() { Service.readOld(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "jdkFeature": "18",
+        "declaringType": "legacy.Service"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+      "resolvedHeadSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+      "resolvedSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-49e4799b-8238-40a7-adf5-d6ff09980b4f",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:41:59.962959200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:42:02.761051100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:03.098381300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:05.492333200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-843b442f-95b3-41ea-a554-1da78d2e91c0",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-05"
+      ],
+      "ruleId": "SS-01-04-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.deprecated-api-use",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "assignmentCommitShas": [
+        "7f59c9b5c24289efb980f00d5d7da80d703d0622"
+      ],
+      "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+      "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+      "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "title": "使用已弃用的 Java API",
+      "description": "已解析的声明 legacy.OldTool 标记为弃用。",
+      "impact": "不能使用过时的类或方法。",
+      "verification": "查阅目标版本的替代引导，并核对调用行为和兼容范围。",
+      "evidence": [
+        {
+          "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "path": "app-web/src/main/java/legacy/NewUsage.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "legacy/NewUsage/tool()",
+          "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+          "anchorText": "    static Object tool() { return new OldTool(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "jdkFeature": "18",
+        "declaringType": "legacy.OldTool"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+      "resolvedHeadSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+      "resolvedSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-49e4799b-8238-40a7-adf5-d6ff09980b4f",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:41:59.962959200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:42:02.761051100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:03.098381300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:05.492333200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-c2b23a1a-e377-477c-9275-56fa11cd0aae",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-16"
+      ],
+      "ruleId": "SS-01-06-16",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.collection-diamond",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "assignmentCommitShas": [
+        "7f59c9b5c24289efb980f00d5d7da80d703d0622"
+      ],
+      "subjectPath": "app-web/src/main/java/legacy/NewUsage.java",
+      "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+      "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+      "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "title": "集合构造器重复填写可推断的类型参数",
+      "description": "变量声明已经唯一约束 java.util.ArrayList 的泛型实参。",
+      "impact": "集合泛型定义时，在 JDK7 及以上，使用 diamond 语法或全省略。",
+      "verification": "使用集合构造器的菱形语法 <>，保留原有变量类型和构造参数。",
+      "evidence": [
+        {
+          "revision": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "path": "app-web/src/main/java/legacy/NewUsage.java",
+          "startLine": 6,
+          "endLine": 6,
+          "symbol": "legacy/NewUsage/list()",
+          "fileDigest": "e98af47bd4e608a3405d1b693420655bc63e41a51aa2dd8fe695aee0e806c2ce",
+          "anchorText": "    static void list() { java.util.List<String> rows = new java.util.ArrayList<String>(); }",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+      "resolvedHeadSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+      "resolvedSnapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-49e4799b-8238-40a7-adf5-d6ff09980b4f",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:41:59.962959200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-35a41b79-e38a-49f6-b5c3-824ecb511a88",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "7f59c9b5c24289efb980f00d5d7da80d703d0622",
+          "changedAt": "2026-12-03T07:42:02.761051100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:03.098381300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-0dbdff07-6463-4d1f-ba3a-f48f38e77225",
+          "snapshotId": "snapshot-88f7c715-bf4c-4db9-b962-a4b8a6125f07",
+          "headSha": "16d9ab713d2980c1629967bb98e076b0f6ddf070",
+          "changedAt": "2026-12-03T07:42:05.493330700Z"
+        }
+      ]
+    }
+  ],
+  "targetVersionMismatch": {
+    "runId": "run-2bd39914-1f97-4e2a-b531-ec591dcb672d",
+    "snapshotId": "snapshot-be19c7ab-96ac-4c4e-97ba-a42ec66f36db",
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/GoodUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f37f2994a71f3b1330b7fdd3f7cc5696db32a3c094b6beb8e76e33516e6accb3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/MissingUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f37f2994a71f3b1330b7fdd3f7cc5696db32a3c094b6beb8e76e33516e6accb3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/NewUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f37f2994a71f3b1330b7fdd3f7cc5696db32a3c094b6beb8e76e33516e6accb3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f37f2994a71f3b1330b7fdd3f7cc5696db32a3c094b6beb8e76e33516e6accb3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/legacy/OldUsage.java",
+        "status": "NOT_COVERED",
+        "reason": "存在无法解析的调用，或扫描 JDK 与登记的目标 Java 版本不一致",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "f37f2994a71f3b1330b7fdd3f7cc5696db32a3c094b6beb8e76e33516e6accb3",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.deprecated-api-use",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  }
+}

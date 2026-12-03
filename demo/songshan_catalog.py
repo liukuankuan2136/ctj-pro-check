@@ -66,6 +66,22 @@ LOGGING_SOURCE_PARAMETERS = {
 
 AUTOMATION = {
     **MYSQL_DDL_AUTOMATION,
+    "SS-01-04-05": {
+        "detectorId": "java.deprecated-api-use",
+        "triggerCondition": "新增或修改 Java 类型、方法或构造器的使用",
+        "coverageBoundary": "使用固定快照和扫描 JDK 的已解析符号核对弃用声明。可登记目标 Java 版本，版本不匹配或依赖材料缺失时保留覆盖缺口。",
+        "examples": ["使用 java.util.Date.getYear() 命中", "同名但未弃用的方法通过"],
+        "verification": "根据目标版本弃用文档选择替代 API 并核对兼容性。",
+        "parameters": {"targetJavaFeature": {"type": "TEXT", "required": False}},
+    },
+    "SS-01-06-16": {
+        "detectorId": "java.collection-diamond",
+        "triggerCondition": "已声明具体类型的 Java 变量新增集合构造表达式",
+        "coverageBoundary": "确认 JDK Collection 或 Map 构造的实际类型参数已由精确赋值目标全部约束。原始类型、通配、var、匿名类和需要构造器独立推断的用法保留。",
+        "examples": ["List<String> rows = new ArrayList<String>() 命中", "List<String> rows = new ArrayList<>() 通过"],
+        "verification": "改用 <> 并保持变量声明及构造参数。",
+        "parameters": {"targetJavaFeature": {"type": "TEXT", "required": False}},
+    },
     "SS-01-04-07": {
         "detectorId": "java.boxed-integral-reference-comparison",
         "triggerCondition": "新增或修改整型包装表达式的相等判断",
