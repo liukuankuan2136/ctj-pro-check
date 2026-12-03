@@ -78,6 +78,16 @@ final class JavaLexical {
         return previous >= 0 && tokens.get(previous).end() <= offset ? tokens.get(previous) : null;
     }
 
+    Token lastCodeBefore(long offset) {
+        for (int index = indexAtOrAfter(offset) - 1; index >= 0; index--) {
+            var token = tokens.get(index);
+            if (token.end() <= offset && !token.isComment()) {
+                return token;
+            }
+        }
+        return null;
+    }
+
     List<Token> tokensIn(long start, long end) {
         return tokens.subList(indexAtOrAfter(start), indexAtOrAfter(end));
     }

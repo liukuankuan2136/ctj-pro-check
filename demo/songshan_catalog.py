@@ -278,6 +278,13 @@ AUTOMATION = {
         "examples": ["42l、0x1l 和 0b10_00l 命中", "42L 和 long n = 42 通过"],
         "verification": "将字面量后缀替换为大写 L 后复扫，确认数值没有变化。",
     },
+    "SS-01-03-01": {
+        "detectorId": "java.brace-line-layout",
+        "triggerCondition": "本模块新增或修改含有 Java 代码块或类型体的源码",
+        "coverageBoundary": "依据语法树跟踪语句块、类型、初始化器、switch 和表达式体，核对空块、块头、非空块边界及 else、catch、finally、do-while 的连写。数组初始化、字面量和 Unicode 转义依各自的 token 边界处理。",
+        "examples": ["if 块中在左花括号后同行写语句、空块写成 { } 或在 else 前换行时命中", "使用 {} 和 } else { 通过"],
+        "verification": "调整证明行上的花括号位置，复扫同一代码块。",
+    },
     "SS-01-03-02": {
         "detectorId": "java.parenthesis-block-spacing",
         "triggerCondition": "本模块新增或修改 Java 的非空圆括号及语句块",
@@ -291,6 +298,13 @@ AUTOMATION = {
         "coverageBoundary": "用 AST 定位 if、for、while、switch、catch、synchronized、try 资源及 do 关键字。do 后的语句体和尾部 while 独立核对。无法静态确认原始 token 边界的 Unicode 转义文件未覆盖。",
         "examples": ["if(ok) 和 do{...} while(ok) 命中", "if (ok) 和 do {...} while (ok) 通过"],
         "verification": "在对应关键字与后续括号或语句体之间加入空格并复扫。",
+    },
+    "SS-01-03-08": {
+        "detectorId": "java.line-wrapping",
+        "triggerCondition": "本模块新增或修改 Java 源文件",
+        "coverageBoundary": "逐物理行按 Unicode 字符计数，分别记录估算显示列宽和 UTF-8 字节数。语法树识别运算符、方法链、实参与形参的续行，对这些续行校验四列缩进。Unicode 转义导致 token 无法核对时报告未覆盖。",
+        "examples": ["121 字符物理行、运算符在上一行末尾、逗号移到下行时命中", "120 字符物理行，续行算符与操作数同行且缩进四列时通过"],
+        "verification": "调整所列物理行及续行，按固定提交复扫。",
     },
     "SS-01-03-06": {
         "detectorId": "java.line-comment-spacing",
