@@ -23,6 +23,7 @@ import test_scope_fixture
 import mysql_constraint_fixture
 import mysql_index_evidence_fixture
 import mysql_query_evidence_fixture
+import java_log_message_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1784,6 +1785,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             mysql_query_evidence_fixture.verify_query_evidence(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-java-log-messages-") as directory:
+        app = Cloud(Path(directory), initializer=java_log_message_fixture.initialize)
+        try:
+            app.start()
+            java_log_message_fixture.verify_messages(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

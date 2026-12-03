@@ -1,0 +1,2096 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "参数化日志消息",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「参数化日志消息」场景。",
+        "decision": "在日志输出时，字符串变量之间的拼接使用占位符的方式。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 SLF4J、JCL 的受支持消息参数中直接字符串拼接，常量折叠和独立变参通过。依赖不可解析的候选调用标为未覆盖。",
+        "verification": "使用门面支持的参数化模板，并确认原有异常因果处理保留。",
+        "triggerCondition": "生产 Java 源码新增或变更可解析日志门面的消息参数",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "logger.warn(\"order=\" + orderId) 命中",
+          "logger.warn(\"order={}\", orderId) 通过"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.log-parameterized-message",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-parameterized-message",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-parameterized-message",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-parameterized-message",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-parameterized-message",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "title": "异常上下文与堆栈",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「异常上下文与堆栈」场景。",
+        "decision": "异常信息应该包括两类信息：案发现场信息和异常堆栈信息。如果不处理，那么通过关键字 throws 往上抛出。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 核对异常场景使用足以追查的脱敏上下文，能定位业务操作和受影响范围。 核对实际日志 Throwable 因果链，或验证当前异常通过既有路径向上传播。",
+        "coverageBoundary": "定位仅提取当前捕获异常的消息、而未将原异常对象放在末尾的调用。上下文充分性、包装异常和实际向上抛出路径由评审核对。",
+        "verification": "检查实际处理或上抛路径，记录脱敏诊断上下文和 Throwable 的关联。",
+        "triggerCondition": "生产 Java 的 catch 修改可解析的门面调用，或收到相同范围的日志上下文评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只记录 failure.getMessage() 命中",
+          "记录脱敏上下文并附原 Throwable 通过源码分项"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "diagnostic-context",
+            "fact": "核对异常场景使用足以追查的脱敏上下文，能定位业务操作和受影响范围。"
+          },
+          {
+            "criterionId": "causality",
+            "fact": "核对实际日志 Throwable 因果链，或验证当前异常通过既有路径向上传播。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.log-catch-throwable",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-catch-throwable",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-catch-throwable",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-catch-throwable",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.log-catch-throwable",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-5a81fff5-eb4d-42af-963f-5d35767383e4",
+    "currentSnapshotId": "snapshot-5a81fff5-eb4d-42af-963f-5d35767383e4",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {}
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/diag/NewAudit.java",
+          "evidenceEnvironment": "operational-review",
+          "evidenceTarget": "order-error"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "参数化日志消息",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「参数化日志消息」场景。",
+        "decision": "在日志输出时，字符串变量之间的拼接使用占位符的方式。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "检查 SLF4J、JCL 的受支持消息参数中直接字符串拼接，常量折叠和独立变参通过。依赖不可解析的候选调用标为未覆盖。",
+        "verification": "使用门面支持的参数化模板，并确认原有异常因果处理保留。",
+        "triggerCondition": "生产 Java 源码新增或变更可解析日志门面的消息参数",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "logger.warn(\"order=\" + orderId) 命中",
+          "logger.warn(\"order={}\", orderId) 通过"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          }
+        },
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "title": "异常上下文与堆栈",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「异常上下文与堆栈」场景。",
+        "decision": "异常信息应该包括两类信息：案发现场信息和异常堆栈信息。如果不处理，那么通过关键字 throws 往上抛出。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 核对异常场景使用足以追查的脱敏上下文，能定位业务操作和受影响范围。 核对实际日志 Throwable 因果链，或验证当前异常通过既有路径向上传播。",
+        "coverageBoundary": "定位仅提取当前捕获异常的消息、而未将原异常对象放在末尾的调用。上下文充分性、包装异常和实际向上抛出路径由评审核对。",
+        "verification": "检查实际处理或上抛路径，记录脱敏诊断上下文和 Throwable 的关联。",
+        "triggerCondition": "生产 Java 的 catch 修改可解析的门面调用，或收到相同范围的日志上下文评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "只记录 failure.getMessage() 命中",
+          "记录脱敏上下文并附原 Throwable 通过源码分项"
+        ],
+        "parameters": {
+          "productionSourcePaths": {
+            "type": "PATHS",
+            "required": false
+          },
+          "sourceExceptions": {
+            "type": "PATHS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "diagnostic-context",
+            "fact": "核对异常场景使用足以追查的脱敏上下文，能定位业务操作和受影响范围。"
+          },
+          {
+            "criterionId": "causality",
+            "fact": "核对实际日志 Throwable 因果链，或验证当前异常通过既有路径向上传播。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T03:41:20.804125800Z"
+  },
+  "firstRun": {
+    "runId": "run-7d7753ef-3e19-40f2-87b0-f3f86b616303",
+    "baseSha": "63192cd8f1c147e42b9cc8f53cccf756911863f2",
+    "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+    "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "d38b80916d8275be3bedc0cfc64067f5e2534cccfaf81412d54e2e9c05773602",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-38f3d338-9984-4e84-80aa-1351800d8c64",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "8e301c312686805a3f34b665b037ee60779ac708e546e7102213f90e18c8c4ae",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "b64ca45caca1d71b1114dbebd2f2e64169da967be978e69b767b0a346d9293c3",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-807ad990-c37f-401a-b938-51cf219b9694",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "aba8602e5349b3c0be507267800e53faa7de9357e883d0c93db6dbbaac6a2441",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "d38b80916d8275be3bedc0cfc64067f5e2534cccfaf81412d54e2e9c05773602",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-38f3d338-9984-4e84-80aa-1351800d8c64",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "b64ca45caca1d71b1114dbebd2f2e64169da967be978e69b767b0a346d9293c3",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-807ad990-c37f-401a-b938-51cf219b9694",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "environment": "operational-review",
+        "target": "order-error",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-08fab5e6-3d66-4476-9770-d327bab7e573",
+    "baseSha": "63192cd8f1c147e42b9cc8f53cccf756911863f2",
+    "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+    "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "d38b80916d8275be3bedc0cfc64067f5e2534cccfaf81412d54e2e9c05773602",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-38f3d338-9984-4e84-80aa-1351800d8c64",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "8e301c312686805a3f34b665b037ee60779ac708e546e7102213f90e18c8c4ae",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "b64ca45caca1d71b1114dbebd2f2e64169da967be978e69b767b0a346d9293c3",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-807ad990-c37f-401a-b938-51cf219b9694",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "aba8602e5349b3c0be507267800e53faa7de9357e883d0c93db6dbbaac6a2441",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "d38b80916d8275be3bedc0cfc64067f5e2534cccfaf81412d54e2e9c05773602",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": "finding-38f3d338-9984-4e84-80aa-1351800d8c64",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+        "identity": "b64ca45caca1d71b1114dbebd2f2e64169da967be978e69b767b0a346d9293c3",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+            "path": "app-web/src/main/java/diag/NewAudit.java",
+            "startLine": 9,
+            "endLine": 9,
+            "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-807ad990-c37f-401a-b938-51cf219b9694",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "environment": "operational-review",
+        "target": "order-error",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+    "baseSha": "63192cd8f1c147e42b9cc8f53cccf756911863f2",
+    "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+    "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "4ea1b9a81fe8234b7bdf1285390e7c4d991d07e4a60699c4b26ec4a47c7e0e34",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-parameterized-message",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/ExternalFacade.java",
+        "status": "NOT_COVERED",
+        "reason": "日志门面调用或参数符号未能在固定源码中确定",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/GoodAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/OldAudit.java",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "88b2ed73c52902233c39c0e8b90842f1f2545c83ede234d49911efa6d1b1fcd0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.log-catch-throwable",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "8e301c312686805a3f34b665b037ee60779ac708e546e7102213f90e18c8c4ae",
+        "title": "日志消息使用运行时字符串拼接",
+        "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+        "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+        "evidence": [
+          {
+            "revision": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "        logger.warn(\"order=\" + id);",
+            "sourceUrl": null
+          }
+        ],
+        "details": {},
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/diag/OldAudit.java",
+        "identity": "aba8602e5349b3c0be507267800e53faa7de9357e883d0c93db6dbbaac6a2441",
+        "title": "捕获的异常仅记录消息，缺少堆栈",
+        "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+        "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+        "evidence": [
+          {
+            "revision": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+            "path": "app-web/src/main/java/diag/OldAudit.java",
+            "startLine": 10,
+            "endLine": 10,
+            "symbol": "diag/OldAudit/audit(org.slf4j.Logger,int)",
+            "fileDigest": "12f0ba213604c346ba05eefa76bb9d84e3088141de937dcda7d0b9a93560a8f7",
+            "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-09",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/diag/NewAudit.java",
+        "environment": "operational-review",
+        "target": "order-error",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-9659e08c-5b85-4fc7-947b-042f3400b0b7"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-38f3d338-9984-4e84-80aa-1351800d8c64",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-05"
+      ],
+      "ruleId": "SS-02-03-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.log-parameterized-message",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+      "assignmentCommitShas": [
+        "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e"
+      ],
+      "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+      "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+      "runId": "run-08fab5e6-3d66-4476-9770-d327bab7e573",
+      "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "title": "日志消息使用运行时字符串拼接",
+      "description": "日志门面的消息参数在日志级别过滤前进行拼接。",
+      "impact": "在日志输出时，字符串变量之间的拼接使用占位符的方式。",
+      "verification": "使用日志门面的消息模板或已登记的惰性接口，保留 Throwable 参数。",
+      "evidence": [
+        {
+          "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "path": "app-web/src/main/java/diag/NewAudit.java",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+          "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+          "anchorText": "        logger.warn(\"order=\" + id);",
+          "sourceUrl": null
+        }
+      ],
+      "details": {},
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+      "resolvedHeadSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+      "resolvedSnapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7d7753ef-3e19-40f2-87b0-f3f86b616303",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "changedAt": "2026-12-03T03:41:23.737794600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-08fab5e6-3d66-4476-9770-d327bab7e573",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "changedAt": "2026-12-03T03:41:26.140351700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+          "changedAt": "2026-12-03T03:41:26.441490Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+          "changedAt": "2026-12-03T03:41:28.680701600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-807ad990-c37f-401a-b938-51cf219b9694",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-09"
+      ],
+      "ruleId": "SS-02-03-09",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.log-catch-throwable",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+      "assignmentCommitShas": [
+        "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e"
+      ],
+      "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+      "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+      "runId": "run-08fab5e6-3d66-4476-9770-d327bab7e573",
+      "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "title": "捕获的异常仅记录消息，缺少堆栈",
+      "description": "日志提取当前 catch 参数的消息，日志调用末尾缺少该异常对象。",
+      "impact": "异常信息应该包括两类信息：案发现场信息和异常堆栈信息。如果不处理，那么通过关键字 throws 往上抛出。",
+      "verification": "把原 Throwable 作为日志门面的异常参数，并保留必要且已脱敏的操作上下文。",
+      "evidence": [
+        {
+          "revision": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "path": "app-web/src/main/java/diag/NewAudit.java",
+          "startLine": 9,
+          "endLine": 9,
+          "symbol": "diag/NewAudit/audit(org.slf4j.Logger,int)",
+          "fileDigest": "a77356eac54a4fd60b694ed2546bb6f83c85be4fb9a8176e33835f08e9a3343c",
+          "anchorText": "            logger.error(\"order {} failed: {}\", id, failure.getMessage());",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+      "resolvedHeadSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+      "resolvedSnapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-7d7753ef-3e19-40f2-87b0-f3f86b616303",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "changedAt": "2026-12-03T03:41:23.737794600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-08fab5e6-3d66-4476-9770-d327bab7e573",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "ed0384a3ab0d576945e1e8f07ebf8ad74b62653e",
+          "changedAt": "2026-12-03T03:41:26.140351700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+          "changedAt": "2026-12-03T03:41:26.441490Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-3dfef24f-b100-4778-b775-a35938ff2c98",
+          "snapshotId": "snapshot-5a6a4e93-e764-4f23-abe1-5109edb130dd",
+          "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+          "changedAt": "2026-12-03T03:41:28.680701600Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-9659e08c-5b85-4fc7-947b-042f3400b0b7",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-09",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "010bcdbc84c7d179540cc70fee51a2a31016abc7",
+      "environment": "operational-review",
+      "subjectPath": "app-web/src/main/java/diag/NewAudit.java",
+      "target": "order-error",
+      "comparisonGroup": "order-error",
+      "sourceRef": "review://logging/order",
+      "collectedAt": "2026-12-03T03:41:26.348598Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:41:26.390228400Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "order-error",
+        "reviewRef": "review://logging/order",
+        "observations": [
+          {
+            "criterionId": "diagnostic-context",
+            "decision": "SATISFIED",
+            "reference": "ci://logging/order-error-line",
+            "observedFact": "登记的业务订单序号可定位处理动作。"
+          },
+          {
+            "criterionId": "causality",
+            "decision": "SATISFIED",
+            "reference": "ci://logging/order-error-cause",
+            "observedFact": "失败对象保留堆栈，订单序号符合脱敏约定。"
+          }
+        ]
+      }
+    }
+  ]
+}

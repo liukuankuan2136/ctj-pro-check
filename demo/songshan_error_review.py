@@ -48,6 +48,10 @@ ERROR_REVIEW_CHECKLISTS = {
         criterion("exception-contract", "评审异常类型、名称、受检策略和领域语义是否符合调用约定。"),
         criterion("cause-chain", "核对新异常保留原因链，并区分通用抛出与框架边界统一捕获。"),
     ],
+    "SS-02-03-09": [
+        criterion("diagnostic-context", "核对异常场景使用足以追查的脱敏上下文，能定位业务操作和受影响范围。"),
+        criterion("causality", "核对实际日志 Throwable 因果链，或验证当前异常通过既有路径向上传播。"),
+    ],
     "SS-02-03-12": [
         criterion("input-and-failure", "用脱敏样例区分普通用户输入错误、系统故障和安全事件。"),
         criterion("log-level", "核对实际级别按系统告警口径反映用户错误及故障，普通非法输入按可解释路径记录。"),

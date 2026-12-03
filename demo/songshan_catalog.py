@@ -82,6 +82,22 @@ AUTOMATION = {
         "verification": "将调用移至日志门面，复扫确认原调用已移除。",
         "parameters": LOGGING_SOURCE_PARAMETERS,
     },
+    "SS-02-03-05": {
+        "detectorId": "java.log-parameterized-message",
+        "triggerCondition": "生产 Java 源码新增或变更可解析日志门面的消息参数",
+        "coverageBoundary": "检查 SLF4J、JCL 的受支持消息参数中直接字符串拼接，常量折叠和独立变参通过。依赖不可解析的候选调用标为未覆盖。",
+        "examples": ["logger.warn(\"order=\" + orderId) 命中", "logger.warn(\"order={}\", orderId) 通过"],
+        "verification": "使用门面支持的参数化模板，并确认原有异常因果处理保留。",
+        "parameters": LOGGING_SOURCE_PARAMETERS,
+    },
+    "SS-02-03-09": {
+        "detectorId": "java.log-catch-throwable",
+        "triggerCondition": "生产 Java 的 catch 修改可解析的门面调用，或收到相同范围的日志上下文评审",
+        "coverageBoundary": "定位仅提取当前捕获异常的消息、而未将原异常对象放在末尾的调用。上下文充分性、包装异常和实际向上抛出路径由评审核对。",
+        "examples": ["只记录 failure.getMessage() 命中", "记录脱敏上下文并附原 Throwable 通过源码分项"],
+        "verification": "检查实际处理或上抛路径，记录脱敏诊断上下文和 Throwable 的关联。",
+        "parameters": LOGGING_SOURCE_PARAMETERS,
+    },
     "SS-02-03-08": {
         "detectorId": "java.direct-console-log",
         "triggerCondition": "生产 Java 源码增加或变更标准流输出及直接打印堆栈的调用",

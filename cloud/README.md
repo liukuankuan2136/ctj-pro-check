@@ -69,6 +69,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 
 两条日志源码规则 `SS-02-03-01` 和 `SS-02-03-08` 默认检查模块的 `src/main/java` 源码。可用 `productionSourcePaths` 登记仓库相对的生产源码根，或用 `sourceExceptions` 登记获批的 CLI 和适配层文件的确切路径。[源码扫描和复验样例](../demo/api-examples/rule-executors-25-java-logging.json)
 
+同一源码范围可启用 `SS-02-03-05` 的日志消息拼接检查与 `SS-02-03-09` 的异常参数检查。后者的评审分项接受已脱敏诊断上下文与 Throwable 原因链或上抛路径的材料。[消息和异常上下文验收](../demo/api-examples/rule-executors-30-java-log-messages.json)
+
 MySQL 环境证据使用 `material.databaseScope` 匹配发布的数据库范围，并提供 `mysqlVersion`。`SS-05-01-14` 使用目标表的实际行数、容量、采集时间及统计口径。`SS-05-02-03` 使用索引元数据、脱敏聚合计数、选择性门槛及查询覆盖结论。`SS-05-02-08` 使用实际 EXPLAIN、查询参数和各表访问结果。采集、查询与分析均由提交证据的受控流程完成。[请求和响应样例](../demo/api-examples/rule-executors-24-mysql-plan-evidence.json)
 
 MySQL 索引计划可提交 `SS-05-02-05` 的实际排序和有效索引顺序、`SS-05-02-06` 的覆盖标志与实际回表次数、`SS-05-02-09` 的同样本列区分值和谓词分布。小数据排序例外附批准的行数范围，其他列序取舍附对照计划和审批引用。[索引计划验收](../demo/api-examples/rule-executors-28-mysql-index-evidence.json)

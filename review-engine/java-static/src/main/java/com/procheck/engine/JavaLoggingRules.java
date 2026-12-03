@@ -159,16 +159,16 @@ final class JavaLoggingRules {
         }
     }
 
-    private static String owner(Element element) {
+    static String owner(Element element) {
         return element != null && element.getEnclosingElement() instanceof TypeElement type
                 ? type.getQualifiedName().toString() : "";
     }
 
-    private static String simpleName(Tree expression) {
+    static String simpleName(Tree expression) {
         return expression instanceof MemberSelectTree member ? member.getIdentifier().toString() : expression.toString();
     }
 
-    private static boolean unresolved(JavaSource source, TreePath path) {
+    static boolean unresolved(JavaSource source, TreePath path) {
         var type = source.type(path);
         return type == null || type.getKind() == TypeKind.ERROR;
     }
