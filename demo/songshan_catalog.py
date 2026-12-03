@@ -308,6 +308,14 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-02-03-03": {
+        "evidenceProfile": "sensitive-log-retention@1",
+        "summary": "按合规登记的日志范围、目标环境实测留存及组织策略核对至少六个月、异机备份、恢复抽检与访问控制。",
+    },
+    "SS-02-03-11": {
+        "evidenceProfile": "production-log-volume@1",
+        "summary": "核对生产生效级别和实际 DEBUG、INFO 数据、同周期字节预算、临时 WARN 的配额和到期撤销。",
+    },
     "SS-05-03-02": {
         "evidenceProfile": "mysql-distinct-nulls@1",
         "summary": "核对目标 MySQL 的单列及多列 COUNT(DISTINCT) 实测和调用方计数，按同一组规范化元组与业务 NULL 组契约比较。",

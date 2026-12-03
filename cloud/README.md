@@ -67,6 +67,8 @@ Maven 生产制品证据 `SS-06-02-03` 以实际构建锁定和发布记录为�
 
 日志环境证据以 `material.logScope` 匹配发布目标。`SS-02-03-02` 接受实际活动目录、活动文件、归档清单及生效留存天数。`SS-02-03-04` 接受实际扩展文件、登记类型和用途。`SS-02-03-07` 接受实际 logger 拓扑及单次事件的输出记录，目标使用稳定的 `destinationKey`，记录位置使用唯一的 `recordRef`。
 
+`SS-02-03-03` 接受合规登记、带时区的实际归档窗口、异机备份与恢复抽检，以及生效访问控制的观察。`SS-02-03-11` 读取实际生效级别、代表性事件、同周期磁盘预算，以及临时 WARN 的负责人、配额和撤销观察。[生产日志证据验收](../demo/api-examples/rule-executors-31-production-log-evidence.json)
+
 两条日志源码规则 `SS-02-03-01` 和 `SS-02-03-08` 默认检查模块的 `src/main/java` 源码。可用 `productionSourcePaths` 登记仓库相对的生产源码根，或用 `sourceExceptions` 登记获批的 CLI 和适配层文件的确切路径。[源码扫描和复验样例](../demo/api-examples/rule-executors-25-java-logging.json)
 
 同一源码范围可启用 `SS-02-03-05` 的日志消息拼接检查与 `SS-02-03-09` 的异常参数检查。后者的评审分项接受已脱敏诊断上下文与 Throwable 原因链或上抛路径的材料。[消息和异常上下文验收](../demo/api-examples/rule-executors-30-java-log-messages.json)

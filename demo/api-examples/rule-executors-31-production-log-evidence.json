@@ -1,0 +1,2021 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "敏感操作记录保存",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「敏感操作记录保存」场景。",
+        "decision": "根据国家法律，网络运行状态、网络安全事件、个人敏感信息操作等相关记录，留存的日志不少于六个月，并且进行网络多机备份。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「敏感操作记录保存」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "sensitive-log-retention@1",
+        "summary": "按合规登记的日志范围、目标环境实测留存及组织策略核对至少六个月、异机备份、恢复抽检与访问控制。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "title": "生产日志级别与数量",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "RECOMMENDED",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「生产日志级别与数量」场景。",
+        "decision": "谨慎地记录日志。生产环境禁止输出 debug 日志；有选择地输出 info 日志；如果使用warn 来记录刚上线时的业务行为信息，一定要注意日志输出量的问题，避免把服务器磁盘撑爆，并记得及时删除这些观察日志。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「生产日志级别与数量」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "production-log-volume@1",
+        "summary": "核对生产生效级别和实际 DEBUG、INFO 数据、同周期字节预算、临时 WARN 的配额和到期撤销。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-7a18319a-2164-405e-9444-41b421ce10c6",
+    "currentSnapshotId": "snapshot-7a18319a-2164-405e-9444-41b421ce10c6",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/logback.xml",
+          "evidenceEnvironment": "controlled-production-observation",
+          "evidenceTarget": "orders-audit-log"
+        }
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/logback.xml",
+          "evidenceEnvironment": "controlled-production-observation",
+          "evidenceTarget": "orders-audit-log"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "title": "敏感操作记录保存",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "MANDATORY",
+          "page": 32,
+          "physicalPage": 35,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「敏感操作记录保存」场景。",
+        "decision": "根据国家法律，网络运行状态、网络安全事件、个人敏感信息操作等相关记录，留存的日志不少于六个月，并且进行网络多机备份。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「敏感操作记录保存」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "sensitive-log-retention@1",
+        "summary": "按合规登记的日志范围、目标环境实测留存及组织策略核对至少六个月、异机备份、恢复抽检与访问控制。"
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "title": "生产日志级别与数量",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 2,
+          "chapter": "异常日志",
+          "sectionCode": "2.03",
+          "section": "日志规约",
+          "level": "RECOMMENDED",
+          "page": 33,
+          "physicalPage": 36,
+          "parentRuleId": null
+        },
+        "capability": "ENVIRONMENT_REQUIRED",
+        "evidenceKinds": [
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及日志调用、日志配置和脱敏后的样例中的「生产日志级别与数量」场景。",
+        "decision": "谨慎地记录日志。生产环境禁止输出 debug 日志；有选择地输出 info 日志；如果使用warn 来记录刚上线时的业务行为信息，一定要注意日志输出量的问题，避免把服务器磁盘撑爆，并记得及时删除这些观察日志。",
+        "evidenceRequirement": "主要材料为日志调用、日志配置和脱敏后的样例。取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "triggerCondition": "变更涉及日志调用、日志配置和脱敏后的样例中的「生产日志级别与数量」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "production-log-volume@1",
+        "summary": "核对生产生效级别和实际 DEBUG、INFO 数据、同周期字节预算、临时 WARN 的配额和到期撤销。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T07:20:51.566495200Z"
+  },
+  "firstRun": {
+    "runId": "run-8c0393f0-e11d-4422-8876-08dc99a5b6ab",
+    "baseSha": "af9bb01e59f476c9f0a5d65dddd350f968e8642b",
+    "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+    "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "HIT",
+        "reason": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6b6728c627cc112fbe156d0061aad65a8ce6fdcd70c5bfa1fc5544e0eee98aa0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "HIT",
+        "reason": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1ca562d66134540511a47bb831fc4dc7061c9edbd9181bd6fadc0b2c633b47e1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "60964bf4226f3cff6a07827ee27056483b1806ebacc8b09470cf3f5fe4c286bf",
+        "title": "敏感操作记录保存",
+        "description": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+            "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-caef9219-ec7e-4a39-85d9-d0b86fbd3bce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "b35b39583ff171f3f5dcd39f3e876e1a0c08160d5ae326eaa31a3a49d77ccb37",
+        "title": "生产日志级别与数量",
+        "description": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+            "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bddda1bc-03e2-4edd-9c63-d3e0de0b63e7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "60964bf4226f3cff6a07827ee27056483b1806ebacc8b09470cf3f5fe4c286bf",
+        "title": "敏感操作记录保存",
+        "description": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+            "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-caef9219-ec7e-4a39-85d9-d0b86fbd3bce",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "b35b39583ff171f3f5dcd39f3e876e1a0c08160d5ae326eaa31a3a49d77ccb37",
+        "title": "生产日志级别与数量",
+        "description": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+            "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bddda1bc-03e2-4edd-9c63-d3e0de0b63e7",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "HIT",
+        "reason": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "baselineEvidenceIds": [
+          "evidence-49a858dd-2882-4faf-81ee-b406d19d1884"
+        ],
+        "headEvidenceIds": [
+          "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+          "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "HIT",
+        "reason": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "baselineEvidenceIds": [
+          "evidence-119acd5b-cf20-4780-ad3f-b86ff016e72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+          "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-49fe2361-e290-4cb4-aa16-9462cb3055ca",
+    "baseSha": "af9bb01e59f476c9f0a5d65dddd350f968e8642b",
+    "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+    "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "HIT",
+        "reason": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6b6728c627cc112fbe156d0061aad65a8ce6fdcd70c5bfa1fc5544e0eee98aa0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "HIT",
+        "reason": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1ca562d66134540511a47bb831fc4dc7061c9edbd9181bd6fadc0b2c633b47e1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "60964bf4226f3cff6a07827ee27056483b1806ebacc8b09470cf3f5fe4c286bf",
+        "title": "敏感操作记录保存",
+        "description": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+            "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-caef9219-ec7e-4a39-85d9-d0b86fbd3bce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "b35b39583ff171f3f5dcd39f3e876e1a0c08160d5ae326eaa31a3a49d77ccb37",
+        "title": "生产日志级别与数量",
+        "description": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+            "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bddda1bc-03e2-4edd-9c63-d3e0de0b63e7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "60964bf4226f3cff6a07827ee27056483b1806ebacc8b09470cf3f5fe4c286bf",
+        "title": "敏感操作记录保存",
+        "description": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+            "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-caef9219-ec7e-4a39-85d9-d0b86fbd3bce",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/logback.xml",
+        "identity": "b35b39583ff171f3f5dcd39f3e876e1a0c08160d5ae326eaa31a3a49d77ccb37",
+        "title": "生产日志级别与数量",
+        "description": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "evidence": [
+          {
+            "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+            "path": "app-web/src/main/resources/logback.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+            "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+            "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-bddda1bc-03e2-4edd-9c63-d3e0de0b63e7",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "HIT",
+        "reason": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+        "baselineEvidenceIds": [
+          "evidence-49a858dd-2882-4faf-81ee-b406d19d1884"
+        ],
+        "headEvidenceIds": [
+          "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+          "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "HIT",
+        "reason": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+        "baselineEvidenceIds": [
+          "evidence-119acd5b-cf20-4780-ad3f-b86ff016e72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+          "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-fdd59bb3-dd08-4aa8-ac80-d95368d5753a",
+    "baseSha": "af9bb01e59f476c9f0a5d65dddd350f968e8642b",
+    "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+    "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "PASS",
+        "reason": "连续归档满足 6 个月，异机备份、恢复抽检和访问控制均有依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "6b6728c627cc112fbe156d0061aad65a8ce6fdcd70c5bfa1fc5544e0eee98aa0",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-03",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "status": "PASS",
+        "reason": "生效级别、代表性日志输出、磁盘预算和临时 WARN 撤销均已核对",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "1ca562d66134540511a47bb831fc4dc7061c9edbd9181bd6fadc0b2c633b47e1",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要目标构建、部署或运行环境的证据，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "PASS",
+        "reason": "连续归档满足 6 个月，异机备份、恢复抽检和访问控制均有依据",
+        "baselineEvidenceIds": [
+          "evidence-49a858dd-2882-4faf-81ee-b406d19d1884"
+        ],
+        "headEvidenceIds": [
+          "evidence-4c8de66b-25e4-4e05-8123-2b0c4b831326"
+        ]
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "PASS",
+        "reason": "生效级别、代表性日志输出、磁盘预算和临时 WARN 撤销均已核对",
+        "baselineEvidenceIds": [
+          "evidence-119acd5b-cf20-4780-ad3f-b86ff016e72f"
+        ],
+        "headEvidenceIds": [
+          "evidence-b0e4eefc-d418-4ec6-9c26-00283a39d95b"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-bddda1bc-03e2-4edd-9c63-d3e0de0b63e7",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-11"
+      ],
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "runId": "run-49fe2361-e290-4cb4-aa16-9462cb3055ca",
+      "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "title": "生产日志级别与数量",
+      "description": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+      "impact": "谨慎地记录日志。生产环境禁止输出 debug 日志；有选择地输出 info 日志；如果使用warn 来记录刚上线时的业务行为信息，一定要注意日志输出量的问题，避免把服务器磁盘撑爆，并记得及时删除这些观察日志。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "path": "app-web/src/main/resources/logback.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+          "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+          "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-fdd59bb3-dd08-4aa8-ac80-d95368d5753a",
+      "resolvedHeadSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+      "resolvedSnapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8c0393f0-e11d-4422-8876-08dc99a5b6ab",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "changedAt": "2026-12-03T07:20:52.621567500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-49fe2361-e290-4cb4-aa16-9462cb3055ca",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "changedAt": "2026-12-03T07:20:53.051026Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-52012cd9-4a37-4603-a40b-c4227f90d6df",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+          "changedAt": "2026-12-03T07:20:53.332141100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fdd59bb3-dd08-4aa8-ac80-d95368d5753a",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+          "changedAt": "2026-12-03T07:20:54.346602200Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-caef9219-ec7e-4a39-85d9-d0b86fbd3bce",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-02-03-03"
+      ],
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "runId": "run-49fe2361-e290-4cb4-aa16-9462cb3055ca",
+      "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "title": "敏感操作记录保存",
+      "description": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+      "impact": "根据国家法律，网络运行状态、网络安全事件、个人敏感信息操作等相关记录，留存的日志不少于六个月，并且进行网络多机备份。",
+      "verification": "取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+      "evidence": [
+        {
+          "revision": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "path": "app-web/src/main/resources/logback.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "629bc6a49b60d0ae3255141e42f70adaefaff78943eb555735a979f42de223c9",
+          "anchorText": "<configuration><root level=\"DEBUG\"/></configuration>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+          "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-fdd59bb3-dd08-4aa8-ac80-d95368d5753a",
+      "resolvedHeadSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+      "resolvedSnapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8c0393f0-e11d-4422-8876-08dc99a5b6ab",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "changedAt": "2026-12-03T07:20:52.614893700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-49fe2361-e290-4cb4-aa16-9462cb3055ca",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+          "changedAt": "2026-12-03T07:20:53.051026Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-52012cd9-4a37-4603-a40b-c4227f90d6df",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+          "changedAt": "2026-12-03T07:20:53.333133700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fdd59bb3-dd08-4aa8-ac80-d95368d5753a",
+          "snapshotId": "snapshot-96cd2b0f-8fb4-428e-a96b-6afd7ef1a852",
+          "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+          "changedAt": "2026-12-03T07:20:54.346602200Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-03f67c57-ab30-44d9-96f4-0f66b8a87d89",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "sensitive-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-03",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:51.648100300Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整备份拓扑、恢复抽检或生效访问控制证据",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "operationsPolicyRef": "policy://security/classified-logging",
+        "applicabilityConfirmed": true,
+        "classifiedScopeRef": "policy://security/orders-audit",
+        "inventoryRef": "audit://retention/orders",
+        "archiveWindowVerified": true,
+        "policyRetentionMonths": 6,
+        "policyTimeZone": "Asia/Shanghai",
+        "archiveObservedThrough": "2026-11-30T08:00:00Z",
+        "oldestContinuousArchive": "2026-05-30T08:00:00Z",
+        "primaryArchiveNode": "archive-primary",
+        "backupInventoryRef": "audit://backup-topology/orders",
+        "backupCopies": [
+          {
+            "nodeKey": "archive-remote",
+            "backupRef": "audit://backups/host-remote",
+            "verifiedCompleteCopy": true,
+            "restoreOutcome": "MISSING",
+            "restoreRef": "audit://restore/remote"
+          }
+        ],
+        "backupTopologyComplete": true,
+        "accessControlObserved": true,
+        "accessControlRef": "audit://permissions/archive-orders",
+        "accessMatchesPolicy": true
+      }
+    },
+    {
+      "evidenceId": "evidence-e5495f13-26f5-4b51-b1a7-d996fde5a2d6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "profile": "production-log-volume@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-11",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:51.663083800Z",
+      "status": "NOT_COVERED",
+      "reason": "需要完整日志样本、可确认的 DEBUG 生效状态及临时 WARN 撤销验证",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "effectiveLevelsRef": "audit://logging/effective-root",
+        "productionScopeConfirmed": true,
+        "samplingRef": "audit://logging/representative-hour",
+        "diskBudgetRef": "policy://ops/logging-bytes",
+        "infoPolicyRef": "policy://ops/info-samples",
+        "debugEvents": 0,
+        "sampleBytes": 10000,
+        "budgetSampleBytes": 10000,
+        "infoSelectionRespected": true,
+        "sampleEndedAt": "2026-11-30T08:00:00Z",
+        "temporaryWarn": [
+          {
+            "changeRef": "change://orders/warn-probe",
+            "ownerRef": "team://orders/maintainer",
+            "removalDueAt": "2026-11-30T06:30:00Z",
+            "sampleBytes": 500,
+            "approvedSampleBytes": 500,
+            "removalVerified": false,
+            "removalVerificationRef": "audit://logging/removal"
+          }
+        ],
+        "samplesComplete": true,
+        "effectiveDebugEnabled": false
+      }
+    },
+    {
+      "evidenceId": "evidence-19adc4b1-05af-4bfd-aa7c-c27199370db5",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "sensitive-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "sandbox-report",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-03",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.064867200Z",
+      "status": "HIT",
+      "reason": "连续归档未达到策略 7 个月，应覆盖至 2026-04-30T08:00:00Z",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "operationsPolicyRef": "policy://security/classified-logging",
+        "applicabilityConfirmed": true,
+        "classifiedScopeRef": "policy://security/orders-audit",
+        "inventoryRef": "audit://retention/orders",
+        "archiveWindowVerified": true,
+        "policyRetentionMonths": 7,
+        "policyTimeZone": "Asia/Shanghai",
+        "archiveObservedThrough": "2026-11-30T08:00:00Z",
+        "oldestContinuousArchive": "2026-05-30T08:00:00Z",
+        "primaryArchiveNode": "archive-primary",
+        "backupInventoryRef": "audit://backup-topology/orders",
+        "backupCopies": [
+          {
+            "nodeKey": "archive-remote",
+            "backupRef": "audit://backups/host-remote",
+            "verifiedCompleteCopy": true,
+            "restoreOutcome": "PASSED",
+            "restoreRef": "audit://restore/remote"
+          }
+        ],
+        "backupTopologyComplete": true,
+        "accessControlObserved": true,
+        "accessControlRef": "audit://permissions/archive-orders",
+        "accessMatchesPolicy": true
+      }
+    },
+    {
+      "evidenceId": "evidence-9ec86317-d91c-47fa-9da6-4f5b5385ba3e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "profile": "production-log-volume@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "sandbox-report",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-11",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.081425300Z",
+      "status": "HIT",
+      "reason": "采样输出 10001 字节超过同周期磁盘预算 10000 字节",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "effectiveLevelsRef": "audit://logging/effective-root",
+        "productionScopeConfirmed": true,
+        "samplingRef": "audit://logging/representative-hour",
+        "diskBudgetRef": "policy://ops/logging-bytes",
+        "infoPolicyRef": "policy://ops/info-samples",
+        "debugEvents": 0,
+        "sampleBytes": 10001,
+        "budgetSampleBytes": 10000,
+        "infoSelectionRespected": true,
+        "sampleEndedAt": "2026-11-30T08:00:00Z",
+        "temporaryWarn": [
+          {
+            "changeRef": "change://orders/warn-probe",
+            "ownerRef": "team://orders/maintainer",
+            "removalDueAt": "2026-11-30T06:30:00Z",
+            "sampleBytes": 500,
+            "approvedSampleBytes": 500,
+            "removalVerified": true,
+            "removalVerificationRef": "audit://logging/removal"
+          }
+        ],
+        "samplesComplete": true,
+        "effectiveDebugEnabled": false
+      }
+    },
+    {
+      "evidenceId": "evidence-49a858dd-2882-4faf-81ee-b406d19d1884",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "sensitive-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "af9bb01e59f476c9f0a5d65dddd350f968e8642b",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-03",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.097901900Z",
+      "status": "PASS",
+      "reason": "连续归档满足 6 个月，异机备份、恢复抽检和访问控制均有依据",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "operationsPolicyRef": "policy://security/classified-logging",
+        "applicabilityConfirmed": true,
+        "classifiedScopeRef": "policy://security/orders-audit",
+        "inventoryRef": "audit://retention/orders",
+        "archiveWindowVerified": true,
+        "policyRetentionMonths": 6,
+        "policyTimeZone": "Asia/Shanghai",
+        "archiveObservedThrough": "2026-11-30T08:00:00Z",
+        "oldestContinuousArchive": "2026-05-30T08:00:00Z",
+        "primaryArchiveNode": "archive-primary",
+        "backupInventoryRef": "audit://backup-topology/orders",
+        "backupCopies": [
+          {
+            "nodeKey": "archive-remote",
+            "backupRef": "audit://backups/host-remote",
+            "verifiedCompleteCopy": true,
+            "restoreOutcome": "PASSED",
+            "restoreRef": "audit://restore/remote"
+          }
+        ],
+        "backupTopologyComplete": true,
+        "accessControlObserved": true,
+        "accessControlRef": "audit://permissions/archive-orders",
+        "accessMatchesPolicy": true
+      }
+    },
+    {
+      "evidenceId": "evidence-119acd5b-cf20-4780-ad3f-b86ff016e72f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "profile": "production-log-volume@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "af9bb01e59f476c9f0a5d65dddd350f968e8642b",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-11",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.114854Z",
+      "status": "PASS",
+      "reason": "生效级别、代表性日志输出、磁盘预算和临时 WARN 撤销均已核对",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "effectiveLevelsRef": "audit://logging/effective-root",
+        "productionScopeConfirmed": true,
+        "samplingRef": "audit://logging/representative-hour",
+        "diskBudgetRef": "policy://ops/logging-bytes",
+        "infoPolicyRef": "policy://ops/info-samples",
+        "debugEvents": 0,
+        "sampleBytes": 10000,
+        "budgetSampleBytes": 10000,
+        "infoSelectionRespected": true,
+        "sampleEndedAt": "2026-11-30T08:00:00Z",
+        "temporaryWarn": [
+          {
+            "changeRef": "change://orders/warn-probe",
+            "ownerRef": "team://orders/maintainer",
+            "removalDueAt": "2026-11-30T06:30:00Z",
+            "sampleBytes": 500,
+            "approvedSampleBytes": 500,
+            "removalVerified": true,
+            "removalVerificationRef": "audit://logging/removal"
+          }
+        ],
+        "samplesComplete": true,
+        "effectiveDebugEnabled": false
+      }
+    },
+    {
+      "evidenceId": "evidence-3fee2559-6eba-4caa-b7f8-139fb354622d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "sensitive-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-03",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.131311100Z",
+      "status": "HIT",
+      "reason": "连续归档未达到策略 6 个月，应覆盖至 2026-05-30T08:00:00Z。已核查备份拓扑，缺少异机的完整备份",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "operationsPolicyRef": "policy://security/classified-logging",
+        "applicabilityConfirmed": true,
+        "classifiedScopeRef": "policy://security/orders-audit",
+        "inventoryRef": "audit://retention/orders",
+        "archiveWindowVerified": true,
+        "policyRetentionMonths": 6,
+        "policyTimeZone": "Asia/Shanghai",
+        "archiveObservedThrough": "2026-11-30T08:00:00Z",
+        "oldestContinuousArchive": "2026-05-30T08:00:01Z",
+        "primaryArchiveNode": "archive-primary",
+        "backupInventoryRef": "audit://backup-topology/orders",
+        "backupCopies": [
+          {
+            "nodeKey": "archive-primary",
+            "backupRef": "audit://backups/host-remote",
+            "verifiedCompleteCopy": true,
+            "restoreOutcome": "PASSED",
+            "restoreRef": "audit://restore/remote"
+          }
+        ],
+        "backupTopologyComplete": true,
+        "accessControlObserved": true,
+        "accessControlRef": "audit://permissions/archive-orders",
+        "accessMatchesPolicy": true
+      }
+    },
+    {
+      "evidenceId": "evidence-42dd82d6-c6e4-4bdb-aa2e-8488435e8c99",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "profile": "production-log-volume@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "2a669c0d963ef51f143a77b3eedb612b2c030d90",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-11",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:52.149157600Z",
+      "status": "HIT",
+      "reason": "生产范围观察到 2 条 DEBUG 日志。实际观察到临时 WARN 到期后仍生效：change://orders/warn-probe",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "effectiveLevelsRef": "audit://logging/effective-root",
+        "productionScopeConfirmed": true,
+        "samplingRef": "audit://logging/representative-hour",
+        "diskBudgetRef": "policy://ops/logging-bytes",
+        "infoPolicyRef": "policy://ops/info-samples",
+        "debugEvents": 2,
+        "sampleBytes": 10000,
+        "budgetSampleBytes": 10000,
+        "infoSelectionRespected": true,
+        "sampleEndedAt": "2026-11-30T08:00:00Z",
+        "temporaryWarn": [
+          {
+            "changeRef": "change://orders/warn-probe",
+            "ownerRef": "team://orders/maintainer",
+            "removalDueAt": "2026-11-30T06:30:00Z",
+            "sampleBytes": 500,
+            "approvedSampleBytes": 500,
+            "removalVerified": false,
+            "removalVerificationRef": "audit://logging/removal",
+            "observedStillActive": true,
+            "continuedObservationRef": "audit://logging/expired-warn"
+          }
+        ],
+        "samplesComplete": true,
+        "effectiveDebugEnabled": true
+      }
+    },
+    {
+      "evidenceId": "evidence-4c8de66b-25e4-4e05-8123-2b0c4b831326",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-03",
+      "ruleVersion": "1.7.0",
+      "profile": "sensitive-log-retention@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-03",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:53.884080300Z",
+      "status": "PASS",
+      "reason": "连续归档满足 6 个月，异机备份、恢复抽检和访问控制均有依据",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "operationsPolicyRef": "policy://security/classified-logging",
+        "applicabilityConfirmed": true,
+        "classifiedScopeRef": "policy://security/orders-audit",
+        "inventoryRef": "audit://retention/orders",
+        "archiveWindowVerified": true,
+        "policyRetentionMonths": 6,
+        "policyTimeZone": "Asia/Shanghai",
+        "archiveObservedThrough": "2026-11-30T08:00:00Z",
+        "oldestContinuousArchive": "2026-05-30T08:00:00Z",
+        "primaryArchiveNode": "archive-primary",
+        "backupInventoryRef": "audit://backup-topology/orders",
+        "backupCopies": [
+          {
+            "nodeKey": "archive-remote",
+            "backupRef": "audit://backups/host-remote",
+            "verifiedCompleteCopy": true,
+            "restoreOutcome": "PASSED",
+            "restoreRef": "audit://restore/remote"
+          }
+        ],
+        "backupTopologyComplete": true,
+        "accessControlObserved": true,
+        "accessControlRef": "audit://permissions/archive-orders",
+        "accessMatchesPolicy": true
+      }
+    },
+    {
+      "evidenceId": "evidence-b0e4eefc-d418-4ec6-9c26-00283a39d95b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-02-03-11",
+      "ruleVersion": "1.7.0",
+      "profile": "production-log-volume@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "app-web",
+      "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+      "environment": "controlled-production-observation",
+      "subjectPath": "app-web/src/main/resources/logback.xml",
+      "target": "orders-audit-log",
+      "comparisonGroup": "orders-audit-log",
+      "sourceRef": "audit://fixture/SS-02-03-11",
+      "collectedAt": "2026-12-03T07:18:51.569495Z",
+      "validUntil": "2026-12-03T08:20:51.569495Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T07:20:53.898234400Z",
+      "status": "PASS",
+      "reason": "生效级别、代表性日志输出、磁盘预算和临时 WARN 撤销均已核对",
+      "material": {
+        "logScope": "orders-audit-log",
+        "observationMethod": "LIVE",
+        "effectiveLevelsRef": "audit://logging/effective-root",
+        "productionScopeConfirmed": true,
+        "samplingRef": "audit://logging/representative-hour",
+        "diskBudgetRef": "policy://ops/logging-bytes",
+        "infoPolicyRef": "policy://ops/info-samples",
+        "debugEvents": 0,
+        "sampleBytes": 10000,
+        "budgetSampleBytes": 10000,
+        "infoSelectionRespected": true,
+        "sampleEndedAt": "2026-11-30T08:00:00Z",
+        "temporaryWarn": [
+          {
+            "changeRef": "change://orders/warn-probe",
+            "ownerRef": "team://orders/maintainer",
+            "removalDueAt": "2026-11-30T06:30:00Z",
+            "sampleBytes": 500,
+            "approvedSampleBytes": 500,
+            "removalVerified": true,
+            "removalVerificationRef": "audit://logging/removal"
+          }
+        ],
+        "samplesComplete": true,
+        "effectiveDebugEnabled": false
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-52012cd9-4a37-4603-a40b-c4227f90d6df",
+    "headSha": "11e184f8807482f8243b9837f0ad2d7feaf9bfe9",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-02-03-03",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-49a858dd-2882-4faf-81ee-b406d19d1884"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-02-03-11",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/logback.xml",
+        "environment": "controlled-production-observation",
+        "target": "orders-audit-log",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-119acd5b-cf20-4780-ad3f-b86ff016e72f"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

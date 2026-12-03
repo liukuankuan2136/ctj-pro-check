@@ -24,6 +24,7 @@ import mysql_constraint_fixture
 import mysql_index_evidence_fixture
 import mysql_query_evidence_fixture
 import java_log_message_fixture
+import production_log_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -43,7 +44,7 @@ RULE_IDS = {BRACE_RULE, DECIMAL_RULE, POOL_RULE, FINALLY_RULE}
 ENUM_RULE = "SS-01-01-18"
 LONG_RULE = "SS-01-02-02"
 SOURCE_ONLY = "SS-01-01-05"
-ENVIRONMENT = "SS-02-03-03"
+ENVIRONMENT = "SS-01-03-10"
 MYSQL_RULE = "SS-05-02-01"
 PARENT = "SS-01-01-17"
 DEV_SECOND = "local-verification-second-developer"
@@ -1792,6 +1793,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             java_log_message_fixture.verify_messages(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-production-logs-") as directory:
+        app = Cloud(Path(directory), initializer=production_log_fixture.initialize)
+        try:
+            app.start()
+            production_log_fixture.verify_production_logs(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

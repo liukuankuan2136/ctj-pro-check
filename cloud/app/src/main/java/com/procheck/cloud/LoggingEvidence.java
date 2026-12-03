@@ -2,7 +2,9 @@ package com.procheck.cloud;
 
 import com.procheck.cloud.EvidenceChecks.Verdict;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -121,6 +123,152 @@ final class LoggingEvidence {
             return uncovered("日志继承开启时需要独立输出目标的设计依据");
         }
         return new Verdict("PASS", "同一事件在各目标各输出一次");
+    }
+
+    static Verdict sensitiveOperationRetention(Map<String, Object> material) {
+        text(material, "operationsPolicyRef");
+        text(material, "classifiedScopeRef");
+        if (!flag(material, "applicabilityConfirmed") || !observed(material)) {
+            return uncovered("需要合规负责人确认适用范围及目标环境归档材料");
+        }
+        text(material, "inventoryRef");
+        if (!flag(material, "archiveWindowVerified")) {
+            return uncovered("日志归档清单不足以验证实际留存窗口");
+        }
+        long months = Math.max(6L, count(material, "policyRetentionMonths"));
+        if (months > 1200) {
+            throw Problem.bad("策略留存月份超出支持范围");
+        }
+        var end = timestamp(material, "archiveObservedThrough");
+        var oldest = timestamp(material, "oldestContinuousArchive");
+        if (oldest.isAfter(end)) {
+            throw Problem.bad("最早归档时间晚于观察截止时间");
+        }
+        Instant cutoff;
+        try {
+            var zone = ZoneId.of(text(material, "policyTimeZone"));
+            cutoff = end.atZone(zone).minusMonths(months).toInstant();
+        } catch (java.time.DateTimeException invalid) {
+            throw Problem.bad("留存策略的时区或观察截止时间无效");
+        }
+        var failures = new ArrayList<String>();
+        if (oldest.isAfter(cutoff)) {
+            failures.add("连续归档未达到策略 " + months + " 个月，应覆盖至 " + cutoff);
+        }
+        String primary = text(material, "primaryArchiveNode");
+        text(material, "backupInventoryRef");
+        boolean restoreSample = false;
+        boolean independentCopy = false;
+        for (var backup : objects(material.get("backupCopies"))) {
+            String target = text(backup, "nodeKey");
+            text(backup, "backupRef");
+            if (primary.equals(target) || !flag(backup, "verifiedCompleteCopy")) {
+                continue;
+            }
+            independentCopy = true;
+            String restore = text(backup, "restoreOutcome");
+            switch (restore) {
+                case "PASSED" -> {
+                    text(backup, "restoreRef");
+                    restoreSample = true;
+                }
+                case "FAILED" -> {
+                    text(backup, "restoreRef");
+                    failures.add("独立归档 " + target + " 的恢复抽检失败");
+                }
+                case "MISSING" -> { }
+                default -> throw Problem.bad("无法识别日志恢复抽检结果");
+            }
+        }
+        boolean completeBackups = flag(material, "backupTopologyComplete");
+        if (!independentCopy && completeBackups) {
+            failures.add("已核查备份拓扑，缺少异机的完整备份");
+        }
+        boolean accessRead = flag(material, "accessControlObserved");
+        if (accessRead) {
+            text(material, "accessControlRef");
+            if (!flag(material, "accessMatchesPolicy")) {
+                failures.add("归档访问权限与已生效的适用策略不一致");
+            }
+        }
+        if (!failures.isEmpty()) {
+            return new Verdict("HIT", String.join("。", failures));
+        }
+        if (!completeBackups || !restoreSample || !accessRead) {
+            return uncovered("缺少完整备份拓扑、恢复抽检或生效访问控制证据");
+        }
+        return new Verdict("PASS", "连续归档满足 " + months + " 个月，异机备份、恢复抽检和访问控制均有依据");
+    }
+
+    static Verdict productionVolume(Map<String, Object> material) {
+        text(material, "effectiveLevelsRef");
+        if (!text(material, "observationMethod").equals("LIVE") || !flag(material, "productionScopeConfirmed")) {
+            return uncovered("需要目标生产范围的生效级别及实际日志事件采样");
+        }
+        text(material, "samplingRef");
+        text(material, "diskBudgetRef");
+        text(material, "infoPolicyRef");
+        var failures = new ArrayList<String>();
+        long debug = count(material, "debugEvents");
+        if (debug > 0) {
+            failures.add("生产范围观察到 " + debug + " 条 DEBUG 日志");
+        }
+        long emitted = count(material, "sampleBytes");
+        long budget = count(material, "budgetSampleBytes");
+        if (budget == 0) {
+            throw Problem.bad("同采样周期日志字节预算必须为正整数");
+        }
+        if (emitted > budget) {
+            failures.add("采样输出 " + emitted + " 字节超过同周期磁盘预算 " + budget + " 字节");
+        }
+        if (!flag(material, "infoSelectionRespected")) {
+            failures.add("实际 INFO 采样包含登记策略之外的事件");
+        }
+        var end = timestamp(material, "sampleEndedAt");
+        boolean missingWarnRecord = false;
+        for (var temporary : objects(material.get("temporaryWarn"))) {
+            String name = text(temporary, "changeRef");
+            text(temporary, "ownerRef");
+            var removal = timestamp(temporary, "removalDueAt");
+            long warn = count(temporary, "sampleBytes");
+            long cap = count(temporary, "approvedSampleBytes");
+            if (warn > cap) {
+                failures.add("临时 WARN 超出已登记采样配额：" + name);
+            }
+            boolean removed = flag(temporary, "removalVerified");
+            if (removed) {
+                text(temporary, "removalVerificationRef");
+            } else if (!end.isBefore(removal) && Boolean.TRUE.equals(temporary.get("observedStillActive"))) {
+                text(temporary, "continuedObservationRef");
+                failures.add("实际观察到临时 WARN 到期后仍生效：" + name);
+            } else {
+                missingWarnRecord = true;
+            }
+        }
+        if (!failures.isEmpty()) {
+            return new Verdict("HIT", String.join("。", failures));
+        }
+        if (!flag(material, "samplesComplete") || flag(material, "effectiveDebugEnabled")
+                || missingWarnRecord) {
+            return uncovered("需要完整日志样本、可确认的 DEBUG 生效状态及临时 WARN 撤销验证");
+        }
+        return new Verdict("PASS", "生效级别、代表性日志输出、磁盘预算和临时 WARN 撤销均已核对");
+    }
+
+    private static Instant timestamp(Map<String, Object> material, String field) {
+        try {
+            return Instant.parse(text(material, field));
+        } catch (DateTimeParseException e) {
+            throw Problem.bad("日志观察时间必须使用 ISO-8601：" + field);
+        }
+    }
+
+    private static long count(Map<String, Object> data, String field) {
+        var raw = data.get(field);
+        if ((raw instanceof Integer || raw instanceof Long) && ((Number) raw).longValue() >= 0) {
+            return ((Number) raw).longValue();
+        }
+        throw Problem.bad("日志证据字段必须是非负整数 " + field);
     }
 
     private record Delivery(String destination, String location) {}
