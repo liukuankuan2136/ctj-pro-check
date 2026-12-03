@@ -8,7 +8,7 @@ from songshan_code_review import CODE_REVIEW_CHECKLISTS
 from songshan_design_review import DESIGN_REVIEW_CHECKLISTS
 from songshan_error_review import ERROR_REVIEW_CHECKLISTS
 from songshan_mysql_review import MYSQL_REVIEW_CHECKLISTS
-from songshan_mysql_ddl import MYSQL_DDL_AUTOMATION, MYSQL_VARCHAR_REVIEW
+from songshan_mysql_ddl import MYSQL_DDL_AUTOMATION, MYSQL_DDL_REVIEW
 from songshan_review_checklists import REVIEW_CHECKLISTS
 from songshan_naming_review import NAMING_REVIEW_CHECKLISTS, WORDING_REVIEW_CHECKLISTS
 from collections import Counter
@@ -368,7 +368,7 @@ EVIDENCE_PROFILES = {
     },
 }
 CHECKLISTS = (REVIEW_CHECKLISTS | NAMING_REVIEW_CHECKLISTS | WORDING_REVIEW_CHECKLISTS | CODE_REVIEW_CHECKLISTS
-              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS | MYSQL_VARCHAR_REVIEW)
+              | DESIGN_REVIEW_CHECKLISTS | ERROR_REVIEW_CHECKLISTS | MYSQL_REVIEW_CHECKLISTS | MYSQL_DDL_REVIEW)
 EVIDENCE_PROFILES.update({
     rule: {"evidenceProfile": "review-checklist@1", "reviewChecklist": criteria,
            "coverageBoundary": AUTOMATION.get(rule, {}).get(

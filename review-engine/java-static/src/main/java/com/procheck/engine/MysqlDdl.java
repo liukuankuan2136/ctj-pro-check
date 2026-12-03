@@ -4,6 +4,7 @@ import com.procheck.engine.MysqlSqlFile.Token;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** 提取静态 MySQL 表声明、字段及索引，未读取的 DDL 单独保留覆盖缺口。 */
 final class MysqlDdl {
@@ -13,6 +14,8 @@ final class MysqlDdl {
     record Name(Role role, String owner, Token token) {}
     record Column(String table, Token name, List<Token> definition) {}
     record Index(String table, IndexKind kind, Token name, List<List<Token>> terms, int line) {}
+    record ForeignKey(String table, List<String> columns, String referencedTable,
+                      List<String> referencedColumns, List<String> actions, Token declaration) {}
 
     private record Qualified(String schema, Token name, int end) {
         String identity() { return schema.isEmpty() ? name.spelling() : schema + "." + name.spelling(); }
@@ -21,7 +24,9 @@ final class MysqlDdl {
     final List<Name> names = new ArrayList<>();
     final List<Column> columns = new ArrayList<>();
     final List<Index> indexes = new ArrayList<>();
+    final List<ForeignKey> foreignKeys = new ArrayList<>();
     boolean incomplete;
+    boolean foreignKeysIncomplete;
     boolean triggered;
 
     private MysqlDdl() {}
@@ -178,7 +183,11 @@ final class MysqlDdl {
                 type++;
             }
         }
-        if (has(tokens, type, "FOREIGN", "CHECK", "FULLTEXT", "SPATIAL")) {
+        if (has(tokens, type, "FOREIGN")) {
+            addForeignKey(table, tokens, type);
+            return;
+        }
+        if (has(tokens, type, "CHECK", "FULLTEXT", "SPATIAL")) {
             return;
         }
         if (has(tokens, type, "PRIMARY", "UNIQUE", "KEY", "INDEX")) {
@@ -193,6 +202,70 @@ final class MysqlDdl {
             names.add(new Name(Role.COLUMN, table, first));
         }
         columns.add(new Column(table, first, List.copyOf(tokens.subList(head + 1, tokens.size()))));
+        if (tokens.subList(head + 1, tokens.size()).stream().anyMatch(token -> token.keyword("REFERENCES"))) {
+            foreignKeysIncomplete = true;
+        }
+    }
+
+    private void addForeignKey(String table, List<Token> tokens, int start) {
+        int open = start + 2;
+        if (identifier(tokens, open) != null) {
+            open++;
+        }
+        int close = closingParen(tokens, open);
+        var target = close >= 0 && has(tokens, close + 1, "REFERENCES") ? qualified(tokens, close + 2) : null;
+        int targetClose = target == null ? -1 : closingParen(tokens, target.end());
+        if (!has(tokens, start + 1, "KEY") || targetClose < 0) {
+            foreignKeysIncomplete = true;
+            return;
+        }
+        var columns = foreignKeyColumns(tokens, open, close);
+        var referencedColumns = foreignKeyColumns(tokens, target.end(), targetClose);
+        var actions = foreignKeyActions(tokens, targetClose + 1);
+        if (columns.isEmpty() || referencedColumns.size() != columns.size() || actions == null) {
+            foreignKeysIncomplete = true;
+            return;
+        }
+        foreignKeys.add(new ForeignKey(table, columns, target.identity(), referencedColumns, actions, tokens.get(start)));
+    }
+
+    private static List<String> foreignKeyColumns(List<Token> tokens, int open, int close) {
+        var parts = split(tokens.subList(open + 1, close));
+        if (parts.stream().anyMatch(part -> part.size() != 1 || !part.get(0).identifier())) {
+            return List.of();
+        }
+        return parts.stream().map(part -> part.get(0).spelling()).toList();
+    }
+
+    private static List<String> foreignKeyActions(List<Token> tokens, int start) {
+        int next = start;
+        if (has(tokens, next, "MATCH") && has(tokens, next + 1, "FULL", "PARTIAL", "SIMPLE")) {
+            next += 2;
+        }
+        var actions = new ArrayList<String>();
+        while (next < tokens.size()) {
+            if (!has(tokens, next, "ON") || !has(tokens, next + 1, "DELETE", "UPDATE")) {
+                return null;
+            }
+            String operation = tokens.get(next + 1).spelling().toUpperCase(Locale.ROOT);
+            next += 2;
+            int length;
+            if (has(tokens, next, "CASCADE", "RESTRICT")) {
+                length = 1;
+            } else if (has(tokens, next, "SET") && has(tokens, next + 1, "NULL", "DEFAULT")
+                    || has(tokens, next, "NO") && has(tokens, next + 1, "ACTION")) {
+                length = 2;
+            } else {
+                return null;
+            }
+            var action = tokens.subList(next, next + length).stream().map(Token::spelling).toList();
+            if (actions.stream().anyMatch(previous -> previous.startsWith(operation + " "))) {
+                return null;
+            }
+            actions.add(operation + " " + String.join(" ", action).toUpperCase(Locale.ROOT));
+            next += length;
+        }
+        return actions.stream().sorted().toList();
     }
 
     private void addIndex(String table, List<Token> tokens, int start) {

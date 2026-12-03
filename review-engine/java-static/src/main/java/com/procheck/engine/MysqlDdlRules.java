@@ -9,9 +9,12 @@ import com.procheck.engine.Review.Result;
 
 import java.math.BigInteger;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 final class MysqlDdlRules {
@@ -21,6 +24,7 @@ final class MysqlDdlRules {
         final List<Hit> hits = new ArrayList<>();
         boolean triggered;
         boolean unknown;
+        String unknownReason;
     }
 
     abstract static class DdlDetector implements Detector {
@@ -37,12 +41,14 @@ final class MysqlDdlRules {
                     var head = revision(input, input.git().head(), path);
                     if (base.unknown) {
                         out.raw.addAll(head.hits);
-                        out.mark(path, "NOT_COVERED", "基准的 MySQL 声明不完整，无法确认新增范围");
+                        out.mark(path, "NOT_COVERED", Objects.requireNonNullElse(base.unknownReason,
+                                "基准的 MySQL 声明不完整，无法确认新增范围"));
                     } else if (head.unknown) {
                         if (!head.hits.isEmpty()) {
                             out.compare(path, base.hits, head.hits);
                         }
-                        out.mark(path, "NOT_COVERED", "部分 MySQL DDL 或命名依据无法由静态文本确认");
+                        out.mark(path, "NOT_COVERED", Objects.requireNonNullElse(head.unknownReason,
+                                "部分 MySQL DDL 或命名依据无法由静态文本确认"));
                     } else if (base.triggered || head.triggered) {
                         out.compare(path, base.hits, head.hits);
                     } else {
@@ -90,6 +96,53 @@ final class MysqlDdlRules {
                             revision, path, text, token.line(), identity));
                 }
             }
+        }
+    }
+
+    static final class ReservedNames extends DdlDetector {
+        @Override public String id() { return "mysql.ddl-reserved-names"; }
+
+        @Override void check(Input input, String revision, String path, String text, MysqlDdl model, Evaluation out) {
+            if (!model.triggered) {
+                return;
+            }
+            var version = (String) input.parameters().get("mysqlKeywordVersion");
+            var reference = (String) input.parameters().get("mysqlKeywordSource");
+            List<?> words = (List<?>) input.parameters().getOrDefault("mysqlReservedWords", List.of());
+            if (version == null || !version.matches("[0-9]+\\.[0-9]+(\\.[0-9]+)?")
+                    || reference == null || words.isEmpty()) {
+                out.unknown = true;
+                out.unknownReason = "需要绑定目标 MySQL 版本、保留字清单及来源";
+                return;
+            }
+            var keywords = new HashSet<String>();
+            words.forEach(word -> keywords.add(word.toString().toUpperCase(Locale.ROOT)));
+            for (var name : model.names) {
+                examine(name.role().name(), name.owner(), name.token(), keywords, version, reference,
+                        revision, path, text, out);
+            }
+            for (var index : model.indexes) {
+                if (index.name() != null && (index.kind() != MysqlDdl.IndexKind.PRIMARY
+                        || !index.name().spelling().equalsIgnoreCase("PRIMARY"))) {
+                    examine("INDEX", index.table(), index.name(), keywords, version, reference,
+                            revision, path, text, out);
+                }
+            }
+        }
+
+        private static void examine(String role, String owner, Token token, Set<String> keywords,
+                                    String version, String reference, String revision, String path,
+                                    String text, Evaluation out) {
+            String word = token.spelling().toUpperCase(Locale.ROOT);
+            if (!keywords.contains(word)) {
+                return;
+            }
+            String identity = role + ":" + owner + ":" + word;
+            var location = Review.evidence(revision, path, text, token.line(), token.line(), identity);
+            out.hits.add(new Hit("ddl-reserved-name:" + identity, "MySQL 标识符使用保留字",
+                    "目标 MySQL " + version + " 的关键字清单将 " + token.spelling() + " 列为保留字。",
+                    "改用含义明确的物理标识符，同时更新迁移及调用方。", List.of(location), List.of(location),
+                    null, null, Map.of("mysqlVersion", version, "keywordSource", reference, "reservedWord", word)));
         }
     }
 
@@ -151,6 +204,32 @@ final class MysqlDdlRules {
             out.hits.add(hit("ddl-index:" + index.kind() + ":" + symbol, "MySQL 索引名称不符合约定",
                     detail, "按索引类型及字段顺序调整名称，并复核迁移影响。",
                     revision, path, text, index.name().line(), symbol));
+        }
+    }
+
+    static final class ForeignKeys extends DdlDetector {
+        @Override public String id() { return "mysql.ddl-foreign-key"; }
+
+        @Override void check(Input input, String revision, String path, String text, MysqlDdl model, Evaluation out) {
+            List<?> external = (List<?>) input.parameters().getOrDefault("externalSchemaTables", List.of());
+            out.unknown |= model.foreignKeysIncomplete;
+            for (var foreign : model.foreignKeys) {
+                if (external.contains(foreign.table())) {
+                    continue;
+                }
+                String identity = foreign.table() + "(" + String.join(",", foreign.columns()) + ") → "
+                        + foreign.referencedTable() + "(" + String.join(",", foreign.referencedColumns()) + ")";
+                String actions = foreign.actions().isEmpty() ? "使用默认约束行为" : String.join("、", foreign.actions());
+                var location = Review.evidence(revision, path, text, foreign.declaration().line(),
+                        foreign.declaration().line(), identity);
+                out.hits.add(new Hit("ddl-foreign-key:" + identity + ":" + actions,
+                        "业务表定义了外键", identity + "，" + actions + "。",
+                        "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+                        List.of(location), List.of(location), null, null,
+                        Map.of("table", foreign.table(), "columns", foreign.columns(), "referencedTable",
+                                foreign.referencedTable(), "referencedColumns", foreign.referencedColumns(),
+                                "actions", foreign.actions())));
+            }
         }
     }
 

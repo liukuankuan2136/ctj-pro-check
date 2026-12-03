@@ -24,6 +24,7 @@ public final class StaticDetectors {
                 new JavaMethodOrder.OverloadGrouping(), new JavaMethodOrder.ReadingOrder(),
                 new MysqlDdlRules.IdentifierShape(), new MysqlDdlRules.IndexNaming(), new MysqlDdlRules.VarcharLength(),
                 new JavaLoggingRules.LoggingBackend(), new JavaLoggingRules.DirectConsole(),
-                new JavaTestRules.SourceDirectory());
+                new JavaTestRules.SourceDirectory(),
+                new MysqlDdlRules.ReservedNames(), new MysqlDdlRules.ForeignKeys());
     }
 }

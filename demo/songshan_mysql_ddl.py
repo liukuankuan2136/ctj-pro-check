@@ -4,6 +4,26 @@ from songshan_review_checklists import criterion
 
 
 MYSQL_DDL_AUTOMATION = {
+    "SS-05-01-04": {
+        "detectorId": "mysql.ddl-reserved-names",
+        "triggerCondition": "MySQL 模块新增或重命名静态 DDL 中的标识符",
+        "coverageBoundary": "按发布快照登记的 MySQL 版本、清单来源和保留字检查定义中的库、表、列及可见索引。反引号不改变标识符，缺少版本清单时未覆盖。",
+        "examples": ["目标版本清单把 RANGE 标为保留字，列名 `range` 命中", "range_start 通过"],
+        "verification": "采用其他物理标识符，核对影响到的 SQL 和 mapper。结论随发布快照保留关键字来源。",
+        "parameters": {
+            "mysqlKeywordVersion": {"type": "TEXT", "required": False},
+            "mysqlKeywordSource": {"type": "TEXT", "required": False},
+            "mysqlReservedWords": {"type": "TEXTS", "required": False},
+        },
+    },
+    "SS-05-03-06": {
+        "detectorId": "mysql.ddl-foreign-key",
+        "triggerCondition": "MySQL 模块修改表外键迁移，或收到关联完整性方案评审",
+        "coverageBoundary": "识别 CREATE TABLE 和 ALTER TABLE ADD 中有可解析引用目标的 FOREIGN KEY，以及级联动作和列。外部模式按确切表名登记例外。动态、内联或无法完整识别的外键保留覆盖缺口。",
+        "examples": ["内部表新增 FOREIGN KEY 及 ON DELETE CASCADE 命中", "应用层关联和登记的外部物理表通过源码分项"],
+        "verification": "核对外键声明和受影响列，调整为已评审的应用层完整性方案，或核实外部模式依据。",
+        "parameters": {"externalSchemaTables": {"type": "TEXTS", "required": False}},
+    },
     "SS-05-01-02": {
         "detectorId": "mysql.ddl-identifier-shape",
         "triggerCondition": "MySQL 模块修改静态 SQL 中的库、表或字段声明",
@@ -30,10 +50,15 @@ MYSQL_DDL_AUTOMATION = {
     },
 }
 
-MYSQL_VARCHAR_REVIEW = {
+MYSQL_DDL_REVIEW = {
     "SS-05-01-08": [
         criterion("data-and-access-shape", "引用真实或受控的长度分布、行结构与访问模式，说明字符串的业务上界。"),
         criterion("storage-layout", "按主键访问和索引影响核对 VARCHAR、TEXT 或关联表拆分的方案。",
                   "已批准保留现有结构，提供对应的读写限制、索引影响和审批依据。"),
+    ],
+    "SS-05-03-06": [
+        criterion("relation-ownership", "记录各关联列的所有方、维护路径以及更新或删除时的完整性策略。"),
+        criterion("constraint-exceptions", "复核应用层策略和迁移，确认保留的外部约束以及级联行为均有依据。",
+                  "对必须兼容的外部模式登记确切表名、依赖方、删除约束和批准记录。"),
     ],
 }

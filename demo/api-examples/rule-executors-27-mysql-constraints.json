@@ -1,0 +1,2459 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "数据库保留字",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「数据库保留字」场景。",
+        "decision": "禁用保留字，如 desc、range、match、delayed 等，请参考 MySQL 官方保留字。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按发布快照登记的 MySQL 版本、清单来源和保留字检查定义中的库、表、列及可见索引。反引号不改变标识符，缺少版本清单时未覆盖。",
+        "verification": "采用其他物理标识符，核对影响到的 SQL 和 mapper。结论随发布快照保留关键字来源。",
+        "triggerCondition": "MySQL 模块新增或重命名静态 DDL 中的标识符",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "目标版本清单把 RANGE 标为保留字，列名 `range` 命中",
+          "range_start 通过"
+        ],
+        "parameters": {
+          "mysqlKeywordVersion": {
+            "type": "TEXT",
+            "required": false
+          },
+          "mysqlKeywordSource": {
+            "type": "TEXT",
+            "required": false
+          },
+          "mysqlReservedWords": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-reserved-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，符合模块适用条件",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-reserved-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-reserved-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-reserved-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-reserved-names",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "title": "外键与级联策略",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「外键与级联策略」场景。",
+        "decision": "不得使用外键与级联，一切外键概念必须在应用层解决。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 记录各关联列的所有方、维护路径以及更新或删除时的完整性策略。 复核应用层策略和迁移，确认保留的外部约束以及级联行为均有依据。",
+        "coverageBoundary": "识别 CREATE TABLE 和 ALTER TABLE ADD 中有可解析引用目标的 FOREIGN KEY，以及级联动作和列。外部模式按确切表名登记例外。动态、内联或无法完整识别的外键保留覆盖缺口。",
+        "verification": "核对外键声明和受影响列，调整为已评审的应用层完整性方案，或核实外部模式依据。",
+        "triggerCondition": "MySQL 模块修改表外键迁移，或收到关联完整性方案评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "内部表新增 FOREIGN KEY 及 ON DELETE CASCADE 命中",
+          "应用层关联和登记的外部物理表通过源码分项"
+        ],
+        "parameters": {
+          "externalSchemaTables": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "relation-ownership",
+            "fact": "记录各关联列的所有方、维护路径以及更新或删除时的完整性策略。"
+          },
+          {
+            "criterionId": "constraint-exceptions",
+            "fact": "复核应用层策略和迁移，确认保留的外部约束以及级联行为均有依据。",
+            "exceptionCondition": "对必须兼容的外部模式登记确切表名、依赖方、删除约束和批准记录。"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-foreign-key",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-foreign-key",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-foreign-key",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-foreign-key",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "NOT_APPLICABLE",
+            "activationStatus": "NOT_APPLICABLE",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "模块技术栈不适用",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "mysql.ddl-foreign-key",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "ledger-mybatis"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-255cf8f9-c91e-4302-ad93-191a582d77c1",
+    "currentSnapshotId": "snapshot-255cf8f9-c91e-4302-ad93-191a582d77c1",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "mysqlKeywordVersion": "8.0.36",
+          "mysqlKeywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "mysqlReservedWords": [
+            "RANGE",
+            "DESC"
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "ledger-mybatis",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "externalSchemaTables": [
+            "partner.shipment"
+          ],
+          "evidenceSubject": "ledger-mybatis/schema/new.sql",
+          "evidenceEnvironment": "controlled-ddl-review",
+          "evidenceTarget": "order-relations"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "数据库保留字",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.01",
+          "section": "建表规约",
+          "level": "MANDATORY",
+          "page": 38,
+          "physicalPage": 41,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 版本、表 DDL 和迁移记录中的「数据库保留字」场景。",
+        "decision": "禁用保留字，如 desc、range、match、delayed 等，请参考 MySQL 官方保留字。",
+        "evidenceRequirement": "主要材料为MySQL 版本、表 DDL 和迁移记录。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。",
+        "coverageBoundary": "按发布快照登记的 MySQL 版本、清单来源和保留字检查定义中的库、表、列及可见索引。反引号不改变标识符，缺少版本清单时未覆盖。",
+        "verification": "采用其他物理标识符，核对影响到的 SQL 和 mapper。结论随发布快照保留关键字来源。",
+        "triggerCondition": "MySQL 模块新增或重命名静态 DDL 中的标识符",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "目标版本清单把 RANGE 标为保留字，列名 `range` 命中",
+          "range_start 通过"
+        ],
+        "parameters": {
+          "mysqlKeywordVersion": {
+            "type": "TEXT",
+            "required": false
+          },
+          "mysqlKeywordSource": {
+            "type": "TEXT",
+            "required": false
+          },
+          "mysqlReservedWords": {
+            "type": "TEXTS",
+            "required": false
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "title": "外键与级联策略",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 5,
+          "chapter": "MySQL 数据库",
+          "sectionCode": "5.03",
+          "section": "SQL 语句",
+          "level": "MANDATORY",
+          "page": 41,
+          "physicalPage": 44,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "REVIEW"
+        ],
+        "applicability": "模块登记为 MySQL，且变更涉及MySQL 查询、目标环境、样本数据与执行结果中的「外键与级联策略」场景。",
+        "decision": "不得使用外键与级联，一切外键概念必须在应用层解决。",
+        "evidenceRequirement": "主要材料为MySQL 查询、目标环境、样本数据与执行结果。结合调用方、模块职责和设计约束人工判定，保留评审依据。 明确核对 记录各关联列的所有方、维护路径以及更新或删除时的完整性策略。 复核应用层策略和迁移，确认保留的外部约束以及级联行为均有依据。",
+        "coverageBoundary": "识别 CREATE TABLE 和 ALTER TABLE ADD 中有可解析引用目标的 FOREIGN KEY，以及级联动作和列。外部模式按确切表名登记例外。动态、内联或无法完整识别的外键保留覆盖缺口。",
+        "verification": "核对外键声明和受影响列，调整为已评审的应用层完整性方案，或核实外部模式依据。",
+        "triggerCondition": "MySQL 模块修改表外键迁移，或收到关联完整性方案评审",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "内部表新增 FOREIGN KEY 及 ON DELETE CASCADE 命中",
+          "应用层关联和登记的外部物理表通过源码分项"
+        ],
+        "parameters": {
+          "externalSchemaTables": {
+            "type": "TEXTS",
+            "required": false
+          },
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "stack": "MYSQL",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "evidenceProfile": "review-checklist@1",
+        "reviewChecklist": [
+          {
+            "criterionId": "relation-ownership",
+            "fact": "记录各关联列的所有方、维护路径以及更新或删除时的完整性策略。"
+          },
+          {
+            "criterionId": "constraint-exceptions",
+            "fact": "复核应用层策略和迁移，确认保留的外部约束以及级联行为均有依据。",
+            "exceptionCondition": "对必须兼容的外部模式登记确切表名、依赖方、删除约束和批准记录。"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE",
+          "MYSQL"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T03:18:04.512304200Z"
+  },
+  "firstRun": {
+    "runId": "run-c207c5d7-4109-4917-8991-441c2b296b4a",
+    "baseSha": "f2fd345a852106f6c4d6840ebf90e1371ce51e5f",
+    "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+    "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "ffe900afceaba8d883154e1ae12aa35b335f010a4d2daf025ebf558b0d0a3868",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": "finding-8cea7ef8-7fe8-44aa-9e48-847c1c696722",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "2c619111420a6957e53bcf4ac64c5d598f5a05717398da5ca1f995ca09995d8a",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "73d55a50ded9cde8765a96910da0dd7568b8f5cfb086d32197377c86bed68e8b",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4da22ef6-8812-403b-940d-2cb989ae5353",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "6dce68bc756ab8a09a2a2247ffcd106d1f928b258977dc60fe598cb7fcf19877",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "ffe900afceaba8d883154e1ae12aa35b335f010a4d2daf025ebf558b0d0a3868",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": "finding-8cea7ef8-7fe8-44aa-9e48-847c1c696722",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "73d55a50ded9cde8765a96910da0dd7568b8f5cfb086d32197377c86bed68e8b",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4da22ef6-8812-403b-940d-2cb989ae5353",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "environment": "controlled-ddl-review",
+        "target": "order-relations",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-dba26c74-ffd5-4283-8ca8-aca622c7b909",
+    "baseSha": "f2fd345a852106f6c4d6840ebf90e1371ce51e5f",
+    "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+    "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+    "status": "PARTIAL",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "ffe900afceaba8d883154e1ae12aa35b335f010a4d2daf025ebf558b0d0a3868",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": "finding-8cea7ef8-7fe8-44aa-9e48-847c1c696722",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "2c619111420a6957e53bcf4ac64c5d598f5a05717398da5ca1f995ca09995d8a",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "73d55a50ded9cde8765a96910da0dd7568b8f5cfb086d32197377c86bed68e8b",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4da22ef6-8812-403b-940d-2cb989ae5353",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "6dce68bc756ab8a09a2a2247ffcd106d1f928b258977dc60fe598cb7fcf19877",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "ffe900afceaba8d883154e1ae12aa35b335f010a4d2daf025ebf558b0d0a3868",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 3,
+            "endLine": 3,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": "finding-8cea7ef8-7fe8-44aa-9e48-847c1c696722",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/new.sql",
+        "identity": "73d55a50ded9cde8765a96910da0dd7568b8f5cfb086d32197377c86bed68e8b",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+            "path": "ledger-mybatis/schema/new.sql",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": "finding-4da22ef6-8812-403b-940d-2cb989ae5353",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "environment": "controlled-ddl-review",
+        "target": "order-relations",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": []
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-6bf768d0-d90d-486a-8c94-7414048f8731",
+    "baseSha": "f2fd345a852106f6c4d6840ebf90e1371ce51e5f",
+    "headSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+    "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-05-01-04",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "2c619111420a6957e53bcf4ac64c5d598f5a05717398da5ca1f995ca09995d8a",
+        "title": "MySQL 标识符使用保留字",
+        "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+        "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+        "evidence": [
+          {
+            "revision": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "COLUMN:order_item:RANGE",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  `range` INT,",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "mysqlVersion": "8.0.36",
+          "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+          "reservedWord": "RANGE"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "subjectPath": "ledger-mybatis/schema/old.sql",
+        "identity": "6dce68bc756ab8a09a2a2247ffcd106d1f928b258977dc60fe598cb7fcf19877",
+        "title": "业务表定义了外键",
+        "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+        "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+        "evidence": [
+          {
+            "revision": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+            "path": "ledger-mybatis/schema/old.sql",
+            "startLine": 6,
+            "endLine": 6,
+            "symbol": "order_item(supplier_id) → supplier(id)",
+            "fileDigest": "1c09ddfd7ace227709673e6384b28b3f09ea62afa3c5264ee673b9acb9a12503",
+            "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "referencedTable": "supplier",
+          "actions": [
+            "DELETE CASCADE"
+          ],
+          "table": "order_item",
+          "columns": [
+            "supplier_id"
+          ],
+          "referencedColumns": [
+            "id"
+          ],
+          "coverageAspect": "source"
+        },
+        "relatedRules": [],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-05-03-06",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "environment": "controlled-ddl-review",
+        "target": "order-relations",
+        "status": "PASS",
+        "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-b3898ffb-55db-4f74-bd84-dfb7c2d963a3"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-4da22ef6-8812-403b-940d-2cb989ae5353",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-03-06"
+      ],
+      "ruleId": "SS-05-03-06",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-foreign-key",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+      "assignmentCommitShas": [
+        "8f2003ad37b13a48a6352e0dd96e8314858e5a13"
+      ],
+      "subjectPath": "ledger-mybatis/schema/new.sql",
+      "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+      "runId": "run-dba26c74-ffd5-4283-8ca8-aca622c7b909",
+      "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "title": "业务表定义了外键",
+      "description": "order_item(supplier_id) → supplier(id)，DELETE CASCADE。",
+      "impact": "不得使用外键与级联，一切外键概念必须在应用层解决。",
+      "verification": "核对应用层关联维护方案。外部模式使用确切表名登记并保留评审依据。",
+      "evidence": [
+        {
+          "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "path": "ledger-mybatis/schema/new.sql",
+          "startLine": 5,
+          "endLine": 5,
+          "symbol": "order_item(supplier_id) → supplier(id)",
+          "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+          "anchorText": "  CONSTRAINT fk_supplier FOREIGN KEY (supplier_id) REFERENCES supplier(id) ON DELETE CASCADE",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "referencedTable": "supplier",
+        "actions": [
+          "DELETE CASCADE"
+        ],
+        "table": "order_item",
+        "columns": [
+          "supplier_id"
+        ],
+        "referencedColumns": [
+          "id"
+        ],
+        "coverageAspect": "source"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-6bf768d0-d90d-486a-8c94-7414048f8731",
+      "resolvedHeadSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+      "resolvedSnapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c207c5d7-4109-4917-8991-441c2b296b4a",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "changedAt": "2026-12-03T03:18:05.430255300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dba26c74-ffd5-4283-8ca8-aca622c7b909",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "changedAt": "2026-12-03T03:18:06.358248600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-83b77050-8da1-4855-92ec-e423130f0c47",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "f4818395a3878408c782c1acb55255cd9123a1f5",
+          "changedAt": "2026-12-03T03:18:06.612368700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6bf768d0-d90d-486a-8c94-7414048f8731",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+          "changedAt": "2026-12-03T03:18:08.369567600Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-8cea7ef8-7fe8-44aa-9e48-847c1c696722",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-05-01-04"
+      ],
+      "ruleId": "SS-05-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": "mysql.ddl-reserved-names",
+      "detectorVersion": "1",
+      "moduleKey": "ledger-mybatis",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+      "assignmentCommitShas": [
+        "8f2003ad37b13a48a6352e0dd96e8314858e5a13"
+      ],
+      "subjectPath": "ledger-mybatis/schema/new.sql",
+      "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+      "runId": "run-dba26c74-ffd5-4283-8ca8-aca622c7b909",
+      "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "title": "MySQL 标识符使用保留字",
+      "description": "目标 MySQL 8.0.36 的关键字清单将 range 列为保留字。",
+      "impact": "禁用保留字，如 desc、range、match、delayed 等，请参考 MySQL 官方保留字。",
+      "verification": "改用含义明确的物理标识符，同时更新迁移及调用方。",
+      "evidence": [
+        {
+          "revision": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "path": "ledger-mybatis/schema/new.sql",
+          "startLine": 3,
+          "endLine": 3,
+          "symbol": "COLUMN:order_item:RANGE",
+          "fileDigest": "0884631b86d06c2f50a66df331869ce67fd2de387ea7cc9a00df405865436165",
+          "anchorText": "  `range` INT,",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "mysqlVersion": "8.0.36",
+        "keywordSource": "fixture://mysql-8.0.36/minimal-reserved-words",
+        "reservedWord": "RANGE"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-6bf768d0-d90d-486a-8c94-7414048f8731",
+      "resolvedHeadSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+      "resolvedSnapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c207c5d7-4109-4917-8991-441c2b296b4a",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "changedAt": "2026-12-03T03:18:05.414505900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-dba26c74-ffd5-4283-8ca8-aca622c7b909",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "8f2003ad37b13a48a6352e0dd96e8314858e5a13",
+          "changedAt": "2026-12-03T03:18:06.355719Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-83b77050-8da1-4855-92ec-e423130f0c47",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "f4818395a3878408c782c1acb55255cd9123a1f5",
+          "changedAt": "2026-12-03T03:18:06.612368700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-6bf768d0-d90d-486a-8c94-7414048f8731",
+          "snapshotId": "snapshot-21ecab68-e55e-4c25-a4f0-03e8ca02f67b",
+          "headSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+          "changedAt": "2026-12-03T03:18:08.369567600Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-b3898ffb-55db-4f74-bd84-dfb7c2d963a3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-05-03-06",
+      "ruleVersion": "1.7.0",
+      "profile": "review-checklist@1",
+      "kind": "REVIEW",
+      "moduleKey": "ledger-mybatis",
+      "headSha": "034f6ece5ee09f2ef2d2825ab431de0ee8e2c8a8",
+      "environment": "controlled-ddl-review",
+      "subjectPath": "ledger-mybatis/schema/new.sql",
+      "target": "order-relations",
+      "comparisonGroup": "order-relations",
+      "sourceRef": "review://order-relations",
+      "collectedAt": "2026-12-03T03:18:07.622084Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T03:18:07.673066Z",
+      "status": "PASS",
+      "reason": "所有登记的评审判项都有通过或已批准例外的依据",
+      "material": {
+        "reviewScope": "order-relations",
+        "reviewRef": "review://order-relations",
+        "observations": [
+          {
+            "criterionId": "relation-ownership",
+            "decision": "SATISFIED",
+            "reference": "review://order/service-ownership",
+            "observedFact": "订单服务维护供应商引用并在删除前核对活跃引用。"
+          },
+          {
+            "criterionId": "constraint-exceptions",
+            "decision": "APPROVED_EXCEPTION",
+            "reference": "review://order/supplier-migration",
+            "observedFact": "仅合作方外部模式保留原有引用约束。",
+            "approvalRef": "approval://external/partner-shipment"
+          }
+        ]
+      }
+    }
+  ],
+  "missingDictionary": {
+    "runId": "run-e1c2fa8e-f77e-41d9-9aef-2436db4eda5d",
+    "snapshotId": "snapshot-255cf8f9-c91e-4302-ad93-191a582d77c1",
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "NOT_COVERED",
+        "reason": "需要绑定目标 MySQL 版本、保留字清单及来源",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9ae3b472cc1612b73fe9bb38dc1520e90ba5c655d0ee1f319826ae3ac7704a4d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "需要绑定目标 MySQL 版本、保留字清单及来源",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9ae3b472cc1612b73fe9bb38dc1520e90ba5c655d0ee1f319826ae3ac7704a4d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "NOT_COVERED",
+        "reason": "需要绑定目标 MySQL 版本、保留字清单及来源",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "9ae3b472cc1612b73fe9bb38dc1520e90ba5c655d0ee1f319826ae3ac7704a4d",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  },
+  "incompleteRecheck": {
+    "runId": "run-83b77050-8da1-4855-92ec-e423130f0c47",
+    "headSha": "f4818395a3878408c782c1acb55255cd9123a1f5",
+    "coverage": [
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "READY",
+        "detectorExecuted": true,
+        "fingerprint": "61912290a0abe173fda4ae692fc3e0256910612f255ad7e423aa23fce60581e7",
+        "aspect": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-reserved-names",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/approved.sql",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "部分 MySQL DDL 或命名依据无法由静态文本确认",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/old.sql",
+        "status": "HIT",
+        "reason": "待审提交存在原始命中",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": "ledger-mybatis/schema/new.sql",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f7f1242b3bf59312d72f6c233468303057ffc5e867939da0f88a110c28f371ad",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-05-03-06",
+        "ruleVersion": "1.7.0",
+        "detectorId": "mysql.ddl-foreign-key",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "模块技术栈不适用",
+        "activationStatus": "NOT_APPLICABLE",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ]
+  }
+}

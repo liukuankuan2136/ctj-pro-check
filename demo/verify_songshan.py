@@ -20,6 +20,7 @@ import layout_fixture
 import logging_evidence_fixture
 import java_logging_fixture
 import test_scope_fixture
+import mysql_constraint_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1757,6 +1758,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             test_scope_fixture.verify_scope(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-mysql-constraints-") as directory:
+        app = Cloud(Path(directory), initializer=mysql_constraint_fixture.initialize,
+                    extra_environment={"PROCHECK_DEMO_MYSQL": "true"})
+        try:
+            app.start()
+            mysql_constraint_fixture.verify_constraints(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 
