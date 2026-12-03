@@ -1876,8 +1876,7 @@ def self_review(base):
         try:
             app.start()
             app.publish(app.snapshot(), [binding(rule, None) for rule in sorted(RULE_IDS)])
-            # 从最早的验收基准审查整个开发分支时，需要为逐文件类型解析预留时间。
-            run = app.runtime(app.scan(), timeout=360)
+            run = app.runtime(app.scan(), timeout=120)
             print(json.dumps({"selfReviewRunId": run["runId"], "baseSha": run["baseSha"], "headSha": run["headSha"],
                               "snapshotId": run["snapshotId"], "status": run["status"],
                               "rawHits": len(run["rawHits"]), "newHits": len(run["newHits"]),
