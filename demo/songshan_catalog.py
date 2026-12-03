@@ -440,6 +440,14 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "calendar-leap-day@1",
         "summary": "输入闰日跨入目标平年的实际结果，引用业务约定的月底、次日或明确指定日期。",
     },
+    "SS-01-06-19": {
+        "evidenceProfile": "map-null-contract@1",
+        "summary": "在目标 JDK 记录 Map 实现、TreeMap 比较器、空键和空值的实际 put，以及调用方约定和真实处置结果。",
+    },
+    "SS-01-06-20": {
+        "evidenceProfile": "collection-order-contract@1",
+        "summary": "同组元素以不同输入顺序多次实际遍历，按调用方的插入顺序、比较规则、稳定排序或重复遍历约定验证。",
+    },
     "SS-01-03-10": {
         "evidenceProfile": "effective-editor-format@1",
         "summary": "引用同一提交的有效编辑器设置、配置来源和未经过 Git 转换的代表性文件保存样本。",

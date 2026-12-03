@@ -1,0 +1,2534 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "title": "不同 Map 的空键值约束",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「不同 Map 的空键值约束」场景。",
+        "decision": "高度注意 Map 类集合 K/V 能不能存储 null 值的情况，如下表格：集合类 Key Value Super 说明Hashtable 不允许为 null 不允许为 null Dictionary 线程安全ConcurrentHashMap 不允许为 null 不允许为 null AbstractMap 锁分段技术（JDK8:CAS）TreeMap 不允许为 null 允许为 null AbstractMap 线程不安全HashMap 允许为 n…",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「不同 Map 的空键值约束」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "map-null-contract@1",
+        "summary": "在目标 JDK 记录 Map 实现、TreeMap 比较器、空键和空值的实际 put，以及调用方约定和真实处置结果。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "title": "顺序与稳定性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "REFERENCE",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「顺序与稳定性」场景。",
+        "decision": "合理利用好集合的有序性(sort)和稳定性(order)，避免集合的无序性(unsort)和不稳定性(unorder)带来的负面影响。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「顺序与稳定性」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "collection-order-contract@1",
+        "summary": "同组元素以不同输入顺序多次实际遍历，按调用方的插入顺序、比较规则、稳定排序或重复遍历约定验证。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-81de825f-722d-4ecf-977f-d8bfacd50ce8",
+    "currentSnapshotId": "snapshot-81de825f-722d-4ecf-977f-d8bfacd50ce8",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/CollectionContract.java",
+          "evidenceEnvironment": "controlled-collections-ci",
+          "evidenceTarget": "catalog-write-and-traverse"
+        }
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/CollectionContract.java",
+          "evidenceEnvironment": "controlled-collections-ci",
+          "evidenceTarget": "catalog-write-and-traverse"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "title": "不同 Map 的空键值约束",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "RECOMMENDED",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「不同 Map 的空键值约束」场景。",
+        "decision": "高度注意 Map 类集合 K/V 能不能存储 null 值的情况，如下表格：集合类 Key Value Super 说明Hashtable 不允许为 null 不允许为 null Dictionary 线程安全ConcurrentHashMap 不允许为 null 不允许为 null AbstractMap 锁分段技术（JDK8:CAS）TreeMap 不允许为 null 允许为 null AbstractMap 线程不安全HashMap 允许为 n…",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「不同 Map 的空键值约束」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "map-null-contract@1",
+        "summary": "在目标 JDK 记录 Map 实现、TreeMap 比较器、空键和空值的实际 put，以及调用方约定和真实处置结果。"
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "title": "顺序与稳定性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.06",
+          "section": "集合处理",
+          "level": "REFERENCE",
+          "page": 16,
+          "physicalPage": 19,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「顺序与稳定性」场景。",
+        "decision": "合理利用好集合的有序性(sort)和稳定性(order)，避免集合的无序性(unsort)和不稳定性(unorder)带来的负面影响。",
+        "evidenceRequirement": "主要材料为集合类型、访问方式、输入样例与顺序契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及集合类型、访问方式、输入样例与顺序契约中的「顺序与稳定性」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "collection-order-contract@1",
+        "summary": "同组元素以不同输入顺序多次实际遍历，按调用方的插入顺序、比较规则、稳定排序或重复遍历约定验证。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T08:57:38.160758200Z"
+  },
+  "firstRun": {
+    "runId": "run-fb66ee16-f401-4b5b-b32a-1bdf2878661e",
+    "baseSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+    "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+    "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "HIT",
+        "reason": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bdd3bad57d64ff8b0f517e213090c714b67a8dfd10f728511e0ae697acd496de",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "HIT",
+        "reason": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "13296af139fe2fd5100bd6222eb7c966cfa2d3f455f0488bfcd493002ad25684",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "345598771fb3e9795e20a9a926a67fb53c23177f876d5f3ed777e6da9c43f7ae",
+        "title": "不同 Map 的空键值约束",
+        "description": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+            "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-5685465d-94f4-46bc-bf9f-906387706d31",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "2aa8c9ebb755c105038d95e1516e158bc6acc9cecf374f93baea169546580136",
+        "title": "顺序与稳定性",
+        "description": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+            "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6ccec72e-4d1a-44d0-85fd-7494f3ac40fd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "345598771fb3e9795e20a9a926a67fb53c23177f876d5f3ed777e6da9c43f7ae",
+        "title": "不同 Map 的空键值约束",
+        "description": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+            "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-5685465d-94f4-46bc-bf9f-906387706d31",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "2aa8c9ebb755c105038d95e1516e158bc6acc9cecf374f93baea169546580136",
+        "title": "顺序与稳定性",
+        "description": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+            "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6ccec72e-4d1a-44d0-85fd-7494f3ac40fd",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "HIT",
+        "reason": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "baselineEvidenceIds": [
+          "evidence-a9ca6b11-88ce-413f-be77-66683cb727be"
+        ],
+        "headEvidenceIds": [
+          "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+          "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "HIT",
+        "reason": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "baselineEvidenceIds": [
+          "evidence-f4199d4a-8f0d-4080-8f21-49314ed24ee0"
+        ],
+        "headEvidenceIds": [
+          "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+          "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-d6652c08-c7ac-4c2a-8135-46403d49d3a5",
+    "baseSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+    "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+    "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "HIT",
+        "reason": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bdd3bad57d64ff8b0f517e213090c714b67a8dfd10f728511e0ae697acd496de",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "HIT",
+        "reason": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "13296af139fe2fd5100bd6222eb7c966cfa2d3f455f0488bfcd493002ad25684",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "345598771fb3e9795e20a9a926a67fb53c23177f876d5f3ed777e6da9c43f7ae",
+        "title": "不同 Map 的空键值约束",
+        "description": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+            "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-5685465d-94f4-46bc-bf9f-906387706d31",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "2aa8c9ebb755c105038d95e1516e158bc6acc9cecf374f93baea169546580136",
+        "title": "顺序与稳定性",
+        "description": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+            "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6ccec72e-4d1a-44d0-85fd-7494f3ac40fd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "345598771fb3e9795e20a9a926a67fb53c23177f876d5f3ed777e6da9c43f7ae",
+        "title": "不同 Map 的空键值约束",
+        "description": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+            "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-5685465d-94f4-46bc-bf9f-906387706d31",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+        "identity": "2aa8c9ebb755c105038d95e1516e158bc6acc9cecf374f93baea169546580136",
+        "title": "顺序与稳定性",
+        "description": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+            "path": "app-web/src/main/java/example/CollectionContract.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+            "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-6ccec72e-4d1a-44d0-85fd-7494f3ac40fd",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "HIT",
+        "reason": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+        "baselineEvidenceIds": [
+          "evidence-a9ca6b11-88ce-413f-be77-66683cb727be"
+        ],
+        "headEvidenceIds": [
+          "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+          "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "HIT",
+        "reason": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+        "baselineEvidenceIds": [
+          "evidence-f4199d4a-8f0d-4080-8f21-49314ed24ee0"
+        ],
+        "headEvidenceIds": [
+          "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+          "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-da9976bd-0907-4827-aac5-454564a02dff",
+    "baseSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+    "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+    "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "PASS",
+        "reason": "空键和空值的实际写入路径符合调用方契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "bdd3bad57d64ff8b0f517e213090c714b67a8dfd10f728511e0ae697acd496de",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-19",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "status": "PASS",
+        "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "13296af139fe2fd5100bd6222eb7c966cfa2d3f455f0488bfcd493002ad25684",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "PASS",
+        "reason": "空键和空值的实际写入路径符合调用方契约",
+        "baselineEvidenceIds": [
+          "evidence-a9ca6b11-88ce-413f-be77-66683cb727be"
+        ],
+        "headEvidenceIds": [
+          "evidence-f1ec527f-72a7-4aee-9b0a-ac7380e2d90b"
+        ]
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "PASS",
+        "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+        "baselineEvidenceIds": [
+          "evidence-f4199d4a-8f0d-4080-8f21-49314ed24ee0"
+        ],
+        "headEvidenceIds": [
+          "evidence-a537338a-6b97-4b94-a452-29e15b91d8b2"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-5685465d-94f4-46bc-bf9f-906387706d31",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-19"
+      ],
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "runId": "run-d6652c08-c7ac-4c2a-8135-46403d49d3a5",
+      "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "title": "不同 Map 的空键值约束",
+      "description": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+      "impact": "高度注意 Map 类集合 K/V 能不能存储 null 值的情况，如下表格：集合类 Key Value Super 说明Hashtable 不允许为 null 不允许为 null Dictionary 线程安全ConcurrentHashMap 不允许为 null 不允许为 null AbstractMap 锁分段技术（JDK8:CAS）TreeMap 不允许为 null 允许为 null AbstractMap 线程不安全HashMap 允许为 n…",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "path": "app-web/src/main/java/example/CollectionContract.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+          "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-da9976bd-0907-4827-aac5-454564a02dff",
+      "resolvedHeadSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "resolvedSnapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fb66ee16-f401-4b5b-b32a-1bdf2878661e",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "changedAt": "2026-12-03T08:57:40.986677500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d6652c08-c7ac-4c2a-8135-46403d49d3a5",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "changedAt": "2026-12-03T08:57:41.395075Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-bde78b46-a2e9-4b44-b08f-e6fcf52309ad",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+          "changedAt": "2026-12-03T08:57:41.612061500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-da9976bd-0907-4827-aac5-454564a02dff",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+          "changedAt": "2026-12-03T08:57:43.044243700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-6ccec72e-4d1a-44d0-85fd-7494f3ac40fd",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-06-20"
+      ],
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "runId": "run-d6652c08-c7ac-4c2a-8135-46403d49d3a5",
+      "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "title": "顺序与稳定性",
+      "description": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+      "impact": "合理利用好集合的有序性(sort)和稳定性(order)，避免集合的无序性(unsort)和不稳定性(unorder)带来的负面影响。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "path": "app-web/src/main/java/example/CollectionContract.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "ddc580397d48424e0b4526faca339f22db60b7d64eecc6c681d6f9bb0835fd19",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+          "evidence-797f2b8e-6924-492f-950a-64c619c73b86"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-da9976bd-0907-4827-aac5-454564a02dff",
+      "resolvedHeadSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "resolvedSnapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fb66ee16-f401-4b5b-b32a-1bdf2878661e",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "changedAt": "2026-12-03T08:57:40.986677500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-d6652c08-c7ac-4c2a-8135-46403d49d3a5",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+          "changedAt": "2026-12-03T08:57:41.395075Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-bde78b46-a2e9-4b44-b08f-e6fcf52309ad",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+          "changedAt": "2026-12-03T08:57:41.612456300Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-da9976bd-0907-4827-aac5-454564a02dff",
+          "snapshotId": "snapshot-f9def3fc-ff2d-4282-8788-4e83c7a5b5a4",
+          "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+          "changedAt": "2026-12-03T08:57:43.044243700Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-4e2b1bb8-7e86-470b-80b3-0d9a4f40e71f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "collectedAt": "2026-12-03T08:57:39.997025Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.017583200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少独立的 put(null, v) 或 put(k, null) 实测",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-f16b26f8fe2d",
+        "artifact": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.concurrent.ConcurrentHashMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "FILTERED",
+        "nullValueOutcome": "FILTERED",
+        "samples": []
+      }
+    },
+    {
+      "evidenceId": "evidence-47b4e8b3-cec1-4251-87ed-d4258b0434f6",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "collectedAt": "2026-12-03T08:57:40.017583Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.033247Z",
+      "status": "NOT_COVERED",
+      "reason": "需要相同元素的至少两种输入顺序，每种重复观察两次。稳定排序还需要等值元素",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-f16b26f8fe2d",
+        "artifact": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "INSERTION",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ordered",
+        "policyRef": "contract://catalog/insertion-order",
+        "samples": []
+      }
+    },
+    {
+      "evidenceId": "evidence-5ae90e41-b55d-4f41-8e1b-3bf2192c7a86",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "matrix-hash",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.439802Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.455519300Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.HashMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "STORED",
+        "nullValueOutcome": "STORED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "STORED",
+            "applicationOutcome": "STORED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/10"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "STORED",
+            "applicationOutcome": "STORED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/15"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-9006d612-e893-4b33-b66d-a2c0a5f89adf",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "matrix-table",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.455519Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.471187800Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.Hashtable",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "REJECTED",
+        "nullValueOutcome": "REJECTED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "THREW",
+            "applicationOutcome": "REJECTED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/11"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "THREW",
+            "applicationOutcome": "REJECTED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/16"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e9e37cf9-57b5-4c37-9f54-da961816b86a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "matrix-tree",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.471187Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.487103700Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.TreeMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "REJECTED",
+        "nullValueOutcome": "STORED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "THREW",
+            "applicationOutcome": "REJECTED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/12"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "STORED",
+            "applicationOutcome": "STORED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/17"
+          }
+        ],
+        "comparator": "NATURAL"
+      }
+    },
+    {
+      "evidenceId": "evidence-83d220bd-77a1-41fc-8376-3bd8bea3b688",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "matrix-tree-custom",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.487103Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.503110700Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.TreeMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "STORED",
+        "nullValueOutcome": "STORED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "STORED",
+            "applicationOutcome": "STORED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/13"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "STORED",
+            "applicationOutcome": "STORED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/18"
+          }
+        ],
+        "comparator": "CUSTOM",
+        "comparatorRef": "git:CollectionProbe/nullsFirst"
+      }
+    },
+    {
+      "evidenceId": "evidence-78b702df-9ef6-49a9-a3f5-787a84724687",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "ranked-example",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.506081Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.521108200Z",
+      "status": "PASS",
+      "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "STABLE_SORT",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ranked",
+        "policyRef": "contract://catalog/stable-sort",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "c",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/2"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "c",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/4"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/6"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/8"
+          }
+        ],
+        "comparatorRef": "git:CollectionContract/rank",
+        "sortRanks": {
+          "a": 1,
+          "b": 2,
+          "c": 1
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-968c8cd4-2a38-4441-bd85-ae569359633c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "sorted-example",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.522108Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.548826800Z",
+      "status": "PASS",
+      "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "SORTED",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ranked",
+        "policyRef": "contract://catalog/stable-sort",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "c",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/2"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "c",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/4"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/6"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/8"
+          }
+        ],
+        "comparatorRef": "git:CollectionContract/rank",
+        "sortRanks": {
+          "a": 1,
+          "b": 2,
+          "c": 1
+        }
+      }
+    },
+    {
+      "evidenceId": "evidence-9b62fa89-9460-4d8c-bc63-3008868a44fa",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "repeatable-example",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.551169Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.564744400Z",
+      "status": "PASS",
+      "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "REPEATABLE",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ordered",
+        "policyRef": "contract://catalog/insertion-order",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/1"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/3"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/5"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/7"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-a9ca6b11-88ce-413f-be77-66683cb727be",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.567673Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.580497700Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.concurrent.ConcurrentHashMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "FILTERED",
+        "nullValueOutcome": "FILTERED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "THREW",
+            "applicationOutcome": "FILTERED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/9"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "THREW",
+            "applicationOutcome": "FILTERED",
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/14"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f4199d4a-8f0d-4080-8f21-49314ed24ee0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "0f176babc96350a282940c7cb9b9d916b3b76180",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+      "collectedAt": "2026-12-03T08:57:40.582511Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.596171200Z",
+      "status": "PASS",
+      "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-0f176babc963",
+        "artifact": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "INSERTION",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ordered",
+        "policyRef": "contract://catalog/insertion-order",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/1"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/3"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/5"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/0f176babc96350a282940c7cb9b9d916b3b76180/queries/7"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-11a3e59b-c03c-49de-8054-4854ac44ce32",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "collectedAt": "2026-12-03T08:57:40.596171Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.611891500Z",
+      "status": "HIT",
+      "reason": "KEY 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED；VALUE 的应用实测为 UNHANDLED_EXCEPTION，契约要求 FILTERED",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-f16b26f8fe2d",
+        "artifact": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.concurrent.ConcurrentHashMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "FILTERED",
+        "nullValueOutcome": "FILTERED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "THREW",
+            "applicationOutcome": "UNHANDLED_EXCEPTION",
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/9"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "THREW",
+            "applicationOutcome": "UNHANDLED_EXCEPTION",
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/14"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-797f2b8e-6924-492f-950a-64c619c73b86",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+      "collectedAt": "2026-12-03T08:57:40.611891Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:40.630020400Z",
+      "status": "HIT",
+      "reason": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]；ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7 的遍历 [a, b, c] 不符合 INSERTION，输入 [c, a, b]",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-f16b26f8fe2d",
+        "artifact": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "INSERTION",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ordered",
+        "policyRef": "contract://catalog/insertion-order",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/1"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/3"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/5"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/f16b26f8fe2d416d2dd7838dd992805e677622bf/queries/7"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-f1ec527f-72a7-4aee-9b0a-ac7380e2d90b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-19",
+      "ruleVersion": "1.7.0",
+      "profile": "map-null-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "collectedAt": "2026-12-03T08:57:42.658176Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:42.658176300Z",
+      "status": "PASS",
+      "reason": "空键和空值的实际写入路径符合调用方契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-03a4beb8aeca",
+        "artifact": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "implementation": "java.util.concurrent.ConcurrentHashMap",
+        "writePath": "store",
+        "policyRef": "contract://catalog/map-write",
+        "nullKeyOutcome": "FILTERED",
+        "nullValueOutcome": "FILTERED",
+        "samples": [
+          {
+            "axis": "KEY",
+            "key": null,
+            "value": "description",
+            "directPut": "THREW",
+            "applicationOutcome": "FILTERED",
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/9"
+          },
+          {
+            "axis": "VALUE",
+            "key": "id",
+            "value": null,
+            "directPut": "THREW",
+            "applicationOutcome": "FILTERED",
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/14"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-a537338a-6b97-4b94-a452-29e15b91d8b2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-06-20",
+      "ruleVersion": "1.7.0",
+      "profile": "collection-order-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "environment": "controlled-collections-ci",
+      "subjectPath": "app-web/src/main/java/example/CollectionContract.java",
+      "target": "catalog-write-and-traverse",
+      "comparisonGroup": "b32067e5a53df2964262bb0bb4bf2a341e95091cd0d6194b95aeffbab30e26df",
+      "sourceRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c",
+      "collectedAt": "2026-12-03T08:57:42.658176Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T08:57:42.674311800Z",
+      "status": "PASS",
+      "reason": "重复遍历的实测结果符合登记的顺序或稳定性契约",
+      "material": {
+        "testCase": "catalog-write-and-traverse",
+        "jobId": "collections-03a4beb8aeca",
+        "artifact": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "catalog-index",
+        "inputBoundary": "null entries and permutations",
+        "assertion": "declared write and traversal contracts",
+        "executed": true,
+        "orderPolicy": "INSERTION",
+        "implementation": "application.catalog.index",
+        "iterationPath": "CollectionContract.ordered",
+        "policyRef": "contract://catalog/insertion-order",
+        "samples": [
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/1"
+          },
+          {
+            "inputIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observedIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/3"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/5"
+          },
+          {
+            "inputIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observedIds": [
+              "c",
+              "a",
+              "b"
+            ],
+            "observationRef": "ci://collections-fixture/03a4beb8aeca916e8b548caecb101d28b0e4270c/queries/7"
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-bde78b46-a2e9-4b44-b08f-e6fcf52309ad",
+    "headSha": "03a4beb8aeca916e8b548caecb101d28b0e4270c",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-06-19",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-a9ca6b11-88ce-413f-be77-66683cb727be"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-01-06-20",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/CollectionContract.java",
+        "environment": "controlled-collections-ci",
+        "target": "catalog-write-and-traverse",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-f4199d4a-8f0d-4080-8f21-49314ed24ee0"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}

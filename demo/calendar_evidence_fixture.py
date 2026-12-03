@@ -2,13 +2,10 @@
 
 from datetime import datetime, timezone
 import json
-from pathlib import Path
-import subprocess
-import tempfile
-
 from init import commit, git, write
+from java_evidence_probe import JavaEvidenceProbe
 from songshan_fixture import JAVA
-from verify import DEV, REPO, java_executable, require
+from verify import DEV, REPO, require
 
 YEAR, LEAP = ("SS-01-05-05", "SS-01-05-06")
 RULES = (YEAR, LEAP)
@@ -78,19 +75,9 @@ def initialize(repo):
     return base, commit(repo, "regress calendar year and leap anniversary behavior", 32)
 
 
-def fixed_clock_observations(repo, revision, java):
-    # 这里只编译 demo 自建的两个固定 Git 对象。Pro Check 服务只接收报告。
-    with tempfile.TemporaryDirectory(prefix="procheck-calendar-ci-") as directory:
-        path = Path(directory)
-        for subject in (SUBJECT, PROBE_PATH):
-            write(path, Path(subject).name, git(repo, "show", f"{revision}:{subject}"))
-        javac = java.with_name("javac" + java.suffix)
-        subprocess.run([str(javac), "--release", "17", "-encoding", "UTF-8", "-proc:none",
-                        "-d", str(path), str(path / "RenewalCalendar.java"), str(path / "CalendarProbe.java")],
-                       check=True, capture_output=True)
-        result = subprocess.run([str(java), "-cp", str(path), "example.CalendarProbe", *DATES], check=True,
-                                capture_output=True, text=True, encoding="utf-8")
-    output = [tuple(line.split("|")) for line in result.stdout.splitlines()]
+def fixed_clock_observations(repo, revision, probe):
+    rows = probe.observe(repo, revision, (SUBJECT, PROBE_PATH), "example.CalendarProbe", *DATES)
+    output = [tuple(line.split("|")) for line in rows]
     require([line[0] for line in output] == list(DATES), output)
     return output
 
@@ -103,15 +90,13 @@ def verify_calendar(app, binding, preview, record_batch, examples=None):
     trial = preview(app, initial, bindings)
     require(not trial["conflicts"] and trial["triggerableRuleCount"] == 2, trial)
     release = app.publish(initial, bindings)
-    java = java_executable()
-    jdk = subprocess.run([str(java), "-version"], check=True, capture_output=True, text=True, encoding="utf-8")
-    version = (jdk.stderr or jdk.stdout).splitlines()[0]
+    probe = JavaEvidenceProbe()
 
     def materials(revision):
-        rows = fixed_clock_observations(app.repo, revision, java)
+        rows = fixed_clock_observations(app.repo, revision, probe)
         artifact = "ci://calendar-fixture/" + revision + "/fixed-clock"
         common = {"testCase": target, "jobId": "calendar-fixture-" + revision[:12], "artifact": artifact,
-                  "jdkVersion": version, "scenario": "renewal", "inputBoundary": "Gregorian dates in UTC",
+                  "jdkVersion": probe.version, "scenario": "renewal", "inputBoundary": "Gregorian dates in UTC",
                   "assertion": "calendar year length and declared leap-day policy", "executed": True,
                   "fixedClock": True}
 
@@ -147,7 +132,7 @@ def verify_calendar(app, binding, preview, record_batch, examples=None):
         submit(rule, introduced[rule], expected=400, ruleVersion="1.6.0")
         submit(rule, introduced[rule], expected=403, token=DEV)
     gaps = [
-        submit(YEAR, dict(original[YEAR], samples=original[YEAR]["samples"][:1])),
+        submit(YEAR, dict(introduced[YEAR], samples=introduced[YEAR]["samples"][:1])),
         submit(LEAP, {key: value for key, value in introduced[LEAP].items() if key != "policyRef"}),
     ]
     partial = app.runtime(app.scan())
