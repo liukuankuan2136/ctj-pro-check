@@ -14,6 +14,7 @@ from urllib.request import urlopen
 from init import commit, git, write
 import code_checklist_fixture
 import design_checklist_fixture
+import error_checklist_fixture
 import layout_fixture
 import punctuation_fixture
 import review_checklist_fixture
@@ -1681,6 +1682,13 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             design_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+    with tempfile.TemporaryDirectory(prefix="procheck-error-review-") as directory:
+        app = Cloud(Path(directory), initializer=error_checklist_fixture.initialize)
+        try:
+            app.start()
+            error_checklist_fixture.checklists(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 
