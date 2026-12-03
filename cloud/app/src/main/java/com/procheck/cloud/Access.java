@@ -52,6 +52,10 @@ final class Access {
             if (secondDeveloper != null) {
                 addDemo(secondDeveloper, "dev-second", "第二位演示开发者", "DEVELOPER");
             }
+            String ci = env.getProperty("PROCHECK_DEMO_CI_TOKEN");
+            if (ci != null) {
+                addDemo(ci, "ci", "演示 CI 证据提交者", "EVIDENCE_CI");
+            }
         } else {
             String configuration = env.getProperty("PROCHECK_REGISTRY");
             if (configuration == null) throw new IllegalStateException("需要 PROCHECK_REGISTRY 公司仓库与身份适配配置");

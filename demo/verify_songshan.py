@@ -37,6 +37,7 @@ import java_layout_fixture
 import calendar_evidence_fixture
 import collection_evidence_fixture
 import java_camel_fixture
+import object_contract_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -1902,6 +1903,15 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             java_camel_fixture.verify_camel(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-object-contracts-") as directory:
+        app = Cloud(Path(directory), initializer=object_contract_fixture.initialize,
+                    extra_environment=object_contract_fixture.CI_ENVIRONMENT)
+        try:
+            app.start()
+            object_contract_fixture.verify_objects(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

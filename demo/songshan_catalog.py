@@ -439,6 +439,14 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-01-04-15": {
+        "evidenceProfile": "serialization-compatibility@1",
+        "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。",
+    },
+    "SS-01-04-25": {
+        "evidenceProfile": "object-copy-contract@1",
+        "summary": "记录 clone、拷贝构造或工厂的实际复制，验证值、可变子对象别名和变更隔离，以及共享字段的不可变依据。",
+    },
     "SS-01-05-05": {
         "evidenceProfile": "calendar-year-length@1",
         "summary": "用同一固定时钟测试平年、闰年及两个世纪边界，核对公历年长或非闰日周年实测结果。",

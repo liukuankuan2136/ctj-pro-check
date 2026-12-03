@@ -1,0 +1,2033 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "title": "序列化版本兼容",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 9,
+          "physicalPage": 12,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「序列化版本兼容」场景。",
+        "decision": "序列化类新增属性时，请不要修改 serialVersionUID 字段，避免反序列失败；如果完全不兼容升级，避免反序列化混乱，那么请修改 serialVersionUID 值。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及Java 类型、调用点和对象契约中的「序列化版本兼容」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "serialization-compatibility@1",
+        "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "title": "对象复制语义",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「对象复制语义」场景。",
+        "decision": "慎用 Object 的 clone 方法来拷贝对象。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及Java 类型、调用点和对象契约中的「对象复制语义」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "object-copy-contract@1",
+        "summary": "记录 clone、拷贝构造或工厂的实际复制，验证值、可变子对象别名和变更隔离，以及共享字段的不可变依据。",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-3e2155f3-543b-40b4-b78c-ea47733aa41a",
+    "currentSnapshotId": "snapshot-3e2155f3-543b-40b4-b78c-ea47733aa41a",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/StoredAccount.java",
+          "evidenceEnvironment": "controlled-jdk-object-ci",
+          "evidenceTarget": "account-store-and-copy"
+        }
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/example/StoredAccount.java",
+          "evidenceEnvironment": "controlled-jdk-object-ci",
+          "evidenceTarget": "account-store-and-copy"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "title": "序列化版本兼容",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "MANDATORY",
+          "page": 9,
+          "physicalPage": 12,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「序列化版本兼容」场景。",
+        "decision": "序列化类新增属性时，请不要修改 serialVersionUID 字段，避免反序列失败；如果完全不兼容升级，避免反序列化混乱，那么请修改 serialVersionUID 值。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及Java 类型、调用点和对象契约中的「序列化版本兼容」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "serialization-compatibility@1",
+        "summary": "验证发布版本的历史流摘要、目标 UID、实际读取与字段，或通过审批记录和实测迁移证明不兼容升级。"
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "title": "对象复制语义",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.04",
+          "section": "OOP 规约",
+          "level": "RECOMMENDED",
+          "page": 10,
+          "physicalPage": 13,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及Java 类型、调用点和对象契约中的「对象复制语义」场景。",
+        "decision": "慎用 Object 的 clone 方法来拷贝对象。",
+        "evidenceRequirement": "主要材料为Java 类型、调用点和对象契约。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "triggerCondition": "变更涉及Java 类型、调用点和对象契约中的「对象复制语义」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "object-copy-contract@1",
+        "summary": "记录 clone、拷贝构造或工厂的实际复制，验证值、可变子对象别名和变更隔离，以及共享字段的不可变依据。"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T09:12:11.074136400Z"
+  },
+  "firstRun": {
+    "runId": "run-ab43212f-35d2-404f-ab37-5f77f3be7624",
+    "baseSha": "4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+    "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+    "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "HIT",
+        "reason": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "992c2f7d438ff795ad9159918d894f4d7c76f9eb46ec29534024d73738a7a8be",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "HIT",
+        "reason": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4bfb1c3794a49a6bf59bd423f22e8d5199b0e5877b2227dfb148bd65c541854d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "a89d0690f0774ef31739a6e2dc7763ecc9d5c1a9e6a661db68da6f4f040da0f5",
+        "title": "序列化版本兼容",
+        "description": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+            "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f4897bea-3599-4f22-87b1-354df9c83ea8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "fd93423b006cbc8e60ead689d252677e8ac761227c501c19efdddde2bb15b13c",
+        "title": "对象复制语义",
+        "description": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+            "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7297d063-d2f8-4d4a-b36d-317e2ffe606f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "a89d0690f0774ef31739a6e2dc7763ecc9d5c1a9e6a661db68da6f4f040da0f5",
+        "title": "序列化版本兼容",
+        "description": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+            "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f4897bea-3599-4f22-87b1-354df9c83ea8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "fd93423b006cbc8e60ead689d252677e8ac761227c501c19efdddde2bb15b13c",
+        "title": "对象复制语义",
+        "description": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+            "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7297d063-d2f8-4d4a-b36d-317e2ffe606f",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "HIT",
+        "reason": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "baselineEvidenceIds": [
+          "evidence-222604b1-2870-4a9d-b790-da4091653b9a"
+        ],
+        "headEvidenceIds": [
+          "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+          "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+        ]
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "HIT",
+        "reason": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "baselineEvidenceIds": [
+          "evidence-e990b1c6-b194-4d03-9ba1-59ef711bf949"
+        ],
+        "headEvidenceIds": [
+          "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+          "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+        ]
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-48f26e93-4f52-46f0-836d-40e83d405a3a",
+    "baseSha": "4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+    "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+    "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "HIT",
+        "reason": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "992c2f7d438ff795ad9159918d894f4d7c76f9eb46ec29534024d73738a7a8be",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "HIT",
+        "reason": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4bfb1c3794a49a6bf59bd423f22e8d5199b0e5877b2227dfb148bd65c541854d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "a89d0690f0774ef31739a6e2dc7763ecc9d5c1a9e6a661db68da6f4f040da0f5",
+        "title": "序列化版本兼容",
+        "description": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+            "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f4897bea-3599-4f22-87b1-354df9c83ea8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "fd93423b006cbc8e60ead689d252677e8ac761227c501c19efdddde2bb15b13c",
+        "title": "对象复制语义",
+        "description": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+            "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7297d063-d2f8-4d4a-b36d-317e2ffe606f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "a89d0690f0774ef31739a6e2dc7763ecc9d5c1a9e6a661db68da6f4f040da0f5",
+        "title": "序列化版本兼容",
+        "description": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+            "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f4897bea-3599-4f22-87b1-354df9c83ea8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+        "identity": "fd93423b006cbc8e60ead689d252677e8ac761227c501c19efdddde2bb15b13c",
+        "title": "对象复制语义",
+        "description": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "evidence": [
+          {
+            "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+            "path": "app-web/src/main/java/example/StoredAccount.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+            "anchorText": "package example;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+            "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-7297d063-d2f8-4d4a-b36d-317e2ffe606f",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "HIT",
+        "reason": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+        "baselineEvidenceIds": [
+          "evidence-222604b1-2870-4a9d-b790-da4091653b9a"
+        ],
+        "headEvidenceIds": [
+          "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+          "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+        ]
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "HIT",
+        "reason": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+        "baselineEvidenceIds": [
+          "evidence-e990b1c6-b194-4d03-9ba1-59ef711bf949"
+        ],
+        "headEvidenceIds": [
+          "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+          "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+        ]
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-448dfed8-b897-4a13-a764-f1fa17fef4ef",
+    "baseSha": "4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+    "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+    "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "PASS",
+        "reason": "历史序列流使用兼容 UID 可读取，并保留必需字段",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "992c2f7d438ff795ad9159918d894f4d7c76f9eb46ec29534024d73738a7a8be",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-15",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "status": "PASS",
+        "reason": "复制值和可变子对象隔离符合契约，共享字段有不可变依据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4bfb1c3794a49a6bf59bd423f22e8d5199b0e5877b2227dfb148bd65c541854d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 需要可复现的行为测试及结果，本轮未采集这类材料。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "PASS",
+        "reason": "历史序列流使用兼容 UID 可读取，并保留必需字段",
+        "baselineEvidenceIds": [
+          "evidence-222604b1-2870-4a9d-b790-da4091653b9a"
+        ],
+        "headEvidenceIds": [
+          "evidence-ffe1acc1-031b-483b-9668-24dd87a98b25"
+        ]
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "PASS",
+        "reason": "复制值和可变子对象隔离符合契约，共享字段有不可变依据",
+        "baselineEvidenceIds": [
+          "evidence-e990b1c6-b194-4d03-9ba1-59ef711bf949"
+        ],
+        "headEvidenceIds": [
+          "evidence-3def4409-8fd1-46fc-ba1e-99129870395c"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-7297d063-d2f8-4d4a-b36d-317e2ffe606f",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-25"
+      ],
+      "ruleId": "SS-01-04-25",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "runId": "run-48f26e93-4f52-46f0-836d-40e83d405a3a",
+      "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "title": "对象复制语义",
+      "description": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+      "impact": "慎用 Object 的 clone 方法来拷贝对象。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "path": "app-web/src/main/java/example/StoredAccount.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+          "evidence-0c627240-4976-4a73-81cd-91ec446fc852"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-448dfed8-b897-4a13-a764-f1fa17fef4ef",
+      "resolvedHeadSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "resolvedSnapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-ab43212f-35d2-404f-ab37-5f77f3be7624",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "changedAt": "2026-12-03T09:12:15.147087100Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-48f26e93-4f52-46f0-836d-40e83d405a3a",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "changedAt": "2026-12-03T09:12:15.815499800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cb9ad2f5-331f-4f00-a2b6-d47769910771",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+          "changedAt": "2026-12-03T09:12:16.057478700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-448dfed8-b897-4a13-a764-f1fa17fef4ef",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+          "changedAt": "2026-12-03T09:12:17.418079800Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-f4897bea-3599-4f22-87b1-354df9c83ea8",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-04-15"
+      ],
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "runId": "run-48f26e93-4f52-46f0-836d-40e83d405a3a",
+      "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "title": "序列化版本兼容",
+      "description": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+      "impact": "序列化类新增属性时，请不要修改 serialVersionUID 字段，避免反序列失败；如果完全不兼容升级，避免反序列化混乱，那么请修改 serialVersionUID 值。",
+      "verification": "构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+      "evidence": [
+        {
+          "revision": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "path": "app-web/src/main/java/example/StoredAccount.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "34bd43e30a7ebf101fb513f18c0d85fbb287536f3e4a81c8d4947d5f655081e6",
+          "anchorText": "package example;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+          "evidence-74331594-284e-4477-b1f1-0d92e301b075"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-448dfed8-b897-4a13-a764-f1fa17fef4ef",
+      "resolvedHeadSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "resolvedSnapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-ab43212f-35d2-404f-ab37-5f77f3be7624",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "changedAt": "2026-12-03T09:12:15.145403900Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-48f26e93-4f52-46f0-836d-40e83d405a3a",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+          "changedAt": "2026-12-03T09:12:15.815499800Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cb9ad2f5-331f-4f00-a2b6-d47769910771",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+          "changedAt": "2026-12-03T09:12:16.057478700Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-448dfed8-b897-4a13-a764-f1fa17fef4ef",
+          "snapshotId": "snapshot-774ece34-c6e2-4e67-ac8f-f5d8d2e8d368",
+          "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+          "changedAt": "2026-12-03T09:12:17.418079800Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-0c6cfc35-18cb-4246-92ae-df76c34c057d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:13.458554Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:13.458554900Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少可确认的历史序列流测试",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "COMPATIBLE",
+        "currentUid": "18014398509481987",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": []
+      }
+    },
+    {
+      "evidenceId": "evidence-c50cdb7e-4ef5-4f90-af26-ff66dd12ff29",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-25",
+      "ruleVersion": "1.7.0",
+      "profile": "object-copy-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:13.458554Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:13.476666700Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少字段观察或可验证的副本变更",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "copyOperation": "CLONE",
+        "copyPolicyRef": "contract://account/copy",
+        "requiredFields": [
+          "tags",
+          "accountId"
+        ],
+        "samples": []
+      }
+    },
+    {
+      "evidenceId": "evidence-8f18797a-2452-4f91-8df9-8413ba8d3a5d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "approved-migration-fixture",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:14.587965Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:14.603876700Z",
+      "status": "PASS",
+      "reason": "历史 UID 已隔离，审批迁移用例保留了必需字段",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "APPROVED_MIGRATION",
+        "currentUid": "18014398509481987",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": [
+          {
+            "publishedVersion": "account-v1",
+            "sampleRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/account.bin",
+            "sha256": "3083b2e568865dbe760d895564c6a54c2f4832c9a86c174c9f380b187440cf83",
+            "releasedUid": "18014398509481985",
+            "readOutcome": "UID_REJECTED",
+            "requiredFieldsPreserved": false,
+            "migrationTestRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42/migration",
+            "migrationPreservesFields": true
+          }
+        ],
+        "approvalRef": "review://fixture/approve-account-v2"
+      }
+    },
+    {
+      "evidenceId": "evidence-bc709b39-e3e1-43cc-8c00-b1f8bf590d38",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "missing-approval-fixture",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:14.605846Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:14.631857100Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少不兼容升级审批记录",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "APPROVED_MIGRATION",
+        "currentUid": "18014398509481987",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": [
+          {
+            "publishedVersion": "account-v1",
+            "sampleRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/account.bin",
+            "sha256": "3083b2e568865dbe760d895564c6a54c2f4832c9a86c174c9f380b187440cf83",
+            "releasedUid": "18014398509481985",
+            "readOutcome": "UID_REJECTED",
+            "requiredFieldsPreserved": false,
+            "migrationTestRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42/migration",
+            "migrationPreservesFields": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-222604b1-2870-4a9d-b790-da4091653b9a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+      "collectedAt": "2026-12-03T09:12:14.635858Z",
+      "validUntil": null,
+      "submittedBy": "demo-ci",
+      "submittedAt": "2026-12-03T09:12:14.639855800Z",
+      "status": "PASS",
+      "reason": "历史序列流使用兼容 UID 可读取，并保留必需字段",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-4aaf15fcaeca",
+        "artifact": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "COMPATIBLE",
+        "currentUid": "18014398509481985",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": [
+          {
+            "publishedVersion": "account-v1",
+            "sampleRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/account.bin",
+            "sha256": "3083b2e568865dbe760d895564c6a54c2f4832c9a86c174c9f380b187440cf83",
+            "releasedUid": "18014398509481985",
+            "readOutcome": "READ",
+            "requiredFieldsPreserved": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e990b1c6-b194-4d03-9ba1-59ef711bf949",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-25",
+      "ruleVersion": "1.7.0",
+      "profile": "object-copy-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+      "collectedAt": "2026-12-03T09:12:14.644608Z",
+      "validUntil": null,
+      "submittedBy": "demo-ci",
+      "submittedAt": "2026-12-03T09:12:14.661269300Z",
+      "status": "PASS",
+      "reason": "复制值和可变子对象隔离符合契约，共享字段有不可变依据",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-4aaf15fcaeca",
+        "artifact": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "copyOperation": "CLONE",
+        "copyPolicyRef": "contract://account/copy",
+        "requiredFields": [
+          "tags",
+          "accountId"
+        ],
+        "samples": [
+          {
+            "fieldPath": "tags",
+            "ownership": "ISOLATED_MUTABLE",
+            "observationRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/tags",
+            "originalBefore": "[registered]",
+            "copyBefore": "[registered]",
+            "originalAfter": "[registered]",
+            "copyAfter": "[registered, renewed]",
+            "sameReference": false,
+            "mutationObserved": true
+          },
+          {
+            "fieldPath": "accountId",
+            "ownership": "SHARED_IMMUTABLE",
+            "observationRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/accountId",
+            "immutabilityRef": "type://java.lang.String",
+            "originalBefore": "legacy-account",
+            "copyBefore": "legacy-account",
+            "sameReference": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-74331594-284e-4477-b1f1-0d92e301b075",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:14.662269Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:14.680323300Z",
+      "status": "HIT",
+      "reason": "account-v1 的历史序列流 UID、读取结果或字段值违反兼容契约",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "COMPATIBLE",
+        "currentUid": "18014398509481987",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": [
+          {
+            "publishedVersion": "account-v1",
+            "sampleRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/account.bin",
+            "sha256": "3083b2e568865dbe760d895564c6a54c2f4832c9a86c174c9f380b187440cf83",
+            "releasedUid": "18014398509481985",
+            "readOutcome": "UID_REJECTED",
+            "requiredFieldsPreserved": false
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-0c627240-4976-4a73-81cd-91ec446fc852",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-25",
+      "ruleVersion": "1.7.0",
+      "profile": "object-copy-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+      "collectedAt": "2026-12-03T09:12:14.682332Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T09:12:14.682332200Z",
+      "status": "HIT",
+      "reason": "tags 在复制后仍共享可变对象，或修改副本影响了原件",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-1bc6f778ecbc",
+        "artifact": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "copyOperation": "CLONE",
+        "copyPolicyRef": "contract://account/copy",
+        "requiredFields": [
+          "tags",
+          "accountId"
+        ],
+        "samples": [
+          {
+            "fieldPath": "tags",
+            "ownership": "ISOLATED_MUTABLE",
+            "observationRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42/tags",
+            "originalBefore": "[registered]",
+            "copyBefore": "[registered]",
+            "originalAfter": "[registered, renewed]",
+            "copyAfter": "[registered, renewed]",
+            "sameReference": true,
+            "mutationObserved": true
+          },
+          {
+            "fieldPath": "accountId",
+            "ownership": "SHARED_IMMUTABLE",
+            "observationRef": "ci://object-fixture/1bc6f778ecbc798997455c8e02fcdd3204fbae42/accountId",
+            "immutabilityRef": "type://java.lang.String",
+            "originalBefore": "legacy-account",
+            "copyBefore": "legacy-account",
+            "sameReference": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-ffe1acc1-031b-483b-9668-24dd87a98b25",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-15",
+      "ruleVersion": "1.7.0",
+      "profile": "serialization-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "collectedAt": "2026-12-03T09:12:16.958983Z",
+      "validUntil": null,
+      "submittedBy": "demo-ci",
+      "submittedAt": "2026-12-03T09:12:16.975047500Z",
+      "status": "PASS",
+      "reason": "历史序列流使用兼容 UID 可读取，并保留必需字段",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-5c98bf79a033",
+        "artifact": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "serializedClass": "example.StoredAccount",
+        "releaseMatrixRef": "release://account/v1",
+        "upgradePolicy": "COMPATIBLE",
+        "currentUid": "18014398509481985",
+        "requiredPublishedVersions": [
+          "account-v1"
+        ],
+        "samples": [
+          {
+            "publishedVersion": "account-v1",
+            "sampleRef": "ci://object-fixture/4aaf15fcaeca90ddfc73334433522b72a9e9cc66/account.bin",
+            "sha256": "3083b2e568865dbe760d895564c6a54c2f4832c9a86c174c9f380b187440cf83",
+            "releasedUid": "18014398509481985",
+            "readOutcome": "READ",
+            "requiredFieldsPreserved": true
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-3def4409-8fd1-46fc-ba1e-99129870395c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-04-25",
+      "ruleVersion": "1.7.0",
+      "profile": "object-copy-contract@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "environment": "controlled-jdk-object-ci",
+      "subjectPath": "app-web/src/main/java/example/StoredAccount.java",
+      "target": "account-store-and-copy",
+      "comparisonGroup": "6885f0be6e77b2821271fcb092ed6284adda4ba1ee98901a5d9f2a6a3c70d564",
+      "sourceRef": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+      "collectedAt": "2026-12-03T09:12:16.975047Z",
+      "validUntil": null,
+      "submittedBy": "demo-ci",
+      "submittedAt": "2026-12-03T09:12:16.975047500Z",
+      "status": "PASS",
+      "reason": "复制值和可变子对象隔离符合契约，共享字段有不可变依据",
+      "material": {
+        "testCase": "account-store-and-copy",
+        "jobId": "object-fixture-5c98bf79a033",
+        "artifact": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+        "jdkVersion": "java version \"18.0.2.1\" 2022-08-18",
+        "scenario": "published-account",
+        "inputBoundary": "historical archive and mutable tags",
+        "assertion": "read and copy contract",
+        "executed": true,
+        "copyOperation": "CLONE",
+        "copyPolicyRef": "contract://account/copy",
+        "requiredFields": [
+          "tags",
+          "accountId"
+        ],
+        "samples": [
+          {
+            "fieldPath": "tags",
+            "ownership": "ISOLATED_MUTABLE",
+            "observationRef": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953/tags",
+            "originalBefore": "[registered]",
+            "copyBefore": "[registered]",
+            "originalAfter": "[registered]",
+            "copyAfter": "[registered, renewed]",
+            "sameReference": false,
+            "mutationObserved": true
+          },
+          {
+            "fieldPath": "accountId",
+            "ownership": "SHARED_IMMUTABLE",
+            "observationRef": "ci://object-fixture/5c98bf79a033b68a8613386b6ac890ca8f7d4953/accountId",
+            "immutabilityRef": "type://java.lang.String",
+            "originalBefore": "legacy-account",
+            "copyBefore": "legacy-account",
+            "sameReference": true
+          }
+        ]
+      }
+    }
+  ],
+  "missingRecheck": {
+    "runId": "run-cb9ad2f5-331f-4f00-a2b6-d47769910771",
+    "headSha": "5c98bf79a033b68a8613386b6ac890ca8f7d4953",
+    "status": "PARTIAL",
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-04-15",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-222604b1-2870-4a9d-b790-da4091653b9a"
+        ],
+        "headEvidenceIds": []
+      },
+      {
+        "ruleId": "SS-01-04-25",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/example/StoredAccount.java",
+        "environment": "controlled-jdk-object-ci",
+        "target": "account-store-and-copy",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [
+          "evidence-e990b1c6-b194-4d03-9ba1-59ef711bf949"
+        ],
+        "headEvidenceIds": []
+      }
+    ]
+  }
+}
