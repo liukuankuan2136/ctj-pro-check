@@ -14,6 +14,8 @@ final class GitSnapshot implements Review.Snapshot {
     private static final Pattern SHA = Pattern.compile("[0-9a-f]{40}|[0-9a-f]{64}");
     private static final Pattern HUNK = Pattern.compile("(?m)^@@ -(\\d+)(?:,(\\d+))? \\+(\\d+)(?:,(\\d+))? @@");
     private static final int MAX_OUTPUT = 16 * 1024 * 1024;
+    private static final int MAX_CACHED_BLOB_BYTES = 8 * 1024 * 1024;
+    private static final int MAX_CACHED_BLOBS = 1024;
     private final Path repo;
     private final String base;
     private final String head;
@@ -21,6 +23,8 @@ final class GitSnapshot implements Review.Snapshot {
     private final Map<String, Map<String, String>> renames = new HashMap<>();
     private final List<Change> changes;
     private final Set<String> introduced;
+    private final LinkedHashMap<String, byte[]> blobs = new LinkedHashMap<>(16, 0.75f, true);
+    private int cachedBlobBytes;
     private record Blob(String mode, String oid) {}
 
     GitSnapshot(Path repo, String base, String head) {
@@ -49,7 +53,7 @@ final class GitSnapshot implements Review.Snapshot {
     @Override public List<String> paths(String revision) { return List.copyOf(tree(revision).keySet()); }
 
     @Override public Optional<String> read(String revision, String path) {
-        var bytes = readBytes(revision, path);
+        var bytes = contents(revision, path);
         if (bytes.isEmpty()) {
             return Optional.empty();
         }
@@ -58,6 +62,11 @@ final class GitSnapshot implements Review.Snapshot {
     }
 
     @Override public Optional<byte[]> readBytes(String revision, String path) {
+        // 检测器可能处理字节数组，整个运行复用的缓存不能被调用方改写。
+        return contents(revision, path).map(bytes -> bytes.clone());
+    }
+
+    private Optional<byte[]> contents(String revision, String path) {
         Blob entry = tree(revision).get(path);
         if (entry == null) {
             return Optional.empty();
@@ -65,7 +74,21 @@ final class GitSnapshot implements Review.Snapshot {
         if (!Set.of("100644", "100755").contains(entry.mode())) {
             throw new IllegalArgumentException("文件类型无法作为源文件读取：" + path);
         }
-        return Optional.of(git(repo, "cat-file", "blob", entry.oid()));
+        byte[] cached = blobs.get(entry.oid());
+        if (cached != null) {
+            return Optional.of(cached);
+        }
+        byte[] fresh = git(repo, "cat-file", "blob", entry.oid());
+        if (fresh.length <= MAX_CACHED_BLOB_BYTES) {
+            blobs.put(entry.oid(), fresh);
+            cachedBlobBytes += fresh.length;
+            var oldest = blobs.entrySet().iterator();
+            while (cachedBlobBytes > MAX_CACHED_BLOB_BYTES || blobs.size() > MAX_CACHED_BLOBS) {
+                cachedBlobBytes -= oldest.next().getValue().length;
+                oldest.remove();
+            }
+        }
+        return Optional.of(fresh);
     }
 
     @Override public String commitFor(String path, int line) {

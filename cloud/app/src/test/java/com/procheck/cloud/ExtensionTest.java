@@ -55,6 +55,19 @@ class ExtensionTest {
         }
     }
 
+    @Test void rawBytesCannotChangeOtherReadsOfTheFixedGitBlob() {
+        String base = GitSnapshot.ref(REPO, "refs/heads/main");
+        String head = GitSnapshot.ref(REPO, "refs/heads/demo/review");
+        var snapshot = new GitSnapshot(REPO, base, head);
+        assertThat(snapshot.readBytes(base, "marker.txt")).isEmpty();
+        String expected = snapshot.read(head, "marker.txt").orElseThrow();
+        byte[] raw = snapshot.readBytes(head, "marker.txt").orElseThrow();
+        assertThat(raw).isEqualTo(expected.getBytes(StandardCharsets.UTF_8));
+        raw[0] ^= 0x7f;
+        assertThat(snapshot.readBytes(head, "marker.txt").orElseThrow()).isEqualTo(expected.getBytes(StandardCharsets.UTF_8));
+        assertThat(snapshot.read(head, "marker.txt")).contains(expected);
+    }
+
     @Test void extensionRulesAndBusinessEvidenceUseTheSameReleaseRunAndFindingApis() throws Exception {
         var draft = getData(PREFIX + "/rule-draft?targetBranch=main", "test-admin");
         var catalog = objects(draft.get("catalog"));
