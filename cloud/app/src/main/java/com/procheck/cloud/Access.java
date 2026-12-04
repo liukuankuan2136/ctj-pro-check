@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 
 import static com.procheck.cloud.Values.*;
 
+/** 从演示配置或仓库登记读取身份和成员关系，在仓库范围内校验访问角色。 */
 @Component
 final class Access {
     static final String DEMO_REPO = "repo-demo";
@@ -23,7 +24,7 @@ final class Access {
         Map<String, Object> publicData() { return map("userId", userId, "displayName", displayName); }
     }
     record Repo(String repositoryId, String productName, String repositoryName, Set<String> targetBranches,
-                Set<String> aliases, Path git, List<Module> modules, String gitlabInstance, Long gitlabProject) {
+                Set<String> aliases, Path git, List<Module> modules, String gitlabInstance, Long gitlabProject, String remoteUrl) {
         Map<String, Object> publicData() {
             return map("repositoryId", repositoryId, "productName", productName, "repositoryName", repositoryName);
         }
@@ -44,7 +45,7 @@ final class Access {
                             new Module("ledger-mybatis", "ledger-mybatis", mapperStacks),
                             new Module("ledger-jdbc", "ledger-jdbc", Set.of("JDBC", "H2")),
                             new Module("shared-util", "shared-util", Set.of("JAVA")),
-                            new Module("root", "", Set.of("INFRASTRUCTURE"))), "https://gitlab.example.test", 1L));
+                            new Module("root", "", Set.of("INFRASTRUCTURE"))), "https://gitlab.example.test", 1L, null));
             addDemo(env.getProperty("PROCHECK_DEMO_ADMIN_TOKEN"), "admin", "演示管理员", "ADMIN");
             addDemo(env.getProperty("PROCHECK_DEMO_DEV_TOKEN"), "dev", "演示开发者", "DEVELOPER");
             addDemo(env.getProperty("PROCHECK_DEMO_PRODUCT_TOKEN"), "product", "演示产品人员", "PRODUCT");
@@ -56,28 +57,10 @@ final class Access {
             if (ci != null) {
                 addDemo(ci, "ci", "演示 CI 证据提交者", "EVIDENCE_CI");
             }
-        } else {
-            String configuration = env.getProperty("PROCHECK_REGISTRY");
-            if (configuration == null) throw new IllegalStateException("需要 PROCHECK_REGISTRY 公司仓库与身份适配配置");
-            try {
-                Registry config = json.readValue(Files.readString(Path.of(configuration)), Registry.class);
-                for (RepoConfig entry : config.repositories()) {
-                    Set<String> aliases = new HashSet<>();
-                    for (String alias : entry.aliases()) aliases.add(normalize(alias));
-                    if (entry.modules().stream().map(Module::pathPrefix).distinct().count() != entry.modules().size()
-                            || entry.modules().stream().map(Module::moduleKey).distinct().count() != entry.modules().size()) {
-                        throw new IllegalArgumentException("仓库模块键或路径重复");
-                    }
-                    repos.put(entry.repositoryId(), new Repo(entry.repositoryId(), entry.productName(), entry.repositoryName(),
-                            entry.targetBranches(), aliases, Path.of(entry.git()).toAbsolutePath(), entry.modules(),
-                            entry.gitlabInstance(), entry.gitlabProject()));
-                }
-                for (User user : config.users()) users.put(user.userId(), user);
-                if (repos.isEmpty() || users.isEmpty()) throw new IllegalArgumentException("配置需要仓库与用户");
-            } catch (Exception e) {
-                throw new IllegalStateException("PROCHECK_REGISTRY 配置无效", e);
-            }
         }
+        String configuration = env.getProperty("PROCHECK_REGISTRY");
+        if (configuration != null) loadRegistry(configuration, json);
+        else if (!demo) throw new IllegalStateException("需要 PROCHECK_REGISTRY 公司仓库与身份适配配置");
         if (users.values().stream().anyMatch(u -> u.token() == null || u.token().isBlank())
                 || users.values().stream().map(User::token).distinct().count() != users.size()) {
             throw new IllegalStateException("访问令牌必须非空且彼此不同");
@@ -86,7 +69,49 @@ final class Access {
 
     private record RepoConfig(String repositoryId, String productName, String repositoryName, Set<String> targetBranches,
                               List<String> aliases, String git, List<Module> modules, String gitlabInstance, Long gitlabProject) {}
-    private record Registry(List<RepoConfig> repositories, List<User> users) {}
+    private record Registry(List<RepoConfig> repositories, List<User> users, Set<String> demoAdminRepositories) {}
+
+    private void loadRegistry(String configuration, ObjectMapper json) {
+        try {
+            Registry config = json.readValue(Files.readString(Path.of(configuration)), Registry.class);
+            for (RepoConfig entry : config.repositories()) {
+                Set<String> aliases = new HashSet<>();
+                String remoteUrl = null;
+                for (String alias : entry.aliases()) {
+                    aliases.add(normalize(alias));
+                    if (remoteUrl == null && (alias.startsWith("https://") || alias.startsWith("http://"))) {
+                        URI remote = URI.create(alias);
+                        if (remote.getUserInfo() == null && remote.getQuery() == null && remote.getFragment() == null) {
+                            remoteUrl = alias;
+                        }
+                    }
+                }
+                if (entry.modules().stream().map(Module::pathPrefix).distinct().count() != entry.modules().size()
+                        || entry.modules().stream().map(Module::moduleKey).distinct().count() != entry.modules().size()) {
+                    throw new IllegalArgumentException("仓库模块键或路径重复");
+                }
+                Repo repo = new Repo(entry.repositoryId(), entry.productName(), entry.repositoryName(),
+                        entry.targetBranches(), aliases, Path.of(entry.git()).toAbsolutePath(), entry.modules(),
+                        entry.gitlabInstance(), entry.gitlabProject(), remoteUrl);
+                if (repos.putIfAbsent(repo.repositoryId(), repo) != null) throw new IllegalArgumentException("仓库 ID 重复");
+            }
+            for (User user : config.users()) {
+                if (users.putIfAbsent(user.userId(), user) != null) throw new IllegalArgumentException("用户 ID 重复");
+            }
+            if (demo && config.demoAdminRepositories() != null) {
+                User admin = users.get("demo-admin");
+                var memberships = new HashMap<>(admin.memberships());
+                for (String id : config.demoAdminRepositories()) {
+                    repo(id);
+                    memberships.put(id, Set.of("ADMIN"));
+                }
+                users.put(admin.userId(), new User(admin.userId(), admin.displayName(), admin.token(), admin.emails(), memberships));
+            }
+            if (repos.isEmpty() || users.isEmpty()) throw new IllegalArgumentException("配置需要仓库与用户");
+        } catch (Exception e) {
+            throw new IllegalStateException("PROCHECK_REGISTRY 配置无效", e);
+        }
+    }
 
     private void addDemo(String token, String name, String display, String role) {
         String id = "demo-" + name;

@@ -42,6 +42,17 @@ class ExtensionTest {
 
     @DynamicPropertySource static void properties(DynamicPropertyRegistry properties) {
         properties.add("PROCHECK_DEMO_REPO", REPO::toString);
+        Path registry = REPO.resolve("access-registry.json");
+        try {
+            var extra = map("repositoryId", "repo-pilot", "productName", "试点", "repositoryName", "pilot",
+                    "targetBranches", List.of("pilot-branch"), "aliases", List.of("http://git.example.test:8888/team/pilot.git"),
+                    "git", REPO.toString(), "modules", List.of(map("moduleKey", "root", "pathPrefix", "", "stacks", List.of("JAVA"))));
+            new ObjectMapper().writeValue(registry.toFile(), map("repositories", List.of(extra), "users", List.of(),
+                    "demoAdminRepositories", List.of("repo-pilot")));
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        properties.add("PROCHECK_REGISTRY", registry::toString);
     }
 
     @AfterAll static void cleanup() throws IOException {
@@ -66,6 +77,43 @@ class ExtensionTest {
         raw[0] ^= 0x7f;
         assertThat(snapshot.readBytes(head, "marker.txt").orElseThrow()).isEqualTo(expected.getBytes(StandardCharsets.UTF_8));
         assertThat(snapshot.read(head, "marker.txt")).contains(expected);
+    }
+
+    @Test void demoAdminCanSelectAndScanARegisteredBranchWithoutAnMr() throws Exception {
+        String endpoint = "/api/v1/repositories";
+        assertThat(objects(getData(endpoint, "test-admin").get("items"))).anySatisfy(repo -> {
+            assertThat(repo).containsEntry("repositoryId", "repo-pilot")
+                    .containsEntry("targetBranches", List.of("pilot-branch"))
+                    .containsEntry("remoteUrl", "http://git.example.test:8888/team/pilot.git")
+                    .containsEntry("roles", List.of("ADMIN"));
+        }).anySatisfy(repo -> assertThat(repo).containsEntry("repositoryId", "repo-demo"));
+        assertThat(objects(getData(endpoint, "test-dev").get("items"))).extracting(repo -> repo.get("repositoryId"))
+                .containsExactly("repo-demo");
+        String rules = endpoint + "/repo-pilot/effective-rules?targetBranch=pilot-branch";
+        assertThat(getData(rules, "test-admin")).containsEntry("snapshotId", null);
+        mvc.perform(get(rules).header("Authorization", "Bearer test-dev")).andExpect(status().isForbidden());
+        mvc.perform(get(endpoint + "/resolve").param("remote", "http://git.example.test:8888/team/pilot.git")
+                .header("Authorization", "Bearer test-admin")).andExpect(status().isOk());
+        mvc.perform(post(endpoint + "/repo-pilot/merge-requests/1/rescan").header("Authorization", "Bearer test-admin"))
+                .andExpect(status().isBadRequest());
+
+        String scans = endpoint + "/repo-pilot/branch-runs?targetBranch=pilot-branch";
+        mvc.perform(post(scans).header("Authorization", "Bearer test-dev")).andExpect(status().isForbidden());
+        mvc.perform(post(scans).header("Authorization", "Bearer test-admin")).andExpect(status().isBadRequest());
+        var release = postData(endpoint + "/repo-pilot/rule-releases", "test-admin", map("targetBranch", "pilot-branch",
+                "basedOnSnapshotId", null, "bindings", List.of(binding("TEST-01.marker", "4", "DEVELOPER", Map.of("marker", "blocked")))), 201);
+        var accepted = postData(scans, "test-admin", Map.of(), 202);
+        String runId = str(accepted, "runId");
+        var run = waitRun(runId);
+        String head = GitSnapshot.ref(REPO, "refs/heads/pilot-branch");
+        assertThat(run).containsEntry("status", "COMPLETE").containsEntry("mrIid", null)
+                .containsEntry("baseSha", GitSnapshot.ref(REPO, head + "^1")).containsEntry("headSha", head)
+                .containsEntry("snapshotId", release.get("snapshotId")).containsEntry("createdFindingCount", 0);
+        assertThat(objects(run.get("newHits"))).singleElement().satisfies(hit ->
+                assertThat(hit).containsEntry("ruleId", "TEST-01.marker").containsEntry("findingDisposition", "NOT_DISPATCHED"));
+        assertThat(objects(getData(scans, "test-admin").get("items"))).extracting(item -> item.get("runId")).containsExactly(runId);
+        assertThat(objects(getData(endpoint + "/repo-pilot/merge-requests", "test-admin").get("items"))).isEmpty();
+        mvc.perform(get("/api/v1/runs/" + runId).header("Authorization", "Bearer test-dev")).andExpect(status().isForbidden());
     }
 
     @Test void extensionRulesAndBusinessEvidenceUseTheSameReleaseRunAndFindingApis() throws Exception {
@@ -181,6 +229,7 @@ class ExtensionTest {
             Files.writeString(repo.resolve("marker.txt"), "blocked\n");
             git(repo, "add", "marker.txt");
             git(repo, "commit", "-qm", "add marker");
+            git(repo, "branch", "pilot-branch");
             return repo;
         } catch (Exception e) { throw new IllegalStateException(e); }
     }

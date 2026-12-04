@@ -21,6 +21,7 @@ import static com.procheck.cloud.Values.*;
 final class Runs {
     static final Set<String> ACTIVE = Set.of("QUEUED", "RUNNING");
     private static final String ENGINE = "0.1.0-static";
+    private static final long BRANCH_RUN_IID = 0;
     private final Datastore db;
     private final Access access;
     private final Rules rules;
@@ -98,7 +99,20 @@ final class Runs {
         });
     }
 
+    Map<String, Object> enqueueBranch(Repo repo, String branch) {
+        requireBranch(repo, branch);
+        String head;
+        try { head = GitSnapshot.ref(repo.git(), "refs/heads/" + branch); }
+        catch (IllegalArgumentException e) { throw Problem.bad("服务器的 Git 快照中没有该分支，请先同步"); }
+        String base;
+        try { base = GitSnapshot.ref(repo.git(), head + "^1"); }
+        catch (IllegalArgumentException e) { throw Problem.bad("无法读取分支头的第一父提交，请确认已同步父提交"); }
+        var rev = new Revision(BRANCH_RUN_IID, base, head, branch, branch, null, null, null, null, true);
+        return db.atomic(() -> accepted(queue(repo, rev, false, null)));
+    }
+
     Map<String, Object> enqueue(Repo repo, Revision rev, boolean retry) {
+        if (rev.iid() <= BRANCH_RUN_IID) throw Problem.missing();
         return db.atomic(() -> {
             String repoId = repo.repositoryId();
             var mr = mr(repoId, rev.iid());
@@ -112,37 +126,13 @@ final class Runs {
                 saveMr(mr);
                 return map("status", "HISTORICAL", "runId", null, "headSha", previousHead);
             }
-            String base = GitSnapshot.requireSha(rev.base());
-            String head = GitSnapshot.requireSha(rev.head());
-            String snapshot = rules.currentId(repo, rev.target());
-            if (snapshot == null) throw Problem.bad("目标分支还没有规则发布");
-            Instant assessedAt = Instant.now();
-            var released = rules.snapshot(snapshot);
-            var planSignature = rules.executionSignature(released, assessedAt);
-            var evidenceInputs = evidence.freeze(repoId, base, head, rules.plans(released, assessedAt), assessedAt);
-            var inputs = new ArrayList<>(List.of(repoId, rev.iid(), rev.target(), base, head, snapshot, ENGINE, planSignature));
-            if (!evidenceInputs.isEmpty()) {
-                inputs.add(evidenceInputs);
-            }
-            String task = hash(db.encode(inputs));
-            var existing = db.one("SELECT payload FROM runs WHERE task_key=? ORDER BY attempt DESC FETCH FIRST ROW ONLY", task);
-            if (!retry && existing != null && Objects.equals(mr.get("currentRunId"), existing.get("runId"))) {
+            var run = queue(repo, rev, retry, mr.get("currentRunId"));
+            if (Objects.equals(run.get("runId"), mr.get("currentRunId"))) {
                 saveMr(mr);
-                return accepted(existing);
+                return accepted(run);
             }
-            String id = id("run");
-            long attempt = existing == null ? 1 : number(existing, "attempt") + 1;
-            var run = map("runId", id, "repositoryId", repoId, "mrIid", rev.iid(), "targetBranch", rev.target(),
-                    "sourceBranch", rev.source(), "mrUrl", rev.url(), "baseSha", base, "headSha", head, "engineVersion", ENGINE,
-                    "snapshotId", snapshot, "attempt", attempt, "status", "QUEUED", "createdAt", assessedAt.toString(),
-                    "executedRuleCount", 0, "createdFindingCount", 0,
-                    "coverage", List.of(), "dependencyChanges", List.of(), "rawHits", List.of(), "newHits", List.of());
-            if (!evidenceInputs.isEmpty()) {
-                run.put("evidenceInputs", evidenceInputs);
-            }
-            db.update("INSERT INTO runs(id,repo,iid,task_key,attempt,status,payload) VALUES(?,?,?,?,?,?,?)",
-                    id, repoId, rev.iid(), task, attempt, "QUEUED", db.encode(run));
-            mr.putAll(map("baseSha", base, "headSha", head, "currentRunId", id, "status", "QUEUED"));
+            String head = str(run, "headSha");
+            mr.putAll(map("baseSha", run.get("baseSha"), "headSha", head, "currentRunId", run.get("runId"), "status", "QUEUED"));
             saveMr(mr);
             if (previousHead != null && !head.equals(previousHead)) {
                 for (var finding : findings(repoId, rev.iid())) {
@@ -153,6 +143,43 @@ final class Runs {
             }
             return accepted(run);
         });
+    }
+
+    private Map<String, Object> queue(Repo repo, Revision rev, boolean retry, Object currentRunId) {
+        String base = GitSnapshot.requireSha(rev.base());
+        String head = GitSnapshot.requireSha(rev.head());
+        String snapshot = rules.currentId(repo, rev.target());
+        if (snapshot == null) throw Problem.bad("目标分支还没有规则发布");
+        Instant assessedAt = Instant.now();
+        var released = rules.snapshot(snapshot);
+        var planSignature = rules.executionSignature(released, assessedAt);
+        var evidenceInputs = evidence.freeze(repo.repositoryId(), base, head, rules.plans(released, assessedAt), assessedAt);
+        boolean branch = rev.iid() == BRANCH_RUN_IID;
+        var inputs = new ArrayList<>(List.of(repo.repositoryId(), branch ? "BRANCH_HEAD" : rev.iid(),
+                rev.target(), base, head, snapshot, ENGINE, planSignature));
+        if (!evidenceInputs.isEmpty()) inputs.add(evidenceInputs);
+        String task = hash(db.encode(inputs));
+        var existing = db.one("SELECT payload FROM runs WHERE task_key=? ORDER BY attempt DESC FETCH FIRST ROW ONLY", task);
+        if (existing != null && !retry && (branch ? ACTIVE.contains(existing.get("status"))
+                : Objects.equals(currentRunId, existing.get("runId")))) {
+            return existing;
+        }
+        String id = id("run");
+        long attempt = existing == null ? 1 : number(existing, "attempt") + 1;
+        var run = map("runId", id, "repositoryId", repo.repositoryId(), "mrIid", branch ? null : rev.iid(),
+                "targetBranch", rev.target(), "sourceBranch", rev.source(), "mrUrl", rev.url(),
+                "baseSha", base, "headSha", head, "engineVersion", ENGINE, "snapshotId", snapshot,
+                "attempt", attempt, "status", "QUEUED", "createdAt", assessedAt.toString(),
+                "executedRuleCount", 0, "createdFindingCount", 0,
+                "coverage", List.of(), "dependencyChanges", List.of(), "rawHits", List.of(), "newHits", List.of());
+        if (!evidenceInputs.isEmpty()) run.put("evidenceInputs", evidenceInputs);
+        db.update("INSERT INTO runs(id,repo,iid,task_key,attempt,status,payload) VALUES(?,?,?,?,?,?,?)",
+                id, repo.repositoryId(), rev.iid(), task, attempt, "QUEUED", db.encode(run));
+        return run;
+    }
+
+    private static void requireBranch(Repo repo, String branch) {
+        if (!repo.targetBranches().contains(branch)) throw Problem.missing();
     }
 
     private static Map<String, Object> accepted(Map<String, Object> run) {
@@ -183,10 +210,16 @@ final class Runs {
         if (mr(repo, iid) == null) throw Problem.missing();
         return db.many("SELECT payload FROM runs WHERE repo=? AND iid=? ORDER BY seq DESC", repo, iid);
     }
+    List<Map<String, Object>> listBranchRuns(Repo repo, String branch) {
+        requireBranch(repo, branch);
+        return db.many("SELECT payload FROM runs WHERE repo=? AND iid=? ORDER BY seq DESC", repo.repositoryId(), BRANCH_RUN_IID)
+                .stream().filter(run -> branch.equals(run.get("targetBranch"))).toList();
+    }
     private void saveRun(Map<String, Object> run) {
         db.update("UPDATE runs SET status=?,payload=? WHERE id=?", run.get("status"), db.encode(run), run.get("runId"));
     }
     private boolean isCurrent(Map<String, Object> run) {
+        if (run.get("mrIid") == null) return true;
         var mr = mr(str(run, "repositoryId"), number(run, "mrIid"));
         return mr != null && Boolean.TRUE.equals(mr.get("active")) && Objects.equals(mr.get("currentRunId"), run.get("runId"));
     }
@@ -225,8 +258,9 @@ final class Runs {
 
     private void execute(Map<String, Object> run) {
         String repo = str(run, "repositoryId");
-        var prior = findings(repo, number(run, "mrIid"));
         try {
+            boolean forMr = run.get("mrIid") != null;
+            var prior = forMr ? findings(repo, number(run, "mrIid")) : List.<Map<String, Object>>of();
             var git = new GitSnapshot(access.repo(repo).git(), str(run, "baseSha"), str(run, "headSha"));
             var snapshot = rules.snapshot(str(run, "snapshotId"));
             Map<String, String> followPaths = new HashMap<>();
@@ -237,7 +271,7 @@ final class Runs {
             Scan scan = scan(run, git, snapshot, prior, followPaths);
             Map<String, Assignment> assignments = new HashMap<>();
             for (Observed hit : scan.hits) {
-                if (hit.fresh) assignments.put(hit.identity, assign(repo, git, hit));
+                if (forMr && hit.fresh) assignments.put(hit.identity, assign(repo, git, hit));
             }
             complete(run, scan, assignments, followPaths);
         } catch (RuntimeException e) {
@@ -508,7 +542,8 @@ final class Runs {
     private void complete(Map<String, Object> run, Scan scan, Map<String, Assignment> assignments, Map<String, String> followPaths) {
         db.atomic(() -> {
             boolean current = isCurrent(run);
-            var dispatches = current && !scan.status.equals("FAILED")
+            boolean updateMr = current && run.get("mrIid") != null;
+            var dispatches = updateMr && !scan.status.equals("FAILED")
                     ? reconcile(run, scan, assignments, followPaths) : Map.<String, Dispatch>of();
             var raw = scan.hits.stream().map(hit -> hitData(hit, dispatches.get(hit.identity))).toList();
             var additions = scan.hits.stream().filter(Observed::fresh)
@@ -519,7 +554,7 @@ final class Runs {
                     "reason", scan.reason));
             run.putAll(scan.summaries);
             saveRun(run);
-            if (current) {
+            if (updateMr) {
                 var mr = mr(str(run, "repositoryId"), number(run, "mrIid"));
                 mr.put("status", scan.status);
                 if (!scan.status.equals("FAILED")) mr.put("lastCompletedRunId", run.get("runId"));

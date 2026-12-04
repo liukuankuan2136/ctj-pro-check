@@ -238,6 +238,7 @@ async function renderCatalog(panel, addBinding) {
 }
 async function renderRules(root) {
   root.append(el("h1","产品与规则"));
+  if (repository().remoteUrl) root.append(metadata({"Git 地址":repository().remoteUrl}));
   const published = await api(prefix() + "/effective-rules" + branchQuery());
   const overview = section("当前发布",root);
   overview.append(metadata({"快照":published.snapshotId,"适用的已启用规则":published.effectiveRuleCount,
@@ -299,13 +300,30 @@ async function renderRules(root) {
 async function renderRuns(root) {
   root.append(el("h1","合并请求与运行"));
   const tools=el("div",null,"toolbar");
+  const demo = repository().repositoryId === "repo-demo";
+  const branchPath = prefix() + "/branch-runs" + branchQuery();
   tools.append(button("刷新",render));
-  if (reviews() && repository().repositoryId==="repo-demo") tools.append(button("扫描演示分支",async () => {
-    const queued=await api("/demo/scan","POST"); await render(); openRun(queued.runId);
-  },true));
+  if (reviews()) {
+    const scan = button(demo ? "扫描演示分支" : "审查最新提交", async () => {
+      scan.disabled = true;
+      try {
+        const queued = await api(demo ? "/demo/scan" : branchPath, "POST");
+        await render();
+        await openRun(queued.runId);
+      } finally { scan.disabled = false; }
+    }, true);
+    tools.append(scan);
+  }
   root.append(tools);
   const mrs=(await api(prefix()+"/merge-requests"+branchQuery())).items;
   const runDetail=el("div"); runDetail.id="run-detail";
+  if (!demo) {
+    const branch = section("分支审查",root);
+    branch.append(el("p","使用服务器已同步的分支快照，按当前发布规则检查最新提交相对第一父提交的变更。"));
+    const grid = el("div");
+    branch.append(grid);
+    await renderRunHistory(grid, branchPath, "当前目标分支还没有分支审查记录。");
+  }
   for (const mr of mrs) {
     const panel=section("!"+mr.mrIid+" · "+mr.sourceBranch,root);
     panel.append(metadata({"当前提交":mr.headSha,"状态":label(mr.status)}));
@@ -313,25 +331,32 @@ async function renderRuns(root) {
       const queued=await api(prefix()+"/merge-requests/"+mr.mrIid+"/rescan","POST"); await render(); openRun(queued.runId);
     }));
     const path=prefix()+"/merge-requests/"+mr.mrIid+"/runs";
-    const page=await api(path);
     const grid=el("div");
-    function appendRows(items) {
-      grid.append(table(["运行","状态","尝试","待审提交","时间"],items.map(r=>
-        [button(r.runId,()=>openRun(r.runId)),label(r.status),r.attempt,r.headSha,r.createdAt])));
-    }
-    appendRows(page.items);
-    if(page.nextCursor) grid.append(button("加载更早的运行",async function more(){
-      const data=await api(path+"?cursor="+encodeURIComponent(page.nextCursor));
-      page.nextCursor=data.nextCursor;
-      grid.lastElementChild.remove();
-      appendRows(data.items);
-      if(page.nextCursor) grid.append(button("加载更早的运行",more));
-    }));
     panel.append(grid);
+    await renderRunHistory(grid, path);
   }
-  if (!mrs.length) root.append(el("p","当前目标分支还没有审查运行。"));
+  if (!mrs.length && demo) root.append(el("p","当前目标分支还没有审查运行。"));
   root.append(runDetail);
   runList=runDetail;
+}
+async function renderRunHistory(grid, path, emptyText) {
+  const page = await api(path);
+  if (!page.items.length && emptyText) { grid.append(el("p",emptyText)); return; }
+  function appendRows(items) {
+    grid.append(table(["运行","状态","尝试","待审提交","时间"],items.map(r=>{
+      const status = el("span",label(r.status));
+      status.dataset.runStatus = r.runId;
+      return [button(r.runId,()=>openRun(r.runId)),status,r.attempt,r.headSha,r.createdAt];
+    })));
+  }
+  appendRows(page.items);
+  if (page.nextCursor) grid.append(button("加载更早的运行",async function more(){
+    const data=await api(path+(path.includes("?")?"&":"?")+"cursor="+encodeURIComponent(page.nextCursor));
+    page.nextCursor=data.nextCursor;
+    grid.lastElementChild.remove();
+    appendRows(data.items);
+    if(page.nextCursor) grid.append(button("加载更早的运行",more));
+  }));
 }
 async function openRun(id) {
   const target=$("run-detail") || runList;
@@ -339,11 +364,14 @@ async function openRun(id) {
   target.dataset.run=id;
   const r=await api("/runs/"+id);
   if(!target.isConnected || target.dataset.run!==id) return;
+  for (const status of document.querySelectorAll("[data-run-status]")) {
+    if (status.dataset.runStatus === id) status.textContent = label(r.status);
+  }
   target.replaceChildren();
   const panel=section("运行明细",target);
   panel.append(metadata({"运行":r.runId,"状态":label(r.status),"基准提交":r.baseSha,"待审提交":r.headSha,
     "规则快照":r.snapshotId,"已执行规则":r.executedRuleCount,"新增命中":r.newHits.length,
-    "新建待办":r.createdFindingCount,"原因":r.reason}));
+    "新建待办":r.mrIid == null ? "分支审查仅保存报告" : r.createdFindingCount,"原因":r.reason}));
   if (["QUEUED","RUNNING"].includes(r.status)) {setTimeout(()=>{if(target.isConnected && target.dataset.run===id) safely(()=>openRun(id));},650);return;}
   const aspects = {source:"自动检查",evidence:"证据验证",evidenceBaseline:"基准证据",
     sourceBaseline:"源码基准",model:"依赖模型",effectiveModel:"Maven 有效模型"};

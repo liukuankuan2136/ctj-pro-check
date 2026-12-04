@@ -9,6 +9,10 @@ import java.time.Duration;
 import java.util.*;
 import static com.procheck.cloud.Values.*;
 
+/**
+ * 校验 GitLab 事件并读取 MR 元数据，将 base/head 提交交给运行服务。
+ * 源码读取走本地 Git 镜像，由 {@link GitSnapshot} 负责。
+ */
 @Component
 final class GitLab {
     private final Datastore db;
@@ -44,17 +48,17 @@ final class GitLab {
         long iid = number(attributes, "iid");
         if (iid <= 0 || projectId <= 0) throw Problem.bad("GitLab 项目和 MR 编号必须为正数");
         Repo repo = access.gitlab(instance, projectId);
-        if (access.demo) {
+        if (access.demo && Access.DEMO_REPO.equals(repo.repositoryId())) {
             if (iid != 1) throw Problem.missing();
-            // The controlled webhook resolves the actual configured Git refs, independently of the event body.
+            // 受控 Webhook 按仓库配置解析实际的 Git 引用，提交位置由配置决定。
             return runs.enqueueDemo(repo, false);
         }
         return refresh(repo, iid, false);
     }
 
     synchronized Map<String, Object> refresh(Repo repo, long iid, boolean retry) {
-        if (access.demo) {
-            if (!Access.DEMO_REPO.equals(repo.repositoryId()) || iid != 1) throw Problem.missing();
+        if (access.demo && Access.DEMO_REPO.equals(repo.repositoryId())) {
+            if (iid != 1) throw Problem.missing();
             return runs.enqueueDemo(repo, retry);
         }
         if (!instance.equals(repo.gitlabInstance()) || apiToken == null || apiToken.isBlank()) throw Problem.bad("该仓库缺少 GitLab API 配置");
@@ -69,6 +73,7 @@ final class GitLab {
             Map<String, Object> refs = mr.get("diff_refs") instanceof Map<?, ?> ? object(mr.get("diff_refs")) : Map.of();
             String base = str(refs, "base_sha");
             String head = str(refs, "head_sha");
+            // 开放的 MR 需要完整的 diff_refs，GitLab 尚未生成时在这里短暂重试。
             if (!active || base != null && head != null) {
                 String assignee = mr.get("assignee") instanceof Map<?, ?> ? str(object(mr.get("assignee")), "username") : null;
                 return runs.enqueue(repo, new Runs.Revision(iid, base, head, source, target,

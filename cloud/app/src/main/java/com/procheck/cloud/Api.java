@@ -8,6 +8,7 @@ import java.util.*;
 import java.util.function.Predicate;
 import static com.procheck.cloud.Values.*;
 
+/** 管理页和 IDEA 客户端共用的 HTTP 入口，负责仓库鉴权、请求校验和问题操作。 */
 @RestController
 @RequestMapping("/api/v1")
 final class Api {
@@ -48,6 +49,7 @@ final class Api {
         return map("items", access.repos(user).stream().map(r -> {
             var item = r.publicData();
             item.putAll(map("targetBranches", r.targetBranches(), "roles", user.roles(r.repositoryId())));
+            if (r.remoteUrl() != null) item.put("remoteUrl", r.remoteUrl());
             return item;
         }).toList());
     }
@@ -107,12 +109,19 @@ final class Api {
     Object listRuns(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo, @PathVariable long iid,
                     @RequestParam(required = false) String cursor, @RequestParam(defaultValue = "50") int limit) {
         access.require(user(auth), repo);
-        return db.atomic(() -> {
-            var rows = runs.listRuns(repo, iid).stream().map(r -> map("runId", r.get("runId"), "baseSha", r.get("baseSha"),
-                    "headSha", r.get("headSha"), "snapshotId", r.get("snapshotId"), "status", r.get("status"),
-                    "createdAt", r.get("createdAt"), "attempt", r.get("attempt"))).toList();
-            return page(rows, List.of(repo, iid), cursor, limit);
-        });
+        return db.atomic(() -> page(runRows(runs.listRuns(repo, iid)), List.of(repo, iid), cursor, limit));
+    }
+    @GetMapping("/repositories/{repo}/branch-runs")
+    Object branchRuns(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo,
+                      @RequestParam String targetBranch, @RequestParam(required = false) String cursor,
+                      @RequestParam(defaultValue = "50") int limit) {
+        Repo repository = access.require(user(auth), repo);
+        return db.atomic(() -> page(runRows(runs.listBranchRuns(repository, targetBranch)), List.of(repo, targetBranch), cursor, limit));
+    }
+    private static List<Map<String, Object>> runRows(List<Map<String, Object>> items) {
+        return items.stream().map(r -> map("runId", r.get("runId"), "baseSha", r.get("baseSha"),
+                "headSha", r.get("headSha"), "snapshotId", r.get("snapshotId"), "status", r.get("status"),
+                "createdAt", r.get("createdAt"), "attempt", r.get("attempt"))).toList();
     }
     @GetMapping("/runs/{id}")
     Object run(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String id) {
@@ -138,6 +147,12 @@ final class Api {
         User actor = user(auth);
         if (!access.demo) throw Problem.missing();
         return runs.enqueueDemo(access.require(actor, Access.DEMO_REPO, REVIEWERS), false);
+    }
+    @PostMapping("/repositories/{repo}/branch-runs")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    Object scanBranch(@RequestHeader(value = AUTH, required = false) String auth, @PathVariable String repo,
+                      @RequestParam String targetBranch) {
+        return runs.enqueueBranch(access.require(user(auth), repo, REVIEWERS), targetBranch);
     }
     @PostMapping("/repositories/{repo}/merge-requests/{iid}/rescan")
     @ResponseStatus(HttpStatus.ACCEPTED)
@@ -224,12 +239,13 @@ final class Api {
         User actor = user(auth);
         String action = required(request, "action");
         if ("REQUEST_RESCAN".equals(action)) {
-            // Same lock order as webhook/manual refresh, then a transaction including the run and action.
+            // 按 GitLab Webhook 和手动刷新的顺序获取锁，再在同一事务中处理运行记录和待办操作。
             synchronized (gitlab) { return applyAction(actor, id, request, action); }
         }
         return applyAction(actor, id, request, action);
     }
     private Object applyAction(User actor, String id, Map<String, Object> request, String action) {
+        // 版本检查、待办修改与历史记录共用事务，冲突请求不会留下部分修改。
         return db.atomic(() -> {
             var f = readable(actor, id);
             String repoId = str(f, "repositoryId");
