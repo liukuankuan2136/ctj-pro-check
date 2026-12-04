@@ -230,9 +230,17 @@ def verify_http_routing(app, binding, preview, record_batch, examples=None):
     absent = submit(fixed, dict(actual, current={key: value for key, value in actual["current"].items() if key != "deployment"}))
     wrong = submit(fixed, dict(actual, current=dict(actual["current"], deployment=dict(actual["current"]["deployment"],
                     observedPublicOrigin="https://other.fixture.test"))))
+    app_only = dict(actual, routingScope="application:account-routes", requiredKinds=["INTERNAL"],
+                    baseline={"jobRef": baseline["jobRef"], "direct": baseline["direct"][:1]},
+                    current={"jobRef": actual["current"]["jobRef"], "direct": actual["current"]["direct"][:1]})
+    app_only.pop("registeredBroker")
+    app_only.pop("registeredExternalOrigins")
+    direct = submit(fixed, app_only)
+    require(direct["status"] == "PASS" and direct["assessmentFacts"]["deploymentStatus"] == "NOT_COVERED", direct)
     uncovered = scan()
     require(statuses(uncovered) == dict.fromkeys((OWNER, DEPLOYMENT), "NOT_COVERED")
             and app.call("/findings/" + finding)["status"] != "RESOLVED", uncovered)
+    require(all(direct["evidenceId"] not in row["headEvidenceIds"] for row in uncovered["evidenceReviews"]), uncovered)
     corrected = submit(fixed, actual)
     repaired = scan()
     closed = app.call("/findings/" + finding)
