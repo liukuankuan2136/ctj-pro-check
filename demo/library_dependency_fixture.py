@@ -175,6 +175,20 @@ def verify_library_dependency(app, binding, preview, record_batch, examples=None
     baseline = matrix.collect(app.base)
     observed = matrix.collect(app.head)
     require(all("fixture.Bundled" in sample["loadedBackends"] for sample in observed["consumerCases"]), observed)
+    internal = next(row for row in baseline["dependencies"] if row["kind"] == "INTERNAL")
+    other = [row for row in baseline["dependencies"] if row is not internal]
+    inherited = dict(internal, scope="runtime", availableToConsumerByDefault=True)
+    cases = (
+        (dict(baseline, actualApiSymbols=[*baseline["actualApiSymbols"], "fixture.Library#internal()"]), "HIT"),
+        (dict(baseline, dependencies=[*other, dict(inherited, scopeReview="UNJUSTIFIED")]), "HIT"),
+        (dict(baseline, dependencies=[*other, dict(inherited, scopeReview="JUSTIFIED", scopeDecisionRef="review://runtime")]), "PASS"),
+        (dict(baseline, maintainer=dict(baseline["maintainer"], status="UNVERIFIED")), "NOT_COVERED"),
+        (dict(baseline, maintainer=dict(baseline["maintainer"], status="NOT_FOUND")), "HIT"),
+        (dict(baseline, releaseArtifactSha256="0" * 64), "NOT_COVERED"),
+    )
+    for scenario, expected in cases:
+        assessed = report(app.base, scenario, environment="isolated-assessment-cases")
+        require(assessed["status"] == expected, assessed)
     report(app.head, observed, token=DEV, expected=403)
     report(app.head, observed, expected=400, ruleVersion="1.6.0")
     missing = scan()
