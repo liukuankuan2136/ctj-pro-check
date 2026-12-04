@@ -1,0 +1,1496 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "title": "发布库的依赖兼容",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "REFERENCE",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「发布库的依赖兼容」场景。",
+        "decision": "为避免应用二方库的依赖冲突问题，二方库发布者应当遵循以下原则：1）精简可控原则。移除一切不必要的 API 和依赖，只包含 Service API、必要的领域模型对象、Utils 类、常量、枚举等。如果依赖其它二方库，尽量是 provided 引入，让二方库使用者去依赖具体版本号；无 log具体实现，只依赖日志框架。2）稳定可追溯原则。每个版本的变化应该被记录，二方库由谁维护，源码在哪里，都需要能方便查到。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「发布库的依赖兼容」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_COORDINATE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "library-dependency-compatibility@1",
+        "evidenceSubjectKind": "MAVEN_LIBRARY_POM",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "root"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-1e8fdb36-4768-49b1-9aa1-494bc3200a97",
+    "currentSnapshotId": "snapshot-1e8fdb36-4768-49b1-9aa1-494bc3200a97",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "pom.xml",
+          "evidenceTarget": "fixture.reactor:library",
+          "evidenceEnvironment": "controlled-library-consumer"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "title": "发布库的依赖兼容",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "REFERENCE",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「发布库的依赖兼容」场景。",
+        "decision": "为避免应用二方库的依赖冲突问题，二方库发布者应当遵循以下原则：1）精简可控原则。移除一切不必要的 API 和依赖，只包含 Service API、必要的领域模型对象、Utils 类、常量、枚举等。如果依赖其它二方库，尽量是 provided 引入，让二方库使用者去依赖具体版本号；无 log具体实现，只依赖日志框架。2）稳定可追溯原则。每个版本的变化应该被记录，二方库由谁维护，源码在哪里，都需要能方便查到。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「发布库的依赖兼容」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_COORDINATE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "library-dependency-compatibility@1",
+        "evidenceSubjectKind": "MAVEN_LIBRARY_POM"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T01:32:28.748069100Z"
+  },
+  "firstRun": {
+    "runId": "run-8733a6b5-818c-4480-8c30-26031eda9fa3",
+    "baseSha": "9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d",
+    "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+    "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "158547a3786f6bdab5f37d27c7510070846a741efeb85eedbc8c9da57d7b2839",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-12",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1fde54f37406455e0a41b924bfd7c3575813674a5ed1feb4104e128cf9c7c165",
+        "title": "发布库的依赖兼容",
+        "description": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "evidence": [
+          {
+            "revision": "fe70982b4e780c18111199ddbf760010479e182e",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "622fc1cc661bc54c0af49561e0aeaa858dbafb4d69349ee45549e23c715c37dd",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+          ],
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3d0ac0ab-c66e-4660-aeca-d3909629f4ca",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-12",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1fde54f37406455e0a41b924bfd7c3575813674a5ed1feb4104e128cf9c7c165",
+        "title": "发布库的依赖兼容",
+        "description": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "evidence": [
+          {
+            "revision": "fe70982b4e780c18111199ddbf760010479e182e",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "622fc1cc661bc54c0af49561e0aeaa858dbafb4d69349ee45549e23c715c37dd",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+          ],
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3d0ac0ab-c66e-4660-aeca-d3909629f4ca",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-library-consumer",
+        "target": "fixture.reactor:library",
+        "status": "HIT",
+        "reason": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "baselineEvidenceIds": [
+          "evidence-9dca7ae5-5780-445e-b34c-ba70322a9d58"
+        ],
+        "headEvidenceIds": [
+          "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+        ],
+        "assessmentFacts": {
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-7c66ecb0-0e7e-440c-aaa3-428b6fbd0eda",
+    "baseSha": "9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d",
+    "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+    "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "158547a3786f6bdab5f37d27c7510070846a741efeb85eedbc8c9da57d7b2839",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-12",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1fde54f37406455e0a41b924bfd7c3575813674a5ed1feb4104e128cf9c7c165",
+        "title": "发布库的依赖兼容",
+        "description": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "evidence": [
+          {
+            "revision": "fe70982b4e780c18111199ddbf760010479e182e",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "622fc1cc661bc54c0af49561e0aeaa858dbafb4d69349ee45549e23c715c37dd",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+          ],
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3d0ac0ab-c66e-4660-aeca-d3909629f4ca",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-12",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1fde54f37406455e0a41b924bfd7c3575813674a5ed1feb4104e128cf9c7c165",
+        "title": "发布库的依赖兼容",
+        "description": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+        "evidence": [
+          {
+            "revision": "fe70982b4e780c18111199ddbf760010479e182e",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "622fc1cc661bc54c0af49561e0aeaa858dbafb4d69349ee45549e23c715c37dd",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+          ],
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-3d0ac0ab-c66e-4660-aeca-d3909629f4ca",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-library-consumer",
+        "target": "fixture.reactor:library",
+        "status": "HIT",
+        "reason": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+        "baselineEvidenceIds": [
+          "evidence-9dca7ae5-5780-445e-b34c-ba70322a9d58"
+        ],
+        "headEvidenceIds": [
+          "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+        ],
+        "assessmentFacts": {
+          "compatibilityObservations": [
+            "发布物会向消费者引入日志实现 fixture:bundled-backend",
+            "消费者 First 加载了额外日志实现或未使用选定实现",
+            "消费者 Second 加载了额外日志实现或未使用选定实现"
+          ],
+          "coverageGaps": [
+            "需要两种独立日志实现和两种依赖版本的消费者对照"
+          ],
+          "verifiedBackendChoices": [],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-70db1b1b-af96-4c54-9424-d8dcc5e84205",
+    "baseSha": "9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d",
+    "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+    "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "PASS",
+        "reason": "发布物可追溯，独立消费者能够控制日志实现和依赖版本",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "158547a3786f6bdab5f37d27c7510070846a741efeb85eedbc8c9da57d7b2839",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-12",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-library-consumer",
+        "target": "fixture.reactor:library",
+        "status": "PASS",
+        "reason": "发布物可追溯，独立消费者能够控制日志实现和依赖版本",
+        "baselineEvidenceIds": [
+          "evidence-9dca7ae5-5780-445e-b34c-ba70322a9d58"
+        ],
+        "headEvidenceIds": [
+          "evidence-89a4675b-b6d0-4d66-a8c5-5d462ef65712",
+          "evidence-d38e2ce7-2997-43f0-a11b-2c22838b4919"
+        ],
+        "assessmentFacts": {
+          "compatibilityObservations": [],
+          "coverageGaps": [],
+          "verifiedBackendChoices": [
+            "fixture.First",
+            "fixture.Second"
+          ],
+          "verifiedDependencyChoices": [
+            "1",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-3d0ac0ab-c66e-4660-aeca-d3909629f4ca",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-12"
+      ],
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "root",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "pom.xml",
+      "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+      "runId": "run-7c66ecb0-0e7e-440c-aaa3-428b6fbd0eda",
+      "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+      "title": "发布库的依赖兼容",
+      "description": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+      "impact": "为避免应用二方库的依赖冲突问题，二方库发布者应当遵循以下原则：1）精简可控原则。移除一切不必要的 API 和依赖，只包含 Service API、必要的领域模型对象、Utils 类、常量、枚举等。如果依赖其它二方库，尽量是 provided 引入，让二方库使用者去依赖具体版本号；无 log具体实现，只依赖日志框架。2）稳定可追溯原则。每个版本的变化应该被记录，二方库由谁维护，源码在哪里，都需要能方便查到。",
+      "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+      "evidence": [
+        {
+          "revision": "fe70982b4e780c18111199ddbf760010479e182e",
+          "path": "pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "622fc1cc661bc54c0af49561e0aeaa858dbafb4d69349ee45549e23c715c37dd",
+          "anchorText": "<project><modelVersion>4.0.0</modelVersion>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f"
+        ],
+        "compatibilityObservations": [
+          "发布物会向消费者引入日志实现 fixture:bundled-backend",
+          "消费者 First 加载了额外日志实现或未使用选定实现",
+          "消费者 Second 加载了额外日志实现或未使用选定实现"
+        ],
+        "coverageGaps": [
+          "需要两种独立日志实现和两种依赖版本的消费者对照"
+        ],
+        "verifiedBackendChoices": [],
+        "verifiedDependencyChoices": [
+          "1",
+          "2"
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-70db1b1b-af96-4c54-9424-d8dcc5e84205",
+      "resolvedHeadSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+      "resolvedSnapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8733a6b5-818c-4480-8c30-26031eda9fa3",
+          "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+          "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+          "changedAt": "2026-12-04T01:32:36.633588700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-7c66ecb0-0e7e-440c-aaa3-428b6fbd0eda",
+          "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+          "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+          "changedAt": "2026-12-04T01:32:37.024444300Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-f750be96-b897-4f2a-ad81-a18db44f0289",
+          "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+          "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+          "changedAt": "2026-12-04T01:32:40.146502400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-70db1b1b-af96-4c54-9424-d8dcc5e84205",
+          "snapshotId": "snapshot-47f08fb3-2596-410e-b72d-4d301099fdab",
+          "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+          "changedAt": "2026-12-04T01:32:40.931256800Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-9dca7ae5-5780-445e-b34c-ba70322a9d58",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "profile": "library-dependency-compatibility@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d",
+      "environment": "controlled-library-consumer",
+      "subjectPath": "pom.xml",
+      "target": "fixture.reactor:library",
+      "comparisonGroup": "fixture.reactor:library",
+      "sourceRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/review",
+      "collectedAt": "2026-12-04T01:32:36.267057Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:32:36.283253600Z",
+      "status": "PASS",
+      "reason": "发布物可追溯，独立消费者能够控制日志实现和依赖版本",
+      "material": {
+        "library": "fixture.reactor:library",
+        "releaseArtifactRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/library.jar",
+        "releaseArtifactSha256": "e4ae95f9daacf0add2e7be8fb91a3de83b837845f87b711272bda5d0522f5e8c",
+        "reviewRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/review",
+        "apiSurfaceRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/javap",
+        "effectiveGraphRef": "ci://reactor-model/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/profiles:",
+        "consumerReportRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/run",
+        "apiReviewComplete": true,
+        "approvedApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "actualApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "effectiveGraphComplete": true,
+        "dependencies": [
+          {
+            "coordinate": "fixture:log-api",
+            "scope": "compile",
+            "kind": "LOG_API",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://reactor-model/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:internal",
+            "scope": "provided",
+            "kind": "INTERNAL",
+            "availableToConsumerByDefault": false,
+            "evidenceRef": "ci://reactor-model/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/profiles:/pom.xml"
+          }
+        ],
+        "maintainer": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/release-catalog",
+          "valueRef": "fixture-maintainer"
+        },
+        "sourceRepository": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/release-catalog",
+          "valueRef": "git:9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d"
+        },
+        "releaseChanges": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/release-catalog",
+          "valueRef": "git:9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/release-diff"
+        },
+        "consumerCases": [
+          {
+            "consumerCase": "First",
+            "isolated": true,
+            "loadedLibrarySha256": "e4ae95f9daacf0add2e7be8fb91a3de83b837845f87b711272bda5d0522f5e8c",
+            "requestedBackend": "fixture.First",
+            "loadedBackends": [
+              "fixture.First"
+            ],
+            "requestedInternalVersion": "1",
+            "loadedInternalVersion": "1",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/run/First"
+          },
+          {
+            "consumerCase": "Second",
+            "isolated": true,
+            "loadedLibrarySha256": "e4ae95f9daacf0add2e7be8fb91a3de83b837845f87b711272bda5d0522f5e8c",
+            "requestedBackend": "fixture.Second",
+            "loadedBackends": [
+              "fixture.Second"
+            ],
+            "requestedInternalVersion": "2",
+            "loadedInternalVersion": "2",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/9e4d4e37cfea37113ef2caf5dc63f60b7c9ffb4d/run/Second"
+          }
+        ]
+      },
+      "assessmentFacts": {
+        "compatibilityObservations": [],
+        "coverageGaps": [],
+        "verifiedBackendChoices": [
+          "fixture.First",
+          "fixture.Second"
+        ],
+        "verifiedDependencyChoices": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-caf87752-988f-48a5-834b-f0ac1b90f00f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "profile": "library-dependency-compatibility@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "fe70982b4e780c18111199ddbf760010479e182e",
+      "environment": "controlled-library-consumer",
+      "subjectPath": "pom.xml",
+      "target": "fixture.reactor:library",
+      "comparisonGroup": "fixture.reactor:library",
+      "sourceRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/review",
+      "collectedAt": "2026-12-04T01:32:36.283253Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:32:36.297841400Z",
+      "status": "HIT",
+      "reason": "发布物会向消费者引入日志实现 fixture:bundled-backend；消费者 First 加载了额外日志实现或未使用选定实现；消费者 Second 加载了额外日志实现或未使用选定实现",
+      "material": {
+        "library": "fixture.reactor:library",
+        "releaseArtifactRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/library.jar",
+        "releaseArtifactSha256": "984a29701e6934d074f9b23698af5d5c32916faaef2df16cbedd12ffd09e5a86",
+        "reviewRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/review",
+        "apiSurfaceRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/javap",
+        "effectiveGraphRef": "ci://reactor-model/fe70982b4e780c18111199ddbf760010479e182e/profiles:",
+        "consumerReportRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/run",
+        "apiReviewComplete": true,
+        "approvedApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "actualApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "effectiveGraphComplete": true,
+        "dependencies": [
+          {
+            "coordinate": "fixture:log-api",
+            "scope": "compile",
+            "kind": "LOG_API",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://reactor-model/fe70982b4e780c18111199ddbf760010479e182e/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:internal",
+            "scope": "provided",
+            "kind": "INTERNAL",
+            "availableToConsumerByDefault": false,
+            "evidenceRef": "ci://reactor-model/fe70982b4e780c18111199ddbf760010479e182e/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:bundled-backend",
+            "scope": "packaged",
+            "kind": "LOG_BACKEND",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/jar/src/main/resources/META-INF/services/fixture.Log"
+          }
+        ],
+        "maintainer": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/release-catalog",
+          "valueRef": "fixture-maintainer"
+        },
+        "sourceRepository": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/release-catalog",
+          "valueRef": "git:fe70982b4e780c18111199ddbf760010479e182e"
+        },
+        "releaseChanges": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/release-catalog",
+          "valueRef": "git:fe70982b4e780c18111199ddbf760010479e182e/release-diff"
+        },
+        "consumerCases": [
+          {
+            "consumerCase": "First",
+            "isolated": true,
+            "loadedLibrarySha256": "984a29701e6934d074f9b23698af5d5c32916faaef2df16cbedd12ffd09e5a86",
+            "requestedBackend": "fixture.First",
+            "loadedBackends": [
+              "fixture.Bundled",
+              "fixture.First"
+            ],
+            "requestedInternalVersion": "1",
+            "loadedInternalVersion": "1",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/run/First"
+          },
+          {
+            "consumerCase": "Second",
+            "isolated": true,
+            "loadedLibrarySha256": "984a29701e6934d074f9b23698af5d5c32916faaef2df16cbedd12ffd09e5a86",
+            "requestedBackend": "fixture.Second",
+            "loadedBackends": [
+              "fixture.Bundled",
+              "fixture.Second"
+            ],
+            "requestedInternalVersion": "2",
+            "loadedInternalVersion": "2",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/fe70982b4e780c18111199ddbf760010479e182e/run/Second"
+          }
+        ]
+      },
+      "assessmentFacts": {
+        "compatibilityObservations": [
+          "发布物会向消费者引入日志实现 fixture:bundled-backend",
+          "消费者 First 加载了额外日志实现或未使用选定实现",
+          "消费者 Second 加载了额外日志实现或未使用选定实现"
+        ],
+        "coverageGaps": [
+          "需要两种独立日志实现和两种依赖版本的消费者对照"
+        ],
+        "verifiedBackendChoices": [],
+        "verifiedDependencyChoices": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-e34f4f2a-d3f3-46a1-a954-b827178791b0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "profile": "library-dependency-compatibility@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+      "environment": "other-ci",
+      "subjectPath": "pom.xml",
+      "target": "fixture.reactor:library",
+      "comparisonGroup": "fixture.reactor:library",
+      "sourceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+      "collectedAt": "2026-12-04T01:32:40.064653Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:32:40.080974400Z",
+      "status": "PASS",
+      "reason": "发布物可追溯，独立消费者能够控制日志实现和依赖版本",
+      "material": {
+        "library": "fixture.reactor:library",
+        "releaseArtifactRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/library.jar",
+        "releaseArtifactSha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+        "reviewRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+        "apiSurfaceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/javap",
+        "effectiveGraphRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:",
+        "consumerReportRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run",
+        "apiReviewComplete": true,
+        "approvedApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "actualApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "effectiveGraphComplete": true,
+        "dependencies": [
+          {
+            "coordinate": "fixture:log-api",
+            "scope": "compile",
+            "kind": "LOG_API",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:internal",
+            "scope": "provided",
+            "kind": "INTERNAL",
+            "availableToConsumerByDefault": false,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          }
+        ],
+        "maintainer": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "fixture-maintainer"
+        },
+        "sourceRepository": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540"
+        },
+        "releaseChanges": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-diff"
+        },
+        "consumerCases": [
+          {
+            "consumerCase": "First",
+            "isolated": true,
+            "loadedLibrarySha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+            "requestedBackend": "fixture.First",
+            "loadedBackends": [
+              "fixture.First"
+            ],
+            "requestedInternalVersion": "1",
+            "loadedInternalVersion": "1",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run/First"
+          },
+          {
+            "consumerCase": "Second",
+            "isolated": true,
+            "loadedLibrarySha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+            "requestedBackend": "fixture.Second",
+            "loadedBackends": [
+              "fixture.Second"
+            ],
+            "requestedInternalVersion": "2",
+            "loadedInternalVersion": "2",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run/Second"
+          }
+        ]
+      },
+      "assessmentFacts": {
+        "compatibilityObservations": [],
+        "coverageGaps": [],
+        "verifiedBackendChoices": [
+          "fixture.First",
+          "fixture.Second"
+        ],
+        "verifiedDependencyChoices": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-89a4675b-b6d0-4d66-a8c5-5d462ef65712",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "profile": "library-dependency-compatibility@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+      "environment": "controlled-library-consumer",
+      "subjectPath": "pom.xml",
+      "target": "fixture.reactor:library",
+      "comparisonGroup": "fixture.reactor:library",
+      "sourceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+      "collectedAt": "2026-12-04T01:32:40.083435Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:32:40.097797300Z",
+      "status": "NOT_COVERED",
+      "reason": "需要两种独立日志实现和两种依赖版本的消费者对照",
+      "material": {
+        "library": "fixture.reactor:library",
+        "releaseArtifactRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/library.jar",
+        "releaseArtifactSha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+        "reviewRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+        "apiSurfaceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/javap",
+        "effectiveGraphRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:",
+        "consumerReportRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run",
+        "apiReviewComplete": true,
+        "approvedApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "actualApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "effectiveGraphComplete": true,
+        "dependencies": [
+          {
+            "coordinate": "fixture:log-api",
+            "scope": "compile",
+            "kind": "LOG_API",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:internal",
+            "scope": "provided",
+            "kind": "INTERNAL",
+            "availableToConsumerByDefault": false,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          }
+        ],
+        "maintainer": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "fixture-maintainer"
+        },
+        "sourceRepository": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540"
+        },
+        "releaseChanges": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-diff"
+        },
+        "consumerCases": [
+          {
+            "consumerCase": "First",
+            "isolated": true,
+            "loadedLibrarySha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+            "requestedBackend": "fixture.First",
+            "loadedBackends": [
+              "fixture.First"
+            ],
+            "requestedInternalVersion": "1",
+            "loadedInternalVersion": "1",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run/First"
+          }
+        ]
+      },
+      "assessmentFacts": {
+        "compatibilityObservations": [],
+        "coverageGaps": [
+          "需要两种独立日志实现和两种依赖版本的消费者对照"
+        ],
+        "verifiedBackendChoices": [
+          "fixture.First"
+        ],
+        "verifiedDependencyChoices": [
+          "1"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-d38e2ce7-2997-43f0-a11b-2c22838b4919",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-12",
+      "ruleVersion": "1.7.0",
+      "profile": "library-dependency-compatibility@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "05d3fa74486f503c31d8f2cb2c652ca6e7cef540",
+      "environment": "controlled-library-consumer",
+      "subjectPath": "pom.xml",
+      "target": "fixture.reactor:library",
+      "comparisonGroup": "fixture.reactor:library",
+      "sourceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+      "collectedAt": "2026-12-04T01:32:40.649641Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:32:40.664457600Z",
+      "status": "PASS",
+      "reason": "发布物可追溯，独立消费者能够控制日志实现和依赖版本",
+      "material": {
+        "library": "fixture.reactor:library",
+        "releaseArtifactRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/library.jar",
+        "releaseArtifactSha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+        "reviewRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/review",
+        "apiSurfaceRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/javap",
+        "effectiveGraphRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:",
+        "consumerReportRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run",
+        "apiReviewComplete": true,
+        "approvedApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "actualApiSymbols": [
+          "public fixture.Library()",
+          "public static java.lang.String greeting()"
+        ],
+        "effectiveGraphComplete": true,
+        "dependencies": [
+          {
+            "coordinate": "fixture:log-api",
+            "scope": "compile",
+            "kind": "LOG_API",
+            "availableToConsumerByDefault": true,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          },
+          {
+            "coordinate": "fixture:internal",
+            "scope": "provided",
+            "kind": "INTERNAL",
+            "availableToConsumerByDefault": false,
+            "evidenceRef": "ci://reactor-model/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/profiles:/pom.xml"
+          }
+        ],
+        "maintainer": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "fixture-maintainer"
+        },
+        "sourceRepository": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540"
+        },
+        "releaseChanges": {
+          "status": "VERIFIED",
+          "verificationRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-catalog",
+          "valueRef": "git:05d3fa74486f503c31d8f2cb2c652ca6e7cef540/release-diff"
+        },
+        "consumerCases": [
+          {
+            "consumerCase": "First",
+            "isolated": true,
+            "loadedLibrarySha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+            "requestedBackend": "fixture.First",
+            "loadedBackends": [
+              "fixture.First"
+            ],
+            "requestedInternalVersion": "1",
+            "loadedInternalVersion": "1",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run/First"
+          },
+          {
+            "consumerCase": "Second",
+            "isolated": true,
+            "loadedLibrarySha256": "be9d36976fa067b15a6e4bc94423040f2fe048537570b90d1f9ab844149e3c94",
+            "requestedBackend": "fixture.Second",
+            "loadedBackends": [
+              "fixture.Second"
+            ],
+            "requestedInternalVersion": "2",
+            "loadedInternalVersion": "2",
+            "runtimeTraceComplete": true,
+            "publicBehaviorPreserved": true,
+            "executionRef": "ci://library-dependency/05d3fa74486f503c31d8f2cb2c652ca6e7cef540/run/Second"
+          }
+        ]
+      },
+      "assessmentFacts": {
+        "compatibilityObservations": [],
+        "coverageGaps": [],
+        "verifiedBackendChoices": [
+          "fixture.First",
+          "fixture.Second"
+        ],
+        "verifiedDependencyChoices": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  ],
+  "missingRecheckRun": "run-f750be96-b897-4f2a-ad81-a18db44f0289"
+}

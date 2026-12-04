@@ -613,6 +613,14 @@ EVIDENCE_PROFILES = {
         "parameters": {"evidenceSubject": {"type": "JAVA_PATH", "required": True},
                        "evidenceTarget": {"type": "JAVA_API_SIGNATURE", "required": True}},
     },
+    "SS-06-02-12": {
+        "evidenceProfile": "library-dependency-compatibility@1",
+        "evidenceSubjectKind": "MAVEN_LIBRARY_POM",
+        "parameters": {"evidenceSubject": {"type": "POM_PATH", "required": True},
+                       "evidenceTarget": {"type": "MAVEN_COORDINATE", "required": True}},
+        "coverageBoundary": "评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
+        "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
+    },
     "SS-06-02-03": {
         "evidenceProfile": "maven-release-lock@1",
         "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",

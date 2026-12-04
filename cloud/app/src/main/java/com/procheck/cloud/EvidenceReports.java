@@ -186,12 +186,19 @@ final class EvidenceReports {
             out.mark(subject, "NOT_COVERED", "待审提交中找不到证据对象", "evidence");
             return out.result();
         }
-        var base = reports(frozen, plan, input.git().base());
         boolean paired = profile.paired();
         String subjectKind = str(plan.definition(), "evidenceSubjectKind");
+        var baseReports = reports(frozen, plan, input.git().base());
+        var base = "MAVEN_LIBRARY_POM".equals(subjectKind) && !baseReports.isEmpty()
+                ? checkLibraryCoordinate(baseReports, input.git().read(input.git().base(), input.previousPath(subject)).orElse(null))
+                : baseReports;
         var head = profile.proofPolicy() == EvidenceChecks.ProofPolicy.COMPLETE_MODEL
                 ? checkModelPaths(headReports, input, sourceResult)
-                : "MAVEN_RELEASE_POM".equals(subjectKind) ? checkReleaseVersions(headReports, input, subject, source.get()) : headReports;
+                : switch (Objects.toString(subjectKind, "")) {
+                    case "MAVEN_RELEASE_POM" -> checkReleaseVersions(headReports, input, subject, source.get());
+                    case "MAVEN_LIBRARY_POM" -> checkLibraryCoordinate(headReports, source.get());
+                    default -> headReports;
+                };
         boolean catchReview = "JAVA_CATCH_BODY".equals(subjectKind);
         String target = str(input.parameters(), "evidenceTarget");
         var site = catchReview ? JavaCatchSites.find(input.git().head(), subject, source.get(), target)
@@ -307,6 +314,15 @@ final class EvidenceReports {
         invalid.put("reason", reason);
         invalid.remove("assessmentFacts");
         return invalid;
+    }
+
+    private static List<Map<String, Object>> checkLibraryCoordinate(List<Map<String, Object>> reports, String source) {
+        if (reports.isEmpty()) {
+            return reports;
+        }
+        String coordinate = source == null ? null : MavenLibraryVersion.read(source).coordinate();
+        return reports.stream().map(report -> Objects.equals(coordinate, report.get("target")) ? report
+                : uncovered(report, "报告二方库坐标与固定提交的 POM 不一致")).toList();
     }
 
     private static List<Map<String, Object>> reports(List<Map<String, Object>> frozen, Rules.Plan plan, String revision) {
