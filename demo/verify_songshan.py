@@ -52,6 +52,7 @@ import library_release_fixture
 import api_enum_fixture
 import library_dependency_fixture
 import platform_dependency_fixture
+import http_routing_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2045,6 +2046,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             platform_dependency_fixture.verify_platform_dependency(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-http-routing-") as directory:
+        app = Cloud(Path(directory), initializer=http_routing_fixture.initialize)
+        try:
+            app.start()
+            http_routing_fixture.verify_http_routing(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

@@ -47,6 +47,11 @@ final class EvidenceRollup {
             var row = matches.size() == 1 ? matches.get(0) : Map.<String, Object>of();
             String evidenceStatus = Objects.toString(row.get("status"), "NOT_COVERED");
             String reason = Objects.toString(row.get("reason"), "缺少对应规则版本、用例和环境的分项结果");
+            if (component.get("statusFact") instanceof String statusKey) {
+                var facts = Values.object(row.getOrDefault("assessmentFacts", Map.of()));
+                evidenceStatus = Objects.toString(facts.get(statusKey), "NOT_COVERED");
+                reason = Objects.toString(facts.get(component.getOrDefault("reasonFact", "")), reason);
+            }
             boolean sourceHit = "HIT".equals(row.get("sourceStatus"));
             String status = sourceHit && "PASS".equals(evidenceStatus) ? "HIT" : evidenceStatus;
             if (sourceHit) {

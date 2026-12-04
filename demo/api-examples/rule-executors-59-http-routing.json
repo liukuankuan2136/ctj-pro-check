@@ -1,0 +1,2764 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "title": "内部转发与外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.10",
+          "section": "前后端规约",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为前后端接口定义、请求响应样本和客户端约定。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "triggerCondition": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "http-routing-contract@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "服务器转发和外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.03",
+          "section": "服务器",
+          "level": "REFERENCE",
+          "page": 47,
+          "physicalPage": 50,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及目标服务实例、部署配置和运行数据中的「服务器转发和外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL Broker 生成，否则因线上采用 HTTPS 协议而导致浏览器提示“不安全“。此外，还会带来 URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为目标服务实例、部署配置和运行数据。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "verification": "同时发布 SS-01-10-10 并绑定同一部署范围，从实际代理后采集已登记场景。",
+        "triggerCondition": "变更涉及目标服务实例、部署配置和运行数据中的「服务器转发和外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "DEPLOYMENT",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "statusFact": "deploymentStatus",
+            "reasonFact": "deploymentReason"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "SUMMARY_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，汇总同一范围的分项证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-59b7938a-0aa8-4abb-8a49-c702dc8f1cf9",
+    "currentSnapshotId": "snapshot-59b7938a-0aa8-4abb-8a49-c702dc8f1cf9",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/routes.json",
+          "evidenceTarget": "deployment:account-routes",
+          "evidenceEnvironment": "controlled-https-proxy"
+        }
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/routes.json",
+          "evidenceTarget": "deployment:account-routes",
+          "evidenceEnvironment": "controlled-https-proxy"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "title": "内部转发与外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.10",
+          "section": "前后端规约",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为前后端接口定义、请求响应样本和客户端约定。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "triggerCondition": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "http-routing-contract@1"
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "title": "服务器转发和外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.03",
+          "section": "服务器",
+          "level": "REFERENCE",
+          "page": 47,
+          "physicalPage": 50,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及目标服务实例、部署配置和运行数据中的「服务器转发和外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL Broker 生成，否则因线上采用 HTTPS 协议而导致浏览器提示“不安全“。此外，还会带来 URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为目标服务实例、部署配置和运行数据。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "verification": "同时发布 SS-01-10-10 并绑定同一部署范围，从实际代理后采集已登记场景。",
+        "triggerCondition": "变更涉及目标服务实例、部署配置和运行数据中的「服务器转发和外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "DEPLOYMENT",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "statusFact": "deploymentStatus",
+            "reasonFact": "deploymentReason"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T02:04:39.225992400Z"
+  },
+  "firstRun": {
+    "runId": "run-cb600d92-ab1b-41b6-b7d9-4285dd9bc1ef",
+    "baseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+    "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+    "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "HIT",
+        "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "adad831924a064207139a85da3d74016548de213226d8d547049682b8f8ddd83",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4c65ca003c414ad585e8e62cb339ed42727660f3c37287099a1f6a9062e04791",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/routes.json",
+        "identity": "3f92925488d1411ec92d63aaafacb5c4069b60f711704683c85f866ed5ec888d",
+        "title": "内部转发与外部跳转",
+        "description": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "d325d8589e8daf1be97234d1573ec2747a277c97",
+            "path": "app-web/src/main/resources/routes.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b19efa8b2d00cf19d1da8dfc2042962f0b9b5d14d523af10b3bac9ac1e2a459e",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd569940-77d5-439a-914f-afe6d1810ca1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/routes.json",
+        "identity": "3f92925488d1411ec92d63aaafacb5c4069b60f711704683c85f866ed5ec888d",
+        "title": "内部转发与外部跳转",
+        "description": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "d325d8589e8daf1be97234d1573ec2747a277c97",
+            "path": "app-web/src/main/resources/routes.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b19efa8b2d00cf19d1da8dfc2042962f0b9b5d14d523af10b3bac9ac1e2a459e",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd569940-77d5-439a-914f-afe6d1810ca1",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "HIT",
+        "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+        ],
+        "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+        "assessmentFacts": {
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+        ],
+        "components": [
+          {
+            "dimension": "DEPLOYMENT",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": null,
+            "reason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-b11f9540-f43b-481f-8641-fda0ca8af722",
+    "baseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+    "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+    "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "HIT",
+        "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "adad831924a064207139a85da3d74016548de213226d8d547049682b8f8ddd83",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4c65ca003c414ad585e8e62cb339ed42727660f3c37287099a1f6a9062e04791",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/routes.json",
+        "identity": "3f92925488d1411ec92d63aaafacb5c4069b60f711704683c85f866ed5ec888d",
+        "title": "内部转发与外部跳转",
+        "description": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "d325d8589e8daf1be97234d1573ec2747a277c97",
+            "path": "app-web/src/main/resources/routes.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b19efa8b2d00cf19d1da8dfc2042962f0b9b5d14d523af10b3bac9ac1e2a459e",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd569940-77d5-439a-914f-afe6d1810ca1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/routes.json",
+        "identity": "3f92925488d1411ec92d63aaafacb5c4069b60f711704683c85f866ed5ec888d",
+        "title": "内部转发与外部跳转",
+        "description": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "d325d8589e8daf1be97234d1573ec2747a277c97",
+            "path": "app-web/src/main/resources/routes.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "b19efa8b2d00cf19d1da8dfc2042962f0b9b5d14d523af10b3bac9ac1e2a459e",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-cd569940-77d5-439a-914f-afe6d1810ca1",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "HIT",
+        "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+        ],
+        "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+        "assessmentFacts": {
+          "newViolation": true,
+          "baselineComplete": true,
+          "deploymentStatus": "HIT",
+          "directStatus": "HIT",
+          "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "HIT",
+              "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "HIT",
+              "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+            }
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+        ],
+        "components": [
+          {
+            "dimension": "DEPLOYMENT",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": null,
+            "reason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-6e1543bc-7182-4576-81fa-b39455782811"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-74661d7b-bf1a-4d81-a2dc-2ed00793477d",
+    "baseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+    "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+    "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "PASS",
+        "reason": "已登记的内部转发和外部跳转符合对应场景的路由契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "adad831924a064207139a85da3d74016548de213226d8d547049682b8f8ddd83",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "status": "PASS",
+        "reason": "分项覆盖 1/1，已确认违规分项 0",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "4c65ca003c414ad585e8e62cb339ed42727660f3c37287099a1f6a9062e04791",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "PASS",
+        "reason": "已登记的内部转发和外部跳转符合对应场景的路由契约",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-2a44124b-d36c-477a-b278-039f8503630c",
+          "evidence-775a534b-ab49-489d-bd53-dd43490d156a",
+          "evidence-74caa06c-0d5f-4553-8888-e2a2f7f7457a"
+        ],
+        "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+        "assessmentFacts": {
+          "newViolation": false,
+          "baselineComplete": true,
+          "deploymentStatus": "PASS",
+          "directStatus": "PASS",
+          "deploymentReason": "已在实际代理和公开 HTTPS 入口核对所有登记场景",
+          "routeObservations": [
+            {
+              "mode": "direct",
+              "kind": "INTERNAL",
+              "status": "PASS",
+              "reason": "站内由服务端转发至登记目标"
+            },
+            {
+              "mode": "direct",
+              "kind": "EXTERNAL",
+              "status": "PASS",
+              "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+            },
+            {
+              "mode": "proxy",
+              "kind": "INTERNAL",
+              "status": "PASS",
+              "reason": "站内由服务端转发至登记目标"
+            },
+            {
+              "mode": "proxy",
+              "kind": "EXTERNAL",
+              "status": "PASS",
+              "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+            }
+          ]
+        }
+      },
+      {
+        "ruleId": "SS-06-03-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/routes.json",
+        "environment": "controlled-https-proxy",
+        "target": "deployment:account-routes",
+        "status": "PASS",
+        "reason": "分项覆盖 1/1，已确认违规分项 0",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-2a44124b-d36c-477a-b278-039f8503630c",
+          "evidence-775a534b-ab49-489d-bd53-dd43490d156a",
+          "evidence-74caa06c-0d5f-4553-8888-e2a2f7f7457a"
+        ],
+        "components": [
+          {
+            "dimension": "DEPLOYMENT",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "已在实际代理和公开 HTTPS 入口核对所有登记场景",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-2a44124b-d36c-477a-b278-039f8503630c",
+              "evidence-775a534b-ab49-489d-bd53-dd43490d156a",
+              "evidence-74caa06c-0d5f-4553-8888-e2a2f7f7457a"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-cd569940-77d5-439a-914f-afe6d1810ca1",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-10-10"
+      ],
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 6,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "headSha": "dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+      "runId": "run-3bf769be-51cf-4476-bbc4-31afaf7400fb",
+      "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+      "title": "内部转发与外部跳转",
+      "description": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-EXTERNAL；外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-EXTERNAL",
+      "impact": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+      "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+      "evidence": [
+        {
+          "revision": "dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+          "path": "app-web/src/main/resources/routes.json",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "8a704f34771185d577cf8c02699a651b581b6cbffb2e3ce9fb4cdb4b77424360",
+          "anchorText": "{",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-92d89f40-d809-458a-baf8-df19627a11ee"
+        ],
+        "newViolation": true,
+        "baselineComplete": true,
+        "deploymentStatus": "HIT",
+        "directStatus": "HIT",
+        "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-EXTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "proxy",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-EXTERNAL"
+          }
+        ],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-74661d7b-bf1a-4d81-a2dc-2ed00793477d",
+      "resolvedHeadSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "resolvedSnapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-cb600d92-ab1b-41b6-b7d9-4285dd9bc1ef",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+          "changedAt": "2026-12-04T02:04:40.881451500Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b11f9540-f43b-481f-8641-fda0ca8af722",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+          "changedAt": "2026-12-04T02:04:41.303423700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3bf769be-51cf-4476-bbc4-31afaf7400fb",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+          "changedAt": "2026-12-04T02:04:41.922061300Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-3bf769be-51cf-4476-bbc4-31afaf7400fb",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+          "changedAt": "2026-12-04T02:04:42.168594100Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-4e5b376a-72fe-4565-8571-46ea693f3a41",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+          "changedAt": "2026-12-04T02:04:42.783802400Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-74661d7b-bf1a-4d81-a2dc-2ed00793477d",
+          "snapshotId": "snapshot-9ae56fc8-3eb8-4553-a8f1-a8a46b381292",
+          "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+          "changedAt": "2026-12-04T02:04:43.355510700Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-516002e1-ff3a-46db-be83-8176fa5792d3",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97",
+      "collectedAt": "2026-12-04T02:04:39.958275Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:39.958275800Z",
+      "status": "HIT",
+      "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/d325d8589e8daf1be97234d1573ec2747a277c97",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97",
+          "direct": [
+            {
+              "forwardObserved": false,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL",
+              "httpStatus": 302,
+              "location": "/dashboard",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "http://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": false,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL",
+                "httpStatus": 302,
+                "location": "/dashboard",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "http://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "newViolation": true,
+        "baselineComplete": true,
+        "deploymentStatus": "HIT",
+        "directStatus": "HIT",
+        "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "HIT",
+            "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "INTERNAL",
+            "status": "HIT",
+            "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6e1543bc-7182-4576-81fa-b39455782811",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "d325d8589e8daf1be97234d1573ec2747a277c97",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97",
+      "collectedAt": "2026-12-04T02:04:40.562181Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:40.577681800Z",
+      "status": "HIT",
+      "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL；站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL；外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/d325d8589e8daf1be97234d1573ec2747a277c97",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97",
+          "direct": [
+            {
+              "forwardObserved": false,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL",
+              "httpStatus": 302,
+              "location": "/dashboard",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "http://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": false,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL",
+                "httpStatus": 302,
+                "location": "/dashboard",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "http://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+      "assessmentFacts": {
+        "newViolation": true,
+        "baselineComplete": true,
+        "deploymentStatus": "HIT",
+        "directStatus": "HIT",
+        "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "HIT",
+            "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-INTERNAL"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/direct-EXTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "INTERNAL",
+            "status": "HIT",
+            "reason": "站内目标走了客户端重定向 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-INTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记的 HTTPS 目标 ci://routing/d325d8589e8daf1be97234d1573ec2747a277c97/proxy-EXTERNAL"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-92d89f40-d809-458a-baf8-df19627a11ee",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+      "collectedAt": "2026-12-04T02:04:41.854525Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:41.870337600Z",
+      "status": "HIT",
+      "reason": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-EXTERNAL；外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-EXTERNAL",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+      "assessmentFacts": {
+        "newViolation": true,
+        "baselineComplete": true,
+        "deploymentStatus": "HIT",
+        "directStatus": "HIT",
+        "deploymentReason": "实际代理后的路由存在违规，由内部转发与外部跳转规约统一派发",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/direct-EXTERNAL"
+          },
+          {
+            "mode": "proxy",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "proxy",
+            "kind": "EXTERNAL",
+            "status": "HIT",
+            "reason": "外部跳转未使用登记 URL 组件的实际返回值 ci://routing/dda8a3110a1d7282c595cc73f94ef10f8c4649d6/proxy-EXTERNAL"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2a44124b-d36c-477a-b278-039f8503630c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "collectedAt": "2026-12-04T02:04:42.702158Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:42.719499100Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少已登记路由的实际响应或分派调用记录",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-EXTERNAL"
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+      "assessmentFacts": {
+        "newViolation": false,
+        "baselineComplete": true,
+        "deploymentStatus": "NOT_COVERED",
+        "directStatus": "PASS",
+        "deploymentReason": "缺少与当前提交和公开 HTTPS 入口一致的代理实测",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "PASS",
+            "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-775a534b-ab49-489d-bd53-dd43490d156a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "collectedAt": "2026-12-04T02:04:42.721638Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:42.734971600Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少已登记路由的实际响应或分派调用记录",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://other.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+      "assessmentFacts": {
+        "newViolation": false,
+        "baselineComplete": true,
+        "deploymentStatus": "NOT_COVERED",
+        "directStatus": "PASS",
+        "deploymentReason": "缺少与当前提交和公开 HTTPS 入口一致的代理实测",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "PASS",
+            "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-74caa06c-0d5f-4553-8888-e2a2f7f7457a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "environment": "controlled-https-proxy",
+      "subjectPath": "app-web/src/main/resources/routes.json",
+      "target": "deployment:account-routes",
+      "comparisonGroup": "deployment:account-routes",
+      "sourceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+      "collectedAt": "2026-12-04T02:04:43.151085Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:04:43.152150100Z",
+      "status": "PASS",
+      "reason": "已登记的内部转发和外部跳转符合对应场景的路由契约",
+      "material": {
+        "routingScope": "deployment:account-routes",
+        "routeContractRef": "contract://accounts/routes",
+        "routingReviewRef": "review://accounts/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+        "requiredKinds": [
+          "INTERNAL",
+          "EXTERNAL"
+        ],
+        "registeredBroker": "fixture.AccountBroker",
+        "registeredExternalOrigins": [
+          "https://client.fixture.test"
+        ],
+        "baseline": {
+          "jobRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/ace6952208ffa62753a93f3993b99e41d0dfa7a6/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        },
+        "current": {
+          "jobRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4",
+          "direct": [
+            {
+              "forwardObserved": true,
+              "observedBroker": null,
+              "brokerLocation": null,
+              "forwardTargetPath": "/dashboard",
+              "kind": "INTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-INTERNAL",
+              "httpStatus": 200,
+              "location": null,
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-INTERNAL"
+            },
+            {
+              "forwardObserved": false,
+              "observedBroker": "fixture.AccountBroker",
+              "brokerLocation": "https://client.fixture.test/sign-in",
+              "kind": "EXTERNAL",
+              "responseObserved": true,
+              "dispatchTraceComplete": true,
+              "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/direct-EXTERNAL",
+              "httpStatus": 303,
+              "location": "https://client.fixture.test/sign-in",
+              "registeredTargetPath": "/dashboard",
+              "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/direct-EXTERNAL"
+            }
+          ],
+          "deployment": {
+            "deploymentRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/environment",
+            "expectedPublicOrigin": "https://portal.fixture.test",
+            "observedPublicOrigin": "https://portal.fixture.test",
+            "observedApplicationOrigin": "https://portal.fixture.test",
+            "receivedViaProxy": true,
+            "proxyTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/tls-proxy",
+            "cases": [
+              {
+                "forwardObserved": true,
+                "observedBroker": null,
+                "brokerLocation": null,
+                "forwardTargetPath": "/dashboard",
+                "kind": "INTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/proxy-INTERNAL",
+                "httpStatus": 200,
+                "location": null,
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/proxy-INTERNAL"
+              },
+              {
+                "forwardObserved": false,
+                "observedBroker": "fixture.AccountBroker",
+                "brokerLocation": "https://client.fixture.test/sign-in",
+                "kind": "EXTERNAL",
+                "responseObserved": true,
+                "dispatchTraceComplete": true,
+                "traceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/proxy-EXTERNAL",
+                "httpStatus": 303,
+                "location": "https://client.fixture.test/sign-in",
+                "registeredTargetPath": "/dashboard",
+                "brokerTraceRef": "ci://routing/0cb5d46ab5ca7ffba5d6503c8068babb04f377d4/broker/proxy-EXTERNAL"
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "ace6952208ffa62753a93f3993b99e41d0dfa7a6",
+      "assessmentFacts": {
+        "newViolation": false,
+        "baselineComplete": true,
+        "deploymentStatus": "PASS",
+        "directStatus": "PASS",
+        "deploymentReason": "已在实际代理和公开 HTTPS 入口核对所有登记场景",
+        "routeObservations": [
+          {
+            "mode": "direct",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "direct",
+            "kind": "EXTERNAL",
+            "status": "PASS",
+            "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+          },
+          {
+            "mode": "proxy",
+            "kind": "INTERNAL",
+            "status": "PASS",
+            "reason": "站内由服务端转发至登记目标"
+          },
+          {
+            "mode": "proxy",
+            "kind": "EXTERNAL",
+            "status": "PASS",
+            "reason": "HTTPS 目标与登记 URL 组件生成值一致"
+          }
+        ]
+      }
+    }
+  ],
+  "missingProxyRun": "run-4e5b376a-72fe-4565-8571-46ea693f3a41",
+  "literalHttpsRun": "run-3bf769be-51cf-4476-bbc4-31afaf7400fb"
+}

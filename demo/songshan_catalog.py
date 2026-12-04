@@ -480,6 +480,19 @@ AUTOMATION = {
     },
 }
 EVIDENCE_PROFILES = {
+    "SS-01-10-10": {
+        "evidenceProfile": "http-routing-contract@1",
+        "parameters": {"evidenceTarget": {"type": "ROUTING_SCOPE", "required": True}},
+        "coverageBoundary": "核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+    },
+    "SS-06-03-05": {
+        "evidenceComponents": [{"dimension": "DEPLOYMENT", "ruleId": "SS-01-10-10", "ruleVersion": VERSION,
+                                "statusFact": "deploymentStatus", "reasonFact": "deploymentReason"}],
+        "parameters": {"evidenceTarget": {"type": "ROUTING_SCOPE", "required": True}},
+        "coverageBoundary": "读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
+        "verification": "同时发布 SS-01-10-10 并绑定同一部署范围，从实际代理后采集已登记场景。",
+    },
     "SS-02-01-03": {
         "evidenceProfile": "success-response-code@1",
         "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",

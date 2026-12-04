@@ -342,6 +342,7 @@ final class Rules {
                 case "JAVA_PATH" -> relativePath(value) && ((String) value).endsWith(".java");
                 case "JAVA_API_SIGNATURE" -> value instanceof String target && com.procheck.engine.JavaApiEnumReturn.validTarget(target);
                 case "MAVEN_COORDINATE" -> coordinate(value);
+                case "ROUTING_SCOPE" -> value instanceof String target && HttpRoutingEvidence.validScope(target);
                 case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
                         item instanceof String s && !s.isBlank() && s.equals(s.strip())
                                 && (!(spec.get("itemPattern") instanceof String pattern) || s.matches(pattern)));
