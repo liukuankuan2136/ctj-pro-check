@@ -26,13 +26,14 @@ final class Runs {
     private final Access access;
     private final Rules rules;
     private final EvidenceReports evidence;
+    private final MirrorSync mirror;
     private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(1), task -> new Thread(task, "procheck-scan"), new ThreadPoolExecutor.AbortPolicy());
     private final AtomicBoolean busy = new AtomicBoolean();
     private volatile boolean ready;
 
-    Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence) {
-        this.db = db; this.access = access; this.rules = rules; this.evidence = evidence;
+    Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence, MirrorSync mirror) {
+        this.db = db; this.access = access; this.rules = rules; this.evidence = evidence; this.mirror = mirror;
     }
     @PreDestroy void close() { worker.shutdownNow(); }
 
@@ -101,6 +102,8 @@ final class Runs {
 
     Map<String, Object> enqueueBranch(Repo repo, String branch) {
         requireBranch(repo, branch);
+        try { mirror.ensureBranch(repo, branch); }
+        catch (IllegalArgumentException e) { throw Problem.sync(e.getMessage()); }
         String head;
         try { head = GitSnapshot.ref(repo.git(), "refs/heads/" + branch); }
         catch (IllegalArgumentException e) { throw Problem.bad("服务器的 Git 快照中没有该分支，请先同步"); }
@@ -261,7 +264,12 @@ final class Runs {
         try {
             boolean forMr = run.get("mrIid") != null;
             var prior = forMr ? findings(repo, number(run, "mrIid")) : List.<Map<String, Object>>of();
-            var git = new GitSnapshot(access.repo(repo).git(), str(run, "baseSha"), str(run, "headSha"));
+            var repository = access.repo(repo);
+            if (forMr) {
+                mirror.ensureMr(repository, number(run, "mrIid"), str(run, "targetBranch"),
+                        str(run, "baseSha"), str(run, "headSha"));
+            }
+            var git = new GitSnapshot(repository.git(), str(run, "baseSha"), str(run, "headSha"));
             var snapshot = rules.snapshot(str(run, "snapshotId"));
             Map<String, String> followPaths = new HashMap<>();
             for (var finding : prior) {

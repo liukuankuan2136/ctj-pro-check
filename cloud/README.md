@@ -99,9 +99,9 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 
 `users` 数组提供 `userId`、`displayName`、`token`、已验证的 `emails` 和 `memberships`，其中 `memberships` 是以仓库 ID 为键、角色数组为值的对象。管理员通过规则页为允许的目标分支初次发布。
 
-设置 `PROCHECK_GITLAB_INSTANCE` 为 GitLab 根地址，支持 HTTPS 或内网 IPv4 地址的 HTTP。公司内网实例使用 `http://172.16.22.90:8888`。`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。对象由配置的本地 Git 镜像提供，运维需在事件入队前同步目标项目和相关 fork MR 对象。扫描器按对象读取源码，Git 镜像无需检出被审分支。
+设置 `PROCHECK_GITLAB_INSTANCE` 为 GitLab 根地址，支持 HTTPS 或内网 IPv4 地址的 HTTP。公司内网实例使用 `http://172.16.22.90:8888`。`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。运行开始前，应用检查本地镜像是否已有这两个提交，缺失时用同一令牌（需 `read_api` 与 `read_repository`）通过受限 refspec 自动拉取；失败会记录为该运行的失败原因，可重新审查重试。「审查最新提交」在请求内同步目标分支。自动同步使用 `PROCHECK_GIT_BIN` 指定的 git（193 为 `/usr/bin/git`，自带精简 git 没有 HTTP 传输模块），超时由 `PROCHECK_GIT_FETCH_TIMEOUT_SECONDS` 控制（默认 30 秒）。镜像服务账号需可写；使用 `ProtectSystem=full` 的服务单元要把镜像目录加入 `ReadWriteDirectories`。建议使用完整裸仓库，浅克隆可同步但跨较深历史范围的分析可能不完整。扫描器按对象读取源码，Git 镜像无需检出被审分支。
 
-现场需要核对真实 webhook、fork MR 的对象同步及权限、公司身份源与已验证邮件映射、HTTPS 部署、真实仓库的模块技术栈和团队策略。本地测试使用受控 webhook 和实际 Git 对象。
+现场需要核对真实 webhook、fork MR 的自动同步及凭据权限、公司身份源与已验证邮件映射、HTTPS 部署、真实仓库的模块技术栈和团队策略。本地测试使用受控 webhook 和实际 Git 对象。
 
 ## 凭证下载接口变更预警
 
