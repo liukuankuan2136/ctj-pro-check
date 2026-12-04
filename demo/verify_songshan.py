@@ -49,6 +49,7 @@ import layer_direction_fixture
 import orm_update_fixture
 import maven_reactor_fixture
 import library_release_fixture
+import api_enum_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2018,6 +2019,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             library_release_fixture.verify_library_release(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-api-enum-") as directory:
+        app = Cloud(Path(directory), initializer=api_enum_fixture.initialize)
+        try:
+            app.start()
+            api_enum_fixture.verify_api_enum(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

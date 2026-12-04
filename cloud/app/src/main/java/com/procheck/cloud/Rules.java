@@ -339,6 +339,8 @@ final class Rules {
                 case "MAVEN_REACTOR_TARGET" -> validReactorTarget(value);
                 case "LIBRARY_RELEASE_TARGET" -> validLibraryRelease(value);
                 case "POM_PATH" -> relativePath(value) && com.procheck.engine.MavenReactorScope.pomPath((String) value);
+                case "JAVA_PATH" -> relativePath(value) && ((String) value).endsWith(".java");
+                case "JAVA_API_SIGNATURE" -> value instanceof String target && com.procheck.engine.JavaApiEnumReturn.validTarget(target);
                 case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
                         item instanceof String s && !s.isBlank() && s.equals(s.strip())
                                 && (!(spec.get("itemPattern") instanceof String pattern) || s.matches(pattern)));

@@ -81,6 +81,8 @@ final class EvidenceChecks {
             Map.entry("maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock)),
             Map.entry("maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution)),
             Map.entry("maven-library-release@1", new Profile("TEST", "EVIDENCE_CI", "releaseTarget", true, MavenLibraryReleaseEvidence::assess)),
+            Map.entry("api-enum-compatibility@1", new Profile("TEST", "EVIDENCE_CI", "apiMethod", true,
+                    com.procheck.engine.JavaApiEnumReturn.HIT_PREFIX, ApiEnumCompatibilityEvidence::assess)),
             Map.entry("maven-reactor-versions@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", true,
                     com.procheck.engine.MavenReactorScope.HIT_PREFIX, ProofPolicy.COMPLETE_MODEL, MavenReactorEvidence::assess)),
             Map.entry("effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap)),

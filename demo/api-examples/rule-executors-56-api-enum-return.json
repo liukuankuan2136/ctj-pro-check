@@ -1,0 +1,1389 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "title": "公共接口返回枚举的兼容性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「公共接口返回枚举的兼容性」场景。",
+        "decision": "二方库里可以定义枚举类型，参数可以使用枚举类型，但是接口返回值不允许使用枚举类型或者包含枚举类型的 POJO 对象。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按擦除后签名定位公开方法。遍历返回的数组、泛型、同模块 DTO 实例字段、公开取值方法与父类型。未知符号、裸泛型和动态值保留未覆盖。请求参数允许使用枚举。",
+        "verification": "调整返回类型，并用已发布消费者读回基准和当前响应。",
+        "triggerCondition": "登记的公开 API 所在模块 Java 源码变动，或收到同一 API 的旧消费者兼容报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "公开 API 返回 List<Status[]> 或包含枚举的 DTO 时命中",
+          "API 只接受枚举参数并返回稳定字符串时通过"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "JAVA_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "JAVA_API_SIGNATURE",
+            "required": true
+          }
+        },
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "evidenceProfile": "api-enum-compatibility@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "java.api-enum-return",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.api-enum-return",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.api-enum-return",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.api-enum-return",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "java.api-enum-return",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-078b465a-bbc5-4d5c-981e-636fb0eadea2",
+    "currentSnapshotId": "snapshot-078b465a-bbc5-4d5c-981e-636fb0eadea2",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/java/fixture/Library.java",
+          "evidenceEnvironment": "controlled-java-serialization-ci",
+          "evidenceTarget": "fixture.Library#fetch(fixture.Status)"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "title": "公共接口返回枚举的兼容性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「公共接口返回枚举的兼容性」场景。",
+        "decision": "二方库里可以定义枚举类型，参数可以使用枚举类型，但是接口返回值不允许使用枚举类型或者包含枚举类型的 POJO 对象。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按擦除后签名定位公开方法。遍历返回的数组、泛型、同模块 DTO 实例字段、公开取值方法与父类型。未知符号、裸泛型和动态值保留未覆盖。请求参数允许使用枚举。",
+        "verification": "调整返回类型，并用已发布消费者读回基准和当前响应。",
+        "triggerCondition": "登记的公开 API 所在模块 Java 源码变动，或收到同一 API 的旧消费者兼容报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "公开 API 返回 List<Status[]> 或包含枚举的 DTO 时命中",
+          "API 只接受枚举参数并返回稳定字符串时通过"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "JAVA_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "JAVA_API_SIGNATURE",
+            "required": true
+          }
+        },
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "evidenceProfile": "api-enum-compatibility@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T01:22:20.688690100Z"
+  },
+  "firstRun": {
+    "runId": "run-82fe3d37-6eaa-4331-b3b7-b3b8c80c704f",
+    "baseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+    "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+    "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+    "status": "PARTIAL",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "HIT",
+        "reason": "公开方法的返回类型图包含枚举",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/fixture/Library.java",
+        "identity": "48a92bf5c76d239feec2f9292b0e496f0064b4223add156bd94a9c1347675276",
+        "title": "二方库公开返回值包含枚举",
+        "description": "发现返回路径 [return.statuses<1>[] → fixture.Status]",
+        "verification": "返回兼容的表示并验证旧消费者读取新响应。",
+        "evidence": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "enumReturnPaths": [
+            "return.statuses<1>[] → fixture.Status"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-a8bb1146-013c-47de-b072-72c97396f042",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/fixture/Library.java",
+        "identity": "48a92bf5c76d239feec2f9292b0e496f0064b4223add156bd94a9c1347675276",
+        "title": "二方库公开返回值包含枚举",
+        "description": "发现返回路径 [return.statuses<1>[] → fixture.Status]",
+        "verification": "返回兼容的表示并验证旧消费者读取新响应。",
+        "evidence": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "enumReturnPaths": [
+            "return.statuses<1>[] → fixture.Status"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-a8bb1146-013c-47de-b072-72c97396f042",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "environment": "controlled-java-serialization-ci",
+        "target": "fixture.Library#fetch(fixture.Status)",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [],
+        "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+        "sourceStatus": "HIT"
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-156a8c39-38fc-40be-8c16-888b4187d99b",
+    "baseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+    "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+    "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "HIT",
+        "reason": "公开方法的返回类型图包含枚举",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "HIT",
+        "reason": "旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/fixture/Library.java",
+        "identity": "48a92bf5c76d239feec2f9292b0e496f0064b4223add156bd94a9c1347675276",
+        "title": "二方库公开返回值包含枚举",
+        "description": "发现返回路径 [return.statuses<1>[] → fixture.Status]；旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+        "verification": "返回兼容的表示并验证旧消费者读取新响应。",
+        "evidence": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "package fixture;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "enumReturnPaths": [
+            "return.statuses<1>[] → fixture.Status"
+          ],
+          "evidenceIds": [
+            "evidence-34287bb9-a4fd-4c44-86fd-b3bebc78b355",
+            "evidence-eb84225b-503a-4c9e-b289-6b619f7e3c3c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "failedResponseCases": [
+            "ready-response（UNKNOWN_ENUM）"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-a8bb1146-013c-47de-b072-72c97396f042",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-05",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/java/fixture/Library.java",
+        "identity": "48a92bf5c76d239feec2f9292b0e496f0064b4223add156bd94a9c1347675276",
+        "title": "二方库公开返回值包含枚举",
+        "description": "发现返回路径 [return.statuses<1>[] → fixture.Status]；旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+        "verification": "返回兼容的表示并验证旧消费者读取新响应。",
+        "evidence": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "package fixture;",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Library.java",
+            "startLine": 4,
+            "endLine": 4,
+            "symbol": "fixture.Library#fetch(fixture.Status)",
+            "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+            "anchorText": "    WireResponse fetch(Status filter);",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/WireResponse.java",
+            "startLine": 8,
+            "endLine": 8,
+            "symbol": "return.statuses",
+            "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+            "anchorText": "    public List<Status[]> statuses;",
+            "sourceUrl": null
+          },
+          {
+            "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+            "path": "app-web/src/main/java/fixture/Status.java",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "fixture.Status",
+            "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+            "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "enumReturnPaths": [
+            "return.statuses<1>[] → fixture.Status"
+          ],
+          "evidenceIds": [
+            "evidence-34287bb9-a4fd-4c44-86fd-b3bebc78b355",
+            "evidence-eb84225b-503a-4c9e-b289-6b619f7e3c3c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "failedResponseCases": [
+            "ready-response（UNKNOWN_ENUM）"
+          ]
+        },
+        "relatedRules": [],
+        "findingId": "finding-a8bb1146-013c-47de-b072-72c97396f042",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "environment": "controlled-java-serialization-ci",
+        "target": "fixture.Library#fetch(fixture.Status)",
+        "status": "HIT",
+        "reason": "旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-34287bb9-a4fd-4c44-86fd-b3bebc78b355",
+          "evidence-eb84225b-503a-4c9e-b289-6b619f7e3c3c"
+        ],
+        "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": true,
+          "failedResponseCases": [
+            "ready-response（UNKNOWN_ENUM）"
+          ]
+        },
+        "sourceStatus": "HIT"
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-c77dcd05-10dd-4906-9dd4-b079e329cf1f",
+    "baseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+    "headSha": "86447d732baa9b02f3827104fc957940917781a2",
+    "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "PASS",
+        "reason": "可解析的公开方法返回类型图中未发现枚举",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "status": "PASS",
+        "reason": "旧消费者按响应契约读取了已登记的新响应",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "20ad0db70225d95f452fae24f8de8922bacc13e63e9d1d077994e8cce1b0415d",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "detectorId": "java.api-enum-return",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-05",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/java/fixture/Library.java",
+        "environment": "controlled-java-serialization-ci",
+        "target": "fixture.Library#fetch(fixture.Status)",
+        "status": "PASS",
+        "reason": "旧消费者按响应契约读取了已登记的新响应",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-5b409468-1073-48f8-9674-14255a570d32"
+        ],
+        "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": false,
+          "failedResponseCases": []
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-a8bb1146-013c-47de-b072-72c97396f042",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-05"
+      ],
+      "ruleId": "SS-06-02-05",
+      "ruleVersion": "1.7.0",
+      "detectorId": "java.api-enum-return",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 5,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "assignmentCommitShas": [
+        "5ad491b7bead351f7cb99cf8633ee78414aaf84c"
+      ],
+      "subjectPath": "app-web/src/main/java/fixture/Library.java",
+      "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "runId": "run-156a8c39-38fc-40be-8c16-888b4187d99b",
+      "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+      "title": "二方库公开返回值包含枚举",
+      "description": "发现返回路径 [return.statuses<1>[] → fixture.Status]；旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+      "impact": "二方库里可以定义枚举类型，参数可以使用枚举类型，但是接口返回值不允许使用枚举类型或者包含枚举类型的 POJO 对象。",
+      "verification": "返回兼容的表示并验证旧消费者读取新响应。",
+      "evidence": [
+        {
+          "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "path": "app-web/src/main/java/fixture/Library.java",
+          "startLine": 4,
+          "endLine": 4,
+          "symbol": "fixture.Library#fetch(fixture.Status)",
+          "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+          "anchorText": "    WireResponse fetch(Status filter);",
+          "sourceUrl": null
+        },
+        {
+          "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "path": "app-web/src/main/java/fixture/WireResponse.java",
+          "startLine": 8,
+          "endLine": 8,
+          "symbol": "return.statuses",
+          "fileDigest": "390c664c14b2a6d1bca032b10ad7d2d9650eedb1577ac79ce597b06af59bf142",
+          "anchorText": "    public List<Status[]> statuses;",
+          "sourceUrl": null
+        },
+        {
+          "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "path": "app-web/src/main/java/fixture/Status.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "fixture.Status",
+          "fileDigest": "0ed2200bedfc40f951ecc0f8663a51dbbcdffb4c9da436559de1813d8ab69b72",
+          "anchorText": "package fixture; public enum Status { READY, NEW_STATE }",
+          "sourceUrl": null
+        },
+        {
+          "revision": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "path": "app-web/src/main/java/fixture/Library.java",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "fixture.Library#fetch(fixture.Status)",
+          "fileDigest": "c9c4b5a4a120dde7cbf1b672f1c47d2c45c8f9d2a064e3cffb67e818a80ca227",
+          "anchorText": "package fixture;",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "enumReturnPaths": [
+          "return.statuses<1>[] → fixture.Status"
+        ],
+        "evidenceIds": [
+          "evidence-34287bb9-a4fd-4c44-86fd-b3bebc78b355",
+          "evidence-eb84225b-503a-4c9e-b289-6b619f7e3c3c"
+        ],
+        "baselineComplete": true,
+        "newViolation": true,
+        "failedResponseCases": [
+          "ready-response（UNKNOWN_ENUM）"
+        ]
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-c77dcd05-10dd-4906-9dd4-b079e329cf1f",
+      "resolvedHeadSha": "86447d732baa9b02f3827104fc957940917781a2",
+      "resolvedSnapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-82fe3d37-6eaa-4331-b3b7-b3b8c80c704f",
+          "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+          "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "changedAt": "2026-12-04T01:22:23.199932600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-99340599-f87f-4ead-ad92-c5f66fc35567",
+          "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+          "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "changedAt": "2026-12-04T01:22:24.069287Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-156a8c39-38fc-40be-8c16-888b4187d99b",
+          "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+          "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+          "changedAt": "2026-12-04T01:22:24.857112200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-f3f4cd7a-e5db-41cb-a82a-ed38b851b8ef",
+          "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+          "headSha": "779f732019fbb901bf0c05b326cb7682935572d2",
+          "changedAt": "2026-12-04T01:22:25.152625800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-c77dcd05-10dd-4906-9dd4-b079e329cf1f",
+          "snapshotId": "snapshot-3630870c-f213-4715-a695-a3a62b9ad63d",
+          "headSha": "86447d732baa9b02f3827104fc957940917781a2",
+          "changedAt": "2026-12-04T01:22:27.394660400Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-5281785d-b3ec-4b0c-b395-8edbae40b86d",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "api-enum-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "environment": "controlled-java-serialization-ci",
+      "subjectPath": "app-web/src/main/java/fixture/Library.java",
+      "target": "fixture.Library#fetch(fixture.Status)",
+      "comparisonGroup": "a39bb57b85bae1e4339ee47be36d18e1a00d2ebe395903e5b6f8c0b8793ba2ae",
+      "sourceRef": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "collectedAt": "2026-12-04T01:22:23.283736Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:22:23.299753900Z",
+      "status": "HIT",
+      "reason": "旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+      "material": {
+        "apiMethod": "fixture.Library#fetch(fixture.Status)",
+        "jobId": "old-consumer-wire-probe",
+        "artifact": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "releasedConsumerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154/released-consumer",
+        "baselineProducerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154",
+        "candidateProducerRef": "git:5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "codec": "Java ObjectInputStream",
+        "responseContractRef": "contract://wire/ready-response",
+        "scenarioCoverageComplete": true,
+        "scenario": "read producer response with released classes",
+        "inputBoundary": "new producer state",
+        "assertion": "required value and fields preserved",
+        "requiredCases": [
+          "ready-response"
+        ],
+        "samples": [
+          {
+            "responseCase": "ready-response",
+            "observationRef": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c/read",
+            "baselinePayloadRef": "sha256:bf12b418e49e06a30f24695ac5947616a065ed8adb5a0755e6c5cc96563a3737",
+            "candidatePayloadRef": "sha256:b61ace237e2caa7281bf083c48a4a6eab36824efda27a7e2fd445446b157a13b",
+            "baselineOutcome": "READ",
+            "candidateOutcome": "UNKNOWN_ENUM"
+          }
+        ]
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "failedResponseCases": [
+          "ready-response（UNKNOWN_ENUM）"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-34287bb9-a4fd-4c44-86fd-b3bebc78b355",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "api-enum-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "environment": "controlled-java-serialization-ci",
+      "subjectPath": "app-web/src/main/java/fixture/Library.java",
+      "target": "fixture.Library#fetch(fixture.Status)",
+      "comparisonGroup": "a39bb57b85bae1e4339ee47be36d18e1a00d2ebe395903e5b6f8c0b8793ba2ae",
+      "sourceRef": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "collectedAt": "2026-12-04T01:22:23.299753Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:22:23.316708300Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整的已发布消费者、响应场景或编解码结果",
+      "material": {
+        "apiMethod": "fixture.Library#fetch(fixture.Status)",
+        "jobId": "old-consumer-wire-probe",
+        "artifact": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "releasedConsumerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154/released-consumer",
+        "baselineProducerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154",
+        "candidateProducerRef": "git:5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "codec": "Java ObjectInputStream",
+        "responseContractRef": "contract://wire/ready-response",
+        "scenarioCoverageComplete": false,
+        "scenario": "read producer response with released classes",
+        "inputBoundary": "new producer state",
+        "assertion": "required value and fields preserved",
+        "requiredCases": [
+          "ready-response"
+        ],
+        "samples": []
+      },
+      "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+      "assessmentFacts": {
+        "baselineComplete": false,
+        "newViolation": false,
+        "failedResponseCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-eb84225b-503a-4c9e-b289-6b619f7e3c3c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "api-enum-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "environment": "controlled-java-serialization-ci",
+      "subjectPath": "app-web/src/main/java/fixture/Library.java",
+      "target": "fixture.Library#fetch(fixture.Status)",
+      "comparisonGroup": "a39bb57b85bae1e4339ee47be36d18e1a00d2ebe395903e5b6f8c0b8793ba2ae",
+      "sourceRef": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+      "collectedAt": "2026-12-04T01:22:24.199936Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:22:24.217027600Z",
+      "status": "HIT",
+      "reason": "旧消费者无法按枚举契约读取新响应：ready-response（UNKNOWN_ENUM）",
+      "material": {
+        "apiMethod": "fixture.Library#fetch(fixture.Status)",
+        "jobId": "old-consumer-wire-probe",
+        "artifact": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "releasedConsumerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154/released-consumer",
+        "baselineProducerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154",
+        "candidateProducerRef": "git:5ad491b7bead351f7cb99cf8633ee78414aaf84c",
+        "codec": "Java ObjectInputStream",
+        "responseContractRef": "contract://wire/ready-response",
+        "scenarioCoverageComplete": true,
+        "scenario": "read producer response with released classes",
+        "inputBoundary": "new producer state",
+        "assertion": "required value and fields preserved",
+        "requiredCases": [
+          "ready-response"
+        ],
+        "samples": [
+          {
+            "responseCase": "ready-response",
+            "observationRef": "ci://api-enum-return/5ad491b7bead351f7cb99cf8633ee78414aaf84c/read",
+            "baselinePayloadRef": "sha256:bf12b418e49e06a30f24695ac5947616a065ed8adb5a0755e6c5cc96563a3737",
+            "candidatePayloadRef": "sha256:b61ace237e2caa7281bf083c48a4a6eab36824efda27a7e2fd445446b157a13b",
+            "baselineOutcome": "READ",
+            "candidateOutcome": "UNKNOWN_ENUM"
+          }
+        ]
+      },
+      "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "failedResponseCases": [
+          "ready-response（UNKNOWN_ENUM）"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-5b409468-1073-48f8-9674-14255a570d32",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-05",
+      "ruleVersion": "1.7.0",
+      "profile": "api-enum-compatibility@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "86447d732baa9b02f3827104fc957940917781a2",
+      "environment": "controlled-java-serialization-ci",
+      "subjectPath": "app-web/src/main/java/fixture/Library.java",
+      "target": "fixture.Library#fetch(fixture.Status)",
+      "comparisonGroup": "a39bb57b85bae1e4339ee47be36d18e1a00d2ebe395903e5b6f8c0b8793ba2ae",
+      "sourceRef": "ci://api-enum-return/86447d732baa9b02f3827104fc957940917781a2",
+      "collectedAt": "2026-12-04T01:22:26.966423Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:22:26.966423500Z",
+      "status": "PASS",
+      "reason": "旧消费者按响应契约读取了已登记的新响应",
+      "material": {
+        "apiMethod": "fixture.Library#fetch(fixture.Status)",
+        "jobId": "old-consumer-wire-probe",
+        "artifact": "ci://api-enum-return/86447d732baa9b02f3827104fc957940917781a2",
+        "releasedConsumerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154/released-consumer",
+        "baselineProducerRef": "git:59a8255557e09117bf09140bb7c3da27e2962154",
+        "candidateProducerRef": "git:86447d732baa9b02f3827104fc957940917781a2",
+        "codec": "Java ObjectInputStream",
+        "responseContractRef": "contract://wire/ready-response",
+        "scenarioCoverageComplete": true,
+        "scenario": "read producer response with released classes",
+        "inputBoundary": "new producer state",
+        "assertion": "required value and fields preserved",
+        "requiredCases": [
+          "ready-response"
+        ],
+        "samples": [
+          {
+            "responseCase": "ready-response",
+            "observationRef": "ci://api-enum-return/86447d732baa9b02f3827104fc957940917781a2/read",
+            "baselinePayloadRef": "sha256:bf12b418e49e06a30f24695ac5947616a065ed8adb5a0755e6c5cc96563a3737",
+            "candidatePayloadRef": "sha256:bf12b418e49e06a30f24695ac5947616a065ed8adb5a0755e6c5cc96563a3737",
+            "baselineOutcome": "READ",
+            "candidateOutcome": "READ"
+          }
+        ]
+      },
+      "comparisonBaseSha": "59a8255557e09117bf09140bb7c3da27e2962154",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": false,
+        "failedResponseCases": []
+      }
+    }
+  ],
+  "storedRun": "run-67098d7e-354f-423d-9a63-bbad7ee0c363",
+  "uncoveredRun": "run-f3f4cd7a-e5db-41cb-a82a-ed38b851b8ef",
+  "missingRecheckRun": "run-ab3424d1-9943-4528-8b7e-0bd27935042b"
+}

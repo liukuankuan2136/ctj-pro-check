@@ -271,6 +271,13 @@ AUTOMATION = {
         "examples": ["登记首发的 1.0.0 通过", "四段版本命中，破坏公开 API 却只升修订号也命中"],
         "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
     },
+    "SS-06-02-05": {
+        "detectorId": "java.api-enum-return",
+        "triggerCondition": "登记的公开 API 所在模块 Java 源码变动，或收到同一 API 的旧消费者兼容报告",
+        "coverageBoundary": "按擦除后签名定位公开方法。遍历返回的数组、泛型、同模块 DTO 实例字段、公开取值方法与父类型。未知符号、裸泛型和动态值保留未覆盖。请求参数允许使用枚举。",
+        "examples": ["公开 API 返回 List<Status[]> 或包含枚举的 DTO 时命中", "API 只接受枚举参数并返回稳定字符串时通过"],
+        "verification": "调整返回类型，并用已发布消费者读回基准和当前响应。",
+    },
     "SS-06-02-06": {
         "detectorId": "maven.family-version-source",
         "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
@@ -600,6 +607,11 @@ EVIDENCE_PROFILES = {
             "evidenceSubject": {"type": "POM_PATH", "required": True},
             "evidenceTarget": {"type": "LIBRARY_RELEASE_TARGET", "required": True},
         },
+    },
+    "SS-06-02-05": {
+        "evidenceProfile": "api-enum-compatibility@1",
+        "parameters": {"evidenceSubject": {"type": "JAVA_PATH", "required": True},
+                       "evidenceTarget": {"type": "JAVA_API_SIGNATURE", "required": True}},
     },
     "SS-06-02-03": {
         "evidenceProfile": "maven-release-lock@1",

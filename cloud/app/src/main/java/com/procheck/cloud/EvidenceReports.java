@@ -248,7 +248,7 @@ final class EvidenceReports {
                 if (Boolean.TRUE.equals(after.facts().get("newViolation"))) {
                     out.added.add(hit);
                 } else if (!Boolean.TRUE.equals(after.facts().get("baselineComplete"))) {
-                    out.mark(subject, "NOT_COVERED", "缺少完整的基准有效模型，无法确认新增或扩大", "evidenceBaseline");
+                    out.mark(subject, "NOT_COVERED", "缺少完整的基准证据，无法确认新增或扩大", "evidenceBaseline");
                 }
             } else if (paired || addedCatch || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
                 out.added.add(hit);
