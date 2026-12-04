@@ -493,6 +493,13 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "读取同一范围的部署分项，核对实际代理、HTTPS 公开入口和内外跳转。待办归 SS-01-10-10。",
         "verification": "同时发布 SS-01-10-10 并绑定同一部署范围，从实际代理后采集已登记场景。",
     },
+    "SS-04-01-07": {
+        "evidenceComponents": [{"dimension": "REDIRECT_TARGET_POLICY", "ruleId": "SS-01-10-10", "ruleVersion": VERSION,
+                                "statusFact": "targetPolicyStatus", "reasonFact": "targetPolicyReason"}],
+        "parameters": {"evidenceTarget": {"type": "ROUTING_SCOPE", "required": True}},
+        "coverageBoundary": "核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "verification": "一并发布 SS-01-10-10，使用 target-policy、application-policy 或 deployment-policy 范围，提交基准与待审的受控客户端报告。",
+    },
     "SS-02-01-03": {
         "evidenceProfile": "success-response-code@1",
         "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",

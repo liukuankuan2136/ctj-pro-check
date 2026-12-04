@@ -53,6 +53,7 @@ import api_enum_fixture
 import library_dependency_fixture
 import platform_dependency_fixture
 import http_routing_fixture
+import redirect_policy_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2054,6 +2055,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             http_routing_fixture.verify_http_routing(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-redirect-policy-") as directory:
+        app = Cloud(Path(directory), initializer=redirect_policy_fixture.initialize)
+        try:
+            app.start()
+            redirect_policy_fixture.verify_redirect_policy(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

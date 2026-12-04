@@ -1,0 +1,1865 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "title": "内部转发与外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.10",
+          "section": "前后端规约",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为前后端接口定义、请求响应样本和客户端约定。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "triggerCondition": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "http-routing-contract@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "外部跳转目标限制",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部跳转目标限制」场景。",
+        "decision": "URL 外部重定向传入的目标地址必须执行白名单过滤。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "verification": "一并发布 SS-01-10-10，使用 target-policy、application-policy 或 deployment-policy 范围，提交基准与待审的受控客户端报告。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部跳转目标限制」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "REDIRECT_TARGET_POLICY",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "statusFact": "targetPolicyStatus",
+            "reasonFact": "targetPolicyReason"
+          }
+        ],
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "SUMMARY_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，汇总同一范围的分项证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-1bfa6351-bc10-41c6-a675-e58178b30dd7",
+    "currentSnapshotId": "snapshot-1bfa6351-bc10-41c6-a675-e58178b30dd7",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/redirect-policy.json",
+          "evidenceTarget": "target-policy:managed-documents",
+          "evidenceEnvironment": "controlled-redirect-policy"
+        }
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/redirect-policy.json",
+          "evidenceTarget": "target-policy:managed-documents",
+          "evidenceEnvironment": "controlled-redirect-policy"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "title": "内部转发与外部跳转",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 1,
+          "chapter": "编程规约",
+          "sectionCode": "1.10",
+          "section": "前后端规约",
+          "level": "MANDATORY",
+          "page": 27,
+          "physicalPage": 30,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "TEST"
+        ],
+        "applicability": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "decision": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+        "evidenceRequirement": "主要材料为前后端接口定义、请求响应样本和客户端约定。结合调用方、模块职责和设计约束人工判定，保留评审依据。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "triggerCondition": "变更涉及前后端接口定义、请求响应样本和客户端约定中的「内部转发与外部跳转」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceProfile": "http-routing-contract@1"
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "title": "外部跳转目标限制",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部跳转目标限制」场景。",
+        "decision": "URL 外部重定向传入的目标地址必须执行白名单过滤。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "verification": "一并发布 SS-01-10-10，使用 target-policy、application-policy 或 deployment-policy 范围，提交基准与待审的受控客户端报告。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部跳转目标限制」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "ROUTING_SCOPE",
+            "required": true
+          }
+        },
+        "evidenceComponents": [
+          {
+            "dimension": "REDIRECT_TARGET_POLICY",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "statusFact": "targetPolicyStatus",
+            "reasonFact": "targetPolicyReason"
+          }
+        ]
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T02:24:39.319022100Z"
+  },
+  "firstRun": {
+    "runId": "run-9c288ae9-a21c-4461-9076-0a47e062e8e5",
+    "baseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+    "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+    "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "HIT",
+        "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc5f339b0a204a215e05003f7e3c91e5323c0876565948c6054ccfa95b383efe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b702e5b4455aacbb2db1ab6c35d1ba0230e0fde65428eebef4412e57c9539846",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+        "identity": "7ac84a79d9cf0f8d53230c3f7a6bb493b470bd8a1183220a91a6f6ccc5bf45d5",
+        "title": "内部转发与外部跳转",
+        "description": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "path": "app-web/src/main/resources/redirect-policy.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ae51674325542a8d9f899aa66131bde0e2d00a124dde53939eee95c700323f36",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-647e11b6-8454-44f9-ae8f-881e9debb62e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+        "identity": "7ac84a79d9cf0f8d53230c3f7a6bb493b470bd8a1183220a91a6f6ccc5bf45d5",
+        "title": "内部转发与外部跳转",
+        "description": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "path": "app-web/src/main/resources/redirect-policy.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ae51674325542a8d9f899aa66131bde0e2d00a124dde53939eee95c700323f36",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-647e11b6-8454-44f9-ae8f-881e9debb62e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "HIT",
+        "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+        ],
+        "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+        "assessmentFacts": {
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary"
+        }
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+        ],
+        "components": [
+          {
+            "dimension": "REDIRECT_TARGET_POLICY",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": null,
+            "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-c2904ce1-e717-4a44-b16c-b28a00de8954",
+    "baseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+    "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+    "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "HIT",
+        "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc5f339b0a204a215e05003f7e3c91e5323c0876565948c6054ccfa95b383efe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b702e5b4455aacbb2db1ab6c35d1ba0230e0fde65428eebef4412e57c9539846",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+        "identity": "7ac84a79d9cf0f8d53230c3f7a6bb493b470bd8a1183220a91a6f6ccc5bf45d5",
+        "title": "内部转发与外部跳转",
+        "description": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "path": "app-web/src/main/resources/redirect-policy.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ae51674325542a8d9f899aa66131bde0e2d00a124dde53939eee95c700323f36",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-647e11b6-8454-44f9-ae8f-881e9debb62e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-01-10-10",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+        "identity": "7ac84a79d9cf0f8d53230c3f7a6bb493b470bd8a1183220a91a6f6ccc5bf45d5",
+        "title": "内部转发与外部跳转",
+        "description": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+        "evidence": [
+          {
+            "revision": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "path": "app-web/src/main/resources/redirect-policy.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ae51674325542a8d9f899aa66131bde0e2d00a124dde53939eee95c700323f36",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+          ],
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-647e11b6-8454-44f9-ae8f-881e9debb62e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "HIT",
+        "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+        ],
+        "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+        "assessmentFacts": {
+          "newViolation": true,
+          "baselineComplete": true,
+          "targetPolicyStatus": "HIT",
+          "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary"
+        }
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "HIT",
+        "reason": "分项覆盖 1/1，已确认违规分项 1",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+        ],
+        "components": [
+          {
+            "dimension": "REDIRECT_TARGET_POLICY",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "HIT",
+            "evidenceStatus": "HIT",
+            "sourceStatus": null,
+            "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 1
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-a3a0e39c-f054-4082-8894-99370f1a6b25",
+    "baseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+    "headSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+    "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "PASS",
+        "reason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "fc5f339b0a204a215e05003f7e3c91e5323c0876565948c6054ccfa95b383efe",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对登记场景的服务端转发、外部 HTTPS origin、URL 组件调用和返回值。部署范围还读取实际代理、公开入口及同一场景的响应。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "status": "PASS",
+        "reason": "分项覆盖 1/1，已确认违规分项 0",
+        "activationStatus": "SUMMARY_READY",
+        "detectorExecuted": true,
+        "fingerprint": "b702e5b4455aacbb2db1ab6c35d1ba0230e0fde65428eebef4412e57c9539846",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-01-10-10",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "PASS",
+        "reason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-032e7566-7722-4cec-91e0-5b5f3b530d29",
+          "evidence-ca940625-6e11-4b7f-b04f-c46337d6156f"
+        ],
+        "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+        "assessmentFacts": {
+          "newViolation": false,
+          "baselineComplete": true,
+          "targetPolicyStatus": "PASS",
+          "targetPolicyReason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置"
+        }
+      },
+      {
+        "ruleId": "SS-04-01-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/redirect-policy.json",
+        "environment": "controlled-redirect-policy",
+        "target": "target-policy:managed-documents",
+        "status": "PASS",
+        "reason": "分项覆盖 1/1，已确认违规分项 0",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-032e7566-7722-4cec-91e0-5b5f3b530d29",
+          "evidence-ca940625-6e11-4b7f-b04f-c46337d6156f"
+        ],
+        "components": [
+          {
+            "dimension": "REDIRECT_TARGET_POLICY",
+            "ruleId": "SS-01-10-10",
+            "ruleVersion": "1.7.0",
+            "status": "PASS",
+            "evidenceStatus": "PASS",
+            "sourceStatus": null,
+            "reason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置",
+            "baselineEvidenceIds": [],
+            "headEvidenceIds": [
+              "evidence-032e7566-7722-4cec-91e0-5b5f3b530d29",
+              "evidence-ca940625-6e11-4b7f-b04f-c46337d6156f"
+            ]
+          }
+        ],
+        "coveredComponents": 1,
+        "violatingComponents": 0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-647e11b6-8454-44f9-ae8f-881e9debb62e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-01-10-10"
+      ],
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+      "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+      "runId": "run-c2904ce1-e717-4a44-b16c-b28a00de8954",
+      "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+      "title": "内部转发与外部跳转",
+      "description": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+      "impact": "服务器内部重定向必须使用 forward；外部重定向地址必须使用 URL 统一代理模块生成， 否则会因线上采用HTTPS 协议而导致浏览器提示“不安全”， 并且还会带来URL 维护不一致的问题。",
+      "verification": "提交同一环境、固定基准和待审提交的路由观察与审批，核对转发目标和实际 Location。",
+      "evidence": [
+        {
+          "revision": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+          "path": "app-web/src/main/resources/redirect-policy.json",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "ae51674325542a8d9f899aa66131bde0e2d00a124dde53939eee95c700323f36",
+          "anchorText": "{",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a"
+        ],
+        "newViolation": true,
+        "baselineComplete": true,
+        "targetPolicyStatus": "HIT",
+        "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-a3a0e39c-f054-4082-8894-99370f1a6b25",
+      "resolvedHeadSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+      "resolvedSnapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-9c288ae9-a21c-4461-9076-0a47e062e8e5",
+          "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+          "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+          "changedAt": "2026-12-04T02:24:40.546644200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-c2904ce1-e717-4a44-b16c-b28a00de8954",
+          "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+          "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+          "changedAt": "2026-12-04T02:24:40.975144600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-5f708659-8896-4772-befa-2979c6da2170",
+          "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+          "headSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+          "changedAt": "2026-12-04T02:24:41.440380800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-a3a0e39c-f054-4082-8894-99370f1a6b25",
+          "snapshotId": "snapshot-6180b8fd-7fab-4cac-98c3-4603ad93fd35",
+          "headSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+          "changedAt": "2026-12-04T02:24:42.399686500Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-70c6807e-0f21-443b-bf09-b527c20fe0ea",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+      "environment": "controlled-redirect-policy",
+      "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+      "target": "target-policy:managed-documents",
+      "comparisonGroup": "target-policy:managed-documents",
+      "sourceRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734",
+      "collectedAt": "2026-12-04T02:24:39.791570Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:24:39.811858200Z",
+      "status": "HIT",
+      "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+      "material": {
+        "routingScope": "target-policy:managed-documents",
+        "routeContractRef": "contract://redirect/approved-guides",
+        "routingReviewRef": "review://redirect/364dd148c4198c20367f91a93918c5cf3c3f2734",
+        "targetPolicy": {
+          "policyRef": "policy://guides/allow-https-guide",
+          "allowedTargets": [
+            {
+              "pathPrefixUrl": "https://portal.fixture.test/guide"
+            }
+          ],
+          "safeFallback": "https://portal.fixture.test/home",
+          "safeFallbackRef": "policy://guides/safe-home",
+          "baseline": {
+            "clientRunRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          },
+          "current": {
+            "clientRunRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide-old/install",
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "newViolation": true,
+        "baselineComplete": true,
+        "targetPolicyStatus": "HIT",
+        "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary"
+      }
+    },
+    {
+      "evidenceId": "evidence-df018b32-7dfa-455a-9c9b-395d0f81039a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "364dd148c4198c20367f91a93918c5cf3c3f2734",
+      "environment": "controlled-redirect-policy",
+      "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+      "target": "target-policy:managed-documents",
+      "comparisonGroup": "target-policy:managed-documents",
+      "sourceRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734",
+      "collectedAt": "2026-12-04T02:24:40.232743Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:24:40.248418600Z",
+      "status": "HIT",
+      "reason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+      "material": {
+        "routingScope": "target-policy:managed-documents",
+        "routeContractRef": "contract://redirect/approved-guides",
+        "routingReviewRef": "review://redirect/364dd148c4198c20367f91a93918c5cf3c3f2734",
+        "targetPolicy": {
+          "policyRef": "policy://guides/allow-https-guide",
+          "allowedTargets": [
+            {
+              "pathPrefixUrl": "https://portal.fixture.test/guide"
+            }
+          ],
+          "safeFallback": "https://portal.fixture.test/home",
+          "safeFallbackRef": "policy://guides/safe-home",
+          "baseline": {
+            "clientRunRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          },
+          "current": {
+            "clientRunRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide-old/install",
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/364dd148c4198c20367f91a93918c5cf3c3f2734/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+      "assessmentFacts": {
+        "newViolation": true,
+        "baselineComplete": true,
+        "targetPolicyStatus": "HIT",
+        "targetPolicyReason": "客户端实际跳转与登记的目标或默认位置不符 fixture://synthetic-client-observation/364dd148c4198c20367f91a93918c5cf3c3f2734/path-boundary"
+      }
+    },
+    {
+      "evidenceId": "evidence-032e7566-7722-4cec-91e0-5b5f3b530d29",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+      "environment": "controlled-redirect-policy",
+      "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+      "target": "target-policy:managed-documents",
+      "comparisonGroup": "target-policy:managed-documents",
+      "sourceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+      "collectedAt": "2026-12-04T02:24:41.388574Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:24:41.404613300Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少可比较的允许与拒绝样例，或无法确认实际完整跳转链",
+      "material": {
+        "routingScope": "target-policy:managed-documents",
+        "routeContractRef": "contract://redirect/approved-guides",
+        "routingReviewRef": "review://redirect/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+        "targetPolicy": {
+          "policyRef": "policy://guides/allow-https-guide",
+          "allowedTargets": [
+            {
+              "pathPrefixUrl": "https://portal.fixture.test/guide"
+            }
+          ],
+          "safeFallback": "https://portal.fixture.test/home",
+          "safeFallbackRef": "policy://guides/safe-home",
+          "baseline": {
+            "clientRunRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          },
+          "current": {
+            "clientRunRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/path-boundary",
+                "chainComplete": false,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+      "assessmentFacts": {
+        "newViolation": false,
+        "baselineComplete": true,
+        "targetPolicyStatus": "NOT_COVERED",
+        "targetPolicyReason": "缺少可比较的允许与拒绝样例，或无法确认实际完整跳转链"
+      }
+    },
+    {
+      "evidenceId": "evidence-ca940625-6e11-4b7f-b04f-c46337d6156f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-01-10-10",
+      "ruleVersion": "1.7.0",
+      "profile": "http-routing-contract@1",
+      "kind": "REVIEW",
+      "moduleKey": "app-web",
+      "headSha": "c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+      "environment": "controlled-redirect-policy",
+      "subjectPath": "app-web/src/main/resources/redirect-policy.json",
+      "target": "target-policy:managed-documents",
+      "comparisonGroup": "target-policy:managed-documents",
+      "sourceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+      "collectedAt": "2026-12-04T02:24:41.988105Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:24:42.003763600Z",
+      "status": "PASS",
+      "reason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置",
+      "material": {
+        "routingScope": "target-policy:managed-documents",
+        "routeContractRef": "contract://redirect/approved-guides",
+        "routingReviewRef": "review://redirect/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+        "targetPolicy": {
+          "policyRef": "policy://guides/allow-https-guide",
+          "allowedTargets": [
+            {
+              "pathPrefixUrl": "https://portal.fixture.test/guide"
+            }
+          ],
+          "safeFallback": "https://portal.fixture.test/home",
+          "safeFallbackRef": "policy://guides/safe-home",
+          "baseline": {
+            "clientRunRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/642e5edb0131cf50a846ccb519379c0bdb822ffb/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          },
+          "current": {
+            "clientRunRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077",
+            "cases": [
+              {
+                "case": "allowed",
+                "requestedTarget": "https://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/allowed",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/guide/install"
+                ],
+                "finalTarget": "https://portal.fixture.test/guide/install"
+              },
+              {
+                "case": "path-boundary",
+                "requestedTarget": "https://portal.fixture.test/guide-old/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/path-boundary",
+                "chainComplete": true,
+                "initialStatus": 403,
+                "locations": [],
+                "finalTarget": null
+              },
+              {
+                "case": "host-boundary",
+                "requestedTarget": "https://elsewhere.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/host-boundary",
+                "chainComplete": true,
+                "initialStatus": 302,
+                "locations": [
+                  "https://portal.fixture.test/home"
+                ],
+                "finalTarget": "https://portal.fixture.test/home"
+              },
+              {
+                "case": "protocol-boundary",
+                "requestedTarget": "http://portal.fixture.test/guide/install",
+                "traceRef": "ci://redirect-policy/c5fb8daf5af2784358207d51e65bbaa7e0e59077/protocol-boundary",
+                "chainComplete": true,
+                "initialStatus": 400,
+                "locations": [],
+                "finalTarget": null
+              }
+            ]
+          }
+        }
+      },
+      "comparisonBaseSha": "642e5edb0131cf50a846ccb519379c0bdb822ffb",
+      "assessmentFacts": {
+        "newViolation": false,
+        "baselineComplete": true,
+        "targetPolicyStatus": "PASS",
+        "targetPolicyReason": "登记目标通过，未登记目标已被拒绝或到达安全默认位置"
+      }
+    }
+  ],
+  "missingChainRun": "run-5f708659-8896-4772-befa-2979c6da2170"
+}

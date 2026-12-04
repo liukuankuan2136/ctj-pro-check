@@ -24,17 +24,24 @@ final class HttpRoutingEvidence {
     private HttpRoutingEvidence() {}
 
     static boolean validScope(String target) {
-        return target != null && target.matches("(?:application|deployment):[A-Za-z0-9_.-]{1,128}");
+        return target != null && target.matches("(?:application|deployment|application-policy|deployment-policy|target-policy):[A-Za-z0-9_.-]{1,128}");
     }
 
     static Verdict assess(Map<String, Object> material) {
         String scope = text(material, "routingScope");
         if (!validScope(scope)) {
-            throw Problem.bad("路由范围需要 application: 或 deployment: 加已登记标识");
+            throw Problem.bad("路由范围需要已登记的应用、部署或目标策略标识");
         }
-        boolean deployed = scope.startsWith("deployment:");
+        String mode = scope.substring(0, scope.indexOf(':'));
+        boolean deployed = mode.startsWith("deployment");
+        boolean targetRequired = mode.endsWith("-policy");
         text(material, "routeContractRef");
         text(material, "routingReviewRef");
+        var policy = RedirectTargetPolicyEvidence.assess(targetRequired ? material.get("targetPolicy") : null);
+        if ("target-policy".equals(mode)) {
+            return new Verdict(policy.status(), policy.reason(), false, map("newViolation", policy.introduced(),
+                    "baselineComplete", policy.baselineCovered(), "targetPolicyStatus", policy.status(), "targetPolicyReason", policy.reason()));
+        }
         var applicable = selection(material, "requiredKinds", KINDS);
         String broker = applicable.contains("EXTERNAL") ? text(material, "registeredBroker") : null;
         var origins = applicable.contains("EXTERNAL") ? registeredOrigins(material) : Set.<Origin>of();
@@ -43,12 +50,12 @@ final class HttpRoutingEvidence {
         var violations = new LinkedHashSet<String>();
         boolean introduced = false;
         boolean baselineCovered = true;
-        for (var mode : List.of("direct", "proxy")) {
-            var current = after.get(mode);
+        for (var observationMode : List.of("direct", "proxy")) {
+            var current = after.get(observationMode);
             if (current == null) {
                 continue;
             }
-            var previous = before.getOrDefault(mode, Map.of());
+            var previous = before.getOrDefault(observationMode, Map.of());
             for (var outcome : current.entrySet()) {
                 if ("HIT".equals(outcome.getValue().status())) {
                     violations.add(outcome.getValue().reason());
@@ -60,15 +67,23 @@ final class HttpRoutingEvidence {
         }
         String direct = status(after.get("direct"), applicable);
         String deployment = status(after.get("proxy"), applicable);
+        if ("HIT".equals(policy.status())) {
+            violations.add(policy.reason());
+            introduced |= policy.introduced();
+            baselineCovered &= policy.baselineCovered();
+        }
         var facts = map("newViolation", introduced, "baselineComplete", baselineCovered,
                 "deploymentStatus", deployment, "directStatus", direct,
-                "deploymentReason", deploymentReason(deployment), "routeObservations", render(after));
+                "deploymentReason", deploymentReason(deployment), "routeObservations", render(after),
+                "targetPolicyStatus", policy.status(), "targetPolicyReason", policy.reason());
         if (!violations.isEmpty()) {
             return new Verdict("HIT", String.join("；", violations), false, facts);
         }
         return "PASS".equals(direct) && (!deployed || "PASS".equals(deployment))
+                && (!targetRequired || "PASS".equals(policy.status()))
                 ? new Verdict("PASS", "已登记的内部转发和外部跳转符合对应场景的路由契约", false, facts)
-                : new Verdict("NOT_COVERED", "缺少已登记路由的实际响应或分派调用记录", false, facts);
+                : new Verdict("NOT_COVERED", targetRequired && "NOT_COVERED".equals(policy.status())
+                        ? policy.reason() : "缺少已登记路由的实际响应或分派调用记录", false, facts);
     }
 
     private record Outcome(String status, String reason) {}
