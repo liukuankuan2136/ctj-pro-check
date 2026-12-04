@@ -56,7 +56,8 @@ final class EvidenceReports {
         if (collectedAt.isAfter(Instant.now()) || (validUntil != null && !validUntil.isAfter(collectedAt))) {
             throw Problem.bad("证据采集时间或有效期限无效");
         }
-        if ("ENVIRONMENT".equals(profile.kind()) && validUntil == null) {
+        if (("ENVIRONMENT".equals(profile.kind()) || Boolean.TRUE.equals(definition.get("evidenceRequiresValidUntil")))
+                && validUntil == null) {
             throw Problem.bad("环境证据需要有效期限");
         }
         Map<String, Object> material = object(request.get("material"));

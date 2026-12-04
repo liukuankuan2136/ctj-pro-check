@@ -1,0 +1,2138 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "title": "基础平台引入外部实现",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "RECOMMENDED",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「基础平台引入外部实现」场景。",
+        "decision": "底层基础技术框架、核心数据管理平台、或近硬件端系统谨慎引入第三方实现。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。结合调用方、模块职责和设计约束人工判定，保留评审依据。 取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「基础平台引入外部实现」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_REACTOR_TARGET",
+            "required": true
+          }
+        },
+        "evidenceProfile": "platform-dependency-selection@1",
+        "evidenceRequiresValidUntil": true,
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "root"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-998ddac4-b3f5-4839-9751-cce1a1b043a9",
+    "currentSnapshotId": "snapshot-998ddac4-b3f5-4839-9751-cce1a1b043a9",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "pom.xml",
+          "evidenceTarget": "profiles:",
+          "evidenceEnvironment": "controlled-platform-runtime"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "title": "基础平台引入外部实现",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "RECOMMENDED",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "MANUAL_REVIEW",
+        "evidenceKinds": [
+          "REVIEW",
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「基础平台引入外部实现」场景。",
+        "decision": "底层基础技术框架、核心数据管理平台、或近硬件端系统谨慎引入第三方实现。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。结合调用方、模块职责和设计约束人工判定，保留评审依据。 取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "triggerCondition": "变更涉及依赖声明、仲裁结果与发布产物中的「基础平台引入外部实现」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MINOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_REACTOR_TARGET",
+            "required": true
+          }
+        },
+        "evidenceProfile": "platform-dependency-selection@1",
+        "evidenceRequiresValidUntil": true
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T01:54:00.516890800Z"
+  },
+  "firstRun": {
+    "runId": "run-fe012102-8ecf-472a-8254-68df3d7273fd",
+    "baseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+    "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+    "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "aeddc842e15041c0833172bfdb93e09f516e478cd37febeb09e53a4c3bca5019",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-08",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1cdd2940b356f871e6455bc86410746f01b46db0b0f0043d64ee1738bb7f076c",
+        "title": "基础平台引入外部实现",
+        "description": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "evidence": [
+          {
+            "revision": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "62d9efca8424c8c59ace73d24e0f747e2b96879d2f26d5e907fd6d3b8589bbb8",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>platform</artifactId><version>1</version><dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+            "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+          ],
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05e13b46-422f-470c-937e-373151ca56af",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-08",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1cdd2940b356f871e6455bc86410746f01b46db0b0f0043d64ee1738bb7f076c",
+        "title": "基础平台引入外部实现",
+        "description": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "evidence": [
+          {
+            "revision": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "62d9efca8424c8c59ace73d24e0f747e2b96879d2f26d5e907fd6d3b8589bbb8",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>platform</artifactId><version>1</version><dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+            "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+          ],
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05e13b46-422f-470c-937e-373151ca56af",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-platform-runtime",
+        "target": "profiles:",
+        "status": "HIT",
+        "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+          "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+        ],
+        "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+        "assessmentFacts": {
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": []
+        }
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-b63ab335-b9ed-4aca-a996-4d63ba70abd3",
+    "baseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+    "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+    "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "aeddc842e15041c0833172bfdb93e09f516e478cd37febeb09e53a4c3bca5019",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-08",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1cdd2940b356f871e6455bc86410746f01b46db0b0f0043d64ee1738bb7f076c",
+        "title": "基础平台引入外部实现",
+        "description": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "evidence": [
+          {
+            "revision": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "62d9efca8424c8c59ace73d24e0f747e2b96879d2f26d5e907fd6d3b8589bbb8",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>platform</artifactId><version>1</version><dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+            "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+          ],
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05e13b46-422f-470c-937e-373151ca56af",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-08",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "1cdd2940b356f871e6455bc86410746f01b46db0b0f0043d64ee1738bb7f076c",
+        "title": "基础平台引入外部实现",
+        "description": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+        "evidence": [
+          {
+            "revision": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "62d9efca8424c8c59ace73d24e0f747e2b96879d2f26d5e907fd6d3b8589bbb8",
+            "anchorText": "<project><modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>platform</artifactId><version>1</version><dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+            "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+          ],
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-05e13b46-422f-470c-937e-373151ca56af",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-platform-runtime",
+        "target": "profiles:",
+        "status": "HIT",
+        "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+          "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+        ],
+        "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+        "assessmentFacts": {
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": true,
+          "introducedImplementations": [
+            {
+              "version": "1",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": []
+        }
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-91c28d1c-f898-4468-b9e9-dfbf2f184e6c",
+    "baseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+    "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+    "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "PASS",
+        "reason": "新引入的第三方实现已核对选型、影响、备选方案和退出路径",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "aeddc842e15041c0833172bfdb93e09f516e478cd37febeb09e53a4c3bca5019",
+        "aspect": "evidence"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-platform-runtime",
+        "target": "profiles:",
+        "status": "PASS",
+        "reason": "新引入的第三方实现已核对选型、影响、备选方案和退出路径",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-67805d4f-194c-4ef7-bf0a-b1a1da912638",
+          "evidence-ed4d76b2-4cfc-4203-8336-3714347ea373",
+          "evidence-281af680-23ca-4285-9871-b59f4843326e"
+        ],
+        "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+        "assessmentFacts": {
+          "subjectPath": "pom.xml",
+          "platformKind": "FOUNDATION",
+          "baselineComplete": true,
+          "newViolation": false,
+          "introducedImplementations": [
+            {
+              "version": "2",
+              "scope": "runtime",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "coordinate": "fixture.vendor:engine"
+            }
+          ],
+          "reviewGaps": []
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-05e13b46-422f-470c-937e-373151ca56af",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-08"
+      ],
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "root",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+      "source": "STATIC",
+      "severity": "MINOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "pom.xml",
+      "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "runId": "run-b63ab335-b9ed-4aca-a996-4d63ba70abd3",
+      "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+      "title": "基础平台引入外部实现",
+      "description": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+      "impact": "底层基础技术框架、核心数据管理平台、或近硬件端系统谨慎引入第三方实现。",
+      "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+      "evidence": [
+        {
+          "revision": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+          "path": "pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "62d9efca8424c8c59ace73d24e0f747e2b96879d2f26d5e907fd6d3b8589bbb8",
+          "anchorText": "<project><modelVersion>4.0.0</modelVersion><groupId>fixture</groupId><artifactId>platform</artifactId><version>1</version><dependencies>",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+          "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a"
+        ],
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": true,
+        "introducedImplementations": [
+          {
+            "version": "1",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": [],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-91c28d1c-f898-4468-b9e9-dfbf2f184e6c",
+      "resolvedHeadSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+      "resolvedSnapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-fe012102-8ecf-472a-8254-68df3d7273fd",
+          "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+          "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+          "changedAt": "2026-12-04T01:54:03.674062400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-b63ab335-b9ed-4aca-a996-4d63ba70abd3",
+          "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+          "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+          "changedAt": "2026-12-04T01:54:04.107782500Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-0dad5cb5-7fd6-4171-a333-104b2182bdc0",
+          "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+          "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+          "changedAt": "2026-12-04T01:54:04.997696600Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-91c28d1c-f898-4468-b9e9-dfbf2f184e6c",
+          "snapshotId": "snapshot-85ac87c5-35bc-40c0-a987-ddb690f95fbf",
+          "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+          "changedAt": "2026-12-04T01:54:05.737875400Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-1e0eb700-2850-4b2f-b625-81710c1ddc4e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "collectedAt": "2026-12-04T01:54:02.598287Z",
+      "validUntil": "2026-12-04T03:54:02.598287Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:02.614189700Z",
+      "status": "HIT",
+      "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:",
+          "activationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "1",
+            "reviewRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/compatibility"
+              },
+              "license": {
+                "status": "REJECTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/sample-workload",
+              "budgetRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget",
+              "testRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 192,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": true,
+        "introducedImplementations": [
+          {
+            "version": "1",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": []
+      }
+    },
+    {
+      "evidenceId": "evidence-c50b559f-0e05-4116-90c2-eea9a2beb9b4",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "collectedAt": "2026-12-04T01:54:02.614189Z",
+      "validUntil": "2026-12-04T03:54:02.614189Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:02.630030300Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少基准或当前提交的完整有效依赖图",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": false,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:",
+          "activationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "1",
+            "reviewRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/compatibility"
+              },
+              "license": {
+                "status": "REJECTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/sample-workload",
+              "budgetRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget",
+              "testRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 192,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": false,
+        "newViolation": false,
+        "introducedImplementations": [],
+        "reviewGaps": [
+          "缺少基准或当前提交的完整有效依赖图"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-2c75b1e2-7020-498e-8407-3d0c17f3a94a",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+      "collectedAt": "2026-12-04T01:54:03.203953Z",
+      "validUntil": "2026-12-04T03:54:03.203953Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:03.215539800Z",
+      "status": "HIT",
+      "reason": "fixture.vendor:engine 的许可证未通过评审；fixture.vendor:engine 的实测指标 work 超出登记预算",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:",
+          "activationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "1",
+            "reviewRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/compatibility"
+              },
+              "license": {
+                "status": "REJECTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/sample-workload",
+              "budgetRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget",
+              "testRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 192,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": true,
+        "introducedImplementations": [
+          {
+            "version": "1",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/77de7a5ac015b66e1ce92d6c574527106a5864f0/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": []
+      }
+    },
+    {
+      "evidenceId": "evidence-67805d4f-194c-4ef7-bf0a-b1a1da912638",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+      "collectedAt": "2026-12-04T01:54:04.945842Z",
+      "validUntil": "2026-12-04T03:54:04.945842Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:04.957050Z",
+      "status": "NOT_COVERED",
+      "reason": "fixture.vendor:engine 缺少对应有效版本的选型评审",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:",
+          "activationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "1",
+            "reviewRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/compatibility"
+              },
+              "license": {
+                "status": "REJECTED",
+                "evidenceRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/sample-workload",
+              "budgetRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/budget",
+              "testRef": "ci://platform-selection/77de7a5ac015b66e1ce92d6c574527106a5864f0/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 192,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": false,
+        "introducedImplementations": [
+          {
+            "version": "2",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": [
+          "fixture.vendor:engine 缺少对应有效版本的选型评审"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-ed4d76b2-4cfc-4203-8336-3714347ea373",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+      "collectedAt": "2026-12-04T01:48:04.957050Z",
+      "validUntil": "2026-12-04T01:53:04.957050Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:04.957050Z",
+      "status": "PASS",
+      "reason": "新引入的第三方实现已核对选型、影响、备选方案和退出路径",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:",
+          "activationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "2",
+            "reviewRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/compatibility"
+              },
+              "license": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/sample-workload",
+              "budgetRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/budget",
+              "testRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 128,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": false,
+        "introducedImplementations": [
+          {
+            "version": "2",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": []
+      }
+    },
+    {
+      "evidenceId": "evidence-281af680-23ca-4285-9871-b59f4843326e",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-08",
+      "ruleVersion": "1.7.0",
+      "profile": "platform-dependency-selection@1",
+      "kind": "REVIEW",
+      "moduleKey": "root",
+      "headSha": "e5b7585eb7072d7367b222e73801582b75597e8a",
+      "environment": "controlled-platform-runtime",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+      "collectedAt": "2026-12-04T01:54:05.369620Z",
+      "validUntil": "2026-12-04T03:54:05.369620Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:54:05.385586800Z",
+      "status": "PASS",
+      "reason": "新引入的第三方实现已核对选型、影响、备选方案和退出路径",
+      "material": {
+        "platformPom": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "platformRegistryRef": "registry://fixture/platform",
+        "buildTarget": "profiles:",
+        "collectionRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a",
+        "baseline": {
+          "effectiveGraphRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:",
+          "activationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/0d7241206dfca4e6057ce26df3b07a8ec9f504f1/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            }
+          ]
+        },
+        "current": {
+          "effectiveGraphRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:",
+          "activationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "complete": true,
+          "dependencies": [
+            {
+              "coordinate": "fixture.vendor:library-api",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "API",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:library-api"
+            },
+            {
+              "coordinate": "fixture.vendor:existing",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "compile",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:existing"
+            },
+            {
+              "coordinate": "fixture.vendor:test-implementation",
+              "version": "1",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "test",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:test-implementation"
+            },
+            {
+              "coordinate": "fixture.vendor:engine",
+              "version": "2",
+              "type": "jar",
+              "classifier": "",
+              "declarationRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "scope": "runtime",
+              "origin": "THIRD_PARTY",
+              "kind": "IMPLEMENTATION",
+              "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+              "classificationRef": "catalog://fixture/fixture.vendor:engine"
+            }
+          ]
+        },
+        "assessments": [
+          {
+            "coordinate": "fixture.vendor:engine",
+            "type": "jar",
+            "classifier": "",
+            "version": "2",
+            "reviewRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/approval",
+            "selection": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/selection"
+            },
+            "alternative": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/alternative"
+            },
+            "exitPlan": {
+              "status": "ACCEPTED",
+              "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/exit"
+            },
+            "impact": {
+              "performance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/budget"
+              },
+              "maintenance": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/maintenance"
+              },
+              "compatibility": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/compatibility"
+              },
+              "license": {
+                "status": "ACCEPTED",
+                "evidenceRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/license"
+              }
+            },
+            "benchmarkNeed": "REQUIRED",
+            "benchmark": {
+              "workloadRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/sample-workload",
+              "budgetRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/budget",
+              "testRef": "ci://platform-selection/e5b7585eb7072d7367b222e73801582b75597e8a/jvm-probe",
+              "representative": true,
+              "sameConditions": true,
+              "metrics": [
+                {
+                  "name": "work",
+                  "unit": "steps",
+                  "baseline": 64,
+                  "current": 128,
+                  "maximum": 128
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "comparisonBaseSha": "0d7241206dfca4e6057ce26df3b07a8ec9f504f1",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "platformKind": "FOUNDATION",
+        "baselineComplete": true,
+        "newViolation": false,
+        "introducedImplementations": [
+          {
+            "version": "2",
+            "scope": "runtime",
+            "evidenceRef": "ci://reactor-model/e5b7585eb7072d7367b222e73801582b75597e8a/profiles:/pom.xml",
+            "coordinate": "fixture.vendor:engine"
+          }
+        ],
+        "reviewGaps": []
+      }
+    }
+  ],
+  "missingRecheckRun": "run-0dad5cb5-7fd6-4171-a333-104b2182bdc0"
+}

@@ -51,6 +51,7 @@ import maven_reactor_fixture
 import library_release_fixture
 import api_enum_fixture
 import library_dependency_fixture
+import platform_dependency_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2036,6 +2037,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             library_dependency_fixture.verify_library_dependency(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-platform-dependency-") as directory:
+        app = Cloud(Path(directory), initializer=platform_dependency_fixture.initialize)
+        try:
+            app.start()
+            platform_dependency_fixture.verify_platform_dependency(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

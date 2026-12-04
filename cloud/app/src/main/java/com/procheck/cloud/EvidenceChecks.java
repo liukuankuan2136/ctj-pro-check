@@ -82,6 +82,7 @@ final class EvidenceChecks {
             Map.entry("maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution)),
             Map.entry("maven-library-release@1", new Profile("TEST", "EVIDENCE_CI", "releaseTarget", true, MavenLibraryReleaseEvidence::assess)),
             Map.entry("library-dependency-compatibility@1", new Profile("REVIEW", "REVIEWER", "library", LibraryDependencyCompatibilityEvidence::assess)),
+            Map.entry("platform-dependency-selection@1", new Profile("REVIEW", "REVIEWER", "buildTarget", true, PlatformDependencyEvidence::assess)),
             Map.entry("api-enum-compatibility@1", new Profile("TEST", "EVIDENCE_CI", "apiMethod", true,
                     com.procheck.engine.JavaApiEnumReturn.HIT_PREFIX, ApiEnumCompatibilityEvidence::assess)),
             Map.entry("maven-reactor-versions@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", true,

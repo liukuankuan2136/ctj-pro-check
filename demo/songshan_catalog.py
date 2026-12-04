@@ -621,6 +621,14 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "评审核对发布物对外 API、有效传递依赖、日志边界、维护与发布来源，并按相同制品哈希验证消费者选择的两组运行时依赖。",
         "verification": "提交已登记发布库的 API 清单、评审材料、有效依赖图及隔离消费者的实际加载结果。",
     },
+    "SS-06-02-08": {
+        "evidenceProfile": "platform-dependency-selection@1",
+        "evidenceRequiresValidUntil": True,
+        "parameters": {"evidenceSubject": {"type": "POM_PATH", "required": True},
+                       "evidenceTarget": {"type": "MAVEN_REACTOR_TARGET", "required": True}},
+        "coverageBoundary": "面向登记的基础技术平台、核心数据平台和近硬件端模块。比较同一构建组合的有效依赖图，核对新第三方运行时实现的选型、性能、维护、兼容、许可证、替代路径和退出方案。",
+        "verification": "提交有期限的两侧有效依赖图及按当前有效版本的授权选型评审。要求压测时附同条件指标与批准预算。",
+    },
     "SS-06-02-03": {
         "evidenceProfile": "maven-release-lock@1",
         "coverageBoundary": "校验生产构建锁定和制品发布摘要。验证未批准的快照、正式版本摘要覆盖或缺失，安全包例外需要管理员凭证和审批引用。",
