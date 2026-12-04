@@ -29,12 +29,28 @@ final class GitLab {
         this.runs = runs;
         webhookToken = env.getProperty("PROCHECK_GITLAB_WEBHOOK_TOKEN");
         apiToken = env.getProperty("PROCHECK_GITLAB_API_TOKEN");
-        instance = env.getProperty("PROCHECK_GITLAB_INSTANCE", access.demo ? "https://gitlab.example.test" : "").replaceFirst("/+$", "");
-        if (!instance.isEmpty()) {
-            URI uri = URI.create(instance);
-            if (!"https".equals(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null
-                    || uri.getQuery() != null || uri.getFragment() != null) throw new IllegalStateException("GitLab 实例配置必须是可信 HTTPS URL");
+        instance = instanceUrl(env.getProperty("PROCHECK_GITLAB_INSTANCE", access.demo ? "https://gitlab.example.test" : ""));
+    }
+
+    static String instanceUrl(String configured) {
+        String address = configured.replaceFirst("/+$", "");
+        if (address.isEmpty()) return address;
+        URI uri = URI.create(address);
+        String host = uri.getHost();
+        boolean allowed = host != null && ("https".equals(uri.getScheme())
+                || "http".equals(uri.getScheme()) && isPrivateIpv4(host));
+        if (!allowed || uri.getUserInfo() != null || uri.getQuery() != null || uri.getFragment() != null) {
+            throw new IllegalStateException("GitLab 实例必须使用 HTTPS 或内网 IPv4 的 HTTP，地址不得包含凭据、查询或片段");
         }
+        return address;
+    }
+
+    private static boolean isPrivateIpv4(String host) {
+        if (!host.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}")) return false;
+        String[] octets = host.split("\\.");
+        int first = Integer.parseInt(octets[0]);
+        int second = Integer.parseInt(octets[1]);
+        return first == 10 || first == 172 && second >= 16 && second <= 31 || first == 192 && second == 168;
     }
 
     synchronized Map<String, Object> accept(String token, String event, Map<String, Object> body) {

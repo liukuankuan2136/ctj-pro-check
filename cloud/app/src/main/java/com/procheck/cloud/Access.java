@@ -25,6 +25,10 @@ final class Access {
     }
     record Repo(String repositoryId, String productName, String repositoryName, Set<String> targetBranches,
                 Set<String> aliases, Path git, List<Module> modules, String gitlabInstance, Long gitlabProject, String remoteUrl) {
+        Repo {
+            if (gitlabInstance != null) gitlabInstance = gitlabInstance.replaceFirst("/+$", "");
+        }
+
         Map<String, Object> publicData() {
             return map("repositoryId", repositoryId, "productName", productName, "repositoryName", repositoryName);
         }

@@ -21,6 +21,7 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicReference;
 import static com.procheck.cloud.Values.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -63,6 +64,16 @@ class ExtensionTest {
                 }
                 Files.delete(path);
             }
+        }
+    }
+
+    @Test void gitLabAllowsPrivateHttpAndHttpsInstances() {
+        String intranet = "http://172.16.22.90:8888";
+        assertThat(GitLab.instanceUrl(intranet + "/")).isEqualTo(intranet);
+        assertThat(GitLab.instanceUrl("https://gitlab.example.test/")).isEqualTo("https://gitlab.example.test");
+        for (String rejected : List.of("http://172.32.22.90:8888", "http://gitlab.example.test",
+                "http://user@172.16.22.90:8888", intranet + "?query=1", intranet + "#fragment")) {
+            assertThatThrownBy(() -> GitLab.instanceUrl(rejected)).isInstanceOf(IllegalStateException.class);
         }
     }
 

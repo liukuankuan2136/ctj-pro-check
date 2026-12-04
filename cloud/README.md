@@ -93,11 +93,13 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 
 ## 公司 GitLab 联调
 
+193 上对接 `evcsp-be` 的具体配置、镜像同步和验收步骤见 [公司 GitLab 联调配置说明](<../docs/公司 GitLab 联调配置说明.md>)。
+
 非演示启动使用 `PROCHECK_REGISTRY` 指向本地 JSON 授权登记文件。文件仅由管理员配置，`repositories` 数组提供 `repositoryId`、`productName`、`repositoryName`、`targetBranches`、`aliases`、`git`、`modules`、`gitlabInstance` 和数字 `gitlabProject`。每个模块提供 `moduleKey`、仓库相对目录 `pathPrefix` 和 `stacks`。根模块前缀为空字符串。技术栈选用 `SPRING_MVC`、`MYBATIS_INTERFACE`、`JDBC` 等实际值，未确认可使用 `UNKNOWN`。
 
 `users` 数组提供 `userId`、`displayName`、`token`、已验证的 `emails` 和 `memberships`，其中 `memberships` 是以仓库 ID 为键、角色数组为值的对象。管理员通过规则页为允许的目标分支初次发布。
 
-设置 `PROCHECK_GITLAB_INSTANCE` 为可信 HTTPS GitLab 根地址，`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。对象由配置的本地 Git 镜像提供，运维需在事件入队前同步目标项目和相关 fork MR 对象。扫描器按对象读取源码，Git 镜像无需检出被审分支。
+设置 `PROCHECK_GITLAB_INSTANCE` 为 GitLab 根地址，支持 HTTPS 或内网 IPv4 地址的 HTTP。公司内网实例使用 `http://172.16.22.90:8888`。`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。对象由配置的本地 Git 镜像提供，运维需在事件入队前同步目标项目和相关 fork MR 对象。扫描器按对象读取源码，Git 镜像无需检出被审分支。
 
 现场需要核对真实 webhook、fork MR 的对象同步及权限、公司身份源与已验证邮件映射、HTTPS 部署、真实仓库的模块技术栈和团队策略。本地测试使用受控 webhook 和实际 Git 对象。
 
