@@ -41,13 +41,13 @@
 <main class="wrap">
 <section aria-labelledby="inputs">
 <h2 id="inputs">执行入口与输入</h2>
-<div class="card config"><strong><a href="电子凭证接口契约草案.yml">接口契约 YAML</a> → <a href="../../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java"><code>InterfaceImpactConfig</code></a></strong><p>加载接口 ID、契约版本、<code>mr-code-change</code> 触发条件和监控清单。<a href="../../cloud/app/src/main/resources/rules/catalog.json">规则目录</a>提供 <code>API-01.voucher-download-change</code>，由仓库管理员选分支发布。</p></div>
+<div class="card config"><strong><a href="电子凭证接口契约草案.yml">接口契约 YAML</a> → <a href="../../../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java"><code>InterfaceImpactConfig</code></a></strong><p>加载接口 ID、契约版本、<code>mr-code-change</code> 触发条件和监控清单。<a href="../../../cloud/app/src/main/resources/rules/catalog.json">规则目录</a>提供 <code>API-01.voucher-download-change</code>，由仓库管理员选分支发布。</p></div>
 <div class="flow">
-  <div class="card"><strong>GitLab MR</strong><p><a href="../../cloud/app/src/main/java/com/procheck/cloud/GitLab.java"><code>GitLab</code></a> 读取 MR 的 <code>base/head</code>。</p></div>
+  <div class="card"><strong>GitLab MR</strong><p><a href="../../../cloud/app/src/main/java/com/procheck/cloud/GitLab.java"><code>GitLab</code></a> 读取 MR 的 <code>base/head</code>。</p></div>
   <div class="arrow" aria-hidden="true">→</div>
-  <div class="card"><strong>运行和快照</strong><p><a href="../../cloud/app/src/main/java/com/procheck/cloud/Runs.java"><code>Runs</code></a> 按已发布规则实例化运行计划，<code>GitSnapshot</code> 只读对应提交的文件和差异。</p></div>
+  <div class="card"><strong>运行和快照</strong><p><a href="../../../cloud/app/src/main/java/com/procheck/cloud/Runs.java"><code>Runs</code></a> 按已发布规则实例化运行计划，<code>GitSnapshot</code> 只读对应提交的文件和差异。</p></div>
   <div class="arrow" aria-hidden="true">→</div>
-  <div class="card"><strong>检测器策略</strong><p><a href="../../review-engine/java-static/src/main/java/com/procheck/engine/InterfaceChangeDetector.java"><code>InterfaceChangeDetector</code></a> 支持现有的 <code>Review.Detector</code> 输入输出接口。</p></div>
+  <div class="card"><strong>检测器策略</strong><p><a href="../../../review-engine/java-static/src/main/java/com/procheck/engine/InterfaceChangeDetector.java"><code>InterfaceChangeDetector</code></a> 支持现有的 <code>Review.Detector</code> 输入输出接口。</p></div>
 </div>
 </section>
 <section class="report" aria-labelledby="report">
@@ -57,7 +57,7 @@
   <div class="arrow" aria-hidden="true">→</div>
   <div class="card"><strong>保存预警和证据</strong><p>生成 <code>interfaceAlerts</code> 并入本次运行结果。保留提交、符号、行位置和契约版本。</p></div>
   <div class="arrow" aria-hidden="true">→</div>
-  <div class="card"><strong>MR 运行明细</strong><p><a href="../../cloud/app/src/main/resources/static/app.js"><code>showInterfaceAlerts</code></a> 按接口归组并显示风险线索，评审人可核查具体改动。</p></div>
+  <div class="card"><strong>MR 运行明细</strong><p><a href="../../../cloud/app/src/main/resources/static/app.js"><code>showInterfaceAlerts</code></a> 按接口归组并显示风险线索，评审人可核查具体改动。</p></div>
 </div>
 </section>
 <section class="report" aria-labelledby="signals">

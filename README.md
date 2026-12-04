@@ -16,9 +16,10 @@ Pro Check 在合并请求上运行代码规约检查，记录证据并分发待�
 
 ## 接手入口
 
-- **接手规则扩展**从[嵩山版规则扩展开发提示词](<docs/Pro Check 嵩山版规则扩展开发提示词.md>)开始。Java 开发与自审遵循[项目 Java 开发规约与设计模式](docs/Java开发规约与设计模式.md)，条款按[嵩山版逐条索引](docs/嵩山版规则索引.md)查阅。
-- 嵩山版的规则编号、既有功能映射、取证边界、浏览器和 HTTP 验收见[扩展验收](docs/嵩山版扩展验收.md)。
-- 核对当前六条规约和业务扩展接口的交付范围时，阅读[v0.1 开发提示词](docs/Pro%20Check%20v0.1%20开发提示词.txt)、[整体设计](docs/整体设计.md)、[云端详细设计](docs/云端详细设计.md)和[IDEA 端详细设计](docs/IDEA端详细设计.md)。
+- 文档目录、分层和写作规则见 [docs/README.md](docs/README.md)。
+- **接手规则扩展**从[嵩山版规则扩展开发提示词](<docs/00-想法与提示词/Pro Check 嵩山版规则扩展开发提示词.md>)开始。Java 开发与自审遵循[项目 Java 开发规约与设计模式](docs/03-开发手册/Java开发规约与设计模式.md)，条款按[嵩山版逐条索引](docs/04-参考资料/嵩山版规则索引.md)查阅。
+- 嵩山版的规则编号、既有功能映射、取证边界、浏览器和 HTTP 验收见[扩展验收](docs/06-验收与进度/嵩山版扩展验收.md)。
+- 核对当前六条规约和业务扩展接口的交付范围时，阅读[v0.1 开发提示词](<docs/00-想法与提示词/Pro Check v0.1 开发提示词.txt>)、[整体设计](docs/02-架构与设计/整体设计.md)、[云端详细设计](docs/02-架构与设计/云端详细设计.md)和[IDEA 端详细设计](docs/02-架构与设计/IDEA端详细设计.md)。
 - 云端构建和启动见 [cloud/README.md](cloud/README.md)。现场演示、API 命令和期望结果见 [demo/README.md](demo/README.md)。
 - 云端执行和复验从 [Runs.java](cloud/app/src/main/java/com/procheck/cloud/Runs.java) 入手，规则发布与模块适用判定位于 [Rules.java](cloud/app/src/main/java/com/procheck/cloud/Rules.java)，HTTP 接口位于 [Api.java](cloud/app/src/main/java/com/procheck/cloud/Api.java)。
 - 检测器输入输出定义在 [Review.java](review-engine/java-static/src/main/java/com/procheck/engine/Review.java)，内置检测器登记在 [StaticDetectors.java](review-engine/java-static/src/main/java/com/procheck/engine/StaticDetectors.java)，业务接入见 [业务引擎说明](review-engine/business/README.md)。

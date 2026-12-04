@@ -132,4 +132,4 @@ https://<GitLab 能访问的 Pro Check 域名>/api/v1/integrations/gitlab/webhoo
 | 运行失败原因为 `仍缺少待审提交` / `基准提交` | 可能发生强制推送或镜像不完整；点「重新审查」重新读取 `diff_refs`，仍失败时按第 3 步手动同步排查 |
 | 运行完成但无预警 | 核对目标分支快照中规则是否启用，以及本次 `base_sha → head_sha` 的差异是否改变了 YAML 登记的 Java 类或方法。只改注释和未登记的方法不会命中 |
 
-应用配置和状态码可在 [GitLab 接入代码](../cloud/app/src/main/java/com/procheck/cloud/GitLab.java) 和 [HTTP 入口](../cloud/app/src/main/java/com/procheck/cloud/Api.java) 核对。
+应用配置和状态码可在 [GitLab 接入代码](../../cloud/app/src/main/java/com/procheck/cloud/GitLab.java) 和 [HTTP 入口](../../cloud/app/src/main/java/com/procheck/cloud/Api.java) 核对。

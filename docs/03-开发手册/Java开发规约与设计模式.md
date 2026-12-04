@@ -4,16 +4,16 @@
 
 | 要做的事 | 从哪里开始 |
 | --- | --- |
-| 找某条规则的编号、级别、章节和页码 | [嵩山版逐条索引](嵩山版规则索引.md) |
-| 查看完整要求、例外、子项、示例和附录 | [原版 PDF](规范来源/p3c-1.7.0/Java开发手册（嵩山版）.pdf) |
-| 确认现有扫描器覆盖到哪一步 | [运行规则目录](../cloud/app/src/main/resources/rules/catalog.json)与下文映射 |
+| 找某条规则的编号、级别、章节和页码 | [嵩山版逐条索引](../04-参考资料/嵩山版规则索引.md) |
+| 查看完整要求、例外、子项、示例和附录 | [原版 PDF](../04-参考资料/规范来源/p3c-1.7.0/Java开发手册（嵩山版）.pdf) |
+| 确认现有扫描器覆盖到哪一步 | [运行规则目录](../../cloud/app/src/main/resources/rules/catalog.json)与下文映射 |
 | 给工程增加规则或调整架构 | 先阅读下文的取证、设计模式和本仓库自审约定 |
 
 ### 版本与完整性
 
 上游作者为阿里巴巴集团技术团队与 Java 社区开发者。固定版本发布日期为 2020-08-03。随附 PDF 保留上游原文件与许可证。正文七章、24 个编号组，共 310 个主编号。命名第 17 条和 OOP 第 13 条分别有 2 个和 3 个独立分级子项。按独立级别计共 313 项，其中强制 184 项、推荐 93 项、参考 36 项。索引同时给出父编号和子编号，普通说明、示例及附录随对应条款一并阅读。
 
-上游 Git 提交为 `5fb5777aed30728e7cd0e9811ae61c9c5032c30f`。随附 PDF 的 SHA-256 为 `094d541cc2fe09137a4f44a2ca31fd9c4d732f25b62a61f3c2a499b29a41d587`。后续采纳其他版本时，逐条记录新增、修订和删除，原运行使用的规则快照继续可查。[阿里云嵩山版入口](https://developer.aliyun.com/ebook/394) · [阿里官方仓库固定版本](https://github.com/alibaba/p3c/tree/5fb5777aed30728e7cd0e9811ae61c9c5032c30f) · [Apache License 2.0](规范来源/p3c-1.7.0/LICENSE.txt)
+上游 Git 提交为 `5fb5777aed30728e7cd0e9811ae61c9c5032c30f`。随附 PDF 的 SHA-256 为 `094d541cc2fe09137a4f44a2ca31fd9c4d732f25b62a61f3c2a499b29a41d587`。后续采纳其他版本时，逐条记录新增、修订和删除，原运行使用的规则快照继续可查。[阿里云嵩山版入口](https://developer.aliyun.com/ebook/394) · [阿里官方仓库固定版本](https://github.com/alibaba/p3c/tree/5fb5777aed30728e7cd0e9811ae61c9c5032c30f) · [Apache License 2.0](../04-参考资料/规范来源/p3c-1.7.0/LICENSE.txt)
 
 ## 从手册条款到 Pro Check 审查结果
 
@@ -53,24 +53,24 @@
 
 | 工程场景 | 模式及当前落点 | 后续开发约定与验收 |
 | --- | --- | --- |
-| 增加第七种乃至更多检测器 | **策略模式，已有。** `Review.Detector` 定义执行契约，MVC、Mapper、POM、JAR 等具体策略完成各自分析。业务策略复用同一审查输入输出。 | 用一个新策略和目录项证明可独立加入调度。检测器只报告覆盖和证据，接收人、事务及问题状态归应用层管理。[引擎契约](../review-engine/java-static/src/main/java/com/procheck/engine/Review.java) |
-| 按版本找到执行策略 | **注册表与依赖注入，已有。** 云端装配内置与扩展检测器，规则计划以检测器 ID 和版本选取实现。 | 新规约依靠注册和发布绑定接入。缺少指定版本时显示未覆盖，不静默改用另一个版本。[装配入口](../cloud/app/src/main/java/com/procheck/cloud/Cloud.java) · [规则计划](../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
-| 多个 Java 检查共用前后版本解析 | **模板方法，已有。** `JavaRules.JavaDetector.scan` 负责遍历、解析和比较，具体类实现 `check`。 | 只在前后提交的读取与比较流程确实一致时复用。POM 声明变更、二进制 JAR 仍保留独立策略。[Java 规则骨架](../review-engine/java-static/src/main/java/com/procheck/engine/JavaRules.java) |
-| 在语法树上定位类、方法、catch | **访问者，已有。** 通过 JDK 的 `TreeScanner` 覆写节点访问方法；`Symbols` 携带类型和方法上下文。 | 新语法规则只访问相关节点，用嵌套类、重载方法和存量代码移行验证证据归属。[访问者实现](../review-engine/java-static/src/main/java/com/procheck/engine/JavaRules.java) |
-| Git 数据与检测器隔离 | **适配器，已有。** `GitSnapshot` 将 Git 对象和差异转换成 `Review.Snapshot`。 | 将来接入其他代码来源时保持固定提交读取、相对路径和缺失原因一致；用相同检测器样例验证适配结果。[Git 适配器](../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java) |
-| 首次扫描、复扫、重启恢复、晚到结果 | **状态机，已有状态与迁移逻辑；状态模式按需引入。** `Runs` 负责领取、执行和结果发布。 | 先维护迁移表，标出触发事件、守卫条件、事务和终态。仅在各状态行为持续分化时提取状态对象。保留“只有当前期望运行能修改当前待办”的原子性。[运行管理](../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
-| 处理指派、误报反馈、人工核验 | **命令模式，演进方案。** 当前由 `Api.applyAction` 按动作分派。动作继续增长时，可将参数、角色检查和处置封装为命令处理器。 | 公共入口保留仓库授权、问题版本比较和事务边界；成功动作与历史同事务提交。用旧版本、错误接收角色、旧提交分别验证拒绝行为。[问题动作](../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
-| 组合模块、技术栈、时间例外及能力判定 | **规格模式，演进方案。** 当前条件集中在 `Rules.plan`。跨页面、调度或历史回放复用条件时，可提取返回“是否适用＋原因”的规格。 | 预览和执行共享判定逻辑，显式传入判定时刻；保留“不适用、缺少能力、可执行”三个不同结果。用例外到期前后和同一快照做对照。[适用性判定](../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
-| SQL 与领域操作逐渐分散 | **仓储模式，演进方案。** 当前 `Datastore` 提供 JDBC 与事务操作，`Runs` 等仍持有查询。 | 当运行、问题、发布快照的查询各自演进时按领域拆仓储；跨实体的状态更新仍由同一应用事务编排。优先保证重试、并发和历史记录的一致性。[持久化入口](../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) |
-| 运行排队、去重与重试 | **命令/队列 + 幂等键，已有。** `Runs.queue` 用 `task_key` 和 `attempt` 区分同一版本与重试，数据库表承载排队。 | 用重复 Webhook、手动重审、旧提交晚到验证复用与历史保留；重试必须生成新尝试而不是覆盖原结果。[运行编排](../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
-| 单实例串行执行 | **单飞 + 轮询调度，已有。** `@Scheduled` 定时领取一条运行，单线程 `procheck-scan` 执行，`busy` 防止重入。 | 用并发触发验证同时只有一个运行在执行；多实例部署时需另行引入外部队列或分布式锁。[运行调度](../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
-| 固定审查版本 | **快照/不可变对象，已有。** `GitSnapshot` 固定 base/head；规则发布生成不可变 `snapshots`，`branch_state` 指向当前版本。 | 发布后再次修改规则，旧运行仍须引用原快照；运行明细保留 `snapshotId` 供历史回放。[Git 快照](../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java) · [规则快照](../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
-| 契约驱动新增接口预警 | **工厂 + 配置即代码，已有。** `InterfaceImpactConfig` 读取打包的 YAML 契约，构造 `InterfaceChangeDetector` Bean。 | 修改 `codeWatch` 后重新构建即可调整监控范围；代码路径或符号变化时同步升契约版本。[契约装配](../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java) |
-| 多份证据合成一个结论 | **组合/汇总，已有。** `EvidenceRollup.evaluate` 聚合分项 `evidenceReviews`；`EvidenceChecks.PROFILES` 按 profile 查找验证策略。 | 用缺证据、冲突、过期三类材料验证汇总结论和未覆盖原因。[证据汇总](../cloud/app/src/main/java/com/procheck/cloud/EvidenceRollup.java) |
-| 问题变更与审计 | **事务脚本 + 乐观锁 + 追加历史，已有。** `Datastore.atomic` 串行化写入；`expectedVersion` 拒绝并发覆盖；`finding_history` 追加动作和运行信息。 | 用旧版本号、重复动作、并发操作验证冲突和历史完整性。[持久化](../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) · [问题动作](../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
-| 仓库级权限与 Webhook 鉴权 | **RBAC 守卫 + 常量时间比较，已有。** `Access.require` 校验仓库角色；`equalSecret` 用 `MessageDigest.isEqual` 比较令牌。 | 用错误角色、错误令牌、跨仓库访问验证拒绝路径。[访问控制](../cloud/app/src/main/java/com/procheck/cloud/Access.java) |
-| 审查前补齐 Git 对象 | **适配器 + 按仓库锁 + 惰性同步，已有。** `MirrorSync` 在运行前检查固定提交，缺失时按受限 refspec fetch；每仓库一把锁，避免并发写同一镜像。 | 用对象已存在、缺失、强制推送、只读镜像四类用例验证快路径、同步和失败原因。[自动同步](../cloud/app/src/main/java/com/procheck/cloud/MirrorSync.java) |
-| 错误统一表达 | **集中异常映射，已有。** `Problem` 携带 HTTP 状态、业务码和详情，`Api` 统一输出 `{code,message,traceId,details}`。 | 用 401/403/404/502/503 分支验证错误码稳定，避免把内部异常文本直接暴露。[错误模型](../cloud/app/src/main/java/com/procheck/cloud/Problem.java) |
+| 增加第七种乃至更多检测器 | **策略模式，已有。** `Review.Detector` 定义执行契约，MVC、Mapper、POM、JAR 等具体策略完成各自分析。业务策略复用同一审查输入输出。 | 用一个新策略和目录项证明可独立加入调度。检测器只报告覆盖和证据，接收人、事务及问题状态归应用层管理。[引擎契约](../../review-engine/java-static/src/main/java/com/procheck/engine/Review.java) |
+| 按版本找到执行策略 | **注册表与依赖注入，已有。** 云端装配内置与扩展检测器，规则计划以检测器 ID 和版本选取实现。 | 新规约依靠注册和发布绑定接入。缺少指定版本时显示未覆盖，不静默改用另一个版本。[装配入口](../../cloud/app/src/main/java/com/procheck/cloud/Cloud.java) · [规则计划](../../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
+| 多个 Java 检查共用前后版本解析 | **模板方法，已有。** `JavaRules.JavaDetector.scan` 负责遍历、解析和比较，具体类实现 `check`。 | 只在前后提交的读取与比较流程确实一致时复用。POM 声明变更、二进制 JAR 仍保留独立策略。[Java 规则骨架](../../review-engine/java-static/src/main/java/com/procheck/engine/JavaRules.java) |
+| 在语法树上定位类、方法、catch | **访问者，已有。** 通过 JDK 的 `TreeScanner` 覆写节点访问方法；`Symbols` 携带类型和方法上下文。 | 新语法规则只访问相关节点，用嵌套类、重载方法和存量代码移行验证证据归属。[访问者实现](../../review-engine/java-static/src/main/java/com/procheck/engine/JavaRules.java) |
+| Git 数据与检测器隔离 | **适配器，已有。** `GitSnapshot` 将 Git 对象和差异转换成 `Review.Snapshot`。 | 将来接入其他代码来源时保持固定提交读取、相对路径和缺失原因一致；用相同检测器样例验证适配结果。[Git 适配器](../../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java) |
+| 首次扫描、复扫、重启恢复、晚到结果 | **状态机，已有状态与迁移逻辑；状态模式按需引入。** `Runs` 负责领取、执行和结果发布。 | 先维护迁移表，标出触发事件、守卫条件、事务和终态。仅在各状态行为持续分化时提取状态对象。保留“只有当前期望运行能修改当前待办”的原子性。[运行管理](../../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
+| 处理指派、误报反馈、人工核验 | **命令模式，演进方案。** 当前由 `Api.applyAction` 按动作分派。动作继续增长时，可将参数、角色检查和处置封装为命令处理器。 | 公共入口保留仓库授权、问题版本比较和事务边界；成功动作与历史同事务提交。用旧版本、错误接收角色、旧提交分别验证拒绝行为。[问题动作](../../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
+| 组合模块、技术栈、时间例外及能力判定 | **规格模式，演进方案。** 当前条件集中在 `Rules.plan`。跨页面、调度或历史回放复用条件时，可提取返回“是否适用＋原因”的规格。 | 预览和执行共享判定逻辑，显式传入判定时刻；保留“不适用、缺少能力、可执行”三个不同结果。用例外到期前后和同一快照做对照。[适用性判定](../../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
+| SQL 与领域操作逐渐分散 | **仓储模式，演进方案。** 当前 `Datastore` 提供 JDBC 与事务操作，`Runs` 等仍持有查询。 | 当运行、问题、发布快照的查询各自演进时按领域拆仓储；跨实体的状态更新仍由同一应用事务编排。优先保证重试、并发和历史记录的一致性。[持久化入口](../../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) |
+| 运行排队、去重与重试 | **命令/队列 + 幂等键，已有。** `Runs.queue` 用 `task_key` 和 `attempt` 区分同一版本与重试，数据库表承载排队。 | 用重复 Webhook、手动重审、旧提交晚到验证复用与历史保留；重试必须生成新尝试而不是覆盖原结果。[运行编排](../../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
+| 单实例串行执行 | **单飞 + 轮询调度，已有。** `@Scheduled` 定时领取一条运行，单线程 `procheck-scan` 执行，`busy` 防止重入。 | 用并发触发验证同时只有一个运行在执行；多实例部署时需另行引入外部队列或分布式锁。[运行调度](../../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
+| 固定审查版本 | **快照/不可变对象，已有。** `GitSnapshot` 固定 base/head；规则发布生成不可变 `snapshots`，`branch_state` 指向当前版本。 | 发布后再次修改规则，旧运行仍须引用原快照；运行明细保留 `snapshotId` 供历史回放。[Git 快照](../../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java) · [规则快照](../../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
+| 契约驱动新增接口预警 | **工厂 + 配置即代码，已有。** `InterfaceImpactConfig` 读取打包的 YAML 契约，构造 `InterfaceChangeDetector` Bean。 | 修改 `codeWatch` 后重新构建即可调整监控范围；代码路径或符号变化时同步升契约版本。[契约装配](../../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java) |
+| 多份证据合成一个结论 | **组合/汇总，已有。** `EvidenceRollup.evaluate` 聚合分项 `evidenceReviews`；`EvidenceChecks.PROFILES` 按 profile 查找验证策略。 | 用缺证据、冲突、过期三类材料验证汇总结论和未覆盖原因。[证据汇总](../../cloud/app/src/main/java/com/procheck/cloud/EvidenceRollup.java) |
+| 问题变更与审计 | **事务脚本 + 乐观锁 + 追加历史，已有。** `Datastore.atomic` 串行化写入；`expectedVersion` 拒绝并发覆盖；`finding_history` 追加动作和运行信息。 | 用旧版本号、重复动作、并发操作验证冲突和历史完整性。[持久化](../../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) · [问题动作](../../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
+| 仓库级权限与 Webhook 鉴权 | **RBAC 守卫 + 常量时间比较，已有。** `Access.require` 校验仓库角色；`equalSecret` 用 `MessageDigest.isEqual` 比较令牌。 | 用错误角色、错误令牌、跨仓库访问验证拒绝路径。[访问控制](../../cloud/app/src/main/java/com/procheck/cloud/Access.java) |
+| 审查前补齐 Git 对象 | **适配器 + 按仓库锁 + 惰性同步，已有。** `MirrorSync` 在运行前检查固定提交，缺失时按受限 refspec fetch；每仓库一把锁，避免并发写同一镜像。 | 用对象已存在、缺失、强制推送、只读镜像四类用例验证快路径、同步和失败原因。[自动同步](../../cloud/app/src/main/java/com/procheck/cloud/MirrorSync.java) |
+| 错误统一表达 | **集中异常映射，已有。** `Problem` 携带 HTTP 状态、业务码和详情，`Api` 统一输出 `{code,message,traceId,details}`。 | 用 401/403/404/502/503 分支验证错误码稳定，避免把内部异常文本直接暴露。[错误模型](../../cloud/app/src/main/java/com/procheck/cloud/Problem.java) |
 
 ### 提交 Pro Check 自身 Java 变更时
 

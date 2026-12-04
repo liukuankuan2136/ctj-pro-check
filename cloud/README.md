@@ -32,7 +32,7 @@ Flyway 迁移创建分支发布指针、规则快照、个人草稿、MR、持�
 
 `GET /api/v1/repositories/{repo}/rule-catalog?targetBranch=main` 按仓库鉴权。筛选参数为 `q`、`chapter`、`section`、`level`、`capability` 和 `handbookOnly`，分页参数为 `limit` 与 `cursor`。响应包含原版元数据 `handbook`、证据类型 `evidenceKinds`、模块判定 `moduleReadiness` 及当前 `snapshotId`。运行覆盖记录用 `activationStatus` 和 `detectorExecuted` 区分生效与实际检查，`newHits[].findingDisposition` 和 `createdFindingCount` 记录派发结果。
 
-新安装的演示种子继续启用六条项目规约。四条嵩山版规则可以通过独立发布绑定启用。预览显示当前模块可触发、技术栈不适用、例外生效、缺少检测能力和需补证据等原因。同一例外到期后，旧运行继续保留原报告，后续扫描按新的生效状态排队。[开发与验收说明](../docs/嵩山版扩展验收.md)
+新安装的演示种子继续启用六条项目规约。四条嵩山版规则可以通过独立发布绑定启用。预览显示当前模块可触发、技术栈不适用、例外生效、缺少检测能力和需补证据等原因。同一例外到期后，旧运行继续保留原报告，后续扫描按新的生效状态排队。[开发与验收说明](../docs/06-验收与进度/嵩山版扩展验收.md)
 
 ## 扩展检测器
 
@@ -93,7 +93,7 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 
 ## 公司 GitLab 联调
 
-193 上对接 `evcsp-be` 的具体配置、镜像同步和验收步骤见 [公司 GitLab 联调配置说明](<../docs/公司 GitLab 联调配置说明.md>)。
+193 上对接 `evcsp-be` 的具体配置、镜像同步和验收步骤见 [公司 GitLab 联调配置说明](<../docs/05-部署与联调/公司 GitLab 联调配置说明.md>)。
 
 非演示启动使用 `PROCHECK_REGISTRY` 指向本地 JSON 授权登记文件。文件仅由管理员配置，`repositories` 数组提供 `repositoryId`、`productName`、`repositoryName`、`targetBranches`、`aliases`、`git`、`modules`、`gitlabInstance` 和数字 `gitlabProject`。每个模块提供 `moduleKey`、仓库相对目录 `pathPrefix` 和 `stacks`。根模块前缀为空字符串。技术栈选用 `SPRING_MVC`、`MYBATIS_INTERFACE`、`JDBC` 等实际值，未确认可使用 `UNKNOWN`。
 
@@ -109,6 +109,6 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 
 已登记的仓库也可以在「合并请求与运行」选择「审查最新提交」。这会读取服务器 Git 镜像中该分支的最新提交和它的第一父提交，使用该分支已发布的规则生成报告。
 
-监控范围来自打包进 JAR 的[接口契约草案](../docs/接口契约/电子凭证接口契约草案.yml)。代码路径或监控符号随接口迁移时，更新契约版本和规则目录对应版本。首次实现使用版本 1。预警表示登记的代码改变，字段业务口径仍可按票种验证。SVN 脚本、调用方影响和模型分析属于后续接入范围。
+监控范围来自打包进 JAR 的[接口契约草案](../docs/04-参考资料/接口契约/电子凭证接口契约草案.yml)。代码路径或监控符号随接口迁移时，更新契约版本和规则目录对应版本。首次实现使用版本 1。预警表示登记的代码改变，字段业务口径仍可按票种验证。SVN 脚本、调用方影响和模型分析属于后续接入范围。
 
-构建后执行 `python demo/verify_interface_impact.py`，使用真实的临时 Git 提交核验规则发布、Webhook 触发、变更证据、去重和历史结果。[检测器结构图](../docs/接口契约/凭证下载变更预警结构图.html)
+构建后执行 `python demo/verify_interface_impact.py`，使用真实的临时 Git 提交核验规则发布、Webhook 触发、变更证据、去重和历史结果。[检测器结构图](../docs/04-参考资料/接口契约/凭证下载变更预警结构图.html)
