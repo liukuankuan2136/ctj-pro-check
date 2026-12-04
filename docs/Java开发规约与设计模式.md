@@ -62,6 +62,15 @@
 | 处理指派、误报反馈、人工核验 | **命令模式，演进方案。** 当前由 `Api.applyAction` 按动作分派。动作继续增长时，可将参数、角色检查和处置封装为命令处理器。 | 公共入口保留仓库授权、问题版本比较和事务边界；成功动作与历史同事务提交。用旧版本、错误接收角色、旧提交分别验证拒绝行为。[问题动作](../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
 | 组合模块、技术栈、时间例外及能力判定 | **规格模式，演进方案。** 当前条件集中在 `Rules.plan`。跨页面、调度或历史回放复用条件时，可提取返回“是否适用＋原因”的规格。 | 预览和执行共享判定逻辑，显式传入判定时刻；保留“不适用、缺少能力、可执行”三个不同结果。用例外到期前后和同一快照做对照。[适用性判定](../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
 | SQL 与领域操作逐渐分散 | **仓储模式，演进方案。** 当前 `Datastore` 提供 JDBC 与事务操作，`Runs` 等仍持有查询。 | 当运行、问题、发布快照的查询各自演进时按领域拆仓储；跨实体的状态更新仍由同一应用事务编排。优先保证重试、并发和历史记录的一致性。[持久化入口](../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) |
+| 运行排队、去重与重试 | **命令/队列 + 幂等键，已有。** `Runs.queue` 用 `task_key` 和 `attempt` 区分同一版本与重试，数据库表承载排队。 | 用重复 Webhook、手动重审、旧提交晚到验证复用与历史保留；重试必须生成新尝试而不是覆盖原结果。[运行编排](../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
+| 单实例串行执行 | **单飞 + 轮询调度，已有。** `@Scheduled` 定时领取一条运行，单线程 `procheck-scan` 执行，`busy` 防止重入。 | 用并发触发验证同时只有一个运行在执行；多实例部署时需另行引入外部队列或分布式锁。[运行调度](../cloud/app/src/main/java/com/procheck/cloud/Runs.java) |
+| 固定审查版本 | **快照/不可变对象，已有。** `GitSnapshot` 固定 base/head；规则发布生成不可变 `snapshots`，`branch_state` 指向当前版本。 | 发布后再次修改规则，旧运行仍须引用原快照；运行明细保留 `snapshotId` 供历史回放。[Git 快照](../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java) · [规则快照](../cloud/app/src/main/java/com/procheck/cloud/Rules.java) |
+| 契约驱动新增接口预警 | **工厂 + 配置即代码，已有。** `InterfaceImpactConfig` 读取打包的 YAML 契约，构造 `InterfaceChangeDetector` Bean。 | 修改 `codeWatch` 后重新构建即可调整监控范围；代码路径或符号变化时同步升契约版本。[契约装配](../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java) |
+| 多份证据合成一个结论 | **组合/汇总，已有。** `EvidenceRollup.evaluate` 聚合分项 `evidenceReviews`；`EvidenceChecks.PROFILES` 按 profile 查找验证策略。 | 用缺证据、冲突、过期三类材料验证汇总结论和未覆盖原因。[证据汇总](../cloud/app/src/main/java/com/procheck/cloud/EvidenceRollup.java) |
+| 问题变更与审计 | **事务脚本 + 乐观锁 + 追加历史，已有。** `Datastore.atomic` 串行化写入；`expectedVersion` 拒绝并发覆盖；`finding_history` 追加动作和运行信息。 | 用旧版本号、重复动作、并发操作验证冲突和历史完整性。[持久化](../cloud/app/src/main/java/com/procheck/cloud/Datastore.java) · [问题动作](../cloud/app/src/main/java/com/procheck/cloud/Api.java) |
+| 仓库级权限与 Webhook 鉴权 | **RBAC 守卫 + 常量时间比较，已有。** `Access.require` 校验仓库角色；`equalSecret` 用 `MessageDigest.isEqual` 比较令牌。 | 用错误角色、错误令牌、跨仓库访问验证拒绝路径。[访问控制](../cloud/app/src/main/java/com/procheck/cloud/Access.java) |
+| 审查前补齐 Git 对象 | **适配器 + 按仓库锁 + 惰性同步，已有。** `MirrorSync` 在运行前检查固定提交，缺失时按受限 refspec fetch；每仓库一把锁，避免并发写同一镜像。 | 用对象已存在、缺失、强制推送、只读镜像四类用例验证快路径、同步和失败原因。[自动同步](../cloud/app/src/main/java/com/procheck/cloud/MirrorSync.java) |
+| 错误统一表达 | **集中异常映射，已有。** `Problem` 携带 HTTP 状态、业务码和详情，`Api` 统一输出 `{code,message,traceId,details}`。 | 用 401/403/404/502/503 分支验证错误码稳定，避免把内部异常文本直接暴露。[错误模型](../cloud/app/src/main/java/com/procheck/cloud/Problem.java) |
 
 ### 提交 Pro Check 自身 Java 变更时
 
@@ -69,3 +78,247 @@
 2. 给变化点选择上表已有的扩展入口。在评审说明中写明为何采用该模式，以及新增规则时预计修改哪些类；简单的数据转换、单一查询保留直接实现。
 3. 对强制条款提供代码、测试、运行配置或评审依据。技术前提不成立时注明不适用；缺少证据时保留待核验状态。项目采用 H2，不能用 H2 测试结果声称已验证 MySQL 执行计划。
 4. 以公开接口、既有调用方及真实提交验证兼容性。已有的 Maven 构建和 HTTP 演示验收继续作为功能验证入口；通过这些用例只代表对应行为得到验证。
+
+## 核心类与方法设计图
+
+本节描述当前实现的结构。类图只列承担运行时职责的核心类型，方法按“入口—编排—适配”缩写；修改这些类型或职责时同步更新本节。图中 `ReviewSnapshot` / `ReviewDetector` 分别对应代码中的 `Review.Snapshot` / `Review.Detector`。
+
+### 分层与依赖
+
+```mermaid
+flowchart TB
+    subgraph ACCESS["接入层"]
+        API["Api 控制器"]
+    end
+    subgraph APP["应用层"]
+        RUNS["Runs 运行编排"]
+        RULES["Rules 规则发布与计划"]
+        EVID["EvidenceReports 证据"]
+        GLAB["GitLab 事件适配"]
+    end
+    subgraph INFRA["基础设施"]
+        DB["Datastore H2/JDBC"]
+        MIRROR["MirrorSync Git 镜像"]
+        SNAP["GitSnapshot 固定版本读取"]
+    end
+    subgraph ENGINE["审查引擎"]
+        DET["Review.Detector SPI"]
+        IMPACT["InterfaceChangeDetector"]
+        OTHERS["内置与扩展检测器"]
+    end
+    API --> RUNS
+    API --> RULES
+    API --> EVID
+    API --> GLAB
+    GLAB --> RUNS
+    RUNS --> RULES
+    RUNS --> EVID
+    RUNS --> MIRROR
+    RUNS --> SNAP
+    RUNS --> DB
+    RULES --> DB
+    RULES --> DET
+    IMPACT -. 实现 .-> DET
+    OTHERS -. 实现 .-> DET
+    EVID --> DB
+```
+
+### 核心类图
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Api {
+        +webhook(token, event, body)
+        +rescan(repo, iid)
+        +publish(repo, request)
+        +applyAction(findingId, request)
+        -problem(Problem)
+    }
+    class Access {
+        +authenticate(header)
+        +require(user, repo, roles)
+        -loadRegistry(json)
+    }
+    class Runs {
+        +enqueue(repo, revision, retry)
+        +schedule()
+        -execute(run)
+        -queue(repo, revision, retry, currentRunId)
+        -complete(run, scan, assignments, followPaths)
+    }
+    class Rules {
+        +currentId(repo, branch)
+        +plans(snapshot, at)
+        +publish(repo, user, request)
+        -plan(definition, binding, module, at)
+        -validate(bindings)
+    }
+    class Datastore {
+        +atomic(work)
+        +one(sql, args)
+        +many(sql, args)
+        +encode(value)
+    }
+    class GitLab {
+        +accept(token, event, body)
+        +refresh(repo, iid, retry)
+        -fetch(repo, iid)
+    }
+    class MirrorSync {
+        +ensureMr(repo, iid, target, base, head)
+        +ensureBranch(repo, branch)
+        -fetch(repo, remote, refspecs)
+    }
+    class GitSnapshot {
+        +base()
+        +head()
+        +changes()
+        +read(revision, path)
+        +commitFor(path, line)
+    }
+    class ReviewSnapshot {
+        <<interface>>
+        +base()
+        +head()
+        +changes()
+        +read(revision, path)
+    }
+    class ReviewDetector {
+        <<interface>>
+        +id()
+        +version()
+        +scan(input)
+    }
+    class InterfaceChangeDetector {
+        +scan(input)
+        -compare(git, change, watches, output)
+        -inspect(source, revision, path, symbol)
+    }
+    class InterfaceImpactConfig {
+        +voucherDownloadChangeDetector()
+    }
+    class EvidenceReports {
+        +submit(actor, repo, request)
+        +freeze(repoId, base, head, plans, at)
+        +evaluate(plan, input, reviews)
+    }
+    class EvidenceChecks {
+        +find(definition)
+    }
+    class Cloud {
+        +main(args)
+        +rules(detectors, catalogs, db, access)
+    }
+
+    Api --> Access
+    Api --> Rules
+    Api --> Runs
+    Api --> GitLab
+    Api --> Datastore
+    Api --> EvidenceReports
+    Runs --> Datastore
+    Runs --> Access
+    Runs --> Rules
+    Runs --> EvidenceReports
+    Runs --> MirrorSync
+    Runs ..> GitSnapshot : 构造固定快照
+    GitLab --> Access
+    GitLab --> Runs
+    GitLab --> Datastore
+    MirrorSync --> Access : 使用 Repo 登记
+    Rules --> Datastore
+    ReviewSnapshot <|.. GitSnapshot : 实现
+    ReviewDetector <|.. InterfaceChangeDetector : 实现
+    Rules ..> ReviewDetector : 按 id 和 version 查找
+    InterfaceImpactConfig ..> InterfaceChangeDetector : 由 YAML 契约创建
+    Cloud ..> Rules : 装配内置与扩展检测器
+    EvidenceReports --> EvidenceChecks : 按 profile 查找
+```
+
+### 运行状态
+
+```mermaid
+stateDiagram-v2
+    [*] --> QUEUED
+    QUEUED --> RUNNING
+    QUEUED --> SUPERSEDED : 新提交或恢复时已过期
+    RUNNING --> COMPLETE
+    RUNNING --> PARTIAL
+    RUNNING --> FAILED
+    RUNNING --> SUPERSEDED : 已不是当前期望运行
+    COMPLETE --> [*]
+    PARTIAL --> [*]
+    FAILED --> [*]
+    SUPERSEDED --> [*]
+```
+
+### 方法级时序
+
+MR 审查包含自动镜像同步：Webhook 只负责入队并立即返回 202，后台执行前才检查并补齐固定提交。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant GL as GitLab
+    participant API as Api
+    participant LAB as GitLab适配器
+    participant RUN as Runs
+    participant MIR as MirrorSync
+    participant SNAP as GitSnapshot
+    GL->>API: POST /integrations/gitlab/webhook
+    API->>LAB: accept(token, event, body)
+    LAB->>GL: GET /projects/:id/merge_requests/:iid
+    GL-->>LAB: diff_refs.base_sha / head_sha
+    LAB->>RUN: enqueue(repo, Revision)
+    RUN-->>API: 202 runId
+    RUN->>RUN: schedule() 领取并标记 RUNNING
+    RUN->>MIR: ensureMr(repo, iid, target, base, head)
+    alt 本地已有两个提交
+        MIR-->>RUN: 直接返回
+    else 提交缺失
+        MIR->>GL: git fetch 受限 refspec
+        MIR->>MIR: cat-file 校验 base/head
+    end
+    RUN->>SNAP: new GitSnapshot(mirror, base, head)
+    RUN->>RUN: scan() 执行规则并 complete()
+```
+
+规则发布与运行计划：发布写入不可变快照，运行按目标分支读取当前快照，再按模块生成 `Plan`。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as 管理页
+    participant API as Api
+    participant RULES as Rules
+    participant DB as Datastore
+    participant RUN as Runs
+    UI->>API: POST /repositories/{repo}/rule-releases
+    API->>RULES: publish(repo, user, request)
+    RULES->>RULES: validate(bindings) 与 plan()
+    RULES->>DB: atomic(saveSnapshot + branch_state)
+    RULES-->>API: snapshotId
+    RUN->>RULES: currentId(repo, branch)
+    RUN->>RULES: plans(snapshot, now)
+    RULES-->>RUN: List<Plan>
+```
+
+### 核心方法职责
+
+| 类 | 关键方法 | 职责 |
+| --- | --- | --- |
+| `Api` | `webhook` / `rescan` / `publish` / `applyAction` | HTTP 入口、鉴权、参数校验和统一错误映射；不承载业务编排。 |
+| `Access` | `authenticate` / `require` / `loadRegistry` | 解析 Bearer 令牌、仓库级角色校验、登记文件加载和演示管理员增强。 |
+| `GitLab` | `accept` / `refresh` / `fetch` | 校验 Webhook 密钥与事件类型，读取 MR 元数据和 `diff_refs`，串行入队。 |
+| `Runs` | `enqueue` / `schedule` / `execute` / `complete` | 运行去重、排队、单线程执行、规则评估、问题合并与状态发布。 |
+| `Rules` | `publish` / `currentId` / `plans` / `plan` | 草稿校验、发布不可变快照、按模块与例外判定规则是否可触发。 |
+| `MirrorSync` | `ensureMr` / `ensureBranch` / `fetch` | 固定提交存在性检查、受限 refspec 自动同步、每仓库锁和失败原因脱敏。 |
+| `GitSnapshot` | `base` / `head` / `changes` / `read` / `commitFor` | 把 Git 对象和差异适配成引擎快照，固定提交读取和行归属定位。 |
+| `Datastore` | `atomic` / `one` / `many` / `encode` / `parse` | 单写事务、JSON 文档持久化和查询封装。 |
+| `EvidenceReports` | `submit` / `freeze` / `evaluate` | 证据提交、入队冻结和按 profile 解释结构化材料。 |
+| `Review.Detector` | `id` / `version` / `scan` | 检测器 SPI；以 `id@version` 注册，输入固定快照和模块，输出覆盖与命中。 |
+| `InterfaceChangeDetector` | `scan` / `compare` / `inspect` | 契约登记的类/方法在 base→head 间比较 AST，生成接口变更预警。 |
+| `InterfaceImpactConfig` | `voucherDownloadChangeDetector` | 启动时读取 YAML 契约并构造检测器 Bean，实现配置即代码。 |
+| `Cloud` | `rules` | 组合根：合并内置与扩展检测器、加载规则目录。 |
