@@ -47,6 +47,7 @@ import air_evidence_fixture
 import catch_review_fixture
 import layer_direction_fixture
 import orm_update_fixture
+import maven_reactor_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2000,6 +2001,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             orm_update_fixture.verify_updates(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-maven-reactor-") as directory:
+        app = Cloud(Path(directory), initializer=maven_reactor_fixture.initialize)
+        try:
+            app.start()
+            maven_reactor_fixture.verify_reactor(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

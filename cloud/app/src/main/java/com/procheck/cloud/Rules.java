@@ -336,6 +336,8 @@ final class Rules {
             boolean valid = switch (str(spec, "type")) {
                 case "TEXT" -> value instanceof String s && !s.isBlank()
                         && (!(spec.get("allowedValues") instanceof List<?> allowed) || allowed.contains(s));
+                case "MAVEN_REACTOR_TARGET" -> validReactorTarget(value);
+                case "POM_PATH" -> relativePath(value) && com.procheck.engine.MavenReactorScope.pomPath((String) value);
                 case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
                         item instanceof String s && !s.isBlank() && s.equals(s.strip())
                                 && (!(spec.get("itemPattern") instanceof String pattern) || s.matches(pattern)));
@@ -364,6 +366,18 @@ final class Rules {
 
     private static boolean usesEvidenceScope(Map<String, Object> definition) {
         return EvidenceChecks.find(definition) != null || EvidenceRollup.supports(definition);
+    }
+
+    private static boolean validReactorTarget(Object value) {
+        if (!(value instanceof String target)) {
+            return false;
+        }
+        try {
+            com.procheck.engine.MavenReactorScope.profiles(target);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private static boolean validPolicy(Object coordinate, Object data) {

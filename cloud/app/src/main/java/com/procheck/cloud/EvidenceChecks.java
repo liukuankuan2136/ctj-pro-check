@@ -6,8 +6,9 @@ import static com.procheck.cloud.Values.str;
 
 /** 按已登记的规则口径解释结构化材料。 */
 final class EvidenceChecks {
-    record Verdict(String status, String reason, boolean needsAdmin) {
+    record Verdict(String status, String reason, boolean needsAdmin, Map<String, Object> facts) {
         Verdict(String status, String reason) { this(status, reason, false); }
+        Verdict(String status, String reason, boolean needsAdmin) { this(status, reason, needsAdmin, Map.of()); }
     }
 
     @FunctionalInterface
@@ -15,13 +16,20 @@ final class EvidenceChecks {
         Verdict assess(Map<String, Object> material);
     }
 
-    record Profile(String kind, String submitRole, String targetField, boolean paired, String sharedHitPrefix, Check check) {
+    enum ProofPolicy { INDEPENDENT, COMPLETE_MODEL }
+
+    record Profile(String kind, String submitRole, String targetField, boolean paired, String sharedHitPrefix,
+                   ProofPolicy proofPolicy, Check check) {
         Profile(String kind, String submitRole, String targetField, Check check) {
             this(kind, submitRole, targetField, false, check);
         }
 
         Profile(String kind, String submitRole, String targetField, boolean paired, Check check) {
             this(kind, submitRole, targetField, paired, null, check);
+        }
+
+        Profile(String kind, String submitRole, String targetField, boolean paired, String sharedHitPrefix, Check check) {
+            this(kind, submitRole, targetField, paired, sharedHitPrefix, ProofPolicy.INDEPENDENT, check);
         }
 
         String scopedHitKey(Object target) {
@@ -72,6 +80,8 @@ final class EvidenceChecks {
             Map.entry("effective-heap-dump@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", OperationalEvidence::heapDump)),
             Map.entry("maven-release-lock@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", MavenEvidence::releaseLock)),
             Map.entry("maven-resolution@1", new Profile("TEST", "EVIDENCE_CI", "buildTarget", true, MavenEvidence::resolution)),
+            Map.entry("maven-reactor-versions@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", true,
+                    com.procheck.engine.MavenReactorScope.HIT_PREFIX, ProofPolicy.COMPLETE_MODEL, MavenReactorEvidence::assess)),
             Map.entry("effective-heap@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "instance", EvidenceChecks::effectiveHeap)),
             Map.entry("storage-decision@1", new Profile("REVIEW", "REVIEWER", "designScope", EvidenceChecks::storageReview)),
             Map.entry("architecture-layers@1", new Profile("REVIEW", "REVIEWER", "architectureScope", LayerDirectionEvidence::evaluate)),

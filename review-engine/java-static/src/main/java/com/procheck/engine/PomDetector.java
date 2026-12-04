@@ -108,7 +108,7 @@ final class PomDetector implements Detector {
         return new Document(root, List.copyOf(sections), unnamedDirectProfile, unnamedDirectProfile || unnamedProfile);
     }
 
-    private static Map<String, Xml.Node> properties(Xml.Node root) {
+    static Map<String, Xml.Node> properties(Xml.Node root) {
         Map<String, Xml.Node> properties = new HashMap<>();
         root.child("properties").ifPresent(p -> p.children.forEach(n -> properties.put(n.name, n)));
         for (String key : List.of("groupId", "artifactId", "version")) {
@@ -124,7 +124,7 @@ final class PomDetector implements Detector {
         return root.child("dependencies").map(n -> n.children("dependency")).orElse(List.of());
     }
 
-    private static List<Xml.Node> managed(Xml.Node root) {
+    static List<Xml.Node> managed(Xml.Node root) {
         return root.child("dependencyManagement").map(PomDetector::direct).orElse(List.of());
     }
 

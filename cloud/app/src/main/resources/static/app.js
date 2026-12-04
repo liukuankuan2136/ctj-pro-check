@@ -345,7 +345,8 @@ async function openRun(id) {
     "规则快照":r.snapshotId,"已执行规则":r.executedRuleCount,"新增命中":r.newHits.length,
     "新建待办":r.createdFindingCount,"原因":r.reason}));
   if (["QUEUED","RUNNING"].includes(r.status)) {setTimeout(()=>{if(target.isConnected && target.dataset.run===id) safely(()=>openRun(id));},650);return;}
-  const aspects = {source:"自动检查",evidence:"证据验证",evidenceBaseline:"基准证据"};
+  const aspects = {source:"自动检查",evidence:"证据验证",evidenceBaseline:"基准证据",
+    sourceBaseline:"源码基准",model:"依赖模型",effectiveModel:"Maven 有效模型"};
   panel.append(table(["规则","模块","路径","分项","覆盖","原因"],r.coverage.map(c=>
     [c.ruleId,c.moduleKey,c.path,aspects[c.aspect] ?? c.aspect,label(c.status),c.reason])));
   if (r.evidenceReviews?.length) {
@@ -379,6 +380,9 @@ function showEvidence(f, panel) {
   for (const related of f.relatedRules ?? []) panel.append(el("p", related.ruleId + " · " + related.gap));
   panel.append(el("p",f.description),el("p",f.verification),el("p",f.insufficientEvidenceReason));
   if(f.details?.changeType) panel.append(metadata({"路径":f.details.path,"变更":label(f.details.changeType),"提交":f.details.commitSha}));
+  const versions = f.details?.effectiveDependencies ?? f.details?.sourceDependencies;
+  if (versions?.length) panel.append(table(["子项目 POM","依赖坐标","有效版本","材料"],
+    versions.map(row=>[row.modulePom,row.coordinate,row.version,row.declarationRef ?? "Git 声明"])));
   for (const evidence of f.evidence) {
     panel.append(el("p",evidence.path+(evidence.startLine?" · "+evidence.startLine:"")+" · "+evidence.revision));
     if(evidence.anchorText) panel.append(el("pre",evidence.anchorText));

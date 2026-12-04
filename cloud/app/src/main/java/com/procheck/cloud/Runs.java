@@ -317,17 +317,21 @@ final class Runs {
         if (plan.activation() == Rules.Activation.READY) {
             return safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", null);
         }
-        var evidenceResult = safelyEvaluate(() -> evidence.evaluate(plan, input, reports), "证据验证执行失败", "evidence");
+        var evidenceProfile = EvidenceChecks.find(plan.definition());
+        boolean completeModel = evidenceProfile.proofPolicy() == EvidenceChecks.ProofPolicy.COMPLETE_MODEL;
+        var source = plan.detector() == null ? null
+                : safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", "source");
+        var evidenceResult = safelyEvaluate(() -> evidence.evaluate(plan, input, reports, completeModel ? source : null),
+                "证据验证执行失败", "evidence");
         if (plan.definition().get("detectorId") == null) {
             return evidenceResult;
         }
-        if (plan.detector() == null) {
-            var source = new Coverage(null, input.paths().isEmpty() ? "NOT_TRIGGERED" : "NOT_COVERED",
+        if (source == null) {
+            var missing = new Coverage(null, input.paths().isEmpty() ? "NOT_TRIGGERED" : "NOT_COVERED",
                     "缺少自动部分指定的检测器版本", "source");
-            return merge(new Result(List.of(source), List.of(), List.of(), Map.of()), evidenceResult);
+            return merge(new Result(List.of(missing), List.of(), List.of(), Map.of()), evidenceResult);
         }
-        var source = safelyEvaluate(() -> plan.detector().scan(input), "检测器执行失败", "source");
-        String sharedKey = EvidenceChecks.find(plan.definition()).scopedHitKey(input.parameters().get("evidenceTarget"));
+        String sharedKey = evidenceProfile.scopedHitKey(input.parameters().get("evidenceTarget"));
         String sharedPath = str(input.parameters(), "evidenceSubject");
         var scoped = new Result(source.coverage().stream().map(row -> row.aspect() == null
                 ? new Coverage(row.path(), row.status(), row.reason(), "source") : row).toList(),
@@ -337,7 +341,41 @@ final class Runs {
             evidenceResult.summaries().getOrDefault("evidenceReviews", List.of())
                     .forEach(summary -> summary.put("sourceStatus", "HIT"));
         }
-        return merge(scoped, evidenceResult, sharedKey, sharedPath);
+        var combined = merge(scoped, evidenceResult, sharedKey, sharedPath);
+        return completeModel ? modelCoverage(combined, sharedPath) : combined;
+    }
+
+    /** 固定源码模型和已核验的有效模型均可证明同一个完整 scope。 */
+    private static Result modelCoverage(Result result, String path) {
+        var rows = result.coverage();
+        var reports = result.summaries().getOrDefault("evidenceReviews", List.of());
+        var report = reports.isEmpty() ? Map.<String, Object>of() : reports.get(0);
+        var facts = object(report.getOrDefault("assessmentFacts", Map.of()));
+        boolean hasSource = rows.stream().anyMatch(row -> "source".equals(row.aspect()) && Set.of("PASS", "HIT").contains(row.status()));
+        boolean sourceComplete = hasSource && rows.stream().noneMatch(row -> "source".equals(row.aspect()) && "NOT_COVERED".equals(row.status()));
+        boolean reportComplete = Boolean.TRUE.equals(facts.get("modelComplete"));
+        boolean hasError = rows.stream().anyMatch(row -> "ERROR".equals(row.status()));
+        boolean reportConflicts = "NOT_COVERED".equals(report.get("status"))
+                && Boolean.TRUE.equals(facts.get("conflictingReports"));
+        if (!hasError && !reportConflicts && (sourceComplete || reportComplete)) {
+            String reason = sourceComplete ? "已比较固定提交中可完整确认的 Maven 模型" : "由同一激活组合的完整有效模型报告补足";
+            var kept = new ArrayList<Coverage>();
+            kept.add(new Coverage(path, result.rawHits().isEmpty() ? "PASS" : "HIT", reason, "model"));
+            if (reportComplete) {
+                kept.add(new Coverage(path, str(report, "status"), str(report, "reason"), "effectiveModel"));
+            }
+            for (var row : rows) {
+                if ("NOT_COVERED".equals(row.status()) && row.aspect() != null && row.aspect().endsWith("Baseline")
+                        && !Boolean.TRUE.equals(facts.get("baselineComplete"))) {
+                    kept.add(row);
+                }
+            }
+            if (!report.isEmpty()) {
+                report.put("scopeProof", sourceComplete ? "SOURCE_MODEL" : "EFFECTIVE_MODEL");
+            }
+            return new Result(List.copyOf(kept), result.rawHits(), result.newHits(), result.summaries());
+        }
+        return result;
     }
 
     private static Result safelyEvaluate(Supplier<Result> evaluation, String message, String aspect) {
@@ -544,7 +582,8 @@ final class Runs {
             if (closed(finding) || observed.contains(str(finding, "findingId")) || !"STATIC".equals(finding.get("source"))) continue;
             String path = followPaths.get(str(finding, "findingId"));
             if (path == null) continue;
-            Object aspect = object(finding.get("details")).get("coverageAspect");
+            var details = object(finding.get("details"));
+            Object aspect = details.getOrDefault("requiredCoverageAspect", details.get("coverageAspect"));
             var relevant = scan.coverage.stream().filter(c -> Objects.equals(c.get("ruleId"), finding.get("ruleId"))
                     && Objects.equals(c.get("moduleKey"), finding.get("moduleKey"))
                     && (aspect == null || c.get("aspect") == null || aspect.equals(c.get("aspect")))
@@ -579,9 +618,14 @@ final class Runs {
         return str(finding, "findingId");
     }
     private void updateEvidence(Map<String, Object> finding, Observed o, Map<String, Object> run) {
+        var details = new LinkedHashMap<>(o.hit.details());
+        var previous = object(finding.getOrDefault("details", Map.of()));
+        if (previous.get("requiredCoverageAspect") != null) {
+            details.putIfAbsent("requiredCoverageAspect", previous.get("requiredCoverageAspect"));
+        }
         finding.putAll(map("subjectPath", o.path, "headSha", run.get("headSha"), "runId", run.get("runId"),
                 "snapshotId", run.get("snapshotId"), "title", o.hit.title(), "description", o.hit.description(),
                 "impact", o.definition.get("decision"), "verification", o.hit.verification(), "evidence", o.hit.evidence(),
-                "details", o.hit.details(), "insufficientEvidenceReason", o.hit.insufficientEvidenceReason()));
+                "details", details, "insufficientEvidenceReason", o.hit.insufficientEvidenceReason()));
     }
 }

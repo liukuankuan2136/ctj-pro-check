@@ -1,0 +1,3101 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "title": "子项目直接依赖去重",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「子项目直接依赖去重」场景。",
+        "decision": "禁止在子项目的 pom 依赖中出现相同的 GroupId，相同的 ArtifactId，但是不同的Version。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "从固定提交读取 reactor、已选 profile、本地父 POM、直接依赖及可解析管理项。外部父 POM、BOM、自动激活、构建覆盖及未解析值由指定环境的有效模型补查。",
+        "verification": "统一同一组合各子模块的有效版本。静态无法确认时，用相同构建组合的基准和待审有效模型复验。",
+        "triggerCondition": "登记的 reactor、成员或本地父 POM 在固定提交中变化，或提交了当前组合的有效模型报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "同一组合中两个子模块使用同一 GA 的不同版本时命中",
+          "两个互斥组合各自统一时通过"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_REACTOR_TARGET",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "evidenceProfile": "maven-reactor-versions@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.reactor-direct-versions",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.reactor-direct-versions",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.reactor-direct-versions",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.reactor-direct-versions",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "maven.reactor-direct-versions",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "root"
+        ],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-40eeb0fc-10f9-45a6-941f-bd8e41151983",
+    "currentSnapshotId": "snapshot-40eeb0fc-10f9-45a6-941f-bd8e41151983",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "pom.xml",
+          "evidenceTarget": "profiles:",
+          "evidenceEnvironment": "controlled-maven-model"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "title": "子项目直接依赖去重",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 46,
+          "physicalPage": 49,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "ENVIRONMENT"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「子项目直接依赖去重」场景。",
+        "decision": "禁止在子项目的 pom 依赖中出现相同的 GroupId，相同的 ArtifactId，但是不同的Version。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 取得目标环境的实际配置、版本或运行观测，记录采集范围和时间。",
+        "coverageBoundary": "从固定提交读取 reactor、已选 profile、本地父 POM、直接依赖及可解析管理项。外部父 POM、BOM、自动激活、构建覆盖及未解析值由指定环境的有效模型补查。",
+        "verification": "统一同一组合各子模块的有效版本。静态无法确认时，用相同构建组合的基准和待审有效模型复验。",
+        "triggerCondition": "登记的 reactor、成员或本地父 POM 在固定提交中变化，或提交了当前组合的有效模型报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "同一组合中两个子模块使用同一 GA 的不同版本时命中",
+          "两个互斥组合各自统一时通过"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "MAVEN_REACTOR_TARGET",
+            "required": true
+          }
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "evidenceProfile": "maven-reactor-versions@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-03T14:19:10.695054700Z"
+  },
+  "firstRun": {
+    "runId": "run-b09c62ec-7e30-4496-887d-d8627f3a8b04",
+    "baseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+    "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+    "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "已比较固定提交中可完整确认的 Maven 模型",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f8cf0f66c30c1b6671c0b0a456d3878adf4c517ea0f9465189d87be4d8d737a6",
+        "aspect": "model"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-07",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "b5541bbe6c8943c76a2eb381cfda65c7b6959eee25818d7a755318ddfbcdad0a",
+        "title": "子项目使用同一依赖的不同版本",
+        "description": "同一 Maven reactor 中存在不同版本：fixture.libs:shared-api",
+        "verification": "核对当前激活组合内证据所列子模块，统一相同 groupId 和 artifactId 的有效版本。",
+        "evidence": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "sourceDependencies": [
+            {
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-mybatis/a/pom.xml"
+            },
+            {
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-jdbc/b/pom.xml"
+            }
+          ],
+          "conflictingPairs": 1,
+          "activeProfileIds": []
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "findingId": "finding-cc0e87b3-379f-4aee-a50d-a94182c350f8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-07",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "b5541bbe6c8943c76a2eb381cfda65c7b6959eee25818d7a755318ddfbcdad0a",
+        "title": "子项目使用同一依赖的不同版本",
+        "description": "同一 Maven reactor 中存在不同版本：fixture.libs:shared-api",
+        "verification": "核对当前激活组合内证据所列子模块，统一相同 groupId 和 artifactId 的有效版本。",
+        "evidence": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "sourceDependencies": [
+            {
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-mybatis/a/pom.xml"
+            },
+            {
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-jdbc/b/pom.xml"
+            }
+          ],
+          "conflictingPairs": 1,
+          "activeProfileIds": []
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "findingId": "finding-cc0e87b3-379f-4aee-a50d-a94182c350f8",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-maven-model",
+        "target": "profiles:",
+        "status": "NOT_COVERED",
+        "reason": "缺少与规则版本、目标提交、模块和环境一致的证据",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [],
+        "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+        "sourceStatus": "HIT",
+        "scopeProof": "SOURCE_MODEL"
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-fd04aa44-6a45-4887-8d09-95bac678f82e",
+    "baseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+    "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+    "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "已比较固定提交中可完整确认的 Maven 模型",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f8cf0f66c30c1b6671c0b0a456d3878adf4c517ea0f9465189d87be4d8d737a6",
+        "aspect": "model"
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "HIT",
+        "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f8cf0f66c30c1b6671c0b0a456d3878adf4c517ea0f9465189d87be4d8d737a6",
+        "aspect": "effectiveModel"
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-07",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "b5541bbe6c8943c76a2eb381cfda65c7b6959eee25818d7a755318ddfbcdad0a",
+        "title": "子项目使用同一依赖的不同版本",
+        "description": "同一 Maven reactor 中存在不同版本：fixture.libs:shared-api；有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+        "verification": "核对当前激活组合内证据所列子模块，统一相同 groupId 和 artifactId 的有效版本。",
+        "evidence": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "sourceDependencies": [
+            {
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-mybatis/a/pom.xml"
+            },
+            {
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-jdbc/b/pom.xml"
+            }
+          ],
+          "conflictingPairs": 1,
+          "activeProfileIds": [],
+          "evidenceIds": [
+            "evidence-1880141b-39a9-44a0-9a15-d334a935f4e9"
+          ],
+          "subjectPath": "pom.xml",
+          "baselinePaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "currentPaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "modelComplete": true,
+          "baselineComplete": true,
+          "newViolation": true,
+          "effectiveCoordinates": [
+            "fixture.libs:shared-api"
+          ],
+          "effectiveConflictCount": 1,
+          "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+          "effectiveDependencies": [
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml",
+              "modulePom": "ledger-mybatis/a/pom.xml",
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api"
+            },
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml",
+              "modulePom": "ledger-jdbc/b/pom.xml",
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api"
+            }
+          ],
+          "requiredCoverageAspect": "effectiveModel"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "findingId": "finding-cc0e87b3-379f-4aee-a50d-a94182c350f8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-07",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "b5541bbe6c8943c76a2eb381cfda65c7b6959eee25818d7a755318ddfbcdad0a",
+        "title": "子项目使用同一依赖的不同版本",
+        "description": "同一 Maven reactor 中存在不同版本：fixture.libs:shared-api；有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+        "verification": "核对当前激活组合内证据所列子模块，统一相同 groupId 和 artifactId 的有效版本。",
+        "evidence": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "0717aa1beeb8aaaa77b411db046d87e3057ed31fabe638b319b747aa0444241b",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "sourceDependencies": [
+            {
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-mybatis/a/pom.xml"
+            },
+            {
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api",
+              "modulePom": "ledger-jdbc/b/pom.xml"
+            }
+          ],
+          "conflictingPairs": 1,
+          "activeProfileIds": [],
+          "evidenceIds": [
+            "evidence-1880141b-39a9-44a0-9a15-d334a935f4e9"
+          ],
+          "subjectPath": "pom.xml",
+          "baselinePaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "currentPaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "modelComplete": true,
+          "baselineComplete": true,
+          "newViolation": true,
+          "effectiveCoordinates": [
+            "fixture.libs:shared-api"
+          ],
+          "effectiveConflictCount": 1,
+          "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+          "effectiveDependencies": [
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml",
+              "modulePom": "ledger-mybatis/a/pom.xml",
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api"
+            },
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml",
+              "modulePom": "ledger-jdbc/b/pom.xml",
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api"
+            }
+          ],
+          "requiredCoverageAspect": "effectiveModel"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "findingId": "finding-cc0e87b3-379f-4aee-a50d-a94182c350f8",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-maven-model",
+        "target": "profiles:",
+        "status": "HIT",
+        "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-1880141b-39a9-44a0-9a15-d334a935f4e9"
+        ],
+        "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+        "assessmentFacts": {
+          "subjectPath": "pom.xml",
+          "baselinePaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "currentPaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "modelComplete": true,
+          "baselineComplete": true,
+          "newViolation": true,
+          "effectiveCoordinates": [
+            "fixture.libs:shared-api"
+          ],
+          "effectiveConflictCount": 1,
+          "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+          "effectiveDependencies": [
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml",
+              "modulePom": "ledger-mybatis/a/pom.xml",
+              "version": "1.0",
+              "coordinate": "fixture.libs:shared-api"
+            },
+            {
+              "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml",
+              "modulePom": "ledger-jdbc/b/pom.xml",
+              "version": "1.1",
+              "coordinate": "fixture.libs:shared-api"
+            }
+          ]
+        },
+        "sourceStatus": "HIT",
+        "scopeProof": "SOURCE_MODEL"
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-fd1f6dc3-f051-4d5a-9709-1a475a2ffa8f",
+    "baseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+    "headSha": "850b40776a175ff17931646fe175922e16e929ea",
+    "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "PASS",
+        "reason": "由同一激活组合的完整有效模型报告补足",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f8cf0f66c30c1b6671c0b0a456d3878adf4c517ea0f9465189d87be4d8d737a6",
+        "aspect": "model"
+      },
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.reactor-direct-versions",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "status": "PASS",
+        "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "f8cf0f66c30c1b6671c0b0a456d3878adf4c517ea0f9465189d87be4d8d737a6",
+        "aspect": "effectiveModel"
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-07",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "root",
+        "path": "pom.xml",
+        "environment": "controlled-maven-model",
+        "target": "profiles:",
+        "status": "PASS",
+        "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-788a6c93-8191-4bbb-98d2-2422dfea929b",
+          "evidence-b7d251a7-efad-46ec-9d65-2cf59ca6d36f"
+        ],
+        "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+        "assessmentFacts": {
+          "subjectPath": "pom.xml",
+          "baselinePaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "currentPaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "modelComplete": true,
+          "baselineComplete": true,
+          "newViolation": false,
+          "effectiveCoordinates": [],
+          "effectiveConflictCount": 0,
+          "modelIdentity": "97b223844e74227b1f3ade146caa1848afc990b95f82fd17d09b4d54c38e6d46",
+          "effectiveDependencies": []
+        },
+        "scopeProof": "EFFECTIVE_MODEL"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-cc0e87b3-379f-4aee-a50d-a94182c350f8",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-07"
+      ],
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.reactor-direct-versions",
+      "detectorVersion": "1",
+      "moduleKey": "root",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 7,
+      "feedbackPending": false,
+      "assigneeId": "demo-dev",
+      "assignmentStatus": "ASSIGNED",
+      "assignmentReason": "引入改动的提交作者已匹配仓库开发者",
+      "assignmentCommitSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+      "assignmentCommitShas": [
+        "acbb7634c17a695e2bb4c2d67deab987aa03246c"
+      ],
+      "subjectPath": "pom.xml",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "runId": "run-1b4b304e-b30b-44a9-953a-26f250b508aa",
+      "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+      "title": "子项目直接依赖去重",
+      "description": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "impact": "禁止在子项目的 pom 依赖中出现相同的 GroupId，相同的 ArtifactId，但是不同的Version。",
+      "verification": "统一同一组合各子模块的有效版本。静态无法确认时，用相同构建组合的基准和待审有效模型复验。",
+      "evidence": [
+        {
+          "revision": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+          "path": "pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": "profiles:",
+          "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+          "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-6f1438ab-47db-4c59-b7ec-fab0fc2612ac",
+          "evidence-2186f9e3-060b-4d79-b891-f3800cada63c",
+          "evidence-a02c3f56-68eb-4d96-81af-f7a6cad546a2"
+        ],
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": true,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ],
+        "requiredCoverageAspect": "effectiveModel"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-fd1f6dc3-f051-4d5a-9709-1a475a2ffa8f",
+      "resolvedHeadSha": "850b40776a175ff17931646fe175922e16e929ea",
+      "resolvedSnapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+      "history": [
+        {
+          "action": "AUTO_ASSIGNED",
+          "actorName": "system",
+          "note": "引入改动的提交作者已匹配仓库开发者",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": "demo-dev",
+          "runId": "run-b09c62ec-7e30-4496-887d-d8627f3a8b04",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+          "changedAt": "2026-12-03T14:19:11.171154200Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fd04aa44-6a45-4887-8d09-95bac678f82e",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+          "changedAt": "2026-12-03T14:19:12.187380700Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-a7071514-9819-4bf7-8749-c8361509087b",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+          "changedAt": "2026-12-03T14:19:12.348094600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-47f7c631-7a9e-488f-b827-5d31db407c03",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+          "changedAt": "2026-12-03T14:19:14.395544400Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-1b4b304e-b30b-44a9-953a-26f250b508aa",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+          "changedAt": "2026-12-03T14:19:14.801985200Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-afe2cfba-777c-455f-a151-bf5450229d16",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "850b40776a175ff17931646fe175922e16e929ea",
+          "changedAt": "2026-12-03T14:19:14.999928800Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": "demo-dev",
+          "newAssigneeId": "demo-dev",
+          "runId": "run-fd1f6dc3-f051-4d5a-9709-1a475a2ffa8f",
+          "snapshotId": "snapshot-0af18515-d048-49c3-afbd-9076ee585518",
+          "headSha": "850b40776a175ff17931646fe175922e16e929ea",
+          "changedAt": "2026-12-03T14:19:16.648802400Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-9f0d5186-4977-445b-9b77-2c218d42366c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:blue",
+      "comparisonGroup": "profiles:blue",
+      "sourceRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue",
+      "collectedAt": "2026-12-03T14:19:08.895490Z",
+      "validUntil": "2026-12-03T16:19:08.895490Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:08.906794500Z",
+      "status": "PASS",
+      "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+      "material": {
+        "jobId": "fixed-reactor-acbb7634c17a",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:blue",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:blue",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:blue/activeProfiles",
+          "activeProfileIds": [
+            "blue"
+          ],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:blue/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:blue/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "shared-util/feature/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:blue/shared-util/feature/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue",
+          "activationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue/activeProfiles",
+          "activeProfileIds": [
+            "blue"
+          ],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "blue"
+              ]
+            },
+            {
+              "pomPath": "shared-util/feature/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "2.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:blue/shared-util/feature/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml",
+          "shared-util/feature/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml",
+          "shared-util/feature/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [],
+        "effectiveConflictCount": 0,
+        "modelIdentity": "c2ebf571b10b09cbb5b813b307cad790138e6d4e25ca56024e413d3b70c3eb0b",
+        "effectiveDependencies": []
+      }
+    },
+    {
+      "evidenceId": "evidence-40bfffde-f91d-4d9c-9da1-62695d21d89b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:green",
+      "comparisonGroup": "profiles:green",
+      "sourceRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:green",
+      "collectedAt": "2026-12-03T14:19:10.040485Z",
+      "validUntil": "2026-12-03T16:19:10.040485Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:10.063043900Z",
+      "status": "PASS",
+      "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+      "material": {
+        "jobId": "fixed-reactor-acbb7634c17a",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:green",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:green",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:green/activeProfiles",
+          "activeProfileIds": [
+            "green"
+          ],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "3.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:green/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "green"
+              ]
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "3.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:green/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "green"
+              ]
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:green",
+          "activationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:green/activeProfiles",
+          "activeProfileIds": [
+            "green"
+          ],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "3.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:green/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "green"
+              ]
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "3.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:green/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": [
+                "green"
+              ]
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [],
+        "effectiveConflictCount": 0,
+        "modelIdentity": "1fb5e46233498495e711b575a4fc502222e7d2fbb56594060cf12003f1f81565",
+        "effectiveDependencies": []
+      }
+    },
+    {
+      "evidenceId": "evidence-1880141b-39a9-44a0-9a15-d334a935f4e9",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:",
+      "collectedAt": "2026-12-03T14:19:11.631628Z",
+      "validUntil": "2026-12-03T16:19:11.631628Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:11.647824200Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "fixed-reactor-acbb7634c17a",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:",
+          "activationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": true,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-203b14f1-e55c-4fcf-8b87-c3120b90e65c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+      "collectedAt": "2026-12-03T14:19:13.285696Z",
+      "validUntil": "2026-12-03T16:19:13.285696Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:13.302259100Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "fixed-reactor-de7b2d3961f0",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+          "activationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": true,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-78f08123-5ed9-4b71-9543-b217c6edb00b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "environment": "other-environment",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+      "collectedAt": "2026-12-03T14:19:13.303343Z",
+      "validUntil": "2026-12-03T16:19:13.303343Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:13.305394900Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "fixed-reactor-de7b2d3961f0",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+          "activationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": true,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-6f1438ab-47db-4c59-b7ec-fab0fc2612ac",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+      "collectedAt": "2026-12-03T14:19:13.306428Z",
+      "validUntil": "2026-12-03T16:19:13.306428Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:13.306428Z",
+      "status": "PASS",
+      "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+      "material": {
+        "jobId": "fixed-reactor-de7b2d3961f0",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+          "activationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [],
+        "effectiveConflictCount": 0,
+        "modelIdentity": "eb94410e579c2ee2fb370a9322b8395c0576a79771d0e7624e01e81babad550e",
+        "effectiveDependencies": []
+      }
+    },
+    {
+      "evidenceId": "evidence-2186f9e3-060b-4d79-b891-f3800cada63c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+      "collectedAt": "2026-12-03T14:19:13.856323Z",
+      "validUntil": "2026-12-03T16:19:13.856323Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:13.872383800Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "fixed-reactor-de7b2d3961f0",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": false,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+          "activationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": false,
+        "newViolation": false,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "03814a642b516447204862e5b45bbe9ef00e55c932cbabfebe7af429ef91c476",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-a02c3f56-68eb-4d96-81af-f7a6cad546a2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "de7b2d3961f0f8870e79d0b75955634f245eeb71",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+      "collectedAt": "2026-12-03T14:19:14.427501Z",
+      "validUntil": "2026-12-03T16:19:14.427501Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:14.443139500Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "fixed-reactor-de7b2d3961f0",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:",
+          "activationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": true,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "8bb784cd21b4f2d486a1f3062706fbfab26b77393aa705a236b5baaf0fce6d0e",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-mybatis/a/pom.xml",
+            "modulePom": "ledger-mybatis/a/pom.xml",
+            "version": "1.0",
+            "coordinate": "fixture.libs:shared-api"
+          },
+          {
+            "declarationRef": "ci://reactor-model/de7b2d3961f0f8870e79d0b75955634f245eeb71/profiles:/ledger-jdbc/b/pom.xml",
+            "modulePom": "ledger-jdbc/b/pom.xml",
+            "version": "1.1",
+            "coordinate": "fixture.libs:shared-api"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-788a6c93-8191-4bbb-98d2-2422dfea929b",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "850b40776a175ff17931646fe175922e16e929ea",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:",
+      "collectedAt": "2026-12-03T14:12:15.866677Z",
+      "validUntil": "2026-12-03T14:17:15.866677Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:15.884347Z",
+      "status": "PASS",
+      "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+      "material": {
+        "jobId": "fixed-reactor-850b40776a17",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:",
+          "activationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [],
+        "effectiveConflictCount": 0,
+        "modelIdentity": "97b223844e74227b1f3ade146caa1848afc990b95f82fd17d09b4d54c38e6d46",
+        "effectiveDependencies": []
+      }
+    },
+    {
+      "evidenceId": "evidence-b7d251a7-efad-46ec-9d65-2cf59ca6d36f",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "850b40776a175ff17931646fe175922e16e929ea",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:",
+      "collectedAt": "2026-12-03T14:19:16.299832Z",
+      "validUntil": "2026-12-03T16:19:16.299832Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:16.299832300Z",
+      "status": "PASS",
+      "reason": "同一激活组合的实际 reactor 中未发现跨模块直接依赖版本冲突",
+      "material": {
+        "jobId": "fixed-reactor-850b40776a17",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:",
+          "activationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/7930a164d035859213e93f059e6c3c3c68af2f39/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:",
+          "activationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/850b40776a175ff17931646fe175922e16e929ea/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "7930a164d035859213e93f059e6c3c3c68af2f39",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [],
+        "effectiveConflictCount": 0,
+        "modelIdentity": "97b223844e74227b1f3ade146caa1848afc990b95f82fd17d09b4d54c38e6d46",
+        "effectiveDependencies": []
+      }
+    },
+    {
+      "evidenceId": "evidence-2bc5a988-e088-47ce-bbcb-04ba4dc2d7d0",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-07",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-reactor-versions@1",
+      "kind": "ENVIRONMENT",
+      "moduleKey": "root",
+      "headSha": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+      "environment": "controlled-maven-model",
+      "subjectPath": "pom.xml",
+      "target": "profiles:",
+      "comparisonGroup": "profiles:",
+      "sourceRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:",
+      "collectedAt": "2026-12-03T14:19:20.867013Z",
+      "validUntil": "2026-12-03T16:19:20.867013Z",
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-03T14:19:20.892225600Z",
+      "status": "HIT",
+      "reason": "有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+      "material": {
+        "jobId": "existing-reactor-conflict",
+        "mavenVersion": "3.6.3",
+        "reactorPom": "pom.xml",
+        "buildTarget": "profiles:",
+        "baseline": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:",
+          "activationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/acbb7634c17a695e2bb4c2d67deab987aa03246c/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        },
+        "current": {
+          "reactorComplete": true,
+          "dependenciesComplete": true,
+          "effectiveModelRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:",
+          "activationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/activeProfiles",
+          "activeProfileIds": [],
+          "modules": [
+            {
+              "pomPath": "pom.xml",
+              "directDependencies": [],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-mybatis/a/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.0",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-mybatis/a/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            },
+            {
+              "pomPath": "ledger-jdbc/b/pom.xml",
+              "directDependencies": [
+                {
+                  "coordinate": "fixture.libs:shared-api",
+                  "version": "1.1",
+                  "type": "jar",
+                  "classifier": "",
+                  "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-jdbc/b/pom.xml"
+                }
+              ],
+              "activeProfileIds": []
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+      "assessmentFacts": {
+        "subjectPath": "pom.xml",
+        "baselinePaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "currentPaths": [
+          "pom.xml",
+          "ledger-mybatis/a/pom.xml",
+          "ledger-jdbc/b/pom.xml"
+        ],
+        "modelComplete": true,
+        "baselineComplete": true,
+        "newViolation": false,
+        "effectiveCoordinates": [
+          "fixture.libs:shared-api"
+        ],
+        "effectiveConflictCount": 1,
+        "modelIdentity": "0e5276bd30d0765359f3c101d76a9c9a0ddac449f6f7d2267f9370d22f5a6e43",
+        "effectiveDependencies": [
+          {
+            "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-mybatis/a/pom.xml",
+            "coordinate": "fixture.libs:shared-api",
+            "version": "1.0",
+            "modulePom": "ledger-mybatis/a/pom.xml"
+          },
+          {
+            "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-jdbc/b/pom.xml",
+            "coordinate": "fixture.libs:shared-api",
+            "version": "1.1",
+            "modulePom": "ledger-jdbc/b/pom.xml"
+          }
+        ]
+      }
+    }
+  ],
+  "externalRun": "run-1b4b304e-b30b-44a9-953a-26f250b508aa",
+  "missingEvidenceRun": "run-afe2cfba-777c-455f-a151-bf5450229d16",
+  "expiredEvidenceRun": "run-ac2a7ae0-1ec5-4ec2-bf8f-e42e73ef382f",
+  "storedConflictRun": {
+    "runId": "run-9824d2d3-3fa4-42b0-b448-126eb28d0faf",
+    "baseSha": "acbb7634c17a695e2bb4c2d67deab987aa03246c",
+    "headSha": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+    "newHits": [],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-07",
+        "moduleKey": "root",
+        "subjectPath": "pom.xml",
+        "identity": "b5541bbe6c8943c76a2eb381cfda65c7b6959eee25818d7a755318ddfbcdad0a",
+        "title": "子项目使用同一依赖的不同版本",
+        "description": "同一 Maven reactor 中存在不同版本：fixture.libs:shared-api；有效模型中的跨模块依赖版本冲突 [fixture.libs:shared-api]",
+        "verification": "核对当前激活组合内证据所列子模块，统一相同 groupId 和 artifactId 的有效版本。",
+        "evidence": [
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "7eb110565cd4f728a0ed457649ce18332479bfc3a96907ab701b27db0657f6a0",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": "profiles:",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "ledger-mybatis/a/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "6e3ebe1b130cfee27ed34420d7be458c58967c3014520ea7865af07cfdba060d",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId></dependency></dependencies>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "pom.xml",
+            "startLine": 7,
+            "endLine": 7,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "603d2f5a720100ec0862c11ce0f72b7059f970c52b2d8a386e01bbf9e1887c2d",
+            "anchorText": "<dependencyManagement><dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>${shared.version}</version></dependency></dependencies></dependencyManagement>",
+            "sourceUrl": null
+          },
+          {
+            "revision": "c113c8d875b6a91a386ecf355762151d1c07aa99",
+            "path": "ledger-jdbc/b/pom.xml",
+            "startLine": 5,
+            "endLine": 5,
+            "symbol": "fixture.libs:shared-api",
+            "fileDigest": "7eb110565cd4f728a0ed457649ce18332479bfc3a96907ab701b27db0657f6a0",
+            "anchorText": "<dependencies><dependency><groupId>fixture.libs</groupId><artifactId>shared-api</artifactId><version>1.1</version></dependency></dependencies>",
+            "sourceUrl": null
+          }
+        ],
+        "details": {
+          "conflictingPairs": 1,
+          "sourceDependencies": [
+            {
+              "version": "1.0",
+              "modulePom": "ledger-mybatis/a/pom.xml",
+              "coordinate": "fixture.libs:shared-api"
+            },
+            {
+              "version": "1.1",
+              "modulePom": "ledger-jdbc/b/pom.xml",
+              "coordinate": "fixture.libs:shared-api"
+            }
+          ],
+          "activeProfileIds": [],
+          "evidenceIds": [
+            "evidence-2bc5a988-e088-47ce-bbcb-04ba4dc2d7d0"
+          ],
+          "subjectPath": "pom.xml",
+          "baselinePaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "currentPaths": [
+            "pom.xml",
+            "ledger-mybatis/a/pom.xml",
+            "ledger-jdbc/b/pom.xml"
+          ],
+          "modelComplete": true,
+          "baselineComplete": true,
+          "newViolation": false,
+          "effectiveCoordinates": [
+            "fixture.libs:shared-api"
+          ],
+          "effectiveConflictCount": 1,
+          "modelIdentity": "0e5276bd30d0765359f3c101d76a9c9a0ddac449f6f7d2267f9370d22f5a6e43",
+          "effectiveDependencies": [
+            {
+              "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-mybatis/a/pom.xml",
+              "coordinate": "fixture.libs:shared-api",
+              "version": "1.0",
+              "modulePom": "ledger-mybatis/a/pom.xml"
+            },
+            {
+              "declarationRef": "ci://reactor-model/c113c8d875b6a91a386ecf355762151d1c07aa99/profiles:/ledger-jdbc/b/pom.xml",
+              "coordinate": "fixture.libs:shared-api",
+              "version": "1.1",
+              "modulePom": "ledger-jdbc/b/pom.xml"
+            }
+          ],
+          "requiredCoverageAspect": "effectiveModel"
+        },
+        "relatedRules": [
+          {
+            "ruleId": "CR-10.maven-direct-dependency",
+            "relation": "RELATED_EVIDENCE",
+            "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。"
+          }
+        ],
+        "findingId": null,
+        "findingDisposition": "NOT_DISPATCHED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ]
+  }
+}

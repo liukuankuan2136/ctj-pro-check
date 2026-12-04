@@ -63,6 +63,9 @@ final class EvidenceReports {
             throw Problem.bad("证据材料过长");
         }
         var assessment = profile.check().assess(material);
+        if (assessment.facts().containsKey("subjectPath") && !subject.equals(assessment.facts().get("subjectPath"))) {
+            throw Problem.bad("报告对象与证据路径不一致");
+        }
         if (assessment.needsAdmin()) {
             access.require(actor, repo.repositoryId(), "ADMIN");
         }
@@ -79,6 +82,9 @@ final class EvidenceReports {
                 "status", assessment.status(), "reason", assessment.reason(), "material", material);
         if (comparisonBase != null) {
             record.put("comparisonBaseSha", comparisonBase);
+        }
+        if (!assessment.facts().isEmpty()) {
+            record.put("assessmentFacts", assessment.facts());
         }
         return db.atomic(() -> {
             db.update("INSERT INTO review_evidence(id,repo,head_sha,payload) VALUES(?,?,?,?)",
@@ -156,10 +162,17 @@ final class EvidenceReports {
     }
 
     Result evaluate(Rules.Plan plan, Input input, List<Map<String, Object>> frozen) {
+        return evaluate(plan, input, frozen, null);
+    }
+
+    Result evaluate(Rules.Plan plan, Input input, List<Map<String, Object>> frozen, Result sourceResult) {
         var out = new Output();
         String subject = str(input.parameters(), "evidenceSubject");
-        var head = reports(frozen, plan, input.git().head());
-        if (input.paths().isEmpty() && head.isEmpty()) {
+        var profile = EvidenceChecks.find(plan.definition());
+        var headReports = reports(frozen, plan, input.git().head());
+        boolean sourceTriggered = sourceResult != null && sourceResult.coverage().stream().anyMatch(row ->
+                subject.equals(row.path()) && !"NOT_TRIGGERED".equals(row.status()));
+        if ((sourceResult == null ? input.paths().isEmpty() : !sourceTriggered) && headReports.isEmpty()) {
             out.mark(subject, "NOT_TRIGGERED", "关联范围没有改动或证据", "evidence");
             return out.result();
         }
@@ -173,8 +186,9 @@ final class EvidenceReports {
             return out.result();
         }
         var base = reports(frozen, plan, input.git().base());
-        var profile = EvidenceChecks.find(plan.definition());
         boolean paired = profile.paired();
+        var head = profile.proofPolicy() == EvidenceChecks.ProofPolicy.COMPLETE_MODEL
+                ? checkModelPaths(headReports, input, sourceResult) : headReports;
         boolean catchReview = "JAVA_CATCH_BODY".equals(plan.definition().get("evidenceSubjectKind"));
         String target = str(input.parameters(), "evidenceTarget");
         var site = catchReview ? JavaCatchSites.find(input.git().head(), subject, source.get(), target)
@@ -199,6 +213,9 @@ final class EvidenceReports {
         if (paired) {
             summary.put("comparisonBaseSha", input.git().base());
         }
+        if (!after.facts().isEmpty()) {
+            summary.put("assessmentFacts", after.facts());
+        }
         site.ifPresent(catchSite -> summary.put("sourceLocation", catchSite.location()));
         out.summaries.computeIfAbsent("evidenceReviews", ignored -> new java.util.ArrayList<>()).add(summary);
         if ("HIT".equals(after.status())) {
@@ -206,6 +223,10 @@ final class EvidenceReports {
             var location = site.map(JavaCatchSites.Site::location).orElseGet(() ->
                     Review.evidence(input.git().head(), subject, source.get(), 1, 1, sharedKey == null ? null : target));
             var details = map("evidenceIds", evidenceIds(head));
+            details.putAll(after.facts());
+            if (profile.proofPolicy() == EvidenceChecks.ProofPolicy.COMPLETE_MODEL) {
+                details.put("requiredCoverageAspect", "effectiveModel");
+            }
             if (sharedKey == null) {
                 details.put("coverageAspect", "evidence");
             }
@@ -217,13 +238,46 @@ final class EvidenceReports {
             boolean addedCatch = catchReview && input.git().read(input.git().base(), input.previousPath(subject))
                     .map(text -> JavaCatchSites.find(input.git().base(), input.previousPath(subject), text, target)
                             .map(JavaCatchSites.Site::empty).orElse(false)).orElse(false);
-            if (paired || addedCatch || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
+            if (after.facts().containsKey("newViolation")) {
+                if (Boolean.TRUE.equals(after.facts().get("newViolation"))) {
+                    out.added.add(hit);
+                } else if (!Boolean.TRUE.equals(after.facts().get("baselineComplete"))) {
+                    out.mark(subject, "NOT_COVERED", "缺少完整的基准有效模型，无法确认新增或扩大", "evidenceBaseline");
+                }
+            } else if (paired || addedCatch || "PASS".equals(before.status()) || !input.git().paths(input.git().base()).contains(subject)) {
                 out.added.add(hit);
             } else if (!"HIT".equals(before.status())) {
                 out.mark(subject, "NOT_COVERED", "缺少可比较的基准证据，无法确认是否新增", "evidenceBaseline");
             }
         }
         return out.result();
+    }
+
+    /** 有效模型列出的 POM 必须存在于相应提交，并包含已知的 reactor 成员。 */
+    private static List<Map<String, Object>> checkModelPaths(List<Map<String, Object>> reports, Input input, Result source) {
+        if (reports.isEmpty()) {
+            return reports;
+        }
+        var base = new java.util.HashSet<>(input.git().paths(input.git().base()));
+        var head = new java.util.HashSet<>(input.git().paths(input.git().head()));
+        var scope = source == null ? List.<Map<String, Object>>of()
+                : source.summaries().getOrDefault("effectiveModelScope", List.of());
+        var required = scope.isEmpty() ? Map.<String, Object>of() : scope.get(0);
+        return reports.stream().map(report -> {
+            var facts = object(report.get("assessmentFacts"));
+            var basePaths = (List<?>) facts.get("baselinePaths");
+            var headPaths = (List<?>) facts.get("currentPaths");
+            if (base.containsAll(basePaths) && head.containsAll(headPaths)
+                    && basePaths.containsAll((List<?>) required.getOrDefault("baselineRequiredPaths", List.of()))
+                    && headPaths.containsAll((List<?>) required.getOrDefault("currentRequiredPaths", List.of()))) {
+                return report;
+            }
+            var invalid = new java.util.LinkedHashMap<>(report);
+            invalid.put("status", "NOT_COVERED");
+            invalid.put("reason", "报告中的 POM 清单与固定提交及已知 reactor 子模块不一致");
+            invalid.remove("assessmentFacts");
+            return invalid;
+        }).toList();
     }
 
     private static List<Map<String, Object>> reports(List<Map<String, Object>> frozen, Rules.Plan plan, String revision) {
@@ -243,10 +297,19 @@ final class EvidenceReports {
             return new EvidenceChecks.Verdict("NOT_COVERED", "匹配的证据已失效");
         }
         var definitive = current.stream().filter(report -> !"NOT_COVERED".equals(report.get("status"))).toList();
-        if (definitive.stream().map(report -> str(report, "status")).distinct().count() > 1) {
-            return new EvidenceChecks.Verdict("NOT_COVERED", "多个有效证据的结论冲突，需要复核");
+        var completeComparisons = definitive.stream().filter(report -> {
+            var facts = object(report.getOrDefault("assessmentFacts", Map.of()));
+            return Boolean.TRUE.equals(facts.get("modelComplete")) && Boolean.TRUE.equals(facts.get("baselineComplete"));
+        }).toList();
+        if (definitive.stream().map(report -> str(report, "status")).distinct().count() > 1
+                || completeComparisons.stream().map(report -> object(report.get("assessmentFacts")).get("modelIdentity"))
+                        .distinct().count() > 1) {
+            return new EvidenceChecks.Verdict("NOT_COVERED", "多个有效证据的结论冲突，需要复核", false,
+                    Map.of("conflictingReports", true));
         }
-        var latest = definitive.isEmpty() ? current.get(current.size() - 1) : definitive.get(definitive.size() - 1);
-        return new EvidenceChecks.Verdict(str(latest, "status"), str(latest, "reason"));
+        var comparable = !completeComparisons.isEmpty() ? completeComparisons : definitive.isEmpty() ? current : definitive;
+        var latest = comparable.get(comparable.size() - 1);
+        return new EvidenceChecks.Verdict(str(latest, "status"), str(latest, "reason"), false,
+                object(latest.getOrDefault("assessmentFacts", Map.of())));
     }
 }

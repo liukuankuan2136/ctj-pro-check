@@ -275,6 +275,13 @@ AUTOMATION = {
             "approvedManagementPoms": {"type": "PATHS", "required": False},
         },
     },
+    "SS-06-02-07": {
+        "detectorId": "maven.reactor-direct-versions",
+        "triggerCondition": "登记的 reactor、成员或本地父 POM 在固定提交中变化，或提交了当前组合的有效模型报告",
+        "coverageBoundary": "从固定提交读取 reactor、已选 profile、本地父 POM、直接依赖及可解析管理项。外部父 POM、BOM、自动激活、构建覆盖及未解析值由指定环境的有效模型补查。",
+        "examples": ["同一组合中两个子模块使用同一 GA 的不同版本时命中", "两个互斥组合各自统一时通过"],
+        "verification": "统一同一组合各子模块的有效版本。静态无法确认时，用相同构建组合的基准和待审有效模型复验。",
+    },
     "SS-06-02-09": {
         "detectorId": "maven.dependency-placement",
         "triggerCondition": "本模块 POM 的直接依赖或登记的显式引入项可能变化",
@@ -587,6 +594,13 @@ EVIDENCE_PROFILES = {
         "evidenceProfile": "maven-resolution@1",
         "coverageBoundary": "比较与同一运行固定 base/head 对应的有效依赖树，按批准功能范围检查仲裁版本及 scope。完整评估和通过的回归测试可支持范围外依赖变化。",
     },
+    "SS-06-02-07": {
+        "evidenceProfile": "maven-reactor-versions@1",
+        "parameters": {
+            "evidenceSubject": {"type": "POM_PATH", "required": True},
+            "evidenceTarget": {"type": "MAVEN_REACTOR_TARGET", "required": True},
+        },
+    },
     "SS-01-01-10": {"evidenceProfile": "package-vocabulary@1"},
     "SS-03-01-01": {
         "evidenceComponents": [{"dimension": dimension, "ruleId": rule, "ruleVersion": VERSION}
@@ -671,7 +685,7 @@ MAPPINGS = {
     }],
     "SS-06-02-07": [{
         "ruleId": "CR-10.maven-direct-dependency", "relation": "RELATED_EVIDENCE",
-        "gap": "直接依赖摘要可辅助查看声明；跨子项目去重和依赖仲裁仍需单独验证。",
+        "gap": "CR-10 显示声明级变化和准入策略。同一 reactor 子项目的有效直接版本由本条核验，依赖图仲裁另行检查。",
     }],
 }
 ROW = re.compile(r"^\| (SS-(\d+)-(\d+)-(\d+)(?:\.(\d+))?) \| (\S+) \| (.*?) \| (.*?) \| "
