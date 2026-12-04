@@ -1,0 +1,2848 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 2,
+    "triggerableRuleCount": 2,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部输入有效性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部输入有效性」场景。",
+        "decision": "用户请求传入的任何参数必须做有效性验证。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部输入有效性」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "request-input-validation@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "资源操作防重复提交",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「资源操作防重复提交」场景。",
+        "decision": "在使用平台资源，譬如短信、邮件、电话、下单、支付，必须实现正确的防重放的机制，如数量限制、疲劳度控制、验证码校验，避免被滥刷而导致资损。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「资源操作防重复提交」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "request-replay-boundary@1",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，按当前版本和环境验证结构化证据",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+            "recipientRole": null,
+            "detectorAvailable": false,
+            "detectorId": null,
+            "ruleVersion": "1.7.0",
+            "detectorVersion": null
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-2dd7c10a-fc42-4c0d-9b30-12ddc5d5ac0a",
+    "currentSnapshotId": "snapshot-2dd7c10a-fc42-4c0d-9b30-12ddc5d5ac0a",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/request-contract.json",
+          "evidenceTarget": "draft-creation",
+          "evidenceEnvironment": "controlled-request-boundary"
+        }
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/src/main/resources/request-contract.json",
+          "evidenceTarget": "draft-creation",
+          "evidenceEnvironment": "controlled-request-boundary"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "title": "外部输入有效性",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部输入有效性」场景。",
+        "decision": "用户请求传入的任何参数必须做有效性验证。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「外部输入有效性」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "request-input-validation@1"
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "title": "资源操作防重复提交",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 4,
+          "chapter": "安全规约",
+          "sectionCode": "4.01",
+          "section": "安全规约",
+          "level": "MANDATORY",
+          "page": 37,
+          "physicalPage": 40,
+          "parentRuleId": null
+        },
+        "capability": "TEST_REQUIRED",
+        "evidenceKinds": [
+          "TEST"
+        ],
+        "applicability": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「资源操作防重复提交」场景。",
+        "decision": "在使用平台资源，譬如短信、邮件、电话、下单、支付，必须实现正确的防重放的机制，如数量限制、疲劳度控制、验证码校验，避免被滥刷而导致资损。",
+        "evidenceRequirement": "主要材料为接口、访问控制或输入处理代码与相关授权场景。构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "triggerCondition": "变更涉及接口、访问控制或输入处理代码与相关授权场景中的「资源操作防重复提交」场景。",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "TEXT",
+            "required": true
+          }
+        },
+        "evidenceProfile": "request-replay-boundary@1"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T02:35:16.889536100Z"
+  },
+  "firstRun": {
+    "runId": "run-665eccfc-c9bb-4d7b-b367-804d76a393be",
+    "baseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+    "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+    "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 2,
+    "coverage": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "HIT",
+        "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "57294fcb563f23332afa4650e41f6b9d4e2d79d857e178a5a3a7109445c10300",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "HIT",
+        "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cf6cf4afcd6d507c702ce922d61f73d6b37a1b5db886a1413f044bc404eb8e72",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-04-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "1914abad1501f76edaf2c594b164fd534f94d38c679daefac7afeffe04cc0c78",
+        "title": "外部输入有效性",
+        "description": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eb3ec2b2-49ad-401b-86bb-458dbe449c6e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "b2a234e7e5370939802674273473a3610964191ec67df2f78e3e8b432b9dc372",
+        "title": "资源操作防重复提交",
+        "description": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-aa60e48d-7c82-40f5-9c63-16296d71c2db",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-04-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "1914abad1501f76edaf2c594b164fd534f94d38c679daefac7afeffe04cc0c78",
+        "title": "外部输入有效性",
+        "description": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eb3ec2b2-49ad-401b-86bb-458dbe449c6e",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "b2a234e7e5370939802674273473a3610964191ec67df2f78e3e8b432b9dc372",
+        "title": "资源操作防重复提交",
+        "description": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-aa60e48d-7c82-40f5-9c63-16296d71c2db",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "HIT",
+        "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": []
+        }
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "HIT",
+        "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": []
+        }
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-8171f2e8-286c-486a-842d-ff1a8e7c8e04",
+    "baseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+    "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+    "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "HIT",
+        "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "57294fcb563f23332afa4650e41f6b9d4e2d79d857e178a5a3a7109445c10300",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "HIT",
+        "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cf6cf4afcd6d507c702ce922d61f73d6b37a1b5db886a1413f044bc404eb8e72",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-04-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "1914abad1501f76edaf2c594b164fd534f94d38c679daefac7afeffe04cc0c78",
+        "title": "外部输入有效性",
+        "description": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eb3ec2b2-49ad-401b-86bb-458dbe449c6e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "b2a234e7e5370939802674273473a3610964191ec67df2f78e3e8b432b9dc372",
+        "title": "资源操作防重复提交",
+        "description": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-aa60e48d-7c82-40f5-9c63-16296d71c2db",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-04-01-04",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "1914abad1501f76edaf2c594b164fd534f94d38c679daefac7afeffe04cc0c78",
+        "title": "外部输入有效性",
+        "description": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-eb3ec2b2-49ad-401b-86bb-458dbe449c6e",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/src/main/resources/request-contract.json",
+        "identity": "b2a234e7e5370939802674273473a3610964191ec67df2f78e3e8b432b9dc372",
+        "title": "资源操作防重复提交",
+        "description": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+        "evidence": [
+          {
+            "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+            "path": "app-web/src/main/resources/request-contract.json",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+            "anchorText": "{",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+          ],
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": [],
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-aa60e48d-7c82-40f5-9c63-16296d71c2db",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "HIT",
+        "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": []
+        }
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "HIT",
+        "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": true,
+          "uncoveredCases": []
+        }
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-26c51134-de19-4d51-9885-da143ad4a77c",
+    "baseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+    "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+    "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+    "status": "COMPLETE",
+    "executedRuleCount": 2,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "PASS",
+        "reason": "合法输入和已登记的无效边界符合响应与副作用契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "57294fcb563f23332afa4650e41f6b9d4e2d79d857e178a5a3a7109445c10300",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "status": "PASS",
+        "reason": "已登记的重复请求及限额测试均符合实际副作用契约",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "cf6cf4afcd6d507c702ce922d61f73d6b37a1b5db886a1413f044bc404eb8e72",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "detectorId": null,
+        "detectorVersion": null,
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块。 按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-04-01-04",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "PASS",
+        "reason": "合法输入和已登记的无效边界符合响应与副作用契约",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-6932b21e-ca40-4178-9ede-471bebd6a846",
+          "evidence-893a619f-24f4-4e60-a794-e43cbdee9941"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": false,
+          "uncoveredCases": []
+        }
+      },
+      {
+        "ruleId": "SS-04-01-08",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/src/main/resources/request-contract.json",
+        "environment": "controlled-request-boundary",
+        "target": "draft-creation",
+        "status": "PASS",
+        "reason": "已登记的重复请求及限额测试均符合实际副作用契约",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-25fdff69-7838-4b82-afb3-e0919a860179",
+          "evidence-8ec9d484-6e53-49b2-bc6c-27551722d592"
+        ],
+        "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+        "assessmentFacts": {
+          "baselineComplete": true,
+          "newViolation": false,
+          "uncoveredCases": []
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-aa60e48d-7c82-40f5-9c63-16296d71c2db",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-04-01-08"
+      ],
+      "ruleId": "SS-04-01-08",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "runId": "run-8171f2e8-286c-486a-842d-ff1a8e7c8e04",
+      "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "title": "资源操作防重复提交",
+      "description": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+      "impact": "在使用平台资源，譬如短信、邮件、电话、下单、支付，必须实现正确的防重放的机制，如数量限制、疲劳度控制、验证码校验，避免被滥刷而导致资损。",
+      "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+      "evidence": [
+        {
+          "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "path": "app-web/src/main/resources/request-contract.json",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+          "anchorText": "{",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896"
+        ],
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": [],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-26c51134-de19-4d51-9885-da143ad4a77c",
+      "resolvedHeadSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "resolvedSnapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-665eccfc-c9bb-4d7b-b367-804d76a393be",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "changedAt": "2026-12-04T02:35:18.288974700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8171f2e8-286c-486a-842d-ff1a8e7c8e04",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "changedAt": "2026-12-04T02:35:18.704002600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-2f902036-7abc-4638-bfa0-f004c70e1eea",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+          "changedAt": "2026-12-04T02:35:19.288345500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-26c51134-de19-4d51-9885-da143ad4a77c",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+          "changedAt": "2026-12-04T02:35:20.168641700Z"
+        }
+      ]
+    },
+    {
+      "findingId": "finding-eb3ec2b2-49ad-401b-86bb-458dbe449c6e",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-04-01-04"
+      ],
+      "ruleId": "SS-04-01-04",
+      "ruleVersion": "1.7.0",
+      "detectorId": null,
+      "detectorVersion": null,
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "runId": "run-8171f2e8-286c-486a-842d-ff1a8e7c8e04",
+      "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "title": "外部输入有效性",
+      "description": "用例 range 的响应或实际副作用偏离登记校验契约",
+      "impact": "用户请求传入的任何参数必须做有效性验证。",
+      "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+      "evidence": [
+        {
+          "revision": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "path": "app-web/src/main/resources/request-contract.json",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "7eb8a07dc44013a5cd4c85eb4494935c98f5880299b1ea0c8af9b83b3eb95ef1",
+          "anchorText": "{",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c"
+        ],
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": [],
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-26c51134-de19-4d51-9885-da143ad4a77c",
+      "resolvedHeadSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "resolvedSnapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-665eccfc-c9bb-4d7b-b367-804d76a393be",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "changedAt": "2026-12-04T02:35:18.288974700Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-8171f2e8-286c-486a-842d-ff1a8e7c8e04",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+          "changedAt": "2026-12-04T02:35:18.704002600Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-2f902036-7abc-4638-bfa0-f004c70e1eea",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+          "changedAt": "2026-12-04T02:35:19.288345500Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-26c51134-de19-4d51-9885-da143ad4a77c",
+          "snapshotId": "snapshot-52c5dab2-b0c5-4cba-a7e7-58029fc932c1",
+          "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+          "changedAt": "2026-12-04T02:35:20.169371600Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-33c59d95-e5ef-4aa8-9607-c9f664593f35",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "request-input-validation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "fixture://synthetic-discrepancy/SS-04-01-04",
+      "collectedAt": "2026-12-04T02:35:17.438507Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:17.444098800Z",
+      "status": "HIT",
+      "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "fixture://synthetic-discrepancy/SS-04-01-04",
+        "jobId": "boundary-9ed27b29a62b",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/required",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/type",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/length",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/range",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/state",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "current": {
+          "runRef": "fixture://synthetic-discrepancy/SS-04-01-04",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/required",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/type",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/length",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "fixture://synthetic-discrepancy/range",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/state",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "schemaRef": "contract://fixture/draft-schema",
+        "boundaryRef": "contract://fixture/draft-input",
+        "validationDimensions": [
+          "LENGTH",
+          "RANGE",
+          "REQUIRED",
+          "STATE",
+          "TYPE"
+        ],
+        "caseContracts": [
+          {
+            "case": "valid-control",
+            "dimension": "STATE",
+            "expectedDecision": "ACCEPTED",
+            "expectedEffects": 1
+          },
+          {
+            "case": "required",
+            "dimension": "REQUIRED",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "type",
+            "dimension": "TYPE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "length",
+            "dimension": "LENGTH",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "range",
+            "dimension": "RANGE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "state",
+            "dimension": "STATE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          }
+        ]
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-19f9ef83-6b48-4ae2-b49c-29fdc3572a72",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-08",
+      "ruleVersion": "1.7.0",
+      "profile": "request-replay-boundary@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "fixture://synthetic-discrepancy/SS-04-01-08",
+      "collectedAt": "2026-12-04T02:35:17.485899Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:17.505488600Z",
+      "status": "HIT",
+      "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "fixture://synthetic-discrepancy/SS-04-01-08",
+        "jobId": "boundary-9ed27b29a62b",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "current": {
+          "runRef": "fixture://synthetic-discrepancy/SS-04-01-08",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "fixture://synthetic-discrepancy/replay",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "resourceOperationRef": "contract://fixture/create-one-draft",
+        "deduplicationKeyRef": "contract://fixture/operation-key",
+        "replayWindowMs": 60000,
+        "hasRateLimit": true,
+        "rateWindowMs": 60000,
+        "maximumEffects": 2,
+        "rateScopeRef": "contract://fixture/per-draft-scope",
+        "expectedLimitDecision": "REJECTED"
+      },
+      "comparisonBaseSha": "0000000000000000000000000000000000000000",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-d50a4d50-44d7-4e3a-86b6-fbde0bf3ef2c",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "request-input-validation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "fixture://synthetic-discrepancy/SS-04-01-04",
+      "collectedAt": "2026-12-04T02:35:17.888769Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:17.901925200Z",
+      "status": "HIT",
+      "reason": "用例 range 的响应或实际副作用偏离登记校验契约",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "fixture://synthetic-discrepancy/SS-04-01-04",
+        "jobId": "boundary-9ed27b29a62b",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/required",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/type",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/length",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/range",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/state",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "current": {
+          "runRef": "fixture://synthetic-discrepancy/SS-04-01-04",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/required",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/type",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/length",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "fixture://synthetic-discrepancy/range",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/state",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "schemaRef": "contract://fixture/draft-schema",
+        "boundaryRef": "contract://fixture/draft-input",
+        "validationDimensions": [
+          "LENGTH",
+          "RANGE",
+          "REQUIRED",
+          "STATE",
+          "TYPE"
+        ],
+        "caseContracts": [
+          {
+            "case": "valid-control",
+            "dimension": "STATE",
+            "expectedDecision": "ACCEPTED",
+            "expectedEffects": 1
+          },
+          {
+            "case": "required",
+            "dimension": "REQUIRED",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "type",
+            "dimension": "TYPE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "length",
+            "dimension": "LENGTH",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "range",
+            "dimension": "RANGE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "state",
+            "dimension": "STATE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          }
+        ]
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-6bd3dd8a-1bf0-4491-9f32-864e43cc2896",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-08",
+      "ruleVersion": "1.7.0",
+      "profile": "request-replay-boundary@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "9ed27b29a62b0a7dcececce72564d73ec39acd7c",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "fixture://synthetic-discrepancy/SS-04-01-08",
+      "collectedAt": "2026-12-04T02:35:17.905030Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:17.917591900Z",
+      "status": "HIT",
+      "reason": "窗口 REPLAY 的实际副作用 2 次超出允许范围",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "fixture://synthetic-discrepancy/SS-04-01-08",
+        "jobId": "boundary-9ed27b29a62b",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "current": {
+          "runRef": "fixture://synthetic-discrepancy/SS-04-01-08",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "fixture://synthetic-discrepancy/replay",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/9ed27b29a62b0a7dcececce72564d73ec39acd7c/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "resourceOperationRef": "contract://fixture/create-one-draft",
+        "deduplicationKeyRef": "contract://fixture/operation-key",
+        "replayWindowMs": 60000,
+        "hasRateLimit": true,
+        "rateWindowMs": 60000,
+        "maximumEffects": 2,
+        "rateScopeRef": "contract://fixture/per-draft-scope",
+        "expectedLimitDecision": "REJECTED"
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": true,
+        "uncoveredCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-6932b21e-ca40-4178-9ede-471bebd6a846",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "request-input-validation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+      "collectedAt": "2026-12-04T02:35:19.201114Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:19.219427800Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整的隔离观察 [state]",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+        "jobId": "boundary-cf5c2e25621d",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/required",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/type",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/length",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/range",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/state",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "current": {
+          "runRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/required",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/type",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/length",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/range",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "schemaRef": "contract://fixture/draft-schema",
+        "boundaryRef": "contract://fixture/draft-input",
+        "validationDimensions": [
+          "LENGTH",
+          "RANGE",
+          "REQUIRED",
+          "STATE",
+          "TYPE"
+        ],
+        "caseContracts": [
+          {
+            "case": "valid-control",
+            "dimension": "STATE",
+            "expectedDecision": "ACCEPTED",
+            "expectedEffects": 1
+          },
+          {
+            "case": "required",
+            "dimension": "REQUIRED",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "type",
+            "dimension": "TYPE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "length",
+            "dimension": "LENGTH",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "range",
+            "dimension": "RANGE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "state",
+            "dimension": "STATE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          }
+        ]
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": false,
+        "uncoveredCases": [
+          "state"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-25fdff69-7838-4b82-afb3-e0919a860179",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-08",
+      "ruleVersion": "1.7.0",
+      "profile": "request-replay-boundary@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+      "collectedAt": "2026-12-04T02:35:19.219427Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:19.235244200Z",
+      "status": "NOT_COVERED",
+      "reason": "缺少完整的隔离观察 [RATE_LIMIT]",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+        "jobId": "boundary-cf5c2e25621d",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "current": {
+          "runRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            }
+          ]
+        },
+        "resourceOperationRef": "contract://fixture/create-one-draft",
+        "deduplicationKeyRef": "contract://fixture/operation-key",
+        "replayWindowMs": 60000,
+        "hasRateLimit": true,
+        "rateWindowMs": 60000,
+        "maximumEffects": 2,
+        "rateScopeRef": "contract://fixture/per-draft-scope",
+        "expectedLimitDecision": "REJECTED"
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": false,
+        "uncoveredCases": [
+          "RATE_LIMIT"
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence-893a619f-24f4-4e60-a794-e43cbdee9941",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-04",
+      "ruleVersion": "1.7.0",
+      "profile": "request-input-validation@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+      "collectedAt": "2026-12-04T02:35:19.651681Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:19.669162700Z",
+      "status": "PASS",
+      "reason": "合法输入和已登记的无效边界符合响应与副作用契约",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+        "jobId": "boundary-cf5c2e25621d",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/required",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/type",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/length",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/range",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/state",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "current": {
+          "runRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/schema",
+          "cases": [
+            {
+              "case": "valid-control",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/valid-control",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/valid-control",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "ACCEPTED",
+              "effectsBefore": 0,
+              "effectsAfter": 1
+            },
+            {
+              "case": "required",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/required",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/required",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "type",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/type",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/type",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "length",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/length",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/length",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "range",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/range",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/range",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            },
+            {
+              "case": "state",
+              "responseRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/state",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/state",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "observedDecision": "REJECTED",
+              "effectsBefore": 0,
+              "effectsAfter": 0
+            }
+          ]
+        },
+        "schemaRef": "contract://fixture/draft-schema",
+        "boundaryRef": "contract://fixture/draft-input",
+        "validationDimensions": [
+          "LENGTH",
+          "RANGE",
+          "REQUIRED",
+          "STATE",
+          "TYPE"
+        ],
+        "caseContracts": [
+          {
+            "case": "valid-control",
+            "dimension": "STATE",
+            "expectedDecision": "ACCEPTED",
+            "expectedEffects": 1
+          },
+          {
+            "case": "required",
+            "dimension": "REQUIRED",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "type",
+            "dimension": "TYPE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "length",
+            "dimension": "LENGTH",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "range",
+            "dimension": "RANGE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          },
+          {
+            "case": "state",
+            "dimension": "STATE",
+            "expectedDecision": "REJECTED",
+            "expectedEffects": 0
+          }
+        ]
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": false,
+        "uncoveredCases": []
+      }
+    },
+    {
+      "evidenceId": "evidence-8ec9d484-6e53-49b2-bc6c-27551722d592",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-04-01-08",
+      "ruleVersion": "1.7.0",
+      "profile": "request-replay-boundary@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "cf5c2e25621d27787f370460b2bce32a43baf952",
+      "environment": "controlled-request-boundary",
+      "subjectPath": "app-web/src/main/resources/request-contract.json",
+      "target": "draft-creation",
+      "comparisonGroup": "5bda73271ae226a342fc527e5a16898b6e7312669f9778d7318fa979959acac1",
+      "sourceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+      "collectedAt": "2026-12-04T02:35:19.669162Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T02:35:19.685915Z",
+      "status": "PASS",
+      "reason": "已登记的重复请求及限额测试均符合实际副作用契约",
+      "material": {
+        "testCase": "draft-creation",
+        "artifact": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+        "jobId": "boundary-cf5c2e25621d",
+        "scenario": "isolated synthetic drafts",
+        "inputBoundary": "draft state and repeated saves",
+        "assertion": "actual responses and draft count",
+        "operationContractRef": "contract://fixture/draft-creation",
+        "baseline": {
+          "runRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/0ecf82d380d6fce3e4fc2a60ac51eac03575964e/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "current": {
+          "runRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/repeat",
+          "cases": [
+            {
+              "case": "REPLAY",
+              "responseTraceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/REPLAY",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/REPLAY",
+              "operationScopeRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/operation/REPLAY",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 1,
+              "effectsBefore": 0,
+              "effectsAfter": 1,
+              "observedLimitDecision": null
+            },
+            {
+              "case": "RATE_LIMIT",
+              "responseTraceRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/response/RATE_LIMIT",
+              "stateObservationRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/state/RATE_LIMIT",
+              "operationScopeRef": "ci://request-boundary/cf5c2e25621d27787f370460b2bce32a43baf952/operation/RATE_LIMIT",
+              "isolationVerified": true,
+              "observationComplete": true,
+              "samePolicyScope": true,
+              "controlAccepted": true,
+              "elapsedMs": 0,
+              "attempts": 3,
+              "operationKeyCount": 3,
+              "effectsBefore": 0,
+              "effectsAfter": 2,
+              "observedLimitDecision": "REJECTED"
+            }
+          ]
+        },
+        "resourceOperationRef": "contract://fixture/create-one-draft",
+        "deduplicationKeyRef": "contract://fixture/operation-key",
+        "replayWindowMs": 60000,
+        "hasRateLimit": true,
+        "rateWindowMs": 60000,
+        "maximumEffects": 2,
+        "rateScopeRef": "contract://fixture/per-draft-scope",
+        "expectedLimitDecision": "REJECTED"
+      },
+      "comparisonBaseSha": "0ecf82d380d6fce3e4fc2a60ac51eac03575964e",
+      "assessmentFacts": {
+        "baselineComplete": true,
+        "newViolation": false,
+        "uncoveredCases": []
+      }
+    }
+  ],
+  "missingObservationRun": "run-2f902036-7abc-4638-bfa0-f004c70e1eea"
+}

@@ -500,6 +500,16 @@ EVIDENCE_PROFILES = {
         "coverageBoundary": "核对客户端已经观察到的允许目标、拒绝响应、安全默认位置和完整跳转链。协议、主机、端口和路径前缀均参与判定。待办由同范围的 SS-01-10-10 统一派发。",
         "verification": "一并发布 SS-01-10-10，使用 target-policy、application-policy 或 deployment-policy 范围，提交基准与待审的受控客户端报告。",
     },
+    "SS-04-01-04": {
+        "evidenceProfile": "request-input-validation@1",
+        "coverageBoundary": "按请求 schema 和登记校验维度比较合法样例及无效边界的实际响应和副作用。缺少隔离观测或未知业务结果时保留未覆盖。",
+        "verification": "提交同一固定提交对、请求边界与业务场景的 CI 响应及状态观察。",
+    },
+    "SS-04-01-08": {
+        "evidenceProfile": "request-replay-boundary@1",
+        "coverageBoundary": "按已登记的操作范围、同一幂等键及窗口核对真实副作用。配置限额时同时核验超限窗口。",
+        "verification": "在隔离环境运行同业务请求重放及登记的限额测试，收集响应和业务状态。",
+    },
     "SS-02-01-03": {
         "evidenceProfile": "success-response-code@1",
         "summary": "按业务响应契约观察成功路径的字符串 00000、允许省略的字段和错误路径的实际值。",

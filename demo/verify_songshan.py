@@ -54,6 +54,7 @@ import library_dependency_fixture
 import platform_dependency_fixture
 import http_routing_fixture
 import redirect_policy_fixture
+import request_boundary_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2063,6 +2064,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             redirect_policy_fixture.verify_redirect_policy(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-request-boundary-") as directory:
+        app = Cloud(Path(directory), initializer=request_boundary_fixture.initialize)
+        try:
+            app.start()
+            request_boundary_fixture.verify_request_boundary(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

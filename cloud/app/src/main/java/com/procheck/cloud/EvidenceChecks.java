@@ -84,6 +84,8 @@ final class EvidenceChecks {
             Map.entry("library-dependency-compatibility@1", new Profile("REVIEW", "REVIEWER", "library", LibraryDependencyCompatibilityEvidence::assess)),
             Map.entry("platform-dependency-selection@1", new Profile("REVIEW", "REVIEWER", "buildTarget", true, PlatformDependencyEvidence::assess)),
             Map.entry("http-routing-contract@1", new Profile("REVIEW", "REVIEWER", "routingScope", true, HttpRoutingEvidence::assess)),
+            Map.entry("request-input-validation@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, RequestContractEvidence::inputValidation)),
+            Map.entry("request-replay-boundary@1", new Profile("TEST", "EVIDENCE_CI", "testCase", true, RequestContractEvidence::duplicateRequests)),
             Map.entry("api-enum-compatibility@1", new Profile("TEST", "EVIDENCE_CI", "apiMethod", true,
                     com.procheck.engine.JavaApiEnumReturn.HIT_PREFIX, ApiEnumCompatibilityEvidence::assess)),
             Map.entry("maven-reactor-versions@1", new Profile("ENVIRONMENT", "EVIDENCE_ENVIRONMENT", "buildTarget", true,

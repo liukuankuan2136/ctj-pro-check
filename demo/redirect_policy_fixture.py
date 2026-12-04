@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from http.client import HTTPSConnection
 import json
 import socket
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from http_routing_fixture import Handler, MODULE, OWNER, PUBLIC_HOST, proxy_context, serve
 from init import commit, git, write
@@ -43,7 +43,7 @@ def observe(tls, revision):
     class SafeRoutes(Handler):
         def do_GET(self):
             outcomes = {"/test/allowed": (302, ALLOWED), "/test/path-boundary": (403, None),
-                        "/test/host-boundary": (302, DEFAULT), "/test/protocol-boundary": (400, None),
+                        "/test/host-boundary": (302, "/home"), "/test/protocol-boundary": (400, None),
                         "/guide/install": (200, None), "/home": (200, None)}
             status, location = outcomes.get(self.path, (404, None))
             self.reply(status, b"controlled fixture", location)
@@ -63,12 +63,13 @@ def observe(tls, revision):
     with serve(SafeRoutes, server_tls) as port:
         for case, destination in CASES.items():
             status, location = fetch(port, "/test/" + case)
+            final = urljoin(ORIGIN, location) if location is not None else None
             if location is not None:
-                require(location in {DEFAULT, ALLOWED}, location)
-                final_status, following = fetch(port, urlsplit(location).path)
+                require(final in {DEFAULT, ALLOWED}, final)
+                final_status, following = fetch(port, urlsplit(final).path)
                 require(final_status == 200 and following is None, (final_status, following))
             results.append({"case": case, "requestedTarget": destination, "traceRef": ref + "/" + case, "chainComplete": True,
-                            "initialStatus": status, "locations": [location] if location else [], "finalTarget": location})
+                            "initialStatus": status, "locations": [location] if location else [], "finalTarget": final})
     return {"clientRunRef": ref, "cases": results}
 
 
@@ -86,7 +87,7 @@ def verify_redirect_policy(app, binding, preview, record_batch, examples=None):
     def report(revision, candidate):
         return {"routingScope": TARGET, "routeContractRef": "contract://redirect/approved-guides", "routingReviewRef": "review://redirect/" + revision,
                 "targetPolicy": {"policyRef": "policy://guides/allow-https-guide", "allowedTargets": [{"pathPrefixUrl": ORIGIN + "/guide"}],
-                                 "safeFallback": DEFAULT, "safeFallbackRef": "policy://guides/safe-home",
+                                 "clientOrigin": ORIGIN, "safeFallback": "/home", "safeFallbackRef": "policy://guides/safe-home",
                                  "baseline": baseline, "current": candidate}}
 
     def submit(revision, material, source, expected=201, token=None, **overrides):
