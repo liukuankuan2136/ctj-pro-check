@@ -100,3 +100,11 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 设置 `PROCHECK_GITLAB_INSTANCE` 为可信 HTTPS GitLab 根地址，`PROCHECK_GITLAB_API_TOKEN` 为可读取目标 MR 元数据的凭据，`PROCHECK_GITLAB_WEBHOOK_TOKEN` 与项目 webhook 的密钥一致。事件使用 `X-Gitlab-Token` 和 `X-Gitlab-Event: Merge Request Hook`。按登记的实例与项目定位仓库，串行从上游读取 MR 的 `diff_refs.base_sha` 与 `diff_refs.head_sha` 后入队。对象由配置的本地 Git 镜像提供，运维需在事件入队前同步目标项目和相关 fork MR 对象。扫描器按对象读取源码，Git 镜像无需检出被审分支。
 
 现场需要核对真实 webhook、fork MR 的对象同步及权限、公司身份源与已验证邮件映射、HTTPS 部署、真实仓库的模块技术栈和团队策略。本地测试使用受控 webhook 和实际 Git 对象。
+
+## 凭证下载接口变更预警
+
+在「产品与规则」为 EVASP 后端仓库的目标分支添加 `API-01.voucher-download-change`，选择整分支范围并发布，覆盖下载接口涉及的各模块。GitLab MR 进入审查后，在「合并请求与运行」的运行明细查看「接口变更预警」。同一接口的多处变化集中展示，响应字段类型变化同时展示前后声明。
+
+监控范围来自打包进 JAR 的[接口契约草案](../docs/接口契约/电子凭证接口契约草案.yml)。代码路径或监控符号随接口迁移时，更新契约版本和规则目录对应版本。首次实现使用版本 1。预警表示登记的代码改变，字段业务口径仍可按票种验证。SVN 脚本、调用方影响和模型分析属于后续接入范围。
+
+构建后执行 `python demo/verify_interface_impact.py`，使用真实的临时 Git 提交核验规则发布、Webhook 触发、变更证据、去重和历史结果。[检测器结构图](../docs/接口契约/凭证下载变更预警结构图.html)

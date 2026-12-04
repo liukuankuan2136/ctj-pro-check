@@ -1,0 +1,182 @@
+# 评审草案。首版根据 MR 代码变更触发预警，验证项供预警后的人工核验使用。
+formatVersion: 1
+status: draft
+source:
+  product: 电子凭证应用子平台
+  repository: evcsp-be
+  commit: d0afd7ad138d723c8d2f14f3a5999d111dca5b0c
+  pathBase: server Git 仓库根目录
+
+interfaces:
+  - id: evasp.voucher.download-by-id
+    version: 1
+    title: 按凭证 ID 下载文件或结构化数据
+    endpoint:
+      method: POST
+      path: /api/external/downLoadFileByVouId
+    alertTriggers:
+      - id: DOWNLOAD-CODE-CHANGE
+        type: mr-code-change
+        enabled: true
+        scope: codeWatch
+        condition: MR 的 base/head 间，任一监控项的相关代码有变化即触发预警
+        comparison: 类级监控比较类内代码，方法级监控包含方法声明、注解和方法体。路由基路径也纳入比较。仅注释和空白变化不算逻辑改动。
+        responseModelComparison: 响应模型字段新增、删除、改名、改类型，或影响序列化的注解及访问方法变化时，按对应响应位置预警。能提取字段差异时展示变更前后字段。
+        report:
+          - 接口 ID、MR 和 base/head 提交
+          - 命中的文件、符号与变更位置
+          - 可从代码确定的影响环节和凭证类型
+          - 凭证类型无法确定时标为待核验
+      - id: DOWNLOAD-MAPPING-SCRIPT-CHANGE
+        type: svn-db-script-change
+        enabled: false
+        scope: E_VOUCHER_UNIFORM_FIELDS
+        condition: 后续接入时比较 SVN 脚本并按票种、主表或明细、目标字段和取值表达式识别映射变化
+    # 触发器产出预警，同一 MR 的多个命中可汇总到同一接口下。
+    # 下面的验证项用于说明影响，验证结果不作为首版预警的触发条件。
+    shape:
+      request:
+        vouId: { type: string, required: true, nonBlank: true }
+        filter: { type: integer, required: true, documentedValues: [1, 2, 3] }
+      response:
+        wrapper: Result
+        dataModel: EVoucherFileVO
+        trackedFields:
+          data.files: array
+          'data.files[].fileBase64': string
+          data.jsonData: string
+          data.secretKey: object
+    businessPayload:
+      field: data.jsonData
+      modelBeforeEncryption: VoucherInfoExternalVO
+      presentForFilter: [2, 3]
+      representation: 加密字符串，解密后解析为 JSON 对象
+      typeField: vouType
+      contentPath: vouContent
+      # 字段路径以解密后的 JSON 对象为根。按凭证类型、有效映射和样例验证。
+      profiles:
+        - vouType: '1801'
+          title: 数电票（增值税发票）专用发票
+          observedPath: 按凭证类型执行统一字段转换
+          fieldsToConfirm:
+            - path: vouContent.total
+              proposedMeaning: 价税合计
+              jsonType: 待样例确认
+              applicability: 以试点使用的有效字段映射和该票种的测试样例为准
+              sample:
+                kind: 合成业务样例
+                input: 不含税金额 100.00，税额 13.00，价税合计 113.00
+                expectedBusinessValue: 价税合计 113.00
+        - vouType: '3000'
+          title: 国库集中支付电子凭证
+          observedPath: 跳过统一字段转换，沿用详情查询得到的凭证内容
+          fieldsToConfirm: []
+          pending: 用该票种的真实格式样例确定字段路径、类型和业务含义
+      mapping:
+        database: E_VOUCHER_UNIFORM_FIELDS 按凭证类型和表类型保存目标统一字段与原始取值路径或表达式
+        java: 负责选择转换路径、执行映射及格式和类型处理。3000 在详情接口跳过统一字段转换。
+        whenMappingUnavailable: 代码变更照常预警，具体字段含义或变化范围待核验
+    codeWatch:
+      - file: evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/EVoucherController.java
+        symbol: EVoucherController#queryFileByVouId
+        observation: 入口路由、请求校验和响应封装
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/dto/EVoucherFileQueryDTO.java
+        symbol: EVoucherFileQueryDTO
+        observation: 凭证 ID 和下载模式的请求结构
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/vo/EVoucherFileVO.java
+        symbol: EVoucherFileVO
+        responseLocation: data
+        observation: 下载响应结构及加密字段
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/entity/EncryptFileInfo.java
+        symbol: EncryptFileInfo
+        responseLocation: data.files 的条目
+        observation: 下载文件列表的条目结构
+      - file: evasp/evasp-external/evasp-filesecert/src/main/java/com/ctjsoft/evasp/filesecret/entity/FileSecretKey.java
+        symbol: FileSecretKey
+        responseLocation: data.secretKey
+        observation: 响应的密钥封装结构
+      - file: evasp/evasp-external/evasp-filesecert/src/main/java/com/ctjsoft/evasp/filesecret/service/FileSecretKeyService.java
+        symbol: FileSecretKeyService
+        observation: 密钥生成、封装及返回内容加密
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java
+        symbol: EVoucherService#queryFileByVouId
+        observation: 下载请求进入凭证处理逻辑
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java
+        symbol: EVoucherService#processVoucher
+        observation: 文件与结构化数据按 filter 分支填充，返回对应的密钥信息
+      - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java
+        symbol: EVoucherService#getVoucherInfo
+        observation: 按凭证 ID 和接入单位查询允许下载的记录
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/vo/VoucherInfoVO.java
+        symbol: VoucherInfoVO
+        observation: 提供复制到外部凭证明细的来源字段
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/vo/VoucherInfoExternalVO.java
+        symbol: VoucherInfoExternalVO
+        responseLocation: data.jsonData 解密后的 JSON 对象
+        observation: 该类直接序列化后加密。vouType、状态等固定字段由该类声明，vouContent 是运行时组装的 Map。
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/api/impl/VoucherInfoApiServiceImpl.java
+        symbol: VoucherInfoApiServiceImpl#queryEvoucherDetial
+        observation: 下载入口要求转换统一字段，3000 单独跳过这一转换
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/impl/VoucherInfoServiceImpl.java
+        symbol: VoucherInfoServiceImpl#queryEvoucherDetial
+        observation: 查询凭证详情并读取存储的凭证内容
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/impl/VoucherContentServiceImpl.java
+        symbol: VoucherContentServiceImpl#getVoucherContent
+        observation: 读取和解码存储的凭证内容
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/utils/field/VoucherFieldUniformUtil.java
+        symbol: VoucherFieldUniformUtil
+        observation: 执行按票种的字段映射，组装主表和明细，并转换格式
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/common/constant/VoucherFieldUniformConfig.java
+        symbol: VoucherFieldUniformConfig#convertDataType
+        observation: Java 中的字段类型转换
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/field/impl/VoucherFieldUniformServiceImpl.java
+        symbol: VoucherFieldUniformServiceImpl#getUniformFields
+        observation: 按凭证类型和主表或明细类型读取字段映射
+      - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/dao/field/entity/VoucherFieldUniform.java
+        symbol: VoucherFieldUniform
+        observation: 映射表及配置字段定义
+    assertions:
+      - id: DOWNLOAD-MODE-01
+        title: 下载模式决定返回内容
+        selectionField: filter
+        expectation:
+          - value: 1
+            includes: [data.files, data.secretKey]
+            omitsContent: [data.jsonData]
+          - value: 2
+            includes: [data.jsonData, data.secretKey]
+            omitsContent: [data.files]
+          - value: 3
+            includes: [data.files, data.jsonData, data.secretKey]
+        verification:
+          type: contract-test
+          caseId: voucher-download-modes
+          describe: 用同一张有可下载文件和结构化数据的测试凭证分别请求三种模式，检查实际响应。omitsContent 表示不返回对应内容，字段缺省或为 null 均视为无内容。
+        reportChangeWhen: 同一 filter 的返回内容发生变化，或某个模式的既有请求不再被接受
+      - id: DOWNLOAD-DECRYPT-01
+        title: 返回内容可以按现有技术约定解密
+        expectation: 使用返回的密钥信息解密所请求的内容。文件解密后与样例文件一致，结构化数据解密后可解析并按票种验证。
+        verification:
+          type: contract-test
+          caseId: voucher-download-decrypt
+          describe: 用合成凭证、测试密钥和固定解密样例核对文件与结构化数据。
+        reportChangeWhen: 文件编码、密钥封装或解密约定变化
+      - id: DOWNLOAD-PAYLOAD-SHAPE-01
+        title: 各票种的结构化数据格式
+        expectation: 在 filter 为 2 或 3 时，按有效票种样例核对字段路径、JSON 类型、枚举、精度和空值约定
+        verification:
+          type: contract-test
+          caseId: voucher-download-payload-shape-by-type
+          describe: 对比 VoucherInfoExternalVO 以核对解密后的固定字段。对 vouContent 用同一输入分别请求基准版本和待审版本，解密后按 vouType 比较实际字段，并记录代码、映射和样例版本。
+        reportChangeWhen: 同票种字段被移除、改名、改类型、改变取值范围，或改变空值表现
+      - id: DOWNLOAD-PAYLOAD-MEANING-01
+        title: 同名同类型的字段仍具备约定的业务含义
+        expectation: 按票种和有效映射核对取值来源、计算口径和特殊值含义
+        verification:
+          type: business-contract-test
+          caseId: voucher-download-payload-meaning-by-type
+          describe: 采用能区分业务口径的样例。例如 1801 的不含税金额是 100.00，价税合计是 113.00。若有效映射确认 total 表示价税合计，预期应对应 113.00。可先用代码变化定位取值来源，再用解密后的样例验证。
+        reportChangeWhen: 同票种字段的名称和类型保持一致，但来源、计算口径、条件或特殊值含义改变
+    toConfirm:
+      - 用脱敏样例核对未选中的内容在现有响应中是缺省还是 null。
+      - 按票种补充有效映射和响应样例，供预警后验证字段类型、金额口径、空值和特殊值。

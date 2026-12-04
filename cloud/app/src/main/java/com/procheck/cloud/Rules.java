@@ -81,7 +81,9 @@ final class Rules {
     private void seed(Repo repo) {
         db.atomic(() -> {
             if (currentId(repo, "main") != null) return null;
-            var bindings = catalog.values().stream().filter(d -> !"BUSINESS".equals(d.get("source"))).map(d -> {
+            var bindings = catalog.values().stream()
+                    .filter(d -> !"BUSINESS".equals(d.get("source")) && !"INTERFACE_IMPACT".equals(d.get("source")))
+                    .map(d -> {
                 var defaults = map("forbiddenPrefixes", List.of("com.example.shared.internal"), "publicEntry", "com.example.shared.DateUtils");
                 Map<String, Object> params = map();
                 Map<String, Object> definitions = object(d.get("parameters"));

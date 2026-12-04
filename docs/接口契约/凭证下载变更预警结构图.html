@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凭证下载变更预警 · 代码结构</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f7f6; color: #182b31; font: 15px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+  header { background: #103d3d; color: #edf8f3; padding: 30px 0 33px; }
+  header p { color: #cae1da; margin: 6px 0 0; }
+  h1 { margin: 0; font-size: clamp(25px, 4vw, 37px); line-height: 1.25; }
+  code { font: 0.88em Consolas, monospace; overflow-wrap: anywhere; }
+  main { padding: 24px 0 30px; }
+  h2 { font-size: 20px; margin: 0 0 9px; }
+  .flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: stretch; }
+  .card { padding: 14px 16px; border: 1px solid #c0d3cb; border-radius: 9px; background: #fff; min-width: 0; }
+  .card strong { color: #14564e; display: block; margin-bottom: 5px; }
+  .card p { margin: 0; color: #384e53; }
+  .card a { color: #14564e; }
+  .arrow { display: grid; place-items: center; color: #316d67; font-size: 20px; }
+  .down { text-align: right; margin-right: 15%; color: #316d67; }
+  .config { margin-bottom: 17px; background: #e6f2ec; }
+  .report { margin-top: 24px; }
+  dl { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; margin: 0; gap: 7px 15px; }
+  dt { font-weight: 650; }
+  dd { margin: 0; }
+  .hint { color: #486269; margin: 13px 0 0; }
+  @media (max-width: 700px) {
+    .flow { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+    .down { text-align: center; margin: 0; }
+    dl { grid-template-columns: 1fr; }
+    dd { margin-bottom: 7px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>凭证下载变更预警 · 代码结构</h1><p>Pro Check 在 MR 运行中检查 <code>POST /api/external/downLoadFileByVouId</code> 的登记代码。</p></div></header>
+<main class="wrap">
+<section aria-labelledby="inputs">
+<h2 id="inputs">执行入口与输入</h2>
+<div class="card config"><strong><a href="电子凭证接口契约草案.yml">接口契约 YAML</a> → <a href="../../cloud/app/src/main/java/com/procheck/cloud/InterfaceImpactConfig.java"><code>InterfaceImpactConfig</code></a></strong><p>加载接口 ID、契约版本、<code>mr-code-change</code> 触发条件和监控清单。<a href="../../cloud/app/src/main/resources/rules/catalog.json">规则目录</a>提供 <code>API-01.voucher-download-change</code>，由仓库管理员选分支发布。</p></div>
+<div class="flow">
+  <div class="card"><strong>GitLab MR</strong><p><a href="../../cloud/app/src/main/java/com/procheck/cloud/GitLab.java"><code>GitLab</code></a> 读取 MR 的 <code>base/head</code>。</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="card"><strong>运行和快照</strong><p><a href="../../cloud/app/src/main/java/com/procheck/cloud/Runs.java"><code>Runs</code></a> 按已发布规则实例化运行计划，<code>GitSnapshot</code> 只读对应提交的文件和差异。</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="card"><strong>检测器策略</strong><p><a href="../../review-engine/java-static/src/main/java/com/procheck/engine/InterfaceChangeDetector.java"><code>InterfaceChangeDetector</code></a> 支持现有的 <code>Review.Detector</code> 输入输出接口。</p></div>
+</div>
+</section>
+<section class="report" aria-labelledby="report">
+<h2 id="report">比较、保存和展示</h2>
+<div class="flow">
+  <div class="card"><strong>比较 Java 结构</strong><p>监控项与 Git 差异匹配后，用 <code>JavaSource</code> 比较类和方法。响应模型补充前后字段声明。</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="card"><strong>保存预警和证据</strong><p>生成 <code>interfaceAlerts</code> 并入本次运行结果。保留提交、符号、行位置和契约版本。</p></div>
+  <div class="arrow" aria-hidden="true">→</div>
+  <div class="card"><strong>MR 运行明细</strong><p><a href="../../cloud/app/src/main/resources/static/app.js"><code>showInterfaceAlerts</code></a> 按接口归组并显示风险线索，评审人可核查具体改动。</p></div>
+</div>
+</section>
+<section class="report" aria-labelledby="signals">
+<h2 id="signals">代码位置与报告含义</h2>
+<div class="card"><dl>
+  <dt>外层响应</dt><dd><code>EVoucherFileVO</code> 的变更归在 <code>data</code>。</dd>
+  <dt>解密后响应</dt><dd><code>VoucherInfoExternalVO</code> 的字段变化显示前后声明。</dd>
+  <dt>业务内容</dt><dd>统一字段转换、凭证详情和 <code>vouContent</code> 组装逻辑有变更时列出命中位置。实际票种和金额口径通过样例核验。</dd>
+  <dt>证据不足</dt><dd>监控文件已变但无法解析或定位时，报告「待核验」。</dd>
+</dl></div>
+<p class="hint">试点使用显式监控清单。SVN 映射脚本触发器在契约中预留为关闭状态。</p>
+</section>
+</main>
+</body>
+</html>

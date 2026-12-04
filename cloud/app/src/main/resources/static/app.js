@@ -362,6 +362,7 @@ async function openRun(id) {
           item.headEvidenceIds.join("、"),item.reason])));
     }
   }
+  if (r.interfaceAlerts?.length) showInterfaceAlerts(r.interfaceAlerts, target);
   const deps=section("直接依赖变更",target);
   if (!r.dependencyChanges.length) deps.append(el("p","本次没有直接依赖变更。"));
   else deps.append(table(["变更","模块与位置","坐标","版本 / scope","版本依据","策略"],r.dependencyChanges.map(d=>[
@@ -375,6 +376,30 @@ async function openRun(id) {
     for(const hit of hits) showEvidence(hit,proof(hit.title+" · "+hit.ruleId,list));
   }
 }
+function showInterfaceAlerts(alerts, target) {
+  const panel = section("接口变更预警", target);
+  const groups = new Map();
+  for (const alert of alerts) {
+    if (!groups.has(alert.interfaceId)) groups.set(alert.interfaceId, []);
+    groups.get(alert.interfaceId).push(alert);
+  }
+  const location = (evidence, path, changedLine) =>
+    [evidence?.path ?? path, changedLine ?? evidence?.startLine].filter(Boolean).join(":");
+  for (const items of groups.values()) {
+    const first = items[0];
+    const details = proof(first.operation + " · " + items.length + " 处", panel);
+    details.open = true;
+    details.append(metadata({"接口": first.interfaceId, "契约版本": first.contractVersion, "触发条件": first.triggerId}));
+    details.append(table(["结论", "变更对象", "关注点", "票种", "基准位置", "待审位置", "字段变化"], items.map(alert => [
+      alert.status, alert.symbol, [alert.scope, alert.responseLocation].filter(Boolean).join(" · "),
+      alert.voucherTypeStatus, location(alert.before, alert.oldPath, alert.oldChangedLine),
+      location(alert.after, alert.path, alert.newChangedLine),
+      (alert.fields ?? []).map(field => field.name + " " + (field.before ?? "—")
+        + " → " + (field.after ?? "—")).join("；")
+    ])));
+  }
+}
+
 function showEvidence(f, panel) {
   if (f.findingDisposition) panel.append(metadata({"派发状态":catalogLabel(f.findingDisposition),"待办":f.findingId}));
   for (const related of f.relatedRules ?? []) panel.append(el("p", related.ruleId + " · " + related.gap));
