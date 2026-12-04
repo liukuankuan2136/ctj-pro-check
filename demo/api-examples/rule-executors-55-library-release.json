@@ -1,0 +1,1217 @@
+{
+  "releasePreview": {
+    "effectiveRuleCount": 1,
+    "triggerableRuleCount": 1,
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "title": "内部库版本号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「内部库版本号」场景。",
+        "decision": "二方库版本号命名方式：主版本号.次版本号.修订号1）主版本号：产品方向改变，或者大规模 API 不兼容，或者架构不兼容升级。2） 次版本号：保持相对兼容性，增加主要功能特性，影响范围极小的 API 不兼容修改。3） 修订号：保持完全兼容性，修复 BUG、新增次要功能特性等。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对可解析的三段版本与经登记的首发项目。升级段位以已发布制品、发布说明、API 差异、影响范围和旧消费者测试为依据。",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "triggerCondition": "登记的二方库发布 POM 改动，或收到同一版本范围的兼容性测试报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "登记首发的 1.0.0 通过",
+          "四段版本命中，破坏公开 API 却只升修订号也命中"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "LIBRARY_RELEASE_TARGET",
+            "required": true
+          }
+        },
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "evidenceProfile": "maven-library-release@1",
+        "evidenceSubjectKind": "MAVEN_RELEASE_POM",
+        "moduleReadiness": [
+          {
+            "moduleKey": "app-web",
+            "canTrigger": true,
+            "applicability": "APPLICABLE",
+            "activationStatus": "EVIDENCE_READY",
+            "publishedBinding": true,
+            "enabled": true,
+            "reason": "已启用，分别执行源码检查和证据验证",
+            "recipientRole": "DEVELOPER",
+            "detectorAvailable": true,
+            "detectorId": "maven.library-release-version",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-mybatis",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.library-release-version",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "ledger-jdbc",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.library-release-version",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "shared-util",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.library-release-version",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          },
+          {
+            "moduleKey": "root",
+            "canTrigger": false,
+            "applicability": "APPLICABLE",
+            "activationStatus": "NOT_ENABLED",
+            "publishedBinding": false,
+            "enabled": false,
+            "reason": "未启用或未绑定到模块",
+            "recipientRole": null,
+            "detectorAvailable": true,
+            "detectorId": "maven.library-release-version",
+            "ruleVersion": "1.7.0",
+            "detectorVersion": "1"
+          }
+        ],
+        "activeModuleKeys": [
+          "app-web"
+        ],
+        "relatedRules": [],
+        "activationReason": "已配置可触发模块"
+      }
+    ],
+    "basedOnSnapshotId": "snapshot-4e0d67d1-6dd6-482d-ac0c-ab2e137b379d",
+    "currentSnapshotId": "snapshot-4e0d67d1-6dd6-482d-ac0c-ab2e137b379d",
+    "conflicts": []
+  },
+  "ruleSnapshot": {
+    "bindings": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "enabled": true,
+        "recipientRole": "DEVELOPER",
+        "parameters": {
+          "evidenceSubject": "app-web/pom.xml",
+          "evidenceEnvironment": "controlled-library-release-ci",
+          "evidenceTarget": "fixture.libs:service@1.0.0"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "title": "内部库版本号",
+        "category": "HANDBOOK",
+        "handbook": {
+          "version": "1.7.0",
+          "chapterNumber": 6,
+          "chapter": "工程结构",
+          "sectionCode": "6.02",
+          "section": "二方库依赖",
+          "level": "MANDATORY",
+          "page": 45,
+          "physicalPage": 48,
+          "parentRuleId": null
+        },
+        "capability": "AUTOMATED",
+        "evidenceKinds": [
+          "SOURCE",
+          "TEST"
+        ],
+        "applicability": "变更涉及依赖声明、仲裁结果与发布产物中的「内部库版本号」场景。",
+        "decision": "二方库版本号命名方式：主版本号.次版本号.修订号1）主版本号：产品方向改变，或者大规模 API 不兼容，或者架构不兼容升级。2） 次版本号：保持相对兼容性，增加主要功能特性，影响范围极小的 API 不兼容修改。3） 修订号：保持完全兼容性，修复 BUG、新增次要功能特性等。",
+        "evidenceRequirement": "主要材料为依赖声明、仲裁结果与发布产物。定位相关源码、语法树或静态配置，与原书条件及例外逐项比对。 构造满足前提的正反场景，记录目标版本、观察点、断言和结果。",
+        "coverageBoundary": "核对可解析的三段版本与经登记的首发项目。升级段位以已发布制品、发布说明、API 差异、影响范围和旧消费者测试为依据。",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "triggerCondition": "登记的二方库发布 POM 改动，或收到同一版本范围的兼容性测试报告",
+        "passCondition": "材料支持该条要求，且已按原书核对相关例外。",
+        "severity": "MAJOR",
+        "examples": [
+          "登记首发的 1.0.0 通过",
+          "四段版本命中，破坏公开 API 却只升修订号也命中"
+        ],
+        "parameters": {
+          "evidenceEnvironment": {
+            "type": "TEXT",
+            "required": true
+          },
+          "evidenceSubject": {
+            "type": "POM_PATH",
+            "required": true
+          },
+          "evidenceTarget": {
+            "type": "LIBRARY_RELEASE_TARGET",
+            "required": true
+          }
+        },
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "evidenceProfile": "maven-library-release@1",
+        "evidenceSubjectKind": "MAVEN_RELEASE_POM"
+      }
+    ],
+    "modules": [
+      {
+        "moduleKey": "app-web",
+        "pathPrefix": "app-web",
+        "stacks": [
+          "SPRING_MVC"
+        ]
+      },
+      {
+        "moduleKey": "ledger-mybatis",
+        "pathPrefix": "ledger-mybatis",
+        "stacks": [
+          "MYBATIS_INTERFACE"
+        ]
+      },
+      {
+        "moduleKey": "ledger-jdbc",
+        "pathPrefix": "ledger-jdbc",
+        "stacks": [
+          "H2",
+          "JDBC"
+        ]
+      },
+      {
+        "moduleKey": "shared-util",
+        "pathPrefix": "shared-util",
+        "stacks": [
+          "JAVA"
+        ]
+      },
+      {
+        "moduleKey": "root",
+        "pathPrefix": "",
+        "stacks": [
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+    "repositoryId": "repo-demo",
+    "targetBranch": "main",
+    "publishedBy": "demo-admin",
+    "publishedAt": "2026-12-04T01:07:00.452625400Z"
+  },
+  "firstRun": {
+    "runId": "run-1044bf03-b7e8-4ed8-9a42-fa71b708cfd5",
+    "baseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+    "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+    "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 1,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "f3bc1085b0d8f1c5aa4e69718f2fa86bd7f473f95306629fbac33400c194afda",
+        "title": "内部库版本号",
+        "description": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "evidence": [
+          {
+            "revision": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ccad0ec3603f154522424aa4f0a38a81cde57020a9c20a71471beccb54eeccd3",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+            "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+          ],
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f8115fd6-a249-4602-a3c6-ea13a46a0c18",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "f3bc1085b0d8f1c5aa4e69718f2fa86bd7f473f95306629fbac33400c194afda",
+        "title": "内部库版本号",
+        "description": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "evidence": [
+          {
+            "revision": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ccad0ec3603f154522424aa4f0a38a81cde57020a9c20a71471beccb54eeccd3",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+            "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+          ],
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f8115fd6-a249-4602-a3c6-ea13a46a0c18",
+        "findingDisposition": "CREATED",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "controlled-library-release-ci",
+        "target": "fixture.libs:service@1.0.0",
+        "status": "HIT",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+          "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+        ],
+        "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+        "assessmentFacts": {
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD"
+        }
+      }
+    ]
+  },
+  "rescan": {
+    "runId": "run-6239a6ea-783c-49b7-ae33-78bce0adac7a",
+    "baseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+    "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+    "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "HIT",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [
+      {
+        "ruleId": "SS-06-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "f3bc1085b0d8f1c5aa4e69718f2fa86bd7f473f95306629fbac33400c194afda",
+        "title": "内部库版本号",
+        "description": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "evidence": [
+          {
+            "revision": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ccad0ec3603f154522424aa4f0a38a81cde57020a9c20a71471beccb54eeccd3",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+            "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+          ],
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f8115fd6-a249-4602-a3c6-ea13a46a0c18",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "newHits": [
+      {
+        "ruleId": "SS-06-02-02",
+        "moduleKey": "app-web",
+        "subjectPath": "app-web/pom.xml",
+        "identity": "f3bc1085b0d8f1c5aa4e69718f2fa86bd7f473f95306629fbac33400c194afda",
+        "title": "内部库版本号",
+        "description": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+        "evidence": [
+          {
+            "revision": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+            "path": "app-web/pom.xml",
+            "startLine": 1,
+            "endLine": 1,
+            "symbol": null,
+            "fileDigest": "ccad0ec3603f154522424aa4f0a38a81cde57020a9c20a71471beccb54eeccd3",
+            "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+            "sourceUrl": null
+          }
+        ],
+        "causes": [],
+        "details": {
+          "evidenceIds": [
+            "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+            "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+          ],
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD",
+          "coverageAspect": "evidence"
+        },
+        "relatedRules": [],
+        "findingId": "finding-f8115fd6-a249-4602-a3c6-ea13a46a0c18",
+        "findingDisposition": "EXISTING",
+        "insufficientEvidenceReason": null,
+        "commitSha": null
+      }
+    ],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "controlled-library-release-ci",
+        "target": "fixture.libs:service@1.0.0",
+        "status": "HIT",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+          "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+        ],
+        "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+        "assessmentFacts": {
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "1.0.1",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": true,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "PATCH",
+          "apiImpact": "WIDESPREAD"
+        }
+      }
+    ]
+  },
+  "recheck": {
+    "runId": "run-aa368309-8f2a-4c8d-8a91-63c0a19a2a8a",
+    "baseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+    "headSha": "fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+    "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+    "status": "COMPLETE",
+    "executedRuleCount": 1,
+    "createdFindingCount": 0,
+    "coverage": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "已检查",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "source"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "status": "PASS",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 MAJOR",
+        "activationStatus": "EVIDENCE_READY",
+        "detectorExecuted": true,
+        "fingerprint": "5a41579c88be81427510197fba7df98e36d7437226c598ab7546db573512aa78",
+        "aspect": "evidence"
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-mybatis",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "ledger-jdbc",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "shared-util",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      },
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "detectorId": "maven.library-release-version",
+        "detectorVersion": "1",
+        "moduleKey": "root",
+        "path": null,
+        "status": "NOT_TRIGGERED",
+        "reason": "未启用或未绑定到模块",
+        "activationStatus": "NOT_ENABLED",
+        "detectorExecuted": false,
+        "fingerprint": null
+      }
+    ],
+    "rawHits": [],
+    "newHits": [],
+    "evidenceReviews": [
+      {
+        "ruleId": "SS-06-02-02",
+        "ruleVersion": "1.7.0",
+        "moduleKey": "app-web",
+        "path": "app-web/pom.xml",
+        "environment": "controlled-library-release-ci",
+        "target": "fixture.libs:service@1.0.0",
+        "status": "PASS",
+        "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 MAJOR",
+        "baselineEvidenceIds": [],
+        "headEvidenceIds": [
+          "evidence-1d6cd5f8-5cc2-42e8-921f-1eb4f3d39d93"
+        ],
+        "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+        "assessmentFacts": {
+          "releaseCoordinate": "fixture.libs:service",
+          "headVersion": "2.0.0",
+          "baseVersion": "1.0.0",
+          "baselineComplete": true,
+          "newViolation": false,
+          "expectedSegment": "MAJOR",
+          "observedSegment": "MAJOR",
+          "apiImpact": "WIDESPREAD"
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "findingId": "finding-f8115fd6-a249-4602-a3c6-ea13a46a0c18",
+      "repositoryId": "repo-demo",
+      "mrIid": 1,
+      "sourceBranch": "demo/review",
+      "targetBranch": "main",
+      "mrUrl": null,
+      "ruleIds": [
+        "SS-06-02-02"
+      ],
+      "ruleId": "SS-06-02-02",
+      "ruleVersion": "1.7.0",
+      "detectorId": "maven.library-release-version",
+      "detectorVersion": "1",
+      "moduleKey": "app-web",
+      "recipientRole": "DEVELOPER",
+      "firstSnapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+      "source": "STATIC",
+      "severity": "MAJOR",
+      "status": "RESOLVED",
+      "version": 4,
+      "feedbackPending": false,
+      "assigneeId": null,
+      "assignmentStatus": "PENDING",
+      "assignmentReason": "无法唯一追溯引入改动的提交",
+      "assignmentCommitSha": null,
+      "assignmentCommitShas": [],
+      "subjectPath": "app-web/pom.xml",
+      "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+      "runId": "run-6239a6ea-783c-49b7-ae33-78bce0adac7a",
+      "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+      "title": "内部库版本号",
+      "description": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+      "impact": "二方库版本号命名方式：主版本号.次版本号.修订号1）主版本号：产品方向改变，或者大规模 API 不兼容，或者架构不兼容升级。2） 次版本号：保持相对兼容性，增加主要功能特性，影响范围极小的 API 不兼容修改。3） 修订号：保持完全兼容性，修复 BUG、新增次要功能特性等。",
+      "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+      "evidence": [
+        {
+          "revision": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+          "path": "app-web/pom.xml",
+          "startLine": 1,
+          "endLine": 1,
+          "symbol": null,
+          "fileDigest": "ccad0ec3603f154522424aa4f0a38a81cde57020a9c20a71471beccb54eeccd3",
+          "anchorText": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">",
+          "sourceUrl": null
+        }
+      ],
+      "details": {
+        "evidenceIds": [
+          "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+          "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb"
+        ],
+        "releaseCoordinate": "fixture.libs:service",
+        "headVersion": "1.0.1",
+        "baseVersion": "1.0.0",
+        "baselineComplete": true,
+        "newViolation": true,
+        "expectedSegment": "MAJOR",
+        "observedSegment": "PATCH",
+        "apiImpact": "WIDESPREAD",
+        "coverageAspect": "evidence"
+      },
+      "insufficientEvidenceReason": null,
+      "resolvedRunId": "run-aa368309-8f2a-4c8d-8a91-63c0a19a2a8a",
+      "resolvedHeadSha": "fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+      "resolvedSnapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+      "history": [
+        {
+          "action": "DISCOVERED",
+          "actorName": "system",
+          "note": "无法唯一追溯引入改动的提交",
+          "fromStatus": null,
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-1044bf03-b7e8-4ed8-9a42-fa71b708cfd5",
+          "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+          "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+          "changedAt": "2026-12-04T01:07:03.573813600Z"
+        },
+        {
+          "action": "HIT_RECONFIRMED",
+          "actorName": "system",
+          "note": "当前提交仍命中",
+          "fromStatus": "OPEN",
+          "toStatus": "OPEN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-6239a6ea-783c-49b7-ae33-78bce0adac7a",
+          "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+          "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+          "changedAt": "2026-12-04T01:07:04.186066400Z"
+        },
+        {
+          "action": "HEAD_UPDATED",
+          "actorName": "system",
+          "note": "新的待审提交已进入检查",
+          "fromStatus": "OPEN",
+          "toStatus": "AWAITING_RESCAN",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-91b7ec18-583d-487a-b6af-b5fa77bff026",
+          "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+          "headSha": "fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+          "changedAt": "2026-12-04T01:07:04.533673100Z"
+        },
+        {
+          "action": "RECHECK_RESOLVED",
+          "actorName": "system",
+          "note": "原规则和问题范围已覆盖，当前提交不再命中",
+          "fromStatus": "AWAITING_RESCAN",
+          "toStatus": "RESOLVED",
+          "oldAssigneeId": null,
+          "newAssigneeId": null,
+          "runId": "run-aa368309-8f2a-4c8d-8a91-63c0a19a2a8a",
+          "snapshotId": "snapshot-a45d9c26-3eb8-4acd-a4b3-60e77f241c88",
+          "headSha": "fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+          "changedAt": "2026-12-04T01:07:06.003385800Z"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "evidenceId": "evidence-42edb781-3d8d-46ba-878e-1b3f34bc5908",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-02",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-library-release@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+      "environment": "controlled-library-release-ci",
+      "subjectPath": "app-web/pom.xml",
+      "target": "fixture.libs:service@1.0.0",
+      "comparisonGroup": "b0e6bf0364e6471dfaf2c2c8e44c59eeb7ec6b9d33ce502ec31d8af4bf963491",
+      "sourceRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469",
+      "collectedAt": "2026-12-04T01:07:02.485898Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:07:02.485898Z",
+      "status": "HIT",
+      "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+      "material": {
+        "releaseTarget": "fixture.libs:service@1.0.0",
+        "jobId": "compile-old-consumer",
+        "artifact": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469",
+        "scenario": "run published binary consumer against candidate",
+        "inputBoundary": "public consumer method signature",
+        "assertion": "linkage and released behavior",
+        "releaseNotesRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/notes",
+        "releaseHistoryRef": "artifact://fixture/service/1.0.0/history",
+        "previousArtifactRef": "artifact://fixture/service/1.0.0",
+        "baseline": {
+          "version": "1.0.0",
+          "matchesPublishedArtifact": true
+        },
+        "current": {
+          "version": "1.0.2",
+          "impactComplete": true,
+          "apiDiffRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/api-diff",
+          "impactAssessmentRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/impact",
+          "apiImpact": "WIDESPREAD",
+          "featureImpact": "MINOR_OR_FIX",
+          "productDirectionChanged": false,
+          "architectureIncompatible": false,
+          "consumerCases": [
+            {
+              "consumerCase": "greet public method",
+              "publishedOutcome": "PASS",
+              "candidateOutcome": "INCOMPATIBLE",
+              "observationRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/java-exit"
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+      "assessmentFacts": {
+        "releaseCoordinate": "fixture.libs:service",
+        "headVersion": "1.0.2",
+        "baseVersion": "1.0.0",
+        "baselineComplete": true,
+        "newViolation": true,
+        "expectedSegment": "MAJOR",
+        "observedSegment": "PATCH",
+        "apiImpact": "WIDESPREAD"
+      }
+    },
+    {
+      "evidenceId": "evidence-30d1b3e7-4874-438f-996b-6fa90f5011fb",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-02",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-library-release@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "f6ffb8401dee08967278b15920beb8ffa22b5469",
+      "environment": "controlled-library-release-ci",
+      "subjectPath": "app-web/pom.xml",
+      "target": "fixture.libs:service@1.0.0",
+      "comparisonGroup": "b0e6bf0364e6471dfaf2c2c8e44c59eeb7ec6b9d33ce502ec31d8af4bf963491",
+      "sourceRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469",
+      "collectedAt": "2026-12-04T01:07:03.052731Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:07:03.069726800Z",
+      "status": "HIT",
+      "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 PATCH",
+      "material": {
+        "releaseTarget": "fixture.libs:service@1.0.0",
+        "jobId": "compile-old-consumer",
+        "artifact": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469",
+        "scenario": "run published binary consumer against candidate",
+        "inputBoundary": "public consumer method signature",
+        "assertion": "linkage and released behavior",
+        "releaseNotesRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/notes",
+        "releaseHistoryRef": "artifact://fixture/service/1.0.0/history",
+        "previousArtifactRef": "artifact://fixture/service/1.0.0",
+        "baseline": {
+          "version": "1.0.0",
+          "matchesPublishedArtifact": true
+        },
+        "current": {
+          "version": "1.0.1",
+          "impactComplete": true,
+          "apiDiffRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/api-diff",
+          "impactAssessmentRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/impact",
+          "apiImpact": "WIDESPREAD",
+          "featureImpact": "MINOR_OR_FIX",
+          "productDirectionChanged": false,
+          "architectureIncompatible": false,
+          "consumerCases": [
+            {
+              "consumerCase": "greet public method",
+              "publishedOutcome": "PASS",
+              "candidateOutcome": "INCOMPATIBLE",
+              "observationRef": "ci://library-compatibility/f6ffb8401dee08967278b15920beb8ffa22b5469/java-exit"
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+      "assessmentFacts": {
+        "releaseCoordinate": "fixture.libs:service",
+        "headVersion": "1.0.1",
+        "baseVersion": "1.0.0",
+        "baselineComplete": true,
+        "newViolation": true,
+        "expectedSegment": "MAJOR",
+        "observedSegment": "PATCH",
+        "apiImpact": "WIDESPREAD"
+      }
+    },
+    {
+      "evidenceId": "evidence-1d6cd5f8-5cc2-42e8-921f-1eb4f3d39d93",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-02",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-library-release@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+      "environment": "controlled-library-release-ci",
+      "subjectPath": "app-web/pom.xml",
+      "target": "fixture.libs:service@1.0.0",
+      "comparisonGroup": "b0e6bf0364e6471dfaf2c2c8e44c59eeb7ec6b9d33ce502ec31d8af4bf963491",
+      "sourceRef": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+      "collectedAt": "2026-12-04T01:07:05.440412Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:07:05.452447400Z",
+      "status": "PASS",
+      "reason": "与已发布版本 1.0.0 比较，改动范围要求 MAJOR，实际为 MAJOR",
+      "material": {
+        "releaseTarget": "fixture.libs:service@1.0.0",
+        "jobId": "compile-old-consumer",
+        "artifact": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1",
+        "scenario": "run published binary consumer against candidate",
+        "inputBoundary": "public consumer method signature",
+        "assertion": "linkage and released behavior",
+        "releaseNotesRef": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1/notes",
+        "releaseHistoryRef": "artifact://fixture/service/1.0.0/history",
+        "previousArtifactRef": "artifact://fixture/service/1.0.0",
+        "baseline": {
+          "version": "1.0.0",
+          "matchesPublishedArtifact": true
+        },
+        "current": {
+          "version": "2.0.0",
+          "impactComplete": true,
+          "apiDiffRef": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1/api-diff",
+          "impactAssessmentRef": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1/impact",
+          "apiImpact": "WIDESPREAD",
+          "featureImpact": "MINOR_OR_FIX",
+          "productDirectionChanged": false,
+          "architectureIncompatible": false,
+          "consumerCases": [
+            {
+              "consumerCase": "greet public method",
+              "publishedOutcome": "PASS",
+              "candidateOutcome": "INCOMPATIBLE",
+              "observationRef": "ci://library-compatibility/fb33fdf31a6713ac00881b31c6f03f4ca2dca2c1/java-exit"
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+      "assessmentFacts": {
+        "releaseCoordinate": "fixture.libs:service",
+        "headVersion": "2.0.0",
+        "baseVersion": "1.0.0",
+        "baselineComplete": true,
+        "newViolation": false,
+        "expectedSegment": "MAJOR",
+        "observedSegment": "MAJOR",
+        "apiImpact": "WIDESPREAD"
+      }
+    },
+    {
+      "evidenceId": "evidence-b6da8191-5fb1-4f26-aef3-17015c76aac2",
+      "repositoryId": "repo-demo",
+      "ruleId": "SS-06-02-02",
+      "ruleVersion": "1.7.0",
+      "profile": "maven-library-release@1",
+      "kind": "TEST",
+      "moduleKey": "app-web",
+      "headSha": "54e99ab92aab1400592bc8f5a63f443788a70895",
+      "environment": "controlled-library-release-ci",
+      "subjectPath": "app-web/pom.xml",
+      "target": "fixture.libs:service@1.0.0",
+      "comparisonGroup": "b0e6bf0364e6471dfaf2c2c8e44c59eeb7ec6b9d33ce502ec31d8af4bf963491",
+      "sourceRef": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895",
+      "collectedAt": "2026-12-04T01:07:06.687476Z",
+      "validUntil": null,
+      "submittedBy": "demo-admin",
+      "submittedAt": "2026-12-04T01:07:06.704268800Z",
+      "status": "PASS",
+      "reason": "与已发布版本 1.0.0 比较，改动范围要求 PATCH，实际为 PATCH",
+      "material": {
+        "releaseTarget": "fixture.libs:service@1.0.0",
+        "jobId": "compile-old-consumer",
+        "artifact": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895",
+        "scenario": "run published binary consumer against candidate",
+        "inputBoundary": "public consumer method signature",
+        "assertion": "linkage and released behavior",
+        "releaseNotesRef": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895/notes",
+        "releaseHistoryRef": "artifact://fixture/service/1.0.0/history",
+        "previousArtifactRef": "artifact://fixture/service/1.0.0",
+        "baseline": {
+          "version": "1.0.0",
+          "matchesPublishedArtifact": true
+        },
+        "current": {
+          "version": "1.0.1",
+          "impactComplete": true,
+          "apiDiffRef": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895/api-diff",
+          "impactAssessmentRef": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895/impact",
+          "apiImpact": "NONE",
+          "featureImpact": "MINOR_OR_FIX",
+          "productDirectionChanged": false,
+          "architectureIncompatible": false,
+          "consumerCases": [
+            {
+              "consumerCase": "greet public method",
+              "publishedOutcome": "PASS",
+              "candidateOutcome": "PASS",
+              "observationRef": "ci://library-compatibility/54e99ab92aab1400592bc8f5a63f443788a70895/java-exit"
+            }
+          ]
+        }
+      },
+      "comparisonBaseSha": "23dda86f83a4990ee7a7fdb880f907b792c10c9d",
+      "assessmentFacts": {
+        "releaseCoordinate": "fixture.libs:service",
+        "headVersion": "1.0.1",
+        "baseVersion": "1.0.0",
+        "baselineComplete": true,
+        "newViolation": false,
+        "expectedSegment": "PATCH",
+        "observedSegment": "PATCH",
+        "apiImpact": "NONE"
+      }
+    }
+  ],
+  "patchRun": "run-7f68f358-6583-481c-9a24-e3f246ef0d51",
+  "firstReleaseRuns": [
+    "run-c7099abe-6d06-4c53-9e0c-38c954383bda",
+    "run-74bb7c03-6d0e-4555-b8b6-3f28b33967a1",
+    "run-2c999728-5424-4e00-9dad-7300497f8917"
+  ],
+  "storedRun": "run-50be4000-f080-40af-8436-0a0dd4658c36"
+}

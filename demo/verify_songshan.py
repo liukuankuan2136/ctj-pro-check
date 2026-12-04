@@ -48,6 +48,7 @@ import catch_review_fixture
 import layer_direction_fixture
 import orm_update_fixture
 import maven_reactor_fixture
+import library_release_fixture
 import method_order_fixture
 import mysql_checklist_fixture
 import mysql_ddl_fixture
@@ -2009,6 +2010,14 @@ def run_songshan(example=None, batch_examples=None):
         try:
             app.start()
             maven_reactor_fixture.verify_reactor(app, binding, preview, record_batch, batch_examples)
+        finally:
+            app.stop()
+
+    with tempfile.TemporaryDirectory(prefix="procheck-library-release-") as directory:
+        app = Cloud(Path(directory), initializer=library_release_fixture.initialize)
+        try:
+            app.start()
+            library_release_fixture.verify_library_release(app, binding, preview, record_batch, batch_examples)
         finally:
             app.stop()
 

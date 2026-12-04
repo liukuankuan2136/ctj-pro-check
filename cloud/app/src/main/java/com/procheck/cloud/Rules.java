@@ -337,6 +337,7 @@ final class Rules {
                 case "TEXT" -> value instanceof String s && !s.isBlank()
                         && (!(spec.get("allowedValues") instanceof List<?> allowed) || allowed.contains(s));
                 case "MAVEN_REACTOR_TARGET" -> validReactorTarget(value);
+                case "LIBRARY_RELEASE_TARGET" -> validLibraryRelease(value);
                 case "POM_PATH" -> relativePath(value) && com.procheck.engine.MavenReactorScope.pomPath((String) value);
                 case "TEXTS" -> value instanceof List<?> l && l.stream().allMatch(item ->
                         item instanceof String s && !s.isBlank() && s.equals(s.strip())
@@ -374,6 +375,18 @@ final class Rules {
         }
         try {
             com.procheck.engine.MavenReactorScope.profiles(target);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    private static boolean validLibraryRelease(Object value) {
+        if (!(value instanceof String target)) {
+            return false;
+        }
+        try {
+            com.procheck.engine.MavenLibraryVersion.target(target);
             return true;
         } catch (IllegalArgumentException e) {
             return false;

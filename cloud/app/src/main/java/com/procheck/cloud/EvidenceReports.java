@@ -3,6 +3,7 @@ package com.procheck.cloud;
 import com.procheck.cloud.Access.Repo;
 import com.procheck.cloud.Access.User;
 import com.procheck.engine.JavaCatchSites;
+import com.procheck.engine.MavenLibraryVersion;
 import com.procheck.engine.Review;
 import com.procheck.engine.Review.Hit;
 import com.procheck.engine.Review.Input;
@@ -187,9 +188,11 @@ final class EvidenceReports {
         }
         var base = reports(frozen, plan, input.git().base());
         boolean paired = profile.paired();
+        String subjectKind = str(plan.definition(), "evidenceSubjectKind");
         var head = profile.proofPolicy() == EvidenceChecks.ProofPolicy.COMPLETE_MODEL
-                ? checkModelPaths(headReports, input, sourceResult) : headReports;
-        boolean catchReview = "JAVA_CATCH_BODY".equals(plan.definition().get("evidenceSubjectKind"));
+                ? checkModelPaths(headReports, input, sourceResult)
+                : "MAVEN_RELEASE_POM".equals(subjectKind) ? checkReleaseVersions(headReports, input, subject, source.get()) : headReports;
+        boolean catchReview = "JAVA_CATCH_BODY".equals(subjectKind);
         String target = str(input.parameters(), "evidenceTarget");
         var site = catchReview ? JavaCatchSites.find(input.git().head(), subject, source.get(), target)
                 : Optional.<JavaCatchSites.Site>empty();
@@ -202,6 +205,9 @@ final class EvidenceReports {
             } else if (site.get().empty()) {
                 after = new EvidenceChecks.Verdict("NOT_TRIGGERED", "空 catch 由项目规约 CR-08 核对");
             }
+        }
+        if ("MAVEN_RELEASE_POM".equals(subjectKind) && MavenLibraryVersion.target(target).firstRelease()) {
+            after = new EvidenceChecks.Verdict("NOT_TRIGGERED", "首次发布的版本由登记的发布 POM 核验");
         }
         out.mark(subject, after.status(), after.reason(), "evidence");
         var summary = map("ruleId", plan.definition().get("ruleId"), "ruleVersion", plan.definition().get("ruleVersion"),
@@ -272,12 +278,35 @@ final class EvidenceReports {
                     && headPaths.containsAll((List<?>) required.getOrDefault("currentRequiredPaths", List.of()))) {
                 return report;
             }
-            var invalid = new java.util.LinkedHashMap<>(report);
-            invalid.put("status", "NOT_COVERED");
-            invalid.put("reason", "报告中的 POM 清单与固定提交及已知 reactor 子模块不一致");
-            invalid.remove("assessmentFacts");
-            return invalid;
+            return uncovered(report, "报告中的 POM 清单与固定提交及已知 reactor 子模块不一致");
         }).toList();
+    }
+
+    private static List<Map<String, Object>> checkReleaseVersions(List<Map<String, Object>> reports, Input input,
+                                                                 String subject, String currentSource) {
+        if (reports.isEmpty()) {
+            return reports;
+        }
+        var head = MavenLibraryVersion.read(currentSource);
+        var base = input.git().read(input.git().base(), input.previousPath(subject)).map(MavenLibraryVersion::read);
+        return reports.stream().map(report -> {
+            var facts = object(report.get("assessmentFacts"));
+            if (Objects.equals(head.coordinate(), facts.get("releaseCoordinate"))
+                    && Objects.equals(head.version(), facts.get("headVersion"))
+                    && (!facts.containsKey("baseVersion") || base.filter(model -> Objects.equals(model.coordinate(), head.coordinate())
+                            && Objects.equals(model.version(), facts.get("baseVersion"))).isPresent())) {
+                return report;
+            }
+            return uncovered(report, "报告制品坐标或版本与两侧固定发布 POM 不一致");
+        }).toList();
+    }
+
+    private static Map<String, Object> uncovered(Map<String, Object> report, String reason) {
+        var invalid = new java.util.LinkedHashMap<>(report);
+        invalid.put("status", "NOT_COVERED");
+        invalid.put("reason", reason);
+        invalid.remove("assessmentFacts");
+        return invalid;
     }
 
     private static List<Map<String, Object>> reports(List<Map<String, Object>> frozen, Rules.Plan plan, String revision) {

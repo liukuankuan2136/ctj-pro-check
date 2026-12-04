@@ -264,6 +264,13 @@ AUTOMATION = {
         "examples": ["将私有辅助方法放在 getValue 后面时命中", "公开方法、私有辅助方法和属性读写方法顺次摆放时通过"],
         "verification": "核对两处声明，调整阅读顺序且保持同名方法相邻。",
     },
+    "SS-06-02-02": {
+        "detectorId": "maven.library-release-version",
+        "triggerCondition": "登记的二方库发布 POM 改动，或收到同一版本范围的兼容性测试报告",
+        "coverageBoundary": "核对可解析的三段版本与经登记的首发项目。升级段位以已发布制品、发布说明、API 差异、影响范围和旧消费者测试为依据。",
+        "examples": ["登记首发的 1.0.0 通过", "四段版本命中，破坏公开 API 却只升修订号也命中"],
+        "verification": "按发布历史和实际改动范围调整版本，重新获取与修复提交对应的兼容报告。",
+    },
     "SS-06-02-06": {
         "detectorId": "maven.family-version-source",
         "triggerCondition": "模块 POM 改动，且同一声明场景使用了至少两个登记库群成员",
@@ -585,6 +592,14 @@ EVIDENCE_PROFILES = {
     "SS-02-03-07": {
         "evidenceProfile": "effective-log-duplicates@1",
         "coverageBoundary": "以受控的单次事件、实际输出位置和 logger 生效图检查同一目标重复。独立目标应保留设计依据。",
+    },
+    "SS-06-02-02": {
+        "evidenceProfile": "maven-library-release@1",
+        "evidenceSubjectKind": "MAVEN_RELEASE_POM",
+        "parameters": {
+            "evidenceSubject": {"type": "POM_PATH", "required": True},
+            "evidenceTarget": {"type": "LIBRARY_RELEASE_TARGET", "required": True},
+        },
     },
     "SS-06-02-03": {
         "evidenceProfile": "maven-release-lock@1",
