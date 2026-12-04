@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Check · 代码架构图</title>
+  <style>
+    :root{color-scheme:light;--paper:#f3f6f4;--white:#fff;--ink:#172f33;--muted:#446064;--line:#cddbd6;--deep:#143c3d;--accent:#17675e;--mono:Consolas,"Cascadia Mono",monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+    .wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+    .hero{color:#effbf6;background:var(--deep);padding:31px 0 26px}
+    h1{margin:0 0 10px;font-size:clamp(26px,4.5vw,39px);line-height:1.2;letter-spacing:-.025em}
+    h2{margin:0;font-size:21px;line-height:1.35}
+    .meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 25px;margin:0;font-size:13px;color:#cfe7df}
+    .meta div{display:flex;gap:9px;align-items:baseline;min-width:0}
+    dt{flex-shrink:0}
+    dd{margin:0;overflow-wrap:anywhere}
+    .meta time,.meta code{color:#fff;font:13px var(--mono)}
+    main{padding:24px 0 30px}
+    figure,.flow,.callout{margin:0 0 20px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+    .note,figcaption{color:var(--muted);font-size:13px}
+    .scroll-hint{display:none}
+    .canvas{overflow-x:auto}
+    .canvas:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+    svg{display:block;width:100%;height:auto;min-width:900px}
+    svg text{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+    .lane{fill:#f7faf8;stroke:#dae5df}
+    .lane-title{font-size:15px;font-weight:700;fill:#315752}
+    .lane-hint{font-size:12px;fill:#587069}
+    .node rect{stroke-width:1.1}
+    .node.client rect{fill:#ecf3fa;stroke:#abc5da}
+    .node.app rect{fill:#edf6f0;stroke:#a9c7b6}
+    .node.accent rect{fill:#d9eee5;stroke:#5b9a87;stroke-width:1.5}
+    .node.storage rect{fill:#f1f3f5;stroke:#b9c5ce}
+    .node.contract rect{fill:#eef1fb;stroke:#b0bde2}
+    .node.extension rect{fill:#f7f2e8;stroke:#cab68b;stroke-dasharray:5 3}
+    .node-title{fill:#183638;font-weight:700;font-size:18px}
+    .node-subtitle{fill:#405d60;font-size:13px}
+    a:hover .node rect,a:focus .node rect{stroke:#156d61;stroke-width:2}
+    .edge{fill:none;stroke:#5a7c77;stroke-width:1.55;stroke-linejoin:round;marker-end:url(#arrow)}
+    .edge.optional{stroke-dasharray:5 4;stroke:#82734e}
+    .edge-label{fill:#45645f;font-size:12px;paint-order:stroke;stroke:#f7faf8;stroke-width:5px;stroke-linejoin:round}
+    figcaption{padding:8px 16px;border-top:1px solid var(--line)}
+    .flow ol{margin:0;padding:14px 16px 16px;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+    .flow li{padding:0 0 0 10px;border-left:2px solid #9ebdaf}
+    .flow strong{display:block;font-size:14px}
+    .flow li span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+    .callout{padding:14px 16px}
+    .callout h2{font-size:18px;margin:0 0 8px}
+    .callout ul{margin:0;padding-left:20px;color:var(--muted);font-size:13px}
+    .callout li+li{margin-top:4px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+    th{color:var(--muted);font-weight:600}
+    td:first-child{white-space:nowrap}
+    .source a{color:#165e56;text-underline-offset:3px}
+    code{font-family:var(--mono)}
+    @media(max-width:760px){.wrap{width:calc(100% - 30px)}.hero{padding:22px 0}.flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}.head{gap:3px;align-items:flex-start}.meta{display:grid}.scroll-hint{display:block}}
+    @media(max-width:420px){.flow ol{grid-template-columns:1fr}}
+    @page{size:A4 landscape;margin:9mm}
+    @media print{body{background:white}.wrap{width:100%}.hero{padding:0 0 8px;background:white;color:var(--ink)}.meta,.meta time,.meta code{color:var(--muted)}main{padding:0}.canvas{overflow:visible}svg{min-width:0;max-height:125mm}.flow ol{grid-template-columns:repeat(5,minmax(0,1fr))}figure,.flow,.callout{break-inside:avoid;margin-bottom:8px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Pro Check 代码架构图</h1>
+      <dl class="meta">
+        <div><dt>生成时间</dt><dd><time datetime="2026-12-04T22:30:44+08:00">2026-12-04 22:30:44 北京时间（UTC+08:00）</time></dd></div>
+        <div><dt>源码提交</dt><dd><code>abe7abead6c4feab95a3e28bd7e0b190977709e2</code></dd></div>
+      </dl>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure>
+      <div class="head"><h2>模块与关键类</h2><span class="note">当前提交的代码结构；点击节点可查看源码<span class="scroll-hint">横向滑动查看完整图</span></span></div>
+      <div class="canvas" tabindex="0" role="region" aria-label="模块关系图，可横向滚动">
+        <svg viewBox="0 0 1160 640" role="img" aria-labelledby="architecture-title architecture-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="architecture-title">Pro Check 当前提交的模块、关键类与数据流</title>
+          <desc id="architecture-desc">管理页、IDEA 和 GitLab 事件进入 Api，Access 校验身份。GitLab 适配器读取 diff_refs，MirrorSync 补齐本地镜像，Runs 固定 base/head 和规则快照后执行。GitSnapshot 只读固定提交，Rules 按模块激活静态、接口和业务检测器。EvidenceReports 校验 CI、环境和评审证据，Datastore 将运行、证据和待办写入 H2。</desc>
+          <defs><marker id="arrow" viewBox="0 0 9 9" markerWidth="7" markerHeight="7" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#5a7c77"/></marker></defs>
+          <rect class="lane" x="18" y="20" width="207" height="600" rx="13"/>
+          <rect class="lane" x="254" y="20" width="590" height="600" rx="13"/>
+          <rect class="lane" x="860" y="20" width="282" height="600" rx="13"/>
+          <text x="36" y="48" class="lane-title">外部入口与仓库</text>
+          <text x="270" y="48" class="lane-title">云端应用 · cloud/app</text>
+          <text x="828" y="48" text-anchor="end" class="lane-hint">Spring Boot 单进程 · Cloud 装配规则与检测器</text>
+          <text x="878" y="48" class="lane-title">评审引擎与契约</text>
+          <text x="878" y="66" class="lane-hint">Review 契约 · 检测器实现</text>
+
+          <path class="edge" d="M211 108H240V190H270"/>
+          <path class="edge" d="M211 205H270"/>
+          <path class="edge" d="M211 324H270"/>
+          <path class="edge" d="M211 487H240V407H270"/>
+          <path class="edge optional" d="M211 487H225V437H574"/>
+          <path class="edge" d="M370 124V151"/>
+          <path class="edge" d="M471 180H523V106H574"/>
+          <path class="edge" d="M471 205H574"/>
+          <path class="edge" d="M471 220H540V344H574"/>
+          <path class="edge" d="M471 324H530V250H574"/>
+          <path class="edge" d="M471 407H574"/>
+          <path class="edge" d="M689 143V190"/>
+          <path class="edge" d="M689 280V400"/>
+          <path class="edge" d="M760 280V310"/>
+          <path class="edge" d="M804 235H825V529H804"/>
+          <path class="edge" d="M574 529H471"/>
+          <path class="edge" d="M804 106H875"/>
+          <path class="edge" d="M804 235H840V202H875"/>
+          <path class="edge" d="M804 250H850V297H875"/>
+          <path class="edge" d="M804 265H855V389H875"/>
+          <path class="edge optional" d="M1120 202H1135V106H1120"/>
+          <path class="edge optional" d="M1120 297H1135V202"/>
+          <path class="edge optional" d="M1120 389H1135V202"/>
+          <path class="edge optional" d="M875 484H845V297H875"/>
+          <text class="edge-label" x="379" y="143">鉴权</text>
+          <text class="edge-label" x="687" y="171">生效计划</text>
+          <text class="edge-label" x="688" y="306">读取提交</text>
+          <text class="edge-label" x="296" y="430">读取提交</text>
+          <text class="edge-label" x="496" y="198">入队</text>
+          <text class="edge-label" x="496" y="316">base/head</text>
+          <text class="edge-label" x="568" y="338" text-anchor="end">证据提交</text>
+          <text class="edge-label" x="809" y="126">Detector</text>
+          <text class="edge-label" x="809" y="228">执行</text>
+          <text class="edge-label" x="809" y="263">接口预警</text>
+          <text class="edge-label" x="809" y="300">业务检测</text>
+
+          <a href="../../cloud/app/src/main/resources/static/index.html" aria-label="管理页，静态 HTML / app.js"><g class="node client"><rect x="37" y="76" width="174" height="65" rx="9"/><text class="node-title" x="51" y="104">管理页</text><text class="node-subtitle" x="51" y="123">静态 HTML / app.js</text></g></a>
+          <a href="IDEA端详细设计.md" aria-label="IDEA 客户端，HTTP 联调契约"><g class="node client"><rect x="37" y="173" width="174" height="65" rx="9"/><text class="node-title" x="51" y="201">IDEA 客户端</text><text class="node-subtitle" x="51" y="220">HTTP 联调契约</text></g></a>
+          <g class="node client"><rect x="37" y="290" width="174" height="68" rx="9"/><text class="node-title" x="51" y="318">GitLab</text><text class="node-subtitle" x="51" y="337">MR Webhook / API</text></g>
+          <a href="../../demo/README.md" aria-label="本地 Git 镜像，演示仓库 / GitLab 对象"><g class="node storage"><rect x="37" y="448" width="174" height="78" rx="9"/><text class="node-title" x="51" y="476">本地 Git 镜像</text><text class="node-subtitle" x="51" y="495">演示仓库 / GitLab 对象</text></g></a>
+
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/Access.java" aria-label="Access，身份、仓库与成员角色"><g class="node app"><rect x="270" y="69" width="201" height="55" rx="9"/><text class="node-title" x="284" y="90">Access</text><text class="node-subtitle" x="284" y="109">身份、仓库与成员角色</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/Api.java" aria-label="Api，目录、发布、扫描、待办和证据入口"><g class="node app"><rect x="270" y="151" width="201" height="78" rx="9"/><text class="node-title" x="284" y="179">Api</text><text class="node-subtitle" x="284" y="198">目录、发布、扫描、待办</text><text class="node-subtitle" x="284" y="216">证据提交 / 读取</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/GitLab.java" aria-label="GitLab 适配器，校验事件，读取 diff_refs"><g class="node app"><rect x="270" y="290" width="201" height="68" rx="9"/><text class="node-title" x="284" y="318">GitLab 适配器</text><text class="node-subtitle" x="284" y="337">校验事件，读取 diff_refs</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/MirrorSync.java" aria-label="MirrorSync，按受限 refspec 自动补齐提交"><g class="node app"><rect x="270" y="380" width="201" height="55" rx="9"/><text class="node-title" x="284" y="401">MirrorSync</text><text class="node-subtitle" x="284" y="420">补齐缺失的 Git 对象</text></g></a>
+          <a href="../../cloud/app/src/main/resources/db/migration/V1__review.sql" aria-label="H2 / Flyway，快照、运行、证据、待办和历史"><g class="node storage"><rect x="270" y="495" width="201" height="68" rx="9"/><text class="node-title" x="284" y="523">H2 / Flyway</text><text class="node-subtitle" x="284" y="542">快照、运行、证据和历史</text></g></a>
+
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/Rules.java" aria-label="Rules，目录、绑定、发布快照"><g class="node app"><rect x="574" y="69" width="230" height="74" rx="9"/><text class="node-title" x="588" y="97">Rules</text><text class="node-subtitle" x="588" y="116">目录、绑定、发布快照</text><text class="node-subtitle" x="588" y="134">模块生效与激活判定</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/Runs.java" aria-label="Runs，排队、扫描、分发和复验"><g class="node accent"><rect x="574" y="190" width="230" height="90" rx="9"/><text class="node-title" x="588" y="218">Runs</text><text class="node-subtitle" x="588" y="237">排队、扫描、分发、复验</text><text class="node-subtitle" x="588" y="255">单工作线程 · 固定运行快照</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/EvidenceReports.java" aria-label="EvidenceReports，CI、环境和评审证据"><g class="node app"><rect x="574" y="310" width="230" height="68" rx="9"/><text class="node-title" x="588" y="338">EvidenceReports</text><text class="node-subtitle" x="588" y="357">CI / 环境 / 评审证据</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/GitSnapshot.java" aria-label="GitSnapshot，固定 base/head，只读"><g class="node app"><rect x="574" y="400" width="230" height="74" rx="9"/><text class="node-title" x="588" y="428">GitSnapshot</text><text class="node-subtitle" x="588" y="447">固定 base/head，只读</text><text class="node-subtitle" x="588" y="465">源码、字节、变更行</text></g></a>
+          <a href="../../cloud/app/src/main/java/com/procheck/cloud/Datastore.java" aria-label="Datastore，JDBC / JSON / 事务"><g class="node app"><rect x="574" y="495" width="230" height="68" rx="9"/><text class="node-title" x="588" y="523">Datastore</text><text class="node-subtitle" x="588" y="542">JDBC / JSON / 事务</text></g></a>
+
+          <a href="../../review-engine/java-static/src/main/java/com/procheck/engine/Review.java" aria-label="Review，Snapshot / Detector / Result"><g class="node contract"><rect x="875" y="69" width="245" height="74" rx="9"/><text class="node-title" x="889" y="97">Review</text><text class="node-subtitle" x="889" y="116">Snapshot / Detector / Result</text><text class="node-subtitle" x="889" y="134">覆盖、原始命中、新增命中</text></g></a>
+          <a href="../../review-engine/java-static/src/main/java/com/procheck/engine/StaticDetectors.java" aria-label="StaticDetectors，Java、SQL、Maven 检测器"><g class="node contract"><rect x="875" y="165" width="245" height="74" rx="9"/><text class="node-title" x="889" y="193">StaticDetectors</text><text class="node-subtitle" x="889" y="212">60+ Java / SQL / Maven 检测器</text><text class="node-subtitle" x="889" y="230">项目规约 + 嵩山版规则</text></g></a>
+          <a href="../../review-engine/java-static/src/main/java/com/procheck/engine/InterfaceChangeDetector.java" aria-label="InterfaceChangeDetector，按接口契约监控符号"><g class="node contract"><rect x="875" y="260" width="245" height="74" rx="9"/><text class="node-title" x="889" y="288">InterfaceChangeDetector</text><text class="node-subtitle" x="889" y="307">按契约监控登记符号</text><text class="node-subtitle" x="889" y="325">输出接口变更预警</text></g></a>
+          <a href="../../review-engine/business/src/main/java/com/procheck/business/BusinessDetector.java" aria-label="BusinessDetector，可注册的业务检测扩展"><g class="node extension"><rect x="875" y="355" width="245" height="68" rx="9"/><text class="node-title" x="889" y="383">BusinessDetector</text><text class="node-subtitle" x="889" y="402">可注册的业务检测扩展</text></g></a>
+          <a href="../04-参考资料/接口契约/电子凭证接口契约草案.yml" aria-label="规则目录与接口契约，RuleCatalog、嵩山版目录和电子凭证接口契约"><g class="node contract"><rect x="875" y="450" width="245" height="68" rx="9"/><text class="node-title" x="889" y="476">规则目录与契约</text><text class="node-subtitle" x="889" y="495">RuleCatalog · 嵩山版目录</text><text class="node-subtitle" x="889" y="513">电子凭证接口契约</text></g></a>
+        </svg>
+      </div>
+      <figcaption>生成基线指向上方提交。检测器统一实现 <code>Review.Detector</code>；接口预警由 <code>InterfaceImpactConfig</code> 加载契约 YAML 后交给 <code>InterfaceChangeDetector</code>。业务检测器虚线表示可注册的扩展。</figcaption>
+    </figure>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <div class="head"><h2 id="flow-title">一次 MR 扫描如何生成待办</h2></div>
+      <ol>
+        <li><strong>触发</strong><span>GitLab MR Webhook、分支扫描或演示扫描进入 Api。</span></li>
+        <li><strong>定位提交</strong><span>Access 鉴权，GitLab 适配器读取 diff_refs，MirrorSync 补齐 Git 对象。</span></li>
+        <li><strong>固定快照</strong><span>Runs 入队，固定 base/head、规则快照和例外判定时点。</span></li>
+        <li><strong>执行规则</strong><span>Rules 按模块激活检测器；GitSnapshot 读取固定提交，静态、接口和业务检测产出证据。</span></li>
+        <li><strong>发布与复验</strong><span>仅当前运行更新待办；按提交作者或评审指派，修复后复扫保留原问题身份。</span></li>
+      </ol>
+    </section>
+
+    <section class="callout">
+      <h2>凭证下载接口变更预警</h2>
+      <ul>
+        <li><code>InterfaceImpactConfig</code> 从 JAR 内的接口契约加载 <code>API-01.voucher-download-change</code>，登记入口、DTO、VO、Service 和 Mapper 等监控符号。</li>
+        <li><code>InterfaceChangeDetector</code> 比较 base/head 的 AST 指纹；命中时输出文件、行号、变更前后类型和接口预警明细，符号无法定位时标为“待核验”。</li>
+        <li>预警只表示代码发生变化，字段业务口径仍需按票种和契约测试验证；SVN 映射脚本、调用方影响和模型分析属于后续接入范围。</li>
+      </ul>
+    </section>
+
+    <section class="callout">
+      <h2>关键契约</h2>
+      <table>
+        <thead><tr><th>契约</th><th>职责</th></tr></thead>
+        <tbody>
+          <tr><td><code>Review.Snapshot</code></td><td>以固定 base/head 提供路径、源码、字节、变更行和提交归属；<code>GitSnapshot</code> 是 Git 对象库实现。</td></tr>
+          <tr><td><code>Review.Detector</code></td><td>以 <code>id/version</code> 注册，<code>scan(Input)</code> 返回覆盖、原始/新增命中和运行摘要。</td></tr>
+          <tr><td><code>RuleCatalog</code></td><td>扩展模块通过 Spring Bean 注册附加规则目录；<code>Rules</code> 统一发布快照和模块生效判定。</td></tr>
+          <tr><td><code>EvidenceReports</code></td><td>接收 CI、环境和评审证据，按规则版本、提交、模块、对象和环境校验后随运行固定。</td></tr>
+          <tr><td><code>InterfaceChangeDetector</code></td><td>按接口契约监控登记符号，输出接口变更预警；业务扩展实现 <code>BusinessDetector</code>。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="note source">代码入口与说明见 <a href="../../README.md">仓库 README</a>、<a href="../README.md">文档索引</a>、<a href="../06-验收与进度/嵩山版扩展验收.md">规则扩展验收</a>和<a href="架构图.html">阶段设计图</a>。</p>
+  </main>
+</body>
+</html>
