@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.sql.init.dependency.DependsOnDatabaseInitialization;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import java.util.List;
 
 @SpringBootApplication
@@ -21,5 +22,13 @@ public class Cloud {
         var rules = new Rules(detectors, store, access);
         catalogs.forEach(catalog -> rules.addCatalog(catalog.resource()));
         return rules;
+    }
+
+    /** 接口契约重载不应拖慢运行队列等其它定时任务。 */
+    @Bean ThreadPoolTaskScheduler taskScheduler() {
+        var scheduler = new ThreadPoolTaskScheduler();
+        scheduler.setPoolSize(2);
+        scheduler.setThreadNamePrefix("procheck-scheduler-");
+        return scheduler;
     }
 }

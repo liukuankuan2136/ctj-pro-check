@@ -5,6 +5,7 @@ import com.procheck.engine.Review.*;
 import com.procheck.engine.Review.Module;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -27,13 +28,17 @@ final class Runs {
     private final Rules rules;
     private final EvidenceReports evidence;
     private final MirrorSync mirror;
+    private final AiConfig aiConfig;
+    private final ApplicationEventPublisher events;
     private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(1), task -> new Thread(task, "procheck-scan"), new ThreadPoolExecutor.AbortPolicy());
     private final AtomicBoolean busy = new AtomicBoolean();
     private volatile boolean ready;
 
-    Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence, MirrorSync mirror) {
+    Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence, MirrorSync mirror,
+         AiConfig aiConfig, ApplicationEventPublisher events) {
         this.db = db; this.access = access; this.rules = rules; this.evidence = evidence; this.mirror = mirror;
+        this.aiConfig = aiConfig; this.events = events;
     }
     @PreDestroy void close() { worker.shutdownNow(); }
 
@@ -58,6 +63,7 @@ final class Runs {
             }
             return null;
         });
+        failStaleAi();
         ready = true;
     }
 
@@ -561,12 +567,95 @@ final class Runs {
                     "createdFindingCount", dispatches.values().stream().filter(dispatch -> "CREATED".equals(dispatch.disposition)).count(),
                     "reason", scan.reason));
             run.putAll(scan.summaries);
+            // 先标 PENDING 再落库：页面在 AI 完成前就能显示“生成中”；
+            // 模型调用本身在事务提交后由 InterfaceAlertsReady 事件异步触发。
+            if (aiConfig.enabled()) markAiPending(run);
             saveRun(run);
             if (updateMr) {
                 var mr = mr(str(run, "repositoryId"), number(run, "mrIid"));
                 mr.put("status", scan.status);
                 if (!scan.status.equals("FAILED")) mr.put("lastCompletedRunId", run.get("runId"));
                 saveMr(mr);
+            }
+            return null;
+        });
+        if (aiConfig.enabled() && hasPendingAi(run)) {
+            events.publishEvent(new InterfaceAlertsReady(str(run, "runId")));
+        }
+    }
+
+    /**
+     * AI 参与的核心判断点：决定本条运行里哪些预警交给模型解读。
+     *
+     * 只处理接口预警，并且必须同时满足：
+     * 1. symbol 含 "#"，即方法级监控；类级监控只比较字段声明，确定性影响说明已经够用。
+     * 2. 基线和待审版本都能取到方法源码；新增/删除方法或解析失败没有前后对照，不能交给模型猜。
+     *
+     * 这里只写 PENDING，不调用模型。模型调用在事务提交后由 InterfaceAlertsReady 事件触发，
+     * 状态机为 PENDING -> RUNNING -> READY / FAILED；失败时页面保留确定性事实。
+     * 这样 AI 慢或不可用都不会阻塞运行落库和审查主流程。
+     */
+    private static void markAiPending(Map<String, Object> run) {
+        Object raw = run.get("interfaceAlerts");
+        if (!(raw instanceof List<?> list)) return;
+        for (Object item : list) {
+            if (!(item instanceof Map<?, ?> map)) continue;
+            @SuppressWarnings("unchecked") var alert = (Map<String, Object>) map;
+            // 方法级监控，symbol 形如 "Class#method"。
+            if (alert.get("symbol") instanceof String symbol && symbol.contains("#")
+                    // 前后两侧都有源码，才具备“改了什么”的对比条件。
+                    && alert.get("beforeText") instanceof String before && !before.isBlank()
+                    && alert.get("afterText") instanceof String after && !after.isBlank()) {
+                alert.put("aiStatus", "PENDING");
+            }
+        }
+    }
+
+    /** 事务提交后判断是否还有待解读的预警，避免向异步队列投递空任务。 */
+    private static boolean hasPendingAi(Map<String, Object> run) {
+        Object raw = run.get("interfaceAlerts");
+        if (!(raw instanceof List<?> list)) return false;
+        for (Object item : list) {
+            if (item instanceof Map<?, ?> map && "PENDING".equals(map.get("aiStatus"))) return true;
+        }
+        return false;
+    }
+
+    /** AI 服务按单条预警回写状态和结果；只改 interfaceAlerts，不动 finding。 */
+    synchronized void updateAlertAi(String runId, int index, Map<String, Object> fields) {
+        db.atomic(() -> {
+            var run = db.one("SELECT payload FROM runs WHERE id=?", runId);
+            if (run == null) return null;
+            Object raw = run.get("interfaceAlerts");
+            if (!(raw instanceof List<?> list) || index < 0 || index >= list.size()) return null;
+            if (list.get(index) instanceof Map<?, ?> item) {
+                @SuppressWarnings("unchecked") var alert = (Map<String, Object>) item;
+                alert.putAll(fields);
+            }
+            saveRun(run);
+            return null;
+        });
+    }
+
+    /** 服务重启后，把没跑完的 AI 状态标为失败，避免页面永久停在“生成中”。 */
+    synchronized void failStaleAi() {
+        db.atomic(() -> {
+            for (var run : db.many("SELECT payload FROM runs ORDER BY seq DESC FETCH FIRST 200 ROWS ONLY")) {
+                Object raw = run.get("interfaceAlerts");
+                if (!(raw instanceof List<?> list)) continue;
+                boolean changed = false;
+                for (Object item : list) {
+                    if (!(item instanceof Map<?, ?> map)) continue;
+                    Object status = map.get("aiStatus");
+                    if ("PENDING".equals(status) || "RUNNING".equals(status)) {
+                        @SuppressWarnings("unchecked") var alert = (Map<String, Object>) map;
+                        alert.put("aiStatus", "FAILED");
+                        alert.put("aiError", "服务重启，AI 解读未完成");
+                        alert.put("aiFinishedAt", now());
+                        changed = true;
+                    }
+                }
+                if (changed) saveRun(run);
             }
             return null;
         });

@@ -11,7 +11,9 @@ import static com.procheck.cloud.Values.*;
 final class Rules {
     private final Datastore db;
     private final Map<String, Detector> detectors = new HashMap<>();
-    private final Map<String, Map<String, Object>> catalog = new LinkedHashMap<>();
+    private final Map<String, Map<String, Object>> builtInCatalog = new LinkedHashMap<>();
+    private volatile Map<String, Map<String, Object>> catalog = Map.of();
+    private volatile InterfaceSnapshot interfaceSnapshot = InterfaceSnapshot.empty();
     private final Map<String, Object> demoPolicies;
 
     Rules(List<Detector> providers, Datastore db, Access access) {
@@ -30,11 +32,46 @@ final class Rules {
     }
 
     // Extension modules supply additional catalog documents and detector beans.
-    void addCatalog(String resource) {
+    synchronized void addCatalog(String resource) {
         for (var rule : objects(resource(resource).get("rules"))) {
             String key = key(required(rule, "ruleId"), required(rule, "ruleVersion"));
-            if (catalog.putIfAbsent(key, rule) != null) throw new IllegalArgumentException("规则版本重复：" + key);
+            if (interfaceSnapshot.catalog().containsKey(key)) {
+                throw new IllegalArgumentException("规则版本与外部契约重复：" + key);
+            }
+            if (builtInCatalog.putIfAbsent(key, rule) != null) throw new IllegalArgumentException("规则版本重复：" + key);
         }
+        publishCatalog();
+    }
+
+    /** 整份替换外部契约快照；检测器和规则目录一起生效，读方不会看到半套数据。 */
+    synchronized void installInterfaceSnapshot(InterfaceSnapshot snapshot) {
+        for (String key : snapshot.detectors().keySet()) {
+            if (detectors.containsKey(key)) throw new IllegalArgumentException("检测器版本与内置检测器重复：" + key);
+        }
+        for (String key : snapshot.catalog().keySet()) {
+            if (builtInCatalog.containsKey(key)) throw new IllegalArgumentException("规则版本与内置规则重复：" + key);
+        }
+        interfaceSnapshot = snapshot;
+        publishCatalog();
+    }
+
+    private void publishCatalog() {
+        var merged = new LinkedHashMap<>(builtInCatalog);
+        merged.putAll(interfaceSnapshot.catalog());
+        catalog = Collections.unmodifiableMap(merged);
+    }
+
+    Set<String> staticDetectorKeys() { return Set.copyOf(detectors.keySet()); }
+
+    Set<String> builtInCatalogDetectorKeys() {
+        var keys = new HashSet<String>();
+        for (var rule : builtInCatalog.values()) {
+            if (rule.get("detectorId") instanceof String detectorId && !detectorId.isBlank()) {
+                Object version = rule.get("detectorVersion");
+                keys.add(key(detectorId, version == null ? "1" : String.valueOf(version)));
+            }
+        }
+        return keys;
     }
 
     private Map<String, Object> resource(String path) {
@@ -178,7 +215,7 @@ final class Rules {
                         && Objects.equals(selected.get("ruleVersion"), catalogEntry.get("ruleVersion"));
                 var definition = publishedVersion ? publishedDefinitions.stream()
                         .filter(d -> sameVersion(d, catalogEntry)).findFirst().orElse(catalogEntry) : catalogEntry;
-                return readiness(plan(definition, publishedVersion ? selected : null, module, at));
+                return readiness(plan(definition, publishedVersion ? selected : null, module, at, interfaceSnapshot));
             }).toList());
             decisions.add(entry);
         }
@@ -427,12 +464,13 @@ final class Rules {
         var ruleIds = bindings.stream().map(b -> str(b, "ruleId")).filter(Objects::nonNull).distinct().toList();
         var definitions = objects(snapshot.get("definitions"));
         List<Module> moduleList = modules(snapshot);
+        var interfaces = interfaceSnapshot;
         for (String rule : ruleIds) {
             for (Module module : moduleList) {
                 var selected = selectBinding(bindings, rule, module);
                 definitions.stream().filter(d -> rule.equals(str(d, "ruleId"))
                                 && (selected == null || sameVersion(d, selected))).findFirst()
-                        .ifPresent(definition -> plans.add(plan(definition, selected, module, at)));
+                        .ifPresent(definition -> plans.add(plan(definition, selected, module, at, interfaces)));
             }
         }
         return plans;
@@ -450,7 +488,13 @@ final class Rules {
     }
 
     private Detector detector(Map<String, Object> definition) {
-        return detectors.get(key(str(definition, "detectorId"), str(definition, "detectorVersion")));
+        return detector(definition, interfaceSnapshot);
+    }
+
+    private Detector detector(Map<String, Object> definition, InterfaceSnapshot interfaces) {
+        String key = key(str(definition, "detectorId"), str(definition, "detectorVersion"));
+        Detector builtIn = detectors.get(key);
+        return builtIn != null ? builtIn : interfaces.detectors().get(key);
     }
 
     private static Applicability applicability(Map<String, Object> definition, Module module) {
@@ -464,8 +508,9 @@ final class Rules {
                 ? Applicability.UNKNOWN : Applicability.NOT_APPLICABLE;
     }
 
-    private Plan plan(Map<String, Object> d, Map<String, Object> b, Module module, Instant at) {
-        Detector detector = detector(d);
+    private Plan plan(Map<String, Object> d, Map<String, Object> b, Module module, Instant at,
+                      InterfaceSnapshot interfaces) {
+        Detector detector = detector(d, interfaces);
         var scope = applicability(d, module);
         if ("NAVIGATION".equals(d.get("capability"))) {
             return new Plan(d, b, module, detector, Activation.NAVIGATION, "父条用于导航，请查看独立分项");

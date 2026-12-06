@@ -8,3 +8,11 @@ spring:
 server:
   error:
     include-message: never
+procheck:
+  interface:
+    # 为空时使用 JAR 内置契约；配置后完全由外部目录热加载。
+    dir: ${PROCHECK_INTERFACE_DIR:}
+    scan-interval-ms: ${PROCHECK_INTERFACE_SCAN_INTERVAL_MS:60000}
+    max-file-bytes: ${PROCHECK_INTERFACE_MAX_FILE_BYTES:1048576}
+    max-files: ${PROCHECK_INTERFACE_MAX_FILES:200}
+    max-interfaces: ${PROCHECK_INTERFACE_MAX_INTERFACES:500}

@@ -58,7 +58,9 @@ def alert_cases(app):
     require(model["fields"] == [{"name": "entryStatus", "before": "Integer", "after": "String"}], model)
     require(model["before"]["revision"] == app.base and model["after"]["revision"] == app.head, model)
     require(model["responseLocation"] == "data.jsonData 解密后的 JSON 对象"
-            and model["voucherTypeStatus"] == "待核验", model)
+            and model["attributes"] == {"票种核验": "待核验"}, model)
+    require(model["productName"] == "电子凭证应用子平台"
+            and model["responseLocationLabel"] == "解密 data.jsonData 后的业务对象", model)
     require(not app.mine()["items"], "interface alerts stay in the run report")
     write(app.repo, MODEL, MODEL_TEXT.replace("    private", " // Comment only\n    private"))
     write(app.repo, SERVICE, SERVICE_TEXT.replace("unrelated() { send(1)", "unrelated() { send(3)"))

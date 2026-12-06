@@ -11,6 +11,9 @@ interfaces:
   - id: evasp.voucher.download-by-id
     version: 1
     title: 按凭证 ID 下载文件或结构化数据
+    product:
+      id: evcsp
+      name: 电子凭证应用子平台
     endpoint:
       method: POST
       path: /api/external/downLoadFileByVouId
@@ -86,14 +89,23 @@ interfaces:
       - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/vo/EVoucherFileVO.java
         symbol: EVoucherFileVO
         responseLocation: data
+        responseLocationLabel: 接口响应主体 data
+        attributes:
+          票种核验: 待核验
         observation: 下载响应结构及加密字段
       - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/entity/EncryptFileInfo.java
         symbol: EncryptFileInfo
         responseLocation: data.files 的条目
+        responseLocationLabel: 接口响应 data.files 列表中的文件条目
+        attributes:
+          票种核验: 待核验
         observation: 下载文件列表的条目结构
       - file: evasp/evasp-external/evasp-filesecert/src/main/java/com/ctjsoft/evasp/filesecret/entity/FileSecretKey.java
         symbol: FileSecretKey
         responseLocation: data.secretKey
+        responseLocationLabel: 接口响应中的密钥对象 data.secretKey
+        attributes:
+          票种核验: 待核验
         observation: 响应的密钥封装结构
       - file: evasp/evasp-external/evasp-filesecert/src/main/java/com/ctjsoft/evasp/filesecret/service/FileSecretKeyService.java
         symbol: FileSecretKeyService
@@ -113,6 +125,9 @@ interfaces:
       - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/vo/VoucherInfoExternalVO.java
         symbol: VoucherInfoExternalVO
         responseLocation: data.jsonData 解密后的 JSON 对象
+        responseLocationLabel: 解密 data.jsonData 后的业务对象
+        attributes:
+          票种核验: 待核验
         observation: 该类直接序列化后加密。vouType、状态等固定字段由该类声明，vouContent 是运行时组装的 Map。
       - file: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/api/impl/VoucherInfoApiServiceImpl.java
         symbol: VoucherInfoApiServiceImpl#queryEvoucherDetial

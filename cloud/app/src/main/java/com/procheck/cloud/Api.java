@@ -18,11 +18,24 @@ final class Api {
     private final GitLab gitlab;
     private final Datastore db;
     private final EvidenceReports evidence;
+    private final InterfaceCatalogService interfaces;
     private static final String AUTH = HttpHeaders.AUTHORIZATION;
     private static final String[] REVIEWERS = {"ADMIN", "REVIEWER"};
 
-    Api(Access access, Rules rules, Runs runs, GitLab gitlab, Datastore db, EvidenceReports evidence) {
-        this.access = access; this.rules = rules; this.runs = runs; this.gitlab = gitlab; this.db = db; this.evidence = evidence;
+    Api(Access access, Rules rules, Runs runs, GitLab gitlab, Datastore db, EvidenceReports evidence,
+        InterfaceCatalogService interfaces) {
+        this.access = access; this.rules = rules; this.runs = runs; this.gitlab = gitlab; this.db = db;
+        this.evidence = evidence; this.interfaces = interfaces;
+    }
+
+    /** 外部契约加载状态；只对至少一个仓库的 ADMIN 开放。 */
+    @GetMapping("/interface-status")
+    Object interfaceStatus(@RequestHeader(value = AUTH, required = false) String auth) {
+        User actor = user(auth);
+        boolean admin = access.repos(actor).stream()
+                .anyMatch(repo -> actor.roles(repo.repositoryId()).contains("ADMIN"));
+        if (!admin) throw Problem.forbidden();
+        return interfaces.status();
     }
 
     @PostMapping("/repositories/{repo}/evidence")
