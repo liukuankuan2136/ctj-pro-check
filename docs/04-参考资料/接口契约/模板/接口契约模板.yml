@@ -1,0 +1,65 @@
+# Pro Check 接口契约模板
+# 放到 PROCHECK_INTERFACE_DIR/contracts/<产品目录>/ 下，扩展名 .yml 或 .yaml。
+# 一个文件可以包含多个 interfaces；新增接口建议一个文件一个接口。
+# 只有下面标注“参与检测”的字段会被检测器读取，其余字段用于人工核验和文档。
+formatVersion: 1
+source:
+  product: <产品名称>                 # 接口没有单独写 product 时作为回退
+  repository: <仓库标识>
+  commit: <参考提交，可留空>
+  pathBase: 仓库根目录
+
+interfaces:
+  - id: <产品>.<模块>.<接口>          # 全局唯一；建议小写字母、数字、点、中划线
+    version: 1                        # 行为变化必须升版本
+    title: <接口的人类可读名称>
+    enabled: true                     # 可选，默认 true
+    product:
+      id: <产品id>                    # 可选；缺省回退 source.product
+      name: <产品名称>                # 可选；缺省回退 source.product
+    endpoint:
+      method: POST                    # 参与检测
+      path: /api/...                  # 参与检测
+    alertTriggers:
+      - id: <触发器ID>
+        type: mr-code-change          # 当前只支持这个类型
+        enabled: true                 # 参与检测
+        scope: codeWatch              # 指向下面的 codeWatch
+        condition: MR 的 base/head 间，任一监控项相关代码有变化即触发预警
+        comparison: 类级监控比较类内代码，方法级监控包含方法声明、注解和方法体；仅注释和空白变化不算逻辑改动
+        report:
+          - 命中的文件、符号与变更位置
+          - 可从代码确定的影响环节
+    shape:
+      request:                        # 不参与检测，用于说明契约
+        <请求字段>: { type: string, required: true }
+      response:
+        wrapper: Result
+        dataModel: <响应模型类>
+        trackedFields:                # 参与检测：会进入预警的 contractFields 和 AI 提示词
+          data.<字段>: <类型>
+          'data.files[].<字段>': <类型>
+    codeWatch:                        # 参与检测的监控清单
+      - file: <仓库根目录相对路径/Controller.java>
+        symbol: <类名>#<方法名>       # 类级写 <类名>；方法级写 <类名>#<方法名>
+        observation: <这个监控点负责什么，一句话>
+        responseLocation: <可选，如 data>
+        responseLocationLabel: <可选，如 接口响应主体 data>
+        attributes:                   # 可选，页面“补充信息”列；键和值都是字符串
+          <标签>: <值>
+      - file: <仓库根目录相对路径/响应模型.java>
+        symbol: <响应模型类>
+        observation: <响应结构和关键字段>
+        responseLocation: data
+        responseLocationLabel: 接口响应主体 data
+        attributes:
+          核验状态: 待核验
+    assertions:                       # 不参与自动检测，供评审和后续契约测试参考
+      - id: <断言ID>
+        title: <验证目标>
+        verification:
+          type: contract-test
+          caseId: <用例ID>
+          describe: <怎么验证>
+    toConfirm:                        # 不参与自动检测，列出无法从代码确定的事项
+      - <需要人工确认的点>
