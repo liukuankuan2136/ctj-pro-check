@@ -606,7 +606,8 @@ final class Runs {
             if (!(alert.get("afterText") instanceof String after) || after.isBlank()) continue;
             String symbol = alert.get("symbol") instanceof String value ? value : "";
             boolean method = symbol.contains("#");
-            boolean modelChanged = hasItems(alert.get("fields")) || hasItems(alert.get("fieldAnnotations"));
+            boolean modelChanged = hasItems(alert.get("fields")) || hasItems(alert.get("fieldAnnotations"))
+                    || hasItems(alert.get("methodChanges"));
             if (method || modelChanged) alert.put("aiStatus", "PENDING");
         }
     }

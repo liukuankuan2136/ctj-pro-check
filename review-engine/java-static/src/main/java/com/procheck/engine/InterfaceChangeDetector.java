@@ -130,9 +130,17 @@ public final class InterfaceChangeDetector implements Detector {
         return git.read(revision, path).map(JavaSource::new).orElse(null);
     }
 
-    /** annotations：字段名 → 规范化注解串；只有响应模型会填，用来发现 @JsonProperty 之类的序列化名变化。 */
+    /** 类级监控下单个方法的源码切片，用于发现“字段没变但方法体变了”的工具类改动。 */
+    private record MethodSlice(String text, int startLine, int endLine) { }
+
+    /**
+     * annotations：字段名 → 规范化注解串，用来发现 @JsonProperty、@Range 这类序列化名或校验条件变化。
+     * methods：类级监控下 方法签名 → 源码切片；请求 DTO 和工具类通常没有字段变化，只有方法或注解变化。
+     * lines：整份文件的规范化行，供报告阶段按行号重建变更方法文本。
+     */
     private record SymbolState(String fingerprint, Map<String, String> fields,
-                               Map<String, String> annotations, String text, Evidence evidence) { }
+                               Map<String, String> annotations, Map<String, MethodSlice> methods,
+                               String[] lines, String text, Evidence evidence) { }
 
     private static String fingerprint(SymbolState state) {
         return state == null ? null : state.fingerprint;
@@ -149,6 +157,7 @@ public final class InterfaceChangeDetector implements Detector {
             if (nodes.isEmpty()) return null;
             Map<String, String> fields = new LinkedHashMap<>();
             Map<String, String> fieldAnnotations = new LinkedHashMap<>();
+            Map<String, MethodSlice> methods = new LinkedHashMap<>();
             if (parts.length == 1) {
                 for (Tree member : type.getMembers()) {
                     // 静态常量不是响应字段；换到其他响应模型时它们的变化不应被当成接口变化。
@@ -158,6 +167,13 @@ public final class InterfaceChangeDetector implements Detector {
                         // 序列化名和校验条件不在类型里，只比字段签名会漏掉 @JsonProperty、@Range 这类破坏性变化。
                         String annotations = field.getModifiers().getAnnotations().toString();
                         if (!annotations.isBlank()) fieldAnnotations.put(field.getName().toString(), annotations);
+                    }
+                    // 请求 DTO 的校验条件、工具类的转换逻辑都在方法或构造器里，字段对比看不到。
+                    if (member instanceof MethodTree method) {
+                        int start = source.start(method);
+                        int end = source.end(method);
+                        methods.put(method.getName() + "/" + method.getParameters().size(),
+                                new MethodSlice(methodText(source.text, start, end), start, end));
                     }
                 }
             }
@@ -187,7 +203,8 @@ public final class InterfaceChangeDetector implements Detector {
             String text = parts.length == 2
                     ? methodText(source.text, evidence.startLine(), evidence.endLine())
                     : classText(source.text, evidence.startLine(), evidence.endLine());
-            return new SymbolState(fingerprint, fields, fieldAnnotations, text, evidence);
+            return new SymbolState(fingerprint, fields, fieldAnnotations, methods,
+                    Review.normalize(source.text).split("\n", -1), text, evidence);
         }
         return null;
     }
@@ -221,19 +238,82 @@ public final class InterfaceChangeDetector implements Detector {
         entry.put("oldChangedLines", capped(change.oldLines()));
         entry.put("newChangedLines", capped(change.lines()));
         if (!contractFields.isEmpty()) entry.put("contractFields", contractFields);
-        if (before != null && before.text != null) entry.put("beforeText", before.text);
-        if (after != null && after.text != null) entry.put("afterText", after.text);
-        if (watch.responseLocation != null) {
-            entry.put("fields", fieldChanges(before == null ? Map.of() : before.fields,
-                    after == null ? Map.of() : after.fields));
-            entry.put("fieldAnnotations", annotationChanges(
-                    before == null ? Map.of() : before.annotations,
-                    after == null ? Map.of() : after.annotations));
+        if (watch.symbol.contains("#")) {
+            if (before != null && before.text != null) entry.put("beforeText", before.text);
+            if (after != null && after.text != null) entry.put("afterText", after.text);
+        } else {
+            // 类级监控没有方法体；字段没变但方法变了时（DTO 校验、工具类转换），
+            // 只给类声明会让模型无从解释，这里补上发生变化的那个方法。
+            var changed = changedMethods(before, after);
+            entry.put("methodChanges", changed);
+            var slices = methodText(before, after, changed);
+            if (slices != null) {
+                entry.put("beforeText", slices.get("before"));
+                entry.put("afterText", slices.get("after"));
+            } else {
+                // 方法没变但字段或注解变了：类声明文本已经带了文件行号，直接作为前后文本。
+                if (before != null && before.text != null) entry.put("beforeText", before.text);
+                if (after != null && after.text != null) entry.put("afterText", after.text);
+            }
         }
+        // 请求 DTO 没有 responseLocation，但它的字段类型和校验注解同样是契约变化，
+        // 所以字段和注解差异与响应位置无关，始终计算。
+        entry.put("fields", fieldChanges(before == null ? Map.of() : before.fields,
+                after == null ? Map.of() : after.fields));
+        entry.put("fieldAnnotations", annotationChanges(
+                before == null ? Map.of() : before.annotations,
+                after == null ? Map.of() : after.annotations));
         if (!related.isEmpty()) entry.put("relatedContext", relatedContext(git, change));
         entry.put("impact", impactSummary(watch, before, after, status));
         entry.put("impactPoints", impactPoints(watch, before, after, status));
         output.summaries.computeIfAbsent("interfaceAlerts", ignored -> new ArrayList<>()).add(entry);
+    }
+
+    /**
+     * 类级监控里发生变化的成员方法。只返回方法名，用来给模型定位；
+     * 具体文本由 methodText 从两侧原文按行号切片，保证行号和 Git diff 对得上。
+     */
+    private static List<String> changedMethods(SymbolState before, SymbolState after) {
+        Map<String, MethodSlice> oldMethods = before == null ? Map.of() : before.methods;
+        Map<String, MethodSlice> newMethods = after == null ? Map.of() : after.methods;
+        var names = new LinkedHashSet<String>(oldMethods.keySet());
+        names.addAll(newMethods.keySet());
+        names.removeIf(name -> {
+            MethodSlice oldSlice = oldMethods.get(name);
+            MethodSlice newSlice = newMethods.get(name);
+            return oldSlice != null && newSlice != null && Objects.equals(oldSlice.text(), newSlice.text());
+        });
+        return List.copyOf(names);
+    }
+
+    /** 类级监控只送变化方法的前后文本；同时变化多个方法时按上限截断，避免提示词过大。 */
+    private static Map<String, String> methodText(SymbolState before, SymbolState after, List<String> methods) {
+        if (methods.isEmpty()) return null;
+        String beforeText = join(before, methods);
+        String afterText = join(after, methods);
+        if (beforeText == null || afterText == null) return null;
+        return Map.of("before", beforeText, "after", afterText);
+    }
+
+    /**
+     * 方法切片带着原始文件行号输出。模型引用的是文件行号，如果只给相对的片段文本，
+     * 校验阶段按起始行推算就会整体偏移，出现“引用行不在变更行内”的误判。
+     */
+    private static String join(SymbolState state, List<String> methods) {
+        if (state == null) return null;
+        var parts = new ArrayList<String>();
+        for (String name : methods) {
+            MethodSlice slice = state.methods.get(name);
+            if (slice == null) return null;
+            var numbered = new StringBuilder();
+            for (int line = slice.startLine(); line <= slice.endLine(); line++) {
+                if (line - 1 >= state.lines.length) break;
+                numbered.append(line).append(": ").append(state.lines[line - 1]).append('\n');
+            }
+            parts.add(numbered.toString());
+        }
+        String text = String.join("\n", parts);
+        return text.length() <= 8000 ? text : text.substring(0, 8000) + "\n...（已截断）";
     }
 
     /**
@@ -270,22 +350,26 @@ public final class InterfaceChangeDetector implements Detector {
         return List.copyOf(result);
     }
 
-    /** 类级取类体前若干行，方法级取方法体；上下文是辅助材料，因此只截取有限片段。 */
+    /**
+     * 类级取类体前若干行，方法级取方法体；上下文是辅助材料，因此只截取有限片段。
+     * 方法名按“标识符边界”匹配，避免 convert 命中 convertDataType 之类的同前缀方法。
+     */
     private static String snippet(String source, String symbol) {
         String[] parts = symbol.split("#", 2);
-        String normalized = Review.normalize(source);
-        String[] lines = normalized.split("\n", -1);
+        String[] lines = Review.normalize(source).split("\n", -1);
+        java.util.regex.Pattern method = parts.length == 2
+                ? java.util.regex.Pattern.compile("(^|[^\\w$])" + java.util.regex.Pattern.quote(parts[1]) + "\\s*\\(")
+                : null;
         int marker = -1;
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i];
-            if (!line.contains(parts[0])) continue;
             if (parts.length == 1) {
-                if (line.contains("class " + parts[0]) || line.contains("interface " + parts[0])
-                        || line.contains("record " + parts[0]) || line.contains("enum " + parts[0])) {
+                if (line.matches(".*\\b(class|interface|record|enum)\\s+" + java.util.regex.Pattern.quote(parts[0]) + "\\b.*")) {
                     marker = i;
                     break;
                 }
-            } else if (line.contains(parts[1] + "(")) {
+            } else if (!line.stripLeading().startsWith("*") && !line.stripLeading().startsWith("//")
+                    && method.matcher(line).find()) {
                 marker = i;
                 break;
             }
@@ -319,26 +403,30 @@ public final class InterfaceChangeDetector implements Detector {
      */
     private static String impactSummary(Watch watch, SymbolState before, SymbolState after, String status) {
         if ("待核验".equals(status)) return "未能完整定位或解析这段代码，影响需要人工核验。";
-        if (watch.responseLocation == null || watch.responseLocation.isBlank()) {
-            return "改动落在「" + watch.observation + "」相关代码；这里不是响应模型，未提取字段级差异。";
-        }
         int changed = changedFieldNames(before, after).size();
         int annotated = changedAnnotationNames(before, after).size();
-        return "对应" + locationLabel(watch)
-                + (changed == 0 ? "，未发现字段签名变化。" : "，本次字段签名变化 " + changed + " 处。")
-                + (annotated == 0 ? "" : "另有注解变化 " + annotated + " 处。");
+        int methods = changedMethods(before, after).size();
+        boolean model = watch.responseLocation != null && !watch.responseLocation.isBlank();
+        var out = new StringBuilder("改动落在「").append(watch.observation).append("」相关代码");
+        if (!model) {
+            out.append("；这里不是响应模型");
+        } else {
+            out.append("；对应").append(locationLabel(watch));
+        }
+        out.append(changed == 0 ? "，未发现字段签名变化" : "，字段签名变化 " + changed + " 处");
+        if (annotated > 0) out.append("，注解变化 ").append(annotated).append(" 处");
+        if (methods > 0) out.append("，方法变化 ").append(methods).append(" 处");
+        return out.append('。').toString();
     }
 
     private static List<String> impactPoints(Watch watch, SymbolState before, SymbolState after, String status) {
         if ("待核验".equals(status)) {
             return List.of("代码未能完整解析，无法确定具体改了哪些字段或行为，需要人工核验。");
         }
-        if (watch.responseLocation == null || watch.responseLocation.isBlank()) {
-            return List.of("该监控点不是响应模型，无法把改动归到具体字段；需结合代码位置和提交内容判断影响。");
-        }
         Map<String, String> oldFields = before == null ? Map.of() : before.fields;
         Map<String, String> newFields = after == null ? Map.of() : after.fields;
         var points = new ArrayList<String>();
+        boolean model = watch.responseLocation != null && !watch.responseLocation.isBlank();
         for (String name : changedFieldNames(before, after)) {
             String oldType = oldFields.get(name);
             String newType = newFields.get(name);
@@ -357,9 +445,21 @@ public final class InterfaceChangeDetector implements Detector {
             String newValue = (after == null ? Map.<String, String>of() : after.annotations).get(name);
             points.add("字段 " + name + " 的注解由 " + (oldValue == null ? "无" : oldValue)
                     + " 改为 " + (newValue == null ? "无" : newValue)
-                    + "：序列化名或校验条件变化，调用方可能读不到该字段或收到 400。");
+                    + (model ? "：序列化名或校验条件变化，调用方可能读不到该字段或收到 400。"
+                             : "：请求字段的校验条件变化，原本可用的取值可能被拒绝。"));
         }
-        if (points.isEmpty()) points.add("没有可提取的字段签名变化；如果代码确有改动，影响需要人工确认。");
+        var methods = changedMethods(before, after);
+        if (!methods.isEmpty() && !model) {
+            points.add("变化的成员方法：" + String.join("、", methods)
+                    + "；请求校验或转换逻辑的改变可能让原本合法的请求失败，或改变返回值。");
+        } else if (!methods.isEmpty()) {
+            points.add("变化的成员方法：" + String.join("、", methods) + "；可能影响该模型的取值或序列化结果。");
+        }
+        if (points.isEmpty()) {
+            points.add(model
+                    ? "没有可提取的字段签名变化；如果代码确有改动，影响需要人工确认。"
+                    : "该监控点不是响应模型，未提取到字段或方法差异；需结合代码位置和提交内容判断影响。");
+        }
         return List.copyOf(points);
     }
 

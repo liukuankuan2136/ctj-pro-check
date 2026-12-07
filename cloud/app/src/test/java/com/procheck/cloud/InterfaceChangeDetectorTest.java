@@ -131,6 +131,71 @@ class InterfaceChangeDetectorTest {
         assertEquals("MISSING", context.get(1).get("status"));
     }
 
+    @Test
+    void reportsMethodChangesForClassLevelWatch() {
+        var watch = new Watch(PATH, "Vo", "请求结构", null);
+        var detector = new InterfaceChangeDetector("api.x", "1", "T1", "GET /x",
+                "接口 X", "prod-a", "产品甲", List.of(watch));
+
+        Map<String, Object> alert = scan(detector, 5, METHOD_BEFORE, METHOD_AFTER);
+
+        @SuppressWarnings("unchecked")
+        var methods = (List<String>) alert.get("methodChanges");
+        assertEquals(List.of("value/0"), methods);
+        // 行号必须保留原文件行号，否则模型引用会和 diff 错位。
+        assertTrue(String.valueOf(alert.get("beforeText")).contains("4:         return 1;"),
+                String.valueOf(alert.get("beforeText")));
+        assertTrue(String.valueOf(alert.get("afterText")).contains("4:         return 2;"),
+                String.valueOf(alert.get("afterText")));
+    }
+
+    @Test
+    void reportsRequestFieldValidationAnnotation() {
+        var watch = new Watch(PATH, "Vo", "请求结构", null);
+        var detector = new InterfaceChangeDetector("api.x", "1", "T1", "GET /x",
+                "接口 X", "prod-a", "产品甲", List.of(watch));
+
+        Map<String, Object> alert = scan(detector, 3, REQUEST_BEFORE, REQUEST_AFTER);
+
+        @SuppressWarnings("unchecked")
+        var annotations = (List<Map<String, Object>>) alert.get("fieldAnnotations");
+        assertEquals(1, annotations.size());
+        assertEquals("filter", annotations.get(0).get("name"));
+        assertTrue(String.valueOf(alert.get("impactPoints")).contains("原本可用的取值可能被拒绝"));
+    }
+
+    private static final String METHOD_BEFORE = """
+            package p;
+            public class Vo {
+                public int value() {
+                    return 1;
+                }
+            }
+            """;
+    private static final String METHOD_AFTER = """
+            package p;
+            public class Vo {
+                public int value() {
+                    return 2;
+                }
+            }
+            """;
+    private static final String REQUEST_BEFORE = """
+            package p;
+            public class Vo {
+                @NotNull("required")
+                private Integer filter;
+            }
+            """;
+    private static final String REQUEST_AFTER = """
+            package p;
+            public class Vo {
+                @NotNull("required")
+                @Range(min = 1, max = 2)
+                private Integer filter;
+            }
+            """;
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> scan(InterfaceChangeDetector detector) {
         return scan(detector, 3);
