@@ -333,6 +333,8 @@ final class InterfaceCatalogService {
             String key = String.join("|", keys.stream().map(column -> row.getOrDefault(column, "")).toList());
             result.computeIfAbsent(key, ignored -> new ArrayList<>()).add(row);
         }
+        // INSERT 顺序不是业务语义；同一键的多行按内容排序后再比较，避免重排被误报为字段变化。
+        result.values().forEach(rowsOfKey -> rowsOfKey.sort(Comparator.comparing(Object::toString)));
         return result;
     }
 
