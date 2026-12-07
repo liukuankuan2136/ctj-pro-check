@@ -227,8 +227,11 @@ final class InterfaceContractLoader {
                         "脚本超过大小上限 " + limits.maxFileBytes() + " 字节");
             }
             byte[] bytes = Files.readAllBytes(file);
+            var tables = new HashSet<String>();
+            script.affects().forEach(affect -> tables.add(affect.table()));
+            var rows = ScriptSqlRows.parse(new String(bytes, StandardCharsets.UTF_8), tables);
             return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
-                    script.file(), script.observation(), affects, "OK", sha256(bytes), bytes.length, null);
+                    script.file(), script.observation(), affects, "OK", sha256(bytes), bytes.length, null, rows);
         } catch (IOException e) {
             return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
                     script.file(), script.observation(), affects, "ERROR", null, 0,

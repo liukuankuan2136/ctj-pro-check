@@ -115,3 +115,5 @@
 | 接口状态里脚本是 `NOT_CONFIGURED` | 没有配置 `PROCHECK_SCRIPT_DIR`；只登记了脚本，未实际读取 |
 | 接口状态里脚本是 `MISSING` | `scriptWatch.file` 相对脚本根目录不存在，或目录权限/挂载不对 |
 | 脚本改了但运行明细没有预警 | 当前脚本变化只进入接口状态和日志；转成运行预警仍待办 O35 |
+| `scriptChanges` 只有哈希变化、没有字段 | 脚本不是单条 `INSERT` 形式，或列清单/值数量不一致；当前会退回 `CONTENT_CHANGED` |
+| 删除/新增映射后 `key` 不是预期字段 | 检查 `affects.keyColumns` 是否和 SQL 列名一致（大小写不敏感） |

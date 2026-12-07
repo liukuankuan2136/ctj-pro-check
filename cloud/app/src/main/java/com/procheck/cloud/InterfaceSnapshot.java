@@ -25,5 +25,13 @@ record InterfaceSnapshot(Map<String, Detector> detectors,
      */
     record ScriptInfo(String interfaceId, String interfaceVersion, String watchId, String source,
                       String file, String observation, List<Map<String, Object>> affects,
-                      String status, String sha256, long size, String error) { }
+                      String status, String sha256, long size, String error,
+                      Map<String, List<Map<String, String>>> rows) {
+        ScriptInfo(String interfaceId, String interfaceVersion, String watchId, String source,
+                   String file, String observation, List<Map<String, Object>> affects,
+                   String status, String sha256, long size, String error) {
+            this(interfaceId, interfaceVersion, watchId, source, file, observation, affects,
+                    status, sha256, size, error, Map.of());
+        }
+    }
 }

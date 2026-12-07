@@ -124,7 +124,10 @@ class InterfaceContractLoaderTest {
         write("contracts/a.yml", contractWithScript("db/7.sql"));
         Path script = root.resolve("scripts/db/7.sql");
         Files.createDirectories(script.getParent());
-        Files.writeString(script, "INSERT INTO E_VOUCHER_UNIFORM_FIELDS VALUES ('1');", StandardCharsets.UTF_8);
+        Files.writeString(script, """
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('1', '1801', '1', 'total', 'total');
+                """, StandardCharsets.UTF_8);
 
         var result = new InterfaceContractLoader(InterfaceContractLoader.Limits.defaults())
                 .loadExternal(root, root.resolve("scripts"), InterfaceContractLoader.Limits.defaults(),
@@ -139,6 +142,8 @@ class InterfaceContractLoaderTest {
         assertEquals("E_VOUCHER_UNIFORM_FIELDS", scriptInfo.affects().get(0).get("table"));
         assertEquals(java.util.List.of("VOU_TYPE", "TABLE_TYPE", "UNIFORM_FIELD_NAME"),
                 scriptInfo.affects().get(0).get("keyColumns"));
+        assertEquals(1, scriptInfo.rows().get("E_VOUCHER_UNIFORM_FIELDS").size());
+        assertEquals("total", scriptInfo.rows().get("E_VOUCHER_UNIFORM_FIELDS").get(0).get("UNIFORM_FIELD_NAME"));
     }
 
     @Test

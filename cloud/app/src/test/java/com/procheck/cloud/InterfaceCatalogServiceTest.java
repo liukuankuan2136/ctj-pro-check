@@ -75,13 +75,18 @@ class InterfaceCatalogServiceTest {
     }
 
     @Test
-    void reportsLocalScriptHashChange() throws Exception {
+    void reportsLocalScriptFieldChanges() throws Exception {
         var rules = mock(Rules.class);
         when(rules.staticDetectorKeys()).thenReturn(Set.of());
         when(rules.builtInCatalogDetectorKeys()).thenReturn(Set.of());
         write("contracts/a.yml", contractWithScript("db/7.sql"));
         write("rules/a.json", catalog());
-        write("scripts/db/7.sql", "INSERT 1;");
+        write("scripts/db/7.sql", """
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('1', '1801', '1', 'total', 'total');
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('2', '1801', '1', 'buyer', 'buyer');
+                """);
 
         var service = new InterfaceCatalogService(rules, environment());
         service.reloadNow();
@@ -91,12 +96,26 @@ class InterfaceCatalogServiceTest {
         assertNotNull(firstHash);
         assertTrue(((List<?>) service.status().get("scriptChanges")).isEmpty());
 
-        write("scripts/db/7.sql", "INSERT 2;");
+        write("scripts/db/7.sql", """
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('1', '1801', '1', 'total', 'total');
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('2', '1801', '1', 'buyerName', 'buyer');
+                INSERT INTO E_VOUCHER_UNIFORM_FIELDS (ID, VOU_TYPE, TABLE_TYPE, FIELD_NAME, UNIFORM_FIELD_NAME)
+                VALUES ('3', '1801', '1', 'seller', 'seller');
+                """);
         service.reloadNow();
 
         assertEquals("OK", script(service).get("status"));
         assertNotEquals(firstHash, script(service).get("sha256"));
-        assertFalse(((List<?>) service.status().get("scriptChanges")).isEmpty());
+        var changes = (List<?>) service.status().get("scriptChanges");
+        assertFalse(changes.isEmpty());
+        var changed = changes.stream().filter(change -> operation(change, "CHANGED")).findFirst().orElseThrow();
+        assertEquals("buyer", ((Map<?, ?>) ((Map<?, ?>) changed).get("key")).get("UNIFORM_FIELD_NAME"));
+        assertEquals("buyer", ((Map<?, ?>) ((Map<?, ?>) changed).get("before")).get("FIELD_NAME"));
+        assertEquals("buyerName", ((Map<?, ?>) ((Map<?, ?>) changed).get("after")).get("FIELD_NAME"));
+        var added = changes.stream().filter(change -> operation(change, "ADDED")).findFirst().orElseThrow();
+        assertEquals("seller", ((Map<?, ?>) ((Map<?, ?>) added).get("key")).get("UNIFORM_FIELD_NAME"));
     }
 
     private MockEnvironment environment() {
@@ -104,6 +123,10 @@ class InterfaceCatalogServiceTest {
         env.setProperty("procheck.interface.dir", root.toString());
         env.setProperty("procheck.script.dir", root.resolve("scripts").toString());
         return env;
+    }
+
+    private static boolean operation(Object change, String expected) {
+        return change instanceof Map<?, ?> map && expected.equals(map.get("operation"));
     }
 
     @SuppressWarnings("unchecked")

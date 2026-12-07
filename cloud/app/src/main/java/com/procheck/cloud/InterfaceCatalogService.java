@@ -27,6 +27,7 @@ final class InterfaceCatalogService {
     private volatile String lastFingerprint;
     private volatile Map<String, String> lastHashes = Map.of();
     private volatile Map<String, String> lastScriptHashes = Map.of();
+    private volatile Map<String, Map<String, List<Map<String, String>>>> lastScriptRows = Map.of();
     private volatile List<Map<String, Object>> lastScriptChanges = List.of();
 
     InterfaceCatalogService(Rules rules, Environment env) {
@@ -112,8 +113,10 @@ final class InterfaceCatalogService {
         lastFingerprint = fingerprint;
         lastHashes = result.contentHashes();
         var scriptHashes = scriptHashes(result.snapshot());
-        lastScriptChanges = changedScripts(scriptHashes);
+        var scriptRows = scriptRows(result.snapshot());
+        lastScriptChanges = changedScripts(result.snapshot(), scriptRows);
         lastScriptHashes = scriptHashes;
+        lastScriptRows = scriptRows;
         lastSuccess = new Loaded("EXTERNAL", directory, Instant.now().toString(),
                 result.snapshot().revision(), result.contractFiles(), result.catalogFiles(),
                 interfaces(result.snapshot()), scripts(result.snapshot()), result.warnings());
@@ -139,6 +142,7 @@ final class InterfaceCatalogService {
         }
         lastHashes = result.contentHashes();
         lastScriptHashes = Map.of();
+        lastScriptRows = Map.of();
         lastScriptChanges = List.of();
         lastSuccess = new Loaded("CLASSPATH", null, Instant.now().toString(),
                 result.snapshot().revision(), result.contractFiles(), result.catalogFiles(),
@@ -221,6 +225,8 @@ final class InterfaceCatalogService {
                 "status", info.status(),
                 "sha256", info.sha256(),
                 "size", info.size(),
+                "rowCount", info.rows().values().stream().mapToInt(List::size).sum(),
+                "tables", info.rows().keySet(),
                 "error", info.error())).toList();
     }
 
@@ -228,24 +234,106 @@ final class InterfaceCatalogService {
         var result = new LinkedHashMap<String, String>();
         for (var info : snapshot.scripts()) {
             if (info.sha256() != null) {
-                result.put(info.interfaceId() + "@" + info.interfaceVersion() + "#" + info.watchId(), info.sha256());
+                result.put(scriptKey(info), info.sha256());
             }
         }
         return Collections.unmodifiableMap(result);
     }
 
-    private List<Map<String, Object>> changedScripts(Map<String, String> current) {
-        var keys = new LinkedHashSet<String>(lastScriptHashes.keySet());
-        keys.addAll(current.keySet());
+    private static Map<String, Map<String, List<Map<String, String>>>> scriptRows(InterfaceSnapshot snapshot) {
+        var result = new LinkedHashMap<String, Map<String, List<Map<String, String>>>>();
+        for (var info : snapshot.scripts()) {
+            result.put(scriptKey(info), info.rows());
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    private static String scriptKey(InterfaceSnapshot.ScriptInfo info) {
+        return info.interfaceId() + "@" + info.interfaceVersion() + "#" + info.watchId();
+    }
+
+    private List<Map<String, Object>> changedScripts(
+            InterfaceSnapshot snapshot, Map<String, Map<String, List<Map<String, String>>>> currentRows) {
         var changes = new ArrayList<Map<String, Object>>();
-        for (String key : keys) {
+        for (var info : snapshot.scripts()) {
+            String key = scriptKey(info);
             String previous = lastScriptHashes.get(key);
-            String now = current.get(key);
-            if (previous != null && !previous.equals(now)) {
-                changes.add(Values.map("watch", key, "previous", previous, "current", now));
+            if (previous == null) continue;
+            String now = info.sha256();
+            var before = lastScriptRows.getOrDefault(key, Map.of());
+            var after = currentRows.getOrDefault(key, Map.of());
+            if (Objects.equals(previous, now) && Objects.equals(before, after)) continue;
+            int start = changes.size();
+            if ("OK".equals(info.status())) {
+                fieldChanges(changes, key, info, before, after);
+            }
+            if (changes.size() == start) {
+                changes.add(Values.map(
+                        "watch", key,
+                        "file", info.file(),
+                        "operation", "CONTENT_CHANGED",
+                        "previous", previous,
+                        "current", now,
+                        "summary", "脚本内容变化，但不能从 INSERT 行提取字段差异"));
             }
         }
         return List.copyOf(changes);
+    }
+
+    private static void fieldChanges(List<Map<String, Object>> changes, String watch,
+                                     InterfaceSnapshot.ScriptInfo info,
+                                     Map<String, List<Map<String, String>>> before,
+                                     Map<String, List<Map<String, String>>> after) {
+        for (Map<String, Object> affect : info.affects()) {
+            String table = Objects.toString(affect.get("table"), "").toUpperCase(Locale.ROOT);
+            List<String> keys = keyColumns(affect);
+            if (table.isBlank() || keys.isEmpty()) continue;
+            var oldGroups = group(before.getOrDefault(table, List.of()), keys);
+            var newGroups = group(after.getOrDefault(table, List.of()), keys);
+            var allKeys = new LinkedHashSet<String>(oldGroups.keySet());
+            allKeys.addAll(newGroups.keySet());
+            for (String keyValue : allKeys) {
+                var oldRows = oldGroups.getOrDefault(keyValue, List.of());
+                var newRows = newGroups.getOrDefault(keyValue, List.of());
+                int count = Math.max(oldRows.size(), newRows.size());
+                for (int i = 0; i < count; i++) {
+                    Map<String, String> oldRow = i < oldRows.size() ? oldRows.get(i) : null;
+                    Map<String, String> newRow = i < newRows.size() ? newRows.get(i) : null;
+                    if (oldRow != null && newRow != null && oldRow.equals(newRow)) continue;
+                    String operation = oldRow == null ? "ADDED" : newRow == null ? "REMOVED" : "CHANGED";
+                    Map<String, String> row = newRow != null ? newRow : oldRow;
+                    var key = new LinkedHashMap<String, String>();
+                    for (String column : keys) key.put(column, row.getOrDefault(column, ""));
+                    changes.add(Values.map(
+                            "watch", watch,
+                            "table", table,
+                            "operation", operation,
+                            "key", key,
+                            "voucherType", key.getOrDefault("VOU_TYPE", ""),
+                            "responseLocation", affect.get("responseLocation"),
+                            "before", oldRow,
+                            "after", newRow,
+                            "summary", operation + " " + table + " " + key));
+                }
+            }
+        }
+    }
+
+    private static List<String> keyColumns(Map<String, Object> affect) {
+        if (!(affect.get("keyColumns") instanceof List<?> raw)) return List.of();
+        var result = new ArrayList<String>();
+        for (Object item : raw) result.add(Objects.toString(item, "").toUpperCase(Locale.ROOT));
+        return result;
+    }
+
+    private static Map<String, List<Map<String, String>>> group(
+            List<Map<String, String>> rows, List<String> keys) {
+        var result = new LinkedHashMap<String, List<Map<String, String>>>();
+        for (var row : rows) {
+            String key = String.join("|", keys.stream().map(column -> row.getOrDefault(column, "")).toList());
+            result.computeIfAbsent(key, ignored -> new ArrayList<>()).add(row);
+        }
+        return result;
     }
 
     private static List<Map<String, Object>> interfaces(InterfaceSnapshot snapshot) {
