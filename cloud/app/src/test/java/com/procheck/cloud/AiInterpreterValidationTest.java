@@ -56,6 +56,48 @@ class AiInterpreterValidationTest {
         assertThrows(IllegalStateException.class, () -> interpreter.validate(groundedAlert(), content));
     }
 
+    @Test
+    void downgradesConfidenceWhenRelatedContextIsMissing() {
+        var alert = groundedAlert();
+        alert.put("relatedContext", List.of(
+                Map.of("file", "x/EVoucherFileVO.java", "symbol", "EVoucherFileVO",
+                        "relation", "RESPONSE_MODEL", "status", "MISSING")));
+        var content = Values.map(
+                "summary", "改了赋值",
+                "compatibility", "POTENTIALLY_BREAKING",
+                "confidence", "HIGH",
+                "evidence", List.of(Map.of("line", 5,
+                        "quote", "Map.of(\"fileName\", \"a\", \"fileBase64\", data);")));
+
+        var result = interpreter.validate(alert, content);
+
+        assertEquals("PARTIAL", result.get("aiContextCoverage"));
+        assertEquals("MEDIUM", result.get("aiConfidence"));
+        assertEquals("POTENTIALLY_BREAKING", result.get("aiCompatibility"));
+        assertTrue(((List<?>) result.get("aiUncertainty")).stream()
+                .anyMatch(value -> value.toString().contains("关联代码未全部获取")));
+    }
+
+    @Test
+    void keepsHighConfidenceWhenContextIsComplete() {
+        var alert = groundedAlert();
+        alert.put("relatedContext", List.of(
+                Map.of("file", "x/EVoucherFileVO.java", "symbol", "EVoucherFileVO",
+                        "relation", "RESPONSE_MODEL", "status", "OK", "text", "class EVoucherFileVO {}")));
+        var content = Values.map(
+                "summary", "改了赋值",
+                "compatibility", "compatible",
+                "confidence", "high",
+                "evidence", List.of(Map.of("line", 5,
+                        "quote", "Map.of(\"fileName\", \"a\", \"fileBase64\", data);")));
+
+        var result = interpreter.validate(alert, content);
+
+        assertEquals("FULL", result.get("aiContextCoverage"));
+        assertEquals("HIGH", result.get("aiConfidence"));
+        assertEquals("COMPATIBLE", result.get("aiCompatibility"));
+    }
+
     private static Map<String, Object> groundedAlert() {
         String text = """
                 void processVoucher() {

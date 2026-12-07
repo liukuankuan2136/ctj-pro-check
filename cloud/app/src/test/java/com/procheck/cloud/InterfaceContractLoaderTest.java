@@ -147,6 +147,63 @@ class InterfaceContractLoaderTest {
     }
 
     @Test
+    void parsesRelatedSymbolsWithoutRejectingMissingFiles() throws Exception {
+        write("contracts/a.yml", """
+                formatVersion: 1
+                source:
+                  product: 默认产品
+                interfaces:
+                  - id: api.one
+                    version: 1
+                    title: 接口一
+                    endpoint: {method: GET, path: /x}
+                    alertTriggers:
+                      - {id: T1, type: mr-code-change, enabled: true, scope: codeWatch}
+                    codeWatch:
+                      - file: src/One.java
+                        symbol: One
+                        observation: 监控点
+                    relatedSymbols:
+                      - file: src/Vo.java
+                        symbol: Vo
+                        relation: RESPONSE_MODEL
+                """);
+
+        var result = load();
+
+        assertTrue(result.valid(), () -> String.join("；", result.errors()));
+        var detector = result.snapshot().detectors().get("mr-code-change.api.one@1");
+        assertNotNull(detector);
+    }
+
+    @Test
+    void rejectsUnknownRelatedRelation() throws Exception {
+        write("contracts/a.yml", """
+                formatVersion: 1
+                interfaces:
+                  - id: api.one
+                    version: 1
+                    title: 接口一
+                    endpoint: {method: GET, path: /x}
+                    alertTriggers:
+                      - {id: T1, type: mr-code-change, enabled: true, scope: codeWatch}
+                    codeWatch:
+                      - file: src/One.java
+                        symbol: One
+                        observation: 监控点
+                    relatedSymbols:
+                      - file: src/Vo.java
+                        symbol: Vo
+                        relation: BOGUS
+                """);
+
+        var result = load();
+
+        assertFalse(result.valid());
+        assertTrue(result.errors().stream().anyMatch(error -> error.contains("relation")), result.errors()::toString);
+    }
+
+    @Test
     void reportsMissingScriptWithoutRejectingContract() throws Exception {
         write("contracts/a.yml", contractWithScript("db/missing.sql"));
 
@@ -176,6 +233,7 @@ class InterfaceContractLoaderTest {
         assertTrue(result.valid(), () -> String.join("；", result.errors()));
         assertTrue(result.snapshot().detectors().containsKey("mr-code-change.evasp.voucher.download-by-id@1"));
         assertTrue(result.snapshot().detectors().containsKey("mr-code-change.evasp.voucher.download-by-id@2"));
+        assertTrue(result.snapshot().detectors().containsKey("mr-code-change.evasp.voucher.download-by-id@3"));
         assertTrue(result.snapshot().catalog().containsKey("API-01.voucher-download-change@1"));
         assertTrue(result.warnings().isEmpty(), result.warnings()::toString);
     }

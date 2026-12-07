@@ -22,6 +22,7 @@ final class InterfaceContractParser {
     private static final int MAX_ATTRIBUTES = 20;
     private static final int MAX_STRING = 200;
     private static final int MAX_SCRIPT_WATCHES = 20;
+    private static final int MAX_RELATED_SYMBOLS = 20;
     private static final int MAX_AFFECTS = 50;
     private static final int MAX_VOUCHER_TYPES = 100;
 
@@ -140,7 +141,8 @@ final class InterfaceContractParser {
             watches.add(watch(rawWatches.get(i), where + "." + scope + "[" + i + "]"));
         }
         var detector = new InterfaceChangeDetector(interfaceId, version, triggerId,
-                method + " " + path, title, productId, productName, watches, trackedFields(raw, where));
+                method + " " + path, title, productId, productName, watches, trackedFields(raw, where),
+                relatedSymbols(raw.get("relatedSymbols"), where));
         String detectorId = detector.id();
         var info = new InterfaceSnapshot.InterfaceInfo(interfaceId, version, productId, productName,
                 detectorId, version, source, List.of());
@@ -160,6 +162,33 @@ final class InterfaceContractParser {
         String responseLocationLabel = str(raw, "responseLocationLabel");
         return new Watch(file, symbol, observation, responseLocation,
                 responseLocationLabel, attributes(raw.get("attributes"), where));
+    }
+
+    /**
+     * 关联符号用于给模型补上下文。它不参与触发判断，只声明“看这个变更时需要一起看哪些代码”，
+     * 因此缺文件不会让契约失效，只会在预警里标记上下文缺失并降低置信度。
+     */
+    private List<InterfaceChangeDetector.Related> relatedSymbols(Object raw, String where) {
+        if (raw == null) return List.of();
+        String at = where + ".relatedSymbols";
+        List<Map<String, Object>> items = objects(raw, at);
+        if (items.size() > MAX_RELATED_SYMBOLS) throw invalid(at, "关联符号不能超过 " + MAX_RELATED_SYMBOLS + " 项");
+        var result = new ArrayList<InterfaceChangeDetector.Related>();
+        var seen = new HashSet<String>();
+        for (int i = 0; i < items.size(); i++) {
+            String itemWhere = at + "[" + i + "]";
+            Map<String, Object> item = items.get(i);
+            String file = required(item, "file", itemWhere);
+            relativeFile(file, itemWhere);
+            String symbol = required(item, "symbol", itemWhere);
+            String relation = firstNonBlank(str(item, "relation"), "RELATED");
+            if (!Set.of("RESPONSE_MODEL", "REQUEST_DTO", "CALLER", "CALLEE", "PAYLOAD", "RELATED").contains(relation)) {
+                throw invalid(itemWhere, "relation 只支持 RESPONSE_MODEL/REQUEST_DTO/CALLER/CALLEE/PAYLOAD/RELATED");
+            }
+            if (!seen.add(file + "#" + symbol)) throw invalid(itemWhere, "关联符号重复 " + symbol);
+            result.add(new InterfaceChangeDetector.Related(file, symbol, relation));
+        }
+        return List.copyOf(result);
     }
 
     /**

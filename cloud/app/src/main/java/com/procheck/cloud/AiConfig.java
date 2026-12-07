@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 /** 单个配置文件指定模型；不做模型网关，也不在代码里写死供应商。 */
 @Component
 final class AiConfig {
-    static final String PROMPT_VERSION = "v1";
+    static final String PROMPT_VERSION = "v2";
     private static final Logger log = LoggerFactory.getLogger(AiConfig.class);
 
     private final boolean enabled;

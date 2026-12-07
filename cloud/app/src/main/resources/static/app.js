@@ -699,11 +699,19 @@ function renderAiContent(box, alert) {
     return;
   }
   box.append(el("div", "AI 解读（待人工确认）", "ai-title"));
+  const metaLine = [compatibilityLabel(alert.aiCompatibility),
+    alert.aiContextCoverage === "PARTIAL" ? "上下文不完整" : null,
+    alert.aiConfidence ? "置信度 " + confidenceLabel(alert.aiConfidence) : null]
+    .filter(Boolean).join("，");
+  if (metaLine) box.append(el("p", metaLine, "secondary"));
   if (alert.aiSummary) box.append(el("p", alert.aiSummary));
   if (alert.aiImpactPoints?.length) {
     const list = el("ul", null, "impact-points");
     for (const point of alert.aiImpactPoints) list.append(el("li", point));
     box.append(list);
+  }
+  if (alert.aiAffectedFields?.length) {
+    box.append(el("p", "可能受影响字段：" + alert.aiAffectedFields.join("、"), "secondary"));
   }
   if (alert.aiContractFields?.length) {
     box.append(el("p", "涉及契约字段：" + alert.aiContractFields.join("、"), "secondary"));
@@ -720,6 +728,20 @@ function renderAiContent(box, alert) {
   const meta = [alert.aiModel, alert.aiElapsedMs ? "耗时 " + Math.round(alert.aiElapsedMs / 1000) + " 秒" : null]
     .filter(Boolean).join("，");
   if (meta) box.append(el("p", meta, "secondary"));
+}
+
+function compatibilityLabel(value) {
+  switch (value) {
+    case "BREAKING": return "兼容性：破坏性变更";
+    case "POTENTIALLY_BREAKING": return "兼容性：可能破坏";
+    case "COMPATIBLE": return "兼容性：兼容";
+    case "UNKNOWN": return "兼容性：未确认";
+    default: return null;
+  }
+}
+
+function confidenceLabel(value) {
+  return value === "HIGH" ? "高" : value === "LOW" ? "低" : "中";
 }
 
 function watchAi(runId) {

@@ -28,12 +28,17 @@
 4. `file` 必须是仓库根目录相对路径，不能以 `/` 开头，不能包含 `..` 或反斜杠。
 5. `symbol` 写 `类名` 或 `类名#方法名`。类级监控只比较字段声明；方法级监控才能覆盖方法体、构建器调用和赋值变化。
 6. 响应模型要写 `responseLocation` 和 `responseLocationLabel`；契约的 `shape.response.trackedFields` 会进入预警和 AI 提示词。
-7. 如果接口依赖 SQL/映射脚本，可选写 `scriptWatch`：
+7. 强烈建议写 `relatedSymbols`：声明解释变更时需要一起看的代码（响应模型、请求 DTO、被调用方、运行内容方法）。
+   - `relation` 取值：`RESPONSE_MODEL`、`REQUEST_DTO`、`CALLER`、`CALLEE`、`PAYLOAD`、`RELATED`；
+   - 它不参与触发判断，只用于给 AI 补上下文；
+   - 文件缺失或符号找不到不会让契约失效，但会让该预警的 AI 置信度降为 `MEDIUM`；
+   - 不写也能用，但跨文件配套改动（如 VO 改名 + Service 调用新 setter）容易被模型误判。
+8. 如果接口依赖 SQL/映射脚本，可选写 `scriptWatch`：
    - `file` 是相对 `PROCHECK_SCRIPT_DIR` 的路径，不能以 `/` 开头或包含 `..`；
    - 当前 `source` 只支持 `LOCAL_DIRECTORY`，脚本迁移 Git 后改为 `GIT`；
    - `affects` 写表、键列、响应位置和可选凭证类型，供后续把脚本变化关联到接口；
    - 当前脚本只做本地目录检查并记录哈希，脚本变化转成运行预警的逻辑仍在待办中。
-8. 新接口文件放好后，还要在管理端“产品与规则”里发布该规则的绑定，否则不会执行。
+9. 新接口文件放好后，还要在管理端“产品与规则”里发布该规则的绑定，否则不会执行。
 
 ## 复制给 AI 工具的提示词
 
@@ -67,20 +72,26 @@
    只写仓库相对路径；symbol 用 <类名> 或 <类名>#<方法名>。
 3. 每个监控项写 observation（一句话说明职责）；响应模型写 responseLocation 和 responseLocationLabel；需要页面额外提示时写 attributes。
 4. 根据响应模型生成 shape.response.trackedFields，键用响应 JSON 路径（例如 data.files[].fileBase64），值写类型（string/array/object/integer 等）。无法确定运行时的 Map、动态字段或条件字段，写进 toConfirm，不要猜。
-5. 如果接口依赖 SQL/映射脚本，生成 scriptWatch：
+5. 生成 relatedSymbols：把“解释这次变更必须一起看”的代码列出来。
+   - 响应模型和嵌套模型写 relation: RESPONSE_MODEL；
+   - 请求 DTO 写 relation: REQUEST_DTO；
+   - 核心 Service 方法写 relation: CALLEE；
+   - 加密、序列化、字段映射等运行内容相关方法写 relation: PAYLOAD；
+   - 只列真正相关的，不要把所有引用都列上。
+6. 如果接口依赖 SQL/映射脚本，生成 scriptWatch：
    - source 写 LOCAL_DIRECTORY（脚本迁移 Git 后改 GIT）；
    - file 写相对 <PROCHECK_SCRIPT_DIR> 的路径；
    - affects 写表名、键列、响应位置，以及能确定的凭证类型；
    - 不确定脚本是否会直接影响响应时，写进 toConfirm，不要硬加。
-6. 生成规则文件：source 必须是 INTERFACE_IMPACT；detectorId 必须是 mr-code-change.<接口 id>；detectorVersion 必须等于接口 version。
-7. 如果这个接口已有旧版本：
+7. 生成规则文件：source 必须是 INTERFACE_IMPACT；detectorId 必须是 mr-code-change.<接口 id>；detectorVersion 必须等于接口 version。
+8. 如果这个接口已有旧版本：
    - 不要修改旧版本文件，新建新 version 的契约文件；
    - 规则文件新增一条 ruleVersion 和 detectorVersion 都升级的条目；
    - 旧版本保留给历史快照。
-8. 输出两个代码块：
+9. 输出两个代码块：
    - <产品>-<接口>.yml（契约，按 docs/04-参考资料/接口契约/模板/接口契约模板.yml 的结构）
    - <产品>-<接口>-catalog.json（规则，按 docs/04-参考资料/接口契约/模板/接口规则模板.json 的结构）
-9. 最后输出“未确认清单”：没找到的文件、无法确定的响应字段、可能需要人工确认的调用方影响、无法关联到表的脚本。不要编造调用方或下游系统。
+10. 最后输出“未确认清单”：没找到的文件、无法确定的响应字段、可能需要人工确认的调用方影响、无法关联到表的脚本。不要编造调用方或下游系统。
 
 【格式】
 - 只输出这两个文件的内容和未确认清单，不要修改业务代码，不要输出与任务无关的解释。
@@ -97,6 +108,7 @@
 - [ ] `trackedFields` 的路径和实际响应 JSON 一致，包含正确的 `data.` 前缀。
 - [ ] 动态 Map、运行时字段、无法确认的调用方放在 `toConfirm`，没有硬猜。
 - [ ] 如果升了版本，旧版本文件和旧规则条目仍然保留。
+- [ ] `relatedSymbols` 覆盖响应模型、请求 DTO 和核心 Service；`relation` 取值合法。
 - [ ] `scriptWatch.file` 相对 `PROCHECK_SCRIPT_DIR` 存在；`source` 与当前运行方式一致（本地目录或 Git）。
 - [ ] `scriptWatch.affects` 的表、键列和响应位置能对应到实际代码和查询。
 - [ ] 文件放到外部目录后，`GET /api/v1/interface-status` 和日志没有重复/缺失/脚本缺失告警。

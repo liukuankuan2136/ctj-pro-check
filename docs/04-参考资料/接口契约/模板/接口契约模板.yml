@@ -54,6 +54,13 @@ interfaces:
         responseLocationLabel: 接口响应主体 data
         attributes:
           核验状态: 待核验
+    relatedSymbols:                   # 可选：解释变更时需要一起看的代码，不参与触发
+      - file: <仓库根目录相对路径/响应模型.java>
+        symbol: <类名或 类名#方法名>
+        relation: RESPONSE_MODEL     # RESPONSE_MODEL/REQUEST_DTO/CALLER/CALLEE/PAYLOAD/RELATED
+      - file: <仓库根目录相对路径/请求DTO.java>
+        symbol: <DTO 类名>
+        relation: REQUEST_DTO
     scriptWatch:                      # 可选：接口依赖的 SQL/映射脚本
       - id: <脚本监控ID>              # 同一接口内唯一
         source: LOCAL_DIRECTORY       # 当前支持本地目录；迁移 Git 后改为 GIT

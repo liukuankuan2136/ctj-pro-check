@@ -79,7 +79,8 @@ final class InterfaceContractLoader {
         var warnings = new ArrayList<String>();
         var contracts = new LinkedHashMap<String, byte[]>();
         var catalogs = new LinkedHashMap<String, byte[]>();
-        for (String name : List.of("电子凭证接口契约草案.yml", "电子凭证接口契约-v2.yml")) {
+        for (String name : List.of("电子凭证接口契约草案.yml", "电子凭证接口契约-v2.yml",
+                "电子凭证接口契约-v3.yml")) {
             byte[] contract = resource("/interface-contracts/" + name);
             if (contract != null) contracts.put("classpath:/interface-contracts/" + name, contract);
         }

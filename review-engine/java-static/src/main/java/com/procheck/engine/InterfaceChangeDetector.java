@@ -24,6 +24,14 @@ public final class InterfaceChangeDetector implements Detector {
         }
     }
 
+    /**
+     * 契约声明的关联符号。AI 只拿到单个方法时看不到配套改动，会把跨文件的配套修改
+     * 误判成写错方法名；这里由契约显式声明“解释这个变更需要一起看哪些代码”。
+     */
+    public record Related(String file, String symbol, String relation) { }
+
+    private static final int MAX_RELATED_TEXT = 4000;
+
     private final String interfaceId;
     private final String contractVersion;
     private final String triggerId;
@@ -33,23 +41,32 @@ public final class InterfaceChangeDetector implements Detector {
     private final String productName;
     private final List<Watch> watches;
     private final Map<String, String> contractFields;
+    private final List<Related> related;
 
     public InterfaceChangeDetector(String interfaceId, String contractVersion, String triggerId,
                                    String operation, List<Watch> watches) {
-        this(interfaceId, contractVersion, triggerId, operation, null, null, null, watches, Map.of());
+        this(interfaceId, contractVersion, triggerId, operation, null, null, null, watches, Map.of(), List.of());
     }
 
     public InterfaceChangeDetector(String interfaceId, String contractVersion, String triggerId,
                                    String operation, String interfaceTitle, String productId,
                                    String productName, List<Watch> watches) {
         this(interfaceId, contractVersion, triggerId, operation, interfaceTitle, productId,
-                productName, watches, Map.of());
+                productName, watches, Map.of(), List.of());
     }
 
     public InterfaceChangeDetector(String interfaceId, String contractVersion, String triggerId,
                                    String operation, String interfaceTitle, String productId,
                                    String productName, List<Watch> watches,
                                    Map<String, String> contractFields) {
+        this(interfaceId, contractVersion, triggerId, operation, interfaceTitle, productId,
+                productName, watches, contractFields, List.of());
+    }
+
+    public InterfaceChangeDetector(String interfaceId, String contractVersion, String triggerId,
+                                   String operation, String interfaceTitle, String productId,
+                                   String productName, List<Watch> watches,
+                                   Map<String, String> contractFields, List<Related> related) {
         this.interfaceId = interfaceId;
         this.contractVersion = contractVersion;
         this.triggerId = triggerId;
@@ -59,6 +76,7 @@ public final class InterfaceChangeDetector implements Detector {
         this.productName = productName;
         this.watches = List.copyOf(watches);
         this.contractFields = contractFields == null ? Map.of() : Map.copyOf(contractFields);
+        this.related = related == null ? List.of() : List.copyOf(related);
     }
 
     @Override public String id() { return TRIGGER_TYPE + "." + interfaceId; }
@@ -112,7 +130,9 @@ public final class InterfaceChangeDetector implements Detector {
         return git.read(revision, path).map(JavaSource::new).orElse(null);
     }
 
-    private record SymbolState(String fingerprint, Map<String, String> fields, String text, Evidence evidence) { }
+    /** annotations：字段名 → 规范化注解串；只有响应模型会填，用来发现 @JsonProperty 之类的序列化名变化。 */
+    private record SymbolState(String fingerprint, Map<String, String> fields,
+                               Map<String, String> annotations, String text, Evidence evidence) { }
 
     private static String fingerprint(SymbolState state) {
         return state == null ? null : state.fingerprint;
@@ -128,12 +148,16 @@ public final class InterfaceChangeDetector implements Detector {
                     .toList();
             if (nodes.isEmpty()) return null;
             Map<String, String> fields = new LinkedHashMap<>();
+            Map<String, String> fieldAnnotations = new LinkedHashMap<>();
             if (parts.length == 1) {
                 for (Tree member : type.getMembers()) {
                     // 静态常量不是响应字段；换到其他响应模型时它们的变化不应被当成接口变化。
                     if (member instanceof VariableTree field && field.getType() != null
                             && !field.getModifiers().getFlags().contains(javax.lang.model.element.Modifier.STATIC)) {
                         fields.put(field.getName().toString(), field.getType().toString());
+                        // 序列化名和校验条件不在类型里，只比字段签名会漏掉 @JsonProperty、@Range 这类破坏性变化。
+                        String annotations = field.getModifiers().getAnnotations().toString();
+                        if (!annotations.isBlank()) fieldAnnotations.put(field.getName().toString(), annotations);
                     }
                 }
             }
@@ -158,9 +182,12 @@ public final class InterfaceChangeDetector implements Detector {
                     source.start(location), source.end(location), symbol);
             // 方法级监控保留源码原文（按文件行号截取），而不是 AST 的 toString：
             // 后者会重排空白，行号会和 Git diff 对不上。
+            // 类级监控也要给模型可读的文本，否则响应模型的变化只能停在字段列表上，
+            // 注解和序列化名的解释就只能靠猜。这里只取类声明和字段声明，不送整个类体。
             String text = parts.length == 2
-                    ? methodText(source.text, evidence.startLine(), evidence.endLine()) : null;
-            return new SymbolState(fingerprint, fields, text, evidence);
+                    ? methodText(source.text, evidence.startLine(), evidence.endLine())
+                    : classText(source.text, evidence.startLine(), evidence.endLine());
+            return new SymbolState(fingerprint, fields, fieldAnnotations, text, evidence);
         }
         return null;
     }
@@ -194,17 +221,96 @@ public final class InterfaceChangeDetector implements Detector {
         entry.put("oldChangedLines", capped(change.oldLines()));
         entry.put("newChangedLines", capped(change.lines()));
         if (!contractFields.isEmpty()) entry.put("contractFields", contractFields);
-        if (watch.symbol.contains("#")) {
-            if (before != null && before.text != null) entry.put("beforeText", before.text);
-            if (after != null && after.text != null) entry.put("afterText", after.text);
-        }
+        if (before != null && before.text != null) entry.put("beforeText", before.text);
+        if (after != null && after.text != null) entry.put("afterText", after.text);
         if (watch.responseLocation != null) {
             entry.put("fields", fieldChanges(before == null ? Map.of() : before.fields,
                     after == null ? Map.of() : after.fields));
+            entry.put("fieldAnnotations", annotationChanges(
+                    before == null ? Map.of() : before.annotations,
+                    after == null ? Map.of() : after.annotations));
         }
+        if (!related.isEmpty()) entry.put("relatedContext", relatedContext(git, change));
         entry.put("impact", impactSummary(watch, before, after, status));
         entry.put("impactPoints", impactPoints(watch, before, after, status));
         output.summaries.computeIfAbsent("interfaceAlerts", ignored -> new ArrayList<>()).add(entry);
+    }
+
+    /**
+     * 只读基线版本的相关代码，作为“解释这次变更需要一起看什么”的上下文。
+     * 没找到的符号不报错也不猜：调用方会看到上下文不全，并据此降低置信度。
+     */
+    private List<Map<String, Object>> relatedContext(Snapshot git, Change change) {
+        var result = new ArrayList<Map<String, Object>>();
+        for (Related item : related) {
+            String path = item.file().equals(change.path()) || item.file().equals(change.oldPath())
+                    ? (item.file().equals(change.path()) ? change.path() : change.oldPath())
+                    : item.file();
+            String text;
+            try {
+                text = git.read(git.head(), path)
+                        .or(() -> git.read(git.base(), path))
+                        .orElse(null);
+            } catch (IllegalArgumentException ex) {
+                text = null;
+            }
+            Map<String, Object> context = new LinkedHashMap<>();
+            context.put("file", path);
+            context.put("symbol", item.symbol());
+            context.put("relation", item.relation());
+            if (text == null) {
+                context.put("status", "MISSING");
+            } else {
+                String snippet = snippet(text, item.symbol());
+                context.put("status", snippet == null ? "MISSING" : "OK");
+                if (snippet != null) context.put("text", snippet);
+            }
+            result.add(context);
+        }
+        return List.copyOf(result);
+    }
+
+    /** 类级取类体前若干行，方法级取方法体；上下文是辅助材料，因此只截取有限片段。 */
+    private static String snippet(String source, String symbol) {
+        String[] parts = symbol.split("#", 2);
+        String normalized = Review.normalize(source);
+        String[] lines = normalized.split("\n", -1);
+        int marker = -1;
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i];
+            if (!line.contains(parts[0])) continue;
+            if (parts.length == 1) {
+                if (line.contains("class " + parts[0]) || line.contains("interface " + parts[0])
+                        || line.contains("record " + parts[0]) || line.contains("enum " + parts[0])) {
+                    marker = i;
+                    break;
+                }
+            } else if (line.contains(parts[1] + "(")) {
+                marker = i;
+                break;
+            }
+        }
+        if (marker < 0) return null;
+        int end = Math.min(lines.length, marker + (parts.length == 2 ? 60 : 200));
+        String text = String.join("\n", Arrays.copyOfRange(lines, marker, end));
+        return text.length() <= MAX_RELATED_TEXT ? text : text.substring(0, MAX_RELATED_TEXT) + "\n...（已截断）";
+    }
+
+    private static List<Map<String, Object>> annotationChanges(Map<String, String> before, Map<String, String> after) {
+        var names = new LinkedHashSet<>(before.keySet());
+        names.addAll(after.keySet());
+        var changes = new ArrayList<Map<String, Object>>();
+        for (String name : names) {
+            String oldValue = before.get(name);
+            String newValue = after.get(name);
+            if (Objects.equals(oldValue, newValue)) continue;
+            Map<String, Object> change = new LinkedHashMap<>();
+            change.put("name", name);
+            change.put("before", oldValue);
+            change.put("after", newValue);
+            changes.add(change);
+        }
+        return changes;
     }
 
     /**
@@ -217,8 +323,10 @@ public final class InterfaceChangeDetector implements Detector {
             return "改动落在「" + watch.observation + "」相关代码；这里不是响应模型，未提取字段级差异。";
         }
         int changed = changedFieldNames(before, after).size();
+        int annotated = changedAnnotationNames(before, after).size();
         return "对应" + locationLabel(watch)
-                + (changed == 0 ? "，未发现字段签名变化。" : "，本次字段签名变化 " + changed + " 处。");
+                + (changed == 0 ? "，未发现字段签名变化。" : "，本次字段签名变化 " + changed + " 处。")
+                + (annotated == 0 ? "" : "另有注解变化 " + annotated + " 处。");
     }
 
     private static List<String> impactPoints(Watch watch, SymbolState before, SymbolState after, String status) {
@@ -244,8 +352,24 @@ public final class InterfaceChangeDetector implements Detector {
                         + "：按旧类型读取的调用方可能解析失败或得到不同的值。");
             }
         }
+        for (String name : changedAnnotationNames(before, after)) {
+            String oldValue = (before == null ? Map.<String, String>of() : before.annotations).get(name);
+            String newValue = (after == null ? Map.<String, String>of() : after.annotations).get(name);
+            points.add("字段 " + name + " 的注解由 " + (oldValue == null ? "无" : oldValue)
+                    + " 改为 " + (newValue == null ? "无" : newValue)
+                    + "：序列化名或校验条件变化，调用方可能读不到该字段或收到 400。");
+        }
         if (points.isEmpty()) points.add("没有可提取的字段签名变化；如果代码确有改动，影响需要人工确认。");
         return List.copyOf(points);
+    }
+
+    private static Set<String> changedAnnotationNames(SymbolState before, SymbolState after) {
+        Map<String, String> oldAnnotations = before == null ? Map.of() : before.annotations;
+        Map<String, String> newAnnotations = after == null ? Map.of() : after.annotations;
+        var names = new LinkedHashSet<String>(oldAnnotations.keySet());
+        names.addAll(newAnnotations.keySet());
+        names.removeIf(name -> Objects.equals(oldAnnotations.get(name), newAnnotations.get(name)));
+        return names;
     }
 
     private static Set<String> changedFieldNames(SymbolState before, SymbolState after) {
@@ -286,6 +410,23 @@ public final class InterfaceChangeDetector implements Detector {
         int end = Math.max(start, Math.min(endLine, lines.length));
         String text = String.join("\n", Arrays.copyOfRange(lines, start - 1, end));
         return text.length() <= 12000 ? text : text.substring(0, 12000) + "\n...（已截断）";
+    }
+
+    /** 类级只保留声明和字段行，行号仍按原文件对齐，便于模型引用变更行。 */
+    private static String classText(String source, int startLine, int endLine) {
+        String[] lines = Review.normalize(source).split("\n", -1);
+        int start = Math.max(1, Math.min(startLine, lines.length));
+        int end = Math.max(start, Math.min(endLine, lines.length));
+        var kept = new ArrayList<String>();
+        for (int line = start; line <= end; line++) {
+            String value = lines[line - 1];
+            String stripped = value.strip();
+            if (stripped.isEmpty() || stripped.startsWith("*") || stripped.startsWith("/*")
+                    || stripped.startsWith("//") || stripped.equals("}")) continue;
+            kept.add(line + ": " + value);
+        }
+        String text = String.join("\n", kept);
+        return text.length() <= 6000 ? text : text.substring(0, 6000) + "\n...（已截断）";
     }
 
     private static Integer changedLine(Set<Integer> lines, SymbolState state) {

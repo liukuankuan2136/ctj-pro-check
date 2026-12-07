@@ -180,10 +180,53 @@ final class AiInterpreter {
             else uncertainty.add("模型给出了契约未登记的字段：" + field);
         }
         if (uncertainty.size() > 10) uncertainty = new ArrayList<>(uncertainty.subList(0, 10));
+
+        String compatibility = compatibility(content.get("compatibility"));
+        String coverage = contextCoverage(alert);
+        // 上下文不全时不允许给出高置信度：跨文件配套改动看不到，结论很容易指错方向。
+        String confidence = confidence(content.get("confidence"), coverage);
+        if (!"FULL".equals(coverage) && !uncertainty.contains("契约声明的关联代码未全部获取，结论可能不完整")) {
+            uncertainty.add("契约声明的关联代码未全部获取，结论可能不完整");
+        }
         return map("aiStatus", "READY", "aiSummary", cap(summary, 1500),
                 "aiChanges", changes, "aiImpactPoints", impactPoints,
                 "aiContractFields", contractFields, "aiUncertainty", uncertainty,
-                "aiEvidence", evidence, "aiConfidence", "HIGH");
+                "aiEvidence", evidence, "aiConfidence", confidence,
+                "aiCompatibility", compatibility, "aiContextCoverage", coverage,
+                "aiAffectedFields", affectedFields(content, allowed, uncertainty));
+    }
+
+    /** 兼容性是提示性质，不是判定；未知一律回落到 UNKNOWN，避免把猜测当结论。 */
+    private static String compatibility(Object raw) {
+        String value = string(raw).toUpperCase(Locale.ROOT);
+        return Set.of("BREAKING", "POTENTIALLY_BREAKING", "COMPATIBLE", "UNKNOWN").contains(value)
+                ? value : "UNKNOWN";
+    }
+
+    private static String contextCoverage(Map<String, Object> alert) {
+        Object raw = alert.get("relatedContext");
+        if (!(raw instanceof List<?> list) || list.isEmpty()) return "FULL";
+        boolean missing = list.stream().anyMatch(item -> item instanceof Map<?, ?> map
+                && "MISSING".equals(map.get("status")));
+        return missing ? "PARTIAL" : "FULL";
+    }
+
+    private static String confidence(Object raw, String coverage) {
+        String value = string(raw).toUpperCase(Locale.ROOT);
+        if (!Set.of("HIGH", "MEDIUM", "LOW").contains(value)) value = "MEDIUM";
+        if (!"FULL".equals(coverage) && "HIGH".equals(value)) value = "MEDIUM";
+        return value;
+    }
+
+    /** 兼容性结论只能落在契约字段或确定性字段差异上，其余交给 uncertainty。 */
+    private static List<String> affectedFields(Map<String, Object> content, Set<String> allowed,
+                                               List<String> uncertainty) {
+        var result = new ArrayList<String>();
+        for (String field : strings(content.get("affected_fields"), 20, 300)) {
+            if (allowed.isEmpty() || allowed.contains(field)) result.add(field);
+            else uncertainty.add("模型给出了契约未登记的影响字段：" + field);
+        }
+        return List.copyOf(result);
     }
 
     private String prompt(Map<String, Object> alert) {
@@ -209,8 +252,12 @@ final class AiInterpreter {
         out.append("- 变更文件: ").append(text(alert, "path")).append('\n');
         out.append("- 变更行（基线）: ").append(lines(alert.get("oldChangedLines"))).append('\n');
         out.append("- 变更行（待审）: ").append(lines(alert.get("newChangedLines"))).append('\n');
-        out.append("\n## 变更前的方法\n```java\n").append(numbered(alert, "before")).append("\n```\n");
-        out.append("\n## 变更后的方法\n```java\n").append(numbered(alert, "after")).append("\n```\n");
+        out.append("\n## 确定性事实\n");
+        appendJson(out, "字段签名变化", alert.get("fields"));
+        appendJson(out, "字段注解变化", alert.get("fieldAnnotations"));
+        out.append("\n## 变更前的代码\n```java\n").append(numbered(alert, "before")).append("\n```\n");
+        out.append("\n## 变更后的代码\n```java\n").append(numbered(alert, "after")).append("\n```\n");
+        appendRelated(out, alert.get("relatedContext"));
         out.append("""
 
                 请输出 JSON，字段如下：
@@ -219,12 +266,18 @@ final class AiInterpreter {
                   "changes": [{"kind": "removed|added|modified", "code": "变更的代码", "meaning": "这次改动的作用"}],
                   "impact_points": ["对接口响应或调用方的可能影响，按重要程度排列"],
                   "contract_fields": ["受影响的契约字段，必须来自上面列出的字段，没有就空数组"],
+                  "affected_fields": ["受影响的具体响应路径，例如 data.files[].fileBase64，没有就空数组"],
+                  "compatibility": "BREAKING|POTENTIALLY_BREAKING|COMPATIBLE|UNKNOWN",
+                  "confidence": "HIGH|MEDIUM|LOW",
                   "uncertainty": ["无法从提供的信息确认的点"],
                   "evidence": [{"line": 行号, "quote": "代码片段"}]
                 }
                 要求：
-                - 只引用上面提供的代码、行号和字段。
+                - 只引用上面提供的代码、行号和契约字段；关联代码只用于理解上下文，不能当作本次变更引用。
                 - 不要编造下游系统名称或调用方。
+                - 判断前先看关联代码：某个方法调用了别的类的新方法时，先确认该类是否也在本次变更里，再下结论。
+                - 关联代码缺失或不全时，confidence 不得给 HIGH。
+                - compatibility 只表示兼容性提示，不确定时输出 UNKNOWN。
                 - impact_points 用中文，面向不熟悉这段代码的评审人。
                 - evidence.line 必须是上面列出的变更行之一。
                 - 只输出 JSON，不要 markdown 代码块。
@@ -232,9 +285,43 @@ final class AiInterpreter {
         return out.toString();
     }
 
+    private static void appendJson(StringBuilder out, String title, Object raw) {
+        if (!(raw instanceof List<?> list) || list.isEmpty()) return;
+        out.append("- ").append(title).append("：\n");
+        for (Object item : list) {
+            if (!(item instanceof Map<?, ?> map)) continue;
+            out.append("  - ").append(text(map.get("name"), "?"))
+                    .append("：").append(text(map.get("before"), "无"))
+                    .append(" → ").append(text(map.get("after"), "无")).append('\n');
+        }
+    }
+
+    /** 关联代码单独成段并标注“不是本次变更”，避免模型把上下文里的行号当成证据。 */
+    private static void appendRelated(StringBuilder out, Object raw) {
+        if (!(raw instanceof List<?> list) || list.isEmpty()) return;
+        out.append("\n## 关联代码（不是本次变更，仅用于理解上下文）\n");
+        for (Object item : list) {
+            if (!(item instanceof Map<?, ?> map)) continue;
+            out.append("- ").append(text(map.get("relation"), "RELATED"))
+                    .append(" ").append(text(map.get("symbol"), "?"))
+                    .append("（").append(text(map.get("file"), "?")).append("）");
+            if ("MISSING".equals(map.get("status"))) {
+                out.append("：未获取\n");
+                continue;
+            }
+            out.append("：\n```java\n").append(text(map.get("text"), "")).append("\n```\n");
+        }
+    }
+
+    private static String text(Object value, String fallback) {
+        return value instanceof String text && !text.isBlank() ? text : fallback;
+    }
+
     private String numbered(Map<String, Object> alert, String side) {
         Object text = alert.get(side + "Text");
         if (!(text instanceof String value) || value.isBlank()) return "（无）";
+        // 类级监控的文本已经带着文件行号，重复编号会让模型引用错行。
+        if (value.stripLeading().matches("(?s)^\\d+: .*")) return value;
         Integer start = startLine(alert.get(side));
         int line = start == null ? 1 : start;
         var out = new StringBuilder();
@@ -263,7 +350,15 @@ final class AiInterpreter {
         Integer start = startLine(evidence);
         int line = start == null ? 1 : start;
         var result = new LinkedHashMap<Integer, String>();
-        for (String part : value.split("\n", -1)) result.put(line++, part);
+        for (String part : value.split("\n", -1)) {
+            // 类级文本是按原文件行号裁剪的，行号在文本里，不能再从起始行顺推。
+            var prefixed = java.util.regex.Pattern.compile("^(\\d+): ?(.*)$").matcher(part);
+            if (prefixed.matches()) {
+                result.put(Integer.parseInt(prefixed.group(1)), prefixed.group(2));
+            } else {
+                result.put(line++, part);
+            }
+        }
         return result;
     }
 

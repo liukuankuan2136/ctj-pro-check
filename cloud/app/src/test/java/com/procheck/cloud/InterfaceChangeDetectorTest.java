@@ -28,6 +28,22 @@ class InterfaceChangeDetectorTest {
             }
             """;
 
+    private static final String ANNOTATED_BEFORE = """
+            package p;
+            public class Vo {
+                private Integer entryStatus;
+                private String status;
+            }
+            """;
+    private static final String ANNOTATED_AFTER = """
+            package p;
+            public class Vo {
+                @JsonProperty("entry_status")
+                private Integer entryStatus;
+                private String status;
+            }
+            """;
+
     @Test
     void emitsProductContractAndGenericAttributes() {
         var watch = new Watch(PATH, "Vo", "响应模型", "data", "响应主体 data",
@@ -78,6 +94,43 @@ class InterfaceChangeDetectorTest {
         assertEquals(Map.of("data.files[].fileBase64", "string"), alert.get("contractFields"));
     }
 
+    @Test
+    void reportsFieldAnnotationChanges() {
+        var watch = new Watch(PATH, "Vo", "响应模型", "data");
+        var detector = new InterfaceChangeDetector("api.x", "1", "T1", "GET /x",
+                "接口 X", "prod-a", "产品甲", List.of(watch));
+
+        Map<String, Object> alert = scan(detector, 3, ANNOTATED_BEFORE, ANNOTATED_AFTER);
+
+        @SuppressWarnings("unchecked")
+        var annotations = (List<Map<String, Object>>) alert.get("fieldAnnotations");
+        assertEquals(1, annotations.size());
+        assertEquals("entryStatus", annotations.get(0).get("name"));
+        assertNull(annotations.get(0).get("before"));
+        assertTrue(String.valueOf(annotations.get(0).get("after")).contains("JsonProperty"));
+        assertTrue(String.valueOf(alert.get("impact")).contains("注解变化 1 处"));
+        assertTrue(((List<?>) alert.get("impactPoints")).stream()
+                .anyMatch(point -> point.toString().contains("序列化名或校验条件")));
+    }
+
+    @Test
+    void includesRelatedContextAndMarksMissingSymbols() {
+        var watch = new Watch(PATH, "Vo#value", "方法体", null);
+        var detector = new InterfaceChangeDetector("api.x", "1", "T1", "GET /x",
+                "接口 X", "prod-a", "产品甲", List.of(watch), Map.of(),
+                List.of(new InterfaceChangeDetector.Related("src/Vo.java", "Vo", "RESPONSE_MODEL"),
+                        new InterfaceChangeDetector.Related("src/Gone.java", "Gone", "CALLER")));
+
+        Map<String, Object> alert = scan(detector, 5);
+
+        @SuppressWarnings("unchecked")
+        var context = (List<Map<String, Object>>) alert.get("relatedContext");
+        assertEquals(2, context.size());
+        assertEquals("OK", context.get(0).get("status"));
+        assertTrue(String.valueOf(context.get(0).get("text")).contains("class Vo"));
+        assertEquals("MISSING", context.get(1).get("status"));
+    }
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> scan(InterfaceChangeDetector detector) {
         return scan(detector, 3);
@@ -85,8 +138,14 @@ class InterfaceChangeDetectorTest {
 
     @SuppressWarnings("unchecked")
     private static Map<String, Object> scan(InterfaceChangeDetector detector, int line) {
+        return scan(detector, line, BEFORE, AFTER);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> scan(InterfaceChangeDetector detector, int line,
+                                            String before, String after) {
         var change = new Review.Change(PATH, PATH, "MODIFIED", Set.of(line), Set.of(line));
-        var git = new TestSnapshot("b", "h", Map.of(PATH, BEFORE), Map.of(PATH, AFTER), List.of(change));
+        var git = new TestSnapshot("b", "h", Map.of(PATH, before), Map.of(PATH, after), List.of(change));
         var module = new Review.Module("root", "", Set.of("JAVA"));
         var input = new Review.Input(git, module, List.of(change), List.of(PATH),
                 Set.of(), Map.of(), List.of(module));
