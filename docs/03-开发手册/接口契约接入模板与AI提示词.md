@@ -1,7 +1,7 @@
 # 接口契约接入模板与 AI 提示词
 
 状态：现行
-最近更新：2026-12-06
+最近更新：2026-12-07
 
 用于给 Pro Check 增加一个新接口。每个接口需要两个文件：
 
@@ -28,7 +28,12 @@
 4. `file` 必须是仓库根目录相对路径，不能以 `/` 开头，不能包含 `..` 或反斜杠。
 5. `symbol` 写 `类名` 或 `类名#方法名`。类级监控只比较字段声明；方法级监控才能覆盖方法体、构建器调用和赋值变化。
 6. 响应模型要写 `responseLocation` 和 `responseLocationLabel`；契约的 `shape.response.trackedFields` 会进入预警和 AI 提示词。
-7. 新接口文件放好后，还要在管理端“产品与规则”里发布该规则的绑定，否则不会执行。
+7. 如果接口依赖 SQL/映射脚本，可选写 `scriptWatch`：
+   - `file` 是相对 `PROCHECK_SCRIPT_DIR` 的路径，不能以 `/` 开头或包含 `..`；
+   - 当前 `source` 只支持 `LOCAL_DIRECTORY`，脚本迁移 Git 后改为 `GIT`；
+   - `affects` 写表、键列、响应位置和可选凭证类型，供后续把脚本变化关联到接口；
+   - 当前脚本只做本地目录检查并记录哈希，脚本变化转成运行预警的逻辑仍在待办中。
+8. 新接口文件放好后，还要在管理端“产品与规则”里发布该规则的绑定，否则不会执行。
 
 ## 复制给 AI 工具的提示词
 
@@ -47,6 +52,9 @@
 - 响应包装类：<Result 等>
 - 响应模型类：<类名>
 - 当前接口版本：<version>（新接口从 1 开始）
+- 脚本根目录：<PROCHECK_SCRIPT_DIR>
+- 数据库脚本主库：Oracle（如无特别说明）
+- 与本接口相关的 SQL/映射脚本：<相对路径，可空，例如 电子凭证应用子平台/V3.1.0/oracle/7.初始化统一字段配置映射.sql>
 
 【任务】
 1. 在仓库中找到这个端点的 Controller、请求 DTO、响应模型、嵌套响应模型、核心 Service，以及决定响应内容、加密、序列化或字段映射的关键类。
@@ -59,15 +67,20 @@
    只写仓库相对路径；symbol 用 <类名> 或 <类名>#<方法名>。
 3. 每个监控项写 observation（一句话说明职责）；响应模型写 responseLocation 和 responseLocationLabel；需要页面额外提示时写 attributes。
 4. 根据响应模型生成 shape.response.trackedFields，键用响应 JSON 路径（例如 data.files[].fileBase64），值写类型（string/array/object/integer 等）。无法确定运行时的 Map、动态字段或条件字段，写进 toConfirm，不要猜。
-5. 生成规则文件：source 必须是 INTERFACE_IMPACT；detectorId 必须是 mr-code-change.<接口 id>；detectorVersion 必须等于接口 version。
-6. 如果这个接口已有旧版本：
+5. 如果接口依赖 SQL/映射脚本，生成 scriptWatch：
+   - source 写 LOCAL_DIRECTORY（脚本迁移 Git 后改 GIT）；
+   - file 写相对 <PROCHECK_SCRIPT_DIR> 的路径；
+   - affects 写表名、键列、响应位置，以及能确定的凭证类型；
+   - 不确定脚本是否会直接影响响应时，写进 toConfirm，不要硬加。
+6. 生成规则文件：source 必须是 INTERFACE_IMPACT；detectorId 必须是 mr-code-change.<接口 id>；detectorVersion 必须等于接口 version。
+7. 如果这个接口已有旧版本：
    - 不要修改旧版本文件，新建新 version 的契约文件；
    - 规则文件新增一条 ruleVersion 和 detectorVersion 都升级的条目；
    - 旧版本保留给历史快照。
-7. 输出两个代码块：
+8. 输出两个代码块：
    - <产品>-<接口>.yml（契约，按 docs/04-参考资料/接口契约/模板/接口契约模板.yml 的结构）
    - <产品>-<接口>-catalog.json（规则，按 docs/04-参考资料/接口契约/模板/接口规则模板.json 的结构）
-8. 最后输出“未确认清单”：没找到的文件、无法确定的响应字段、可能需要人工确认的调用方影响。不要编造调用方或下游系统。
+9. 最后输出“未确认清单”：没找到的文件、无法确定的响应字段、可能需要人工确认的调用方影响、无法关联到表的脚本。不要编造调用方或下游系统。
 
 【格式】
 - 只输出这两个文件的内容和未确认清单，不要修改业务代码，不要输出与任务无关的解释。
@@ -84,7 +97,9 @@
 - [ ] `trackedFields` 的路径和实际响应 JSON 一致，包含正确的 `data.` 前缀。
 - [ ] 动态 Map、运行时字段、无法确认的调用方放在 `toConfirm`，没有硬猜。
 - [ ] 如果升了版本，旧版本文件和旧规则条目仍然保留。
-- [ ] 文件放到外部目录后，`GET /api/v1/interface-status` 和日志没有重复/缺失告警。
+- [ ] `scriptWatch.file` 相对 `PROCHECK_SCRIPT_DIR` 存在；`source` 与当前运行方式一致（本地目录或 Git）。
+- [ ] `scriptWatch.affects` 的表、键列和响应位置能对应到实际代码和查询。
+- [ ] 文件放到外部目录后，`GET /api/v1/interface-status` 和日志没有重复/缺失/脚本缺失告警。
 - [ ] 在管理端发布了规则绑定，并触发一次扫描确认预警出现。
 
 ## 常见错误
@@ -97,3 +112,6 @@
 | 方法体改了但只报“方法变化” | 监控是类级；改成 `类名#方法名` |
 | 字段类型没变但不再赋值 | 方法级监控会触发；AI 解读会指出变更行，但类级字段差异不会 |
 | 规则发布了但不执行 | 绑定没有发布，或接口/规则文件未加载 |
+| 接口状态里脚本是 `NOT_CONFIGURED` | 没有配置 `PROCHECK_SCRIPT_DIR`；只登记了脚本，未实际读取 |
+| 接口状态里脚本是 `MISSING` | `scriptWatch.file` 相对脚本根目录不存在，或目录权限/挂载不对 |
+| 脚本改了但运行明细没有预警 | 当前脚本变化只进入接口状态和日志；转成运行预警仍待办 O35 |

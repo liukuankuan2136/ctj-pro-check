@@ -16,3 +16,6 @@ procheck:
     max-file-bytes: ${PROCHECK_INTERFACE_MAX_FILE_BYTES:1048576}
     max-files: ${PROCHECK_INTERFACE_MAX_FILES:200}
     max-interfaces: ${PROCHECK_INTERFACE_MAX_INTERFACES:500}
+  script:
+    # scriptWatch 的本地脚本根目录；为空时脚本状态为 NOT_CONFIGURED。
+    dir: ${PROCHECK_SCRIPT_DIR:}

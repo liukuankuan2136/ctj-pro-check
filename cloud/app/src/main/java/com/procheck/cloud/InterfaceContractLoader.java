@@ -30,6 +30,11 @@ final class InterfaceContractLoader {
 
     Result loadExternal(Path root, Limits limits, Set<String> builtInDetectorKeys,
                         Set<String> builtInCatalogDetectorKeys) {
+        return loadExternal(root, null, limits, builtInDetectorKeys, builtInCatalogDetectorKeys);
+    }
+
+    Result loadExternal(Path root, Path scriptRoot, Limits limits, Set<String> builtInDetectorKeys,
+                        Set<String> builtInCatalogDetectorKeys) {
         var errors = new ArrayList<String>();
         var warnings = new ArrayList<String>();
         if (!Files.isDirectory(root)) {
@@ -65,7 +70,8 @@ final class InterfaceContractLoader {
         for (Path path : contractPaths) read(path, relative(root, path), limits, contracts, errors);
         for (Path path : catalogPaths) read(path, relative(root, path), limits, catalogs, errors);
         if (!errors.isEmpty()) return new Result(null, errors, warnings, contracts.size(), catalogs.size(), Map.of());
-        return build(contracts, catalogs, builtInDetectorKeys, builtInCatalogDetectorKeys, errors, warnings);
+        return build(contracts, catalogs, scriptRoot, limits,
+                builtInDetectorKeys, builtInCatalogDetectorKeys, errors, warnings);
     }
 
     Result loadClasspathFallback() {
@@ -73,21 +79,24 @@ final class InterfaceContractLoader {
         var warnings = new ArrayList<String>();
         var contracts = new LinkedHashMap<String, byte[]>();
         var catalogs = new LinkedHashMap<String, byte[]>();
-        byte[] contract = resource("/interface-contracts/电子凭证接口契约草案.yml");
+        for (String name : List.of("电子凭证接口契约草案.yml", "电子凭证接口契约-v2.yml")) {
+            byte[] contract = resource("/interface-contracts/" + name);
+            if (contract != null) contracts.put("classpath:/interface-contracts/" + name, contract);
+        }
+        if (contracts.isEmpty()) errors.add("classpath:/interface-contracts/：找不到契约资源");
         byte[] catalog = resource("/rules/interface-catalog.json");
-        if (contract == null) errors.add("classpath:/interface-contracts/电子凭证接口契约草案.yml：找不到资源");
-        else contracts.put("classpath:/interface-contracts/电子凭证接口契约草案.yml", contract);
         if (catalog == null) errors.add("classpath:/rules/interface-catalog.json：找不到资源");
         else catalogs.put("classpath:/rules/interface-catalog.json", catalog);
         if (!errors.isEmpty()) return new Result(null, errors, warnings, contracts.size(), catalogs.size(), Map.of());
-        return build(contracts, catalogs, Set.of(), Set.of(), errors, warnings);
+        return build(contracts, catalogs, null, Limits.defaults(), Set.of(), Set.of(), errors, warnings);
     }
 
-    private Result build(Map<String, byte[]> contracts, Map<String, byte[]> catalogs,
-                         Set<String> builtInDetectorKeys, Set<String> builtInCatalogDetectorKeys,
+    private Result build(Map<String, byte[]> contracts, Map<String, byte[]> catalogs, Path scriptRoot,
+                         Limits limits, Set<String> builtInDetectorKeys, Set<String> builtInCatalogDetectorKeys,
                          List<String> errors, List<String> warnings) {
         var detectors = new LinkedHashMap<String, Detector>();
         var infos = new ArrayList<InterfaceSnapshot.InterfaceInfo>();
+        var scripts = new ArrayList<InterfaceSnapshot.ScriptInfo>();
         var hashes = new LinkedHashMap<String, String>();
         var origins = new LinkedHashMap<String, String>();
         var digests = new ArrayList<String>();
@@ -106,6 +115,19 @@ final class InterfaceContractLoader {
                     detectors.put(key, parsed.detector());
                     infos.add(parsed.info());
                     hashes.put(key, parsed.contentHash());
+                    for (var script : parsed.scripts()) {
+                        var info = inspectScript(scriptRoot, parsed.interfaceId(), parsed.version(), script, limits);
+                        scripts.add(info);
+                        if (info.sha256() != null) {
+                            digests.add("script:" + parsed.interfaceId() + "@" + parsed.version()
+                                    + "#" + script.id() + ":" + info.sha256());
+                        }
+                        if (!"OK".equals(info.status())
+                                && !(scriptRoot == null && "NOT_CONFIGURED".equals(info.status()))) {
+                            warnings.add("接口 " + parsed.interfaceId() + "@" + parsed.version()
+                                    + " 的脚本监控 " + script.id() + "：" + info.error());
+                        }
+                    }
                 }
             } catch (RuntimeException e) {
                 errors.add(message(e));
@@ -156,10 +178,62 @@ final class InterfaceContractLoader {
                         Rules.key(info.detectorId(), info.detectorVersion()), List.of())))).toList();
         Collections.sort(digests);
         var snapshot = new InterfaceSnapshot(Collections.unmodifiableMap(detectors),
-                Collections.unmodifiableMap(catalog), finalInfos,
+                Collections.unmodifiableMap(catalog), finalInfos, List.copyOf(scripts),
                 List.copyOf(warnings), sha256(String.join("\n", digests)));
         return new Result(snapshot, List.of(), List.copyOf(warnings),
                 contracts.size(), catalogs.size(), Collections.unmodifiableMap(hashes));
+    }
+
+    private static InterfaceSnapshot.ScriptInfo inspectScript(
+            Path scriptRoot, String interfaceId, String version,
+            InterfaceContractParser.ScriptWatch script, Limits limits) {
+        var affects = script.affects().stream().map(affect -> {
+            var value = new LinkedHashMap<String, Object>();
+            value.put("table", affect.table());
+            if (!affect.keyColumns().isEmpty()) value.put("keyColumns", affect.keyColumns());
+            if (affect.responseLocation() != null && !affect.responseLocation().isBlank()) {
+                value.put("responseLocation", affect.responseLocation());
+            }
+            if (!affect.voucherTypes().isEmpty()) value.put("voucherTypes", affect.voucherTypes());
+            return Collections.unmodifiableMap(value);
+        }).toList();
+        if (!"LOCAL_DIRECTORY".equals(script.source())) {
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "UNSUPPORTED", null, 0,
+                    "当前只支持 LOCAL_DIRECTORY，GIT 源待接入");
+        }
+        if (scriptRoot == null) {
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "NOT_CONFIGURED", null, 0,
+                    "未配置 procheck.script.dir");
+        }
+        Path root = scriptRoot.toAbsolutePath().normalize();
+        Path file = root.resolve(script.file()).normalize();
+        if (!file.startsWith(root) || Files.isSymbolicLink(file)) {
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "ERROR", null, 0,
+                    "脚本路径必须位于 PROCHECK_SCRIPT_DIR 内且不能是符号链接");
+        }
+        if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) {
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "MISSING", null, 0,
+                    "脚本文件不存在");
+        }
+        try {
+            long size = Files.size(file);
+            if (size > limits.maxFileBytes()) {
+                return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                        script.file(), script.observation(), affects, "ERROR", null, size,
+                        "脚本超过大小上限 " + limits.maxFileBytes() + " 字节");
+            }
+            byte[] bytes = Files.readAllBytes(file);
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "OK", sha256(bytes), bytes.length, null);
+        } catch (IOException e) {
+            return new InterfaceSnapshot.ScriptInfo(interfaceId, version, script.id(), script.source(),
+                    script.file(), script.observation(), affects, "ERROR", null, 0,
+                    "脚本读取失败：" + e.getMessage());
+        }
     }
 
     private static String detectorKey(Map<String, Object> rule) {

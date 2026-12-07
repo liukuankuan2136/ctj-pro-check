@@ -3,6 +3,7 @@ package com.procheck.cloud;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -73,10 +74,42 @@ class InterfaceCatalogServiceTest {
         assertEquals("CLASSPATH", service.status().get("source"));
     }
 
+    @Test
+    void reportsLocalScriptHashChange() throws Exception {
+        var rules = mock(Rules.class);
+        when(rules.staticDetectorKeys()).thenReturn(Set.of());
+        when(rules.builtInCatalogDetectorKeys()).thenReturn(Set.of());
+        write("contracts/a.yml", contractWithScript("db/7.sql"));
+        write("rules/a.json", catalog());
+        write("scripts/db/7.sql", "INSERT 1;");
+
+        var service = new InterfaceCatalogService(rules, environment());
+        service.reloadNow();
+
+        assertEquals("OK", script(service).get("status"));
+        Object firstHash = script(service).get("sha256");
+        assertNotNull(firstHash);
+        assertTrue(((List<?>) service.status().get("scriptChanges")).isEmpty());
+
+        write("scripts/db/7.sql", "INSERT 2;");
+        service.reloadNow();
+
+        assertEquals("OK", script(service).get("status"));
+        assertNotEquals(firstHash, script(service).get("sha256"));
+        assertFalse(((List<?>) service.status().get("scriptChanges")).isEmpty());
+    }
+
     private MockEnvironment environment() {
         var env = new MockEnvironment();
         env.setProperty("procheck.interface.dir", root.toString());
+        env.setProperty("procheck.script.dir", root.resolve("scripts").toString());
         return env;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> script(InterfaceCatalogService service) {
+        var scripts = (List<?>) service.status().get("scripts");
+        return (Map<String, Object>) scripts.get(0);
     }
 
     private static List<String> errors(InterfaceCatalogService service) {
@@ -106,6 +139,34 @@ class InterfaceCatalogServiceTest {
                         symbol: One
                         observation: %s
                 """.formatted(observation);
+    }
+
+    private static String contractWithScript(String scriptFile) {
+        return """
+                formatVersion: 1
+                source:
+                  product: 默认产品
+                interfaces:
+                  - id: api.one
+                    version: 1
+                    title: 接口一
+                    endpoint: {method: GET, path: /x}
+                    alertTriggers:
+                      - {id: T1, type: mr-code-change, enabled: true, scope: codeWatch}
+                    codeWatch:
+                      - file: src/One.java
+                        symbol: One
+                        observation: 监控点
+                    scriptWatch:
+                      - id: MAPPING
+                        source: LOCAL_DIRECTORY
+                        file: %s
+                        observation: 映射脚本
+                        affects:
+                          - table: E_VOUCHER_UNIFORM_FIELDS
+                            keyColumns: [VOU_TYPE, TABLE_TYPE, UNIFORM_FIELD_NAME]
+                            responseLocation: data.jsonData
+                """.formatted(scriptFile);
     }
 
     private static String catalog() {

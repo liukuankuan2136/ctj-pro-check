@@ -21,6 +21,9 @@ import org.yaml.snakeyaml.error.YAMLException;
 final class InterfaceContractParser {
     private static final int MAX_ATTRIBUTES = 20;
     private static final int MAX_STRING = 200;
+    private static final int MAX_SCRIPT_WATCHES = 20;
+    private static final int MAX_AFFECTS = 50;
+    private static final int MAX_VOUCHER_TYPES = 100;
 
     private final long maxFileBytes;
     private final int maxInterfaces;
@@ -37,7 +40,12 @@ final class InterfaceContractParser {
     }
 
     record ParsedContract(String interfaceId, String version, InterfaceChangeDetector detector,
-                          InterfaceSnapshot.InterfaceInfo info, String contentHash) { }
+                          InterfaceSnapshot.InterfaceInfo info, String contentHash,
+                          List<ScriptWatch> scripts) { }
+
+    record ScriptWatch(String id, String source, String file, String observation, List<Affect> affects) { }
+
+    record Affect(String table, List<String> keyColumns, String responseLocation, List<String> voucherTypes) { }
 
     record ParsedCatalog(Map<String, Map<String, Object>> rules) { }
 
@@ -136,7 +144,8 @@ final class InterfaceContractParser {
         String detectorId = detector.id();
         var info = new InterfaceSnapshot.InterfaceInfo(interfaceId, version, productId, productName,
                 detectorId, version, source, List.of());
-        return new ParsedContract(interfaceId, version, detector, info, sha256(raw.toString()));
+        return new ParsedContract(interfaceId, version, detector, info, sha256(raw.toString()),
+                scriptWatches(raw.get("scriptWatch"), where));
     }
 
     private Watch watch(Map<String, Object> raw, String where) {
@@ -151,6 +160,83 @@ final class InterfaceContractParser {
         String responseLocationLabel = str(raw, "responseLocationLabel");
         return new Watch(file, symbol, observation, responseLocation,
                 responseLocationLabel, attributes(raw.get("attributes"), where));
+    }
+
+    /**
+     * 脚本依赖只做登记和校验；实际读取本地文件或 Git 版本由加载器完成。
+     * 这样契约可以先按 LOCAL_DIRECTORY 写，迁移 Git 时只换 source，不用重写接口清单。
+     */
+    private List<ScriptWatch> scriptWatches(Object raw, String where) {
+        if (raw == null) return List.of();
+        String at = where + ".scriptWatch";
+        List<Map<String, Object>> items = objects(raw, at);
+        if (items.size() > MAX_SCRIPT_WATCHES) throw invalid(at, "脚本监控不能超过 " + MAX_SCRIPT_WATCHES + " 项");
+        var seen = new HashSet<String>();
+        var result = new ArrayList<ScriptWatch>();
+        for (int i = 0; i < items.size(); i++) {
+            String itemWhere = at + "[" + i + "]";
+            Map<String, Object> item = items.get(i);
+            String id = required(item, "id", itemWhere);
+            if (!seen.add(id)) throw invalid(itemWhere, "脚本监控 id 重复 " + id);
+            String source = firstNonBlank(str(item, "source"), "LOCAL_DIRECTORY");
+            if (!Set.of("LOCAL_DIRECTORY", "GIT").contains(source)) {
+                throw invalid(itemWhere, "source 只支持 LOCAL_DIRECTORY 或 GIT");
+            }
+            String file = required(item, "file", itemWhere);
+            relativeFile(file, itemWhere);
+            String observation = required(item, "observation", itemWhere);
+            result.add(new ScriptWatch(id, source, file, observation, affects(item.get("affects"), itemWhere)));
+        }
+        return List.copyOf(result);
+    }
+
+    private List<Affect> affects(Object raw, String where) {
+        if (raw == null) return List.of();
+        String at = where + ".affects";
+        List<Map<String, Object>> items = objects(raw, at);
+        if (items.size() > MAX_AFFECTS) throw invalid(at, "affects 不能超过 " + MAX_AFFECTS + " 项");
+        var result = new ArrayList<Affect>();
+        for (int i = 0; i < items.size(); i++) {
+            String itemWhere = at + "[" + i + "]";
+            Map<String, Object> item = items.get(i);
+            String table = required(item, "table", itemWhere);
+            if (!table.matches("[A-Za-z0-9_]{1,80}")) throw invalid(itemWhere, "table 必须是表名");
+            List<String> keys = stringList(item.get("keyColumns"), itemWhere + ".keyColumns");
+            if (keys.stream().anyMatch(key -> !key.matches("[A-Za-z0-9_]{1,80}"))) {
+                throw invalid(itemWhere, "keyColumns 必须是列名");
+            }
+            List<String> voucherTypes = stringList(item.get("voucherTypes"), itemWhere + ".voucherTypes");
+            if (voucherTypes.size() > MAX_VOUCHER_TYPES) {
+                throw invalid(itemWhere, "voucherTypes 不能超过 " + MAX_VOUCHER_TYPES + " 项");
+            }
+            if (voucherTypes.stream().anyMatch(type -> !type.matches("[A-Za-z0-9._-]{1,32}"))) {
+                throw invalid(itemWhere, "voucherTypes 包含无效的凭证类型");
+            }
+            result.add(new Affect(table, keys, str(item, "responseLocation"), voucherTypes));
+        }
+        return List.copyOf(result);
+    }
+
+    private static List<String> stringList(Object raw, String where) {
+        if (raw == null) return List.of();
+        if (!(raw instanceof List<?> list)) throw invalid(where, "需要字符串列表");
+        var result = new ArrayList<String>(list.size());
+        for (Object item : list) {
+            String text = item instanceof String value ? value
+                    : item instanceof Number number ? String.valueOf(number) : null;
+            if (text == null || text.isBlank() || text.length() > MAX_STRING) {
+                throw invalid(where, "列表项必须是非空短字符串");
+            }
+            result.add(text.strip());
+        }
+        return List.copyOf(result);
+    }
+
+    private static void relativeFile(String file, String where) {
+        if (file.startsWith("/") || file.contains("\\")
+                || Arrays.stream(file.split("/")).anyMatch(".."::equals)) {
+            throw invalid(where, "file 必须是相对路径");
+        }
     }
 
     /** 契约声明的响应字段；以前没有代码读取 shape，这里作为接口事实提供给预警。 */

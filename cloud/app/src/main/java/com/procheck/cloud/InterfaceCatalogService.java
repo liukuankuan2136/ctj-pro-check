@@ -18,6 +18,7 @@ final class InterfaceCatalogService {
 
     private final Rules rules;
     private final String directory;
+    private final String scriptDirectory;
     private final InterfaceContractLoader.Limits limits;
     private final InterfaceContractLoader loader;
 
@@ -25,10 +26,13 @@ final class InterfaceCatalogService {
     private volatile Attempt lastAttempt;
     private volatile String lastFingerprint;
     private volatile Map<String, String> lastHashes = Map.of();
+    private volatile Map<String, String> lastScriptHashes = Map.of();
+    private volatile List<Map<String, Object>> lastScriptChanges = List.of();
 
     InterfaceCatalogService(Rules rules, Environment env) {
         this.rules = rules;
         this.directory = text(env.getProperty("procheck.interface.dir"));
+        this.scriptDirectory = text(env.getProperty("procheck.script.dir"));
         this.limits = new InterfaceContractLoader.Limits(
                 number(env, "procheck.interface.max-file-bytes", 1024 * 1024),
                 (int) number(env, "procheck.interface.max-files", 200),
@@ -66,11 +70,14 @@ final class InterfaceCatalogService {
                 "configured", !directory.isBlank(),
                 "source", success == null ? null : success.source(),
                 "directory", directory.isBlank() ? null : directory,
+                "scriptDirectory", scriptDirectory.isBlank() ? null : scriptDirectory,
                 "loadedAt", success == null ? null : success.loadedAt(),
                 "revision", success == null ? null : success.revision(),
                 "contractFiles", success == null ? 0 : success.contractFiles(),
                 "catalogFiles", success == null ? 0 : success.catalogFiles(),
                 "interfaces", success == null ? List.of() : success.interfaces(),
+                "scripts", success == null ? List.of() : success.scripts(),
+                "scriptChanges", lastScriptChanges,
                 "warnings", success == null ? List.of() : success.warnings(),
                 "lastAttemptAt", attempt == null ? null : attempt.at(),
                 "lastAttemptOk", attempt != null && attempt.ok(),
@@ -84,7 +91,8 @@ final class InterfaceCatalogService {
         }
         String fingerprint = fingerprint();
         if (lastSuccess != null && fingerprint != null && fingerprint.equals(lastFingerprint)) return;
-        var result = loader.loadExternal(Path.of(directory), limits,
+        var result = loader.loadExternal(Path.of(directory),
+                scriptDirectory.isBlank() ? null : Path.of(scriptDirectory), limits,
                 rules.staticDetectorKeys(), rules.builtInCatalogDetectorKeys());
         if (!result.valid()) {
             recordFailure(result.errors().isEmpty() ? List.of("接口契约加载失败") : result.errors());
@@ -103,14 +111,18 @@ final class InterfaceCatalogService {
         }
         lastFingerprint = fingerprint;
         lastHashes = result.contentHashes();
+        var scriptHashes = scriptHashes(result.snapshot());
+        lastScriptChanges = changedScripts(scriptHashes);
+        lastScriptHashes = scriptHashes;
         lastSuccess = new Loaded("EXTERNAL", directory, Instant.now().toString(),
                 result.snapshot().revision(), result.contractFiles(), result.catalogFiles(),
-                interfaces(result.snapshot()), result.warnings());
+                interfaces(result.snapshot()), scripts(result.snapshot()), result.warnings());
         lastAttempt = new Attempt(Instant.now().toString(), true, List.of());
-        log.info("接口契约热加载完成：source=EXTERNAL, contractFiles={}, catalogFiles={}, interfaces={}, revision={}",
+        log.info("接口契约热加载完成：source=EXTERNAL, contractFiles={}, catalogFiles={}, interfaces={}, scripts={}, revision={}",
                 result.contractFiles(), result.catalogFiles(), result.snapshot().interfaces().size(),
-                result.snapshot().revision());
+                result.snapshot().scripts().size(), result.snapshot().revision());
         result.warnings().forEach(warning -> log.warn("接口契约告警：{}", warning));
+        lastScriptChanges.forEach(change -> log.warn("接口脚本内容变化：{}", change));
     }
 
     private void installClasspathFallback() {
@@ -126,9 +138,11 @@ final class InterfaceCatalogService {
             return;
         }
         lastHashes = result.contentHashes();
+        lastScriptHashes = Map.of();
+        lastScriptChanges = List.of();
         lastSuccess = new Loaded("CLASSPATH", null, Instant.now().toString(),
                 result.snapshot().revision(), result.contractFiles(), result.catalogFiles(),
-                interfaces(result.snapshot()), result.warnings());
+                interfaces(result.snapshot()), scripts(result.snapshot()), result.warnings());
         lastAttempt = new Attempt(Instant.now().toString(), true, List.of());
         log.info("接口契约加载完成：source=CLASSPATH, interfaces={}, revision={}",
                 result.snapshot().interfaces().size(), result.snapshot().revision());
@@ -152,14 +166,37 @@ final class InterfaceCatalogService {
     }
 
     private String fingerprint() {
+        String contracts;
         try (var paths = Files.walk(Path.of(directory), 16)) {
-            return paths.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
+            contracts = paths.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
                     .filter(path -> !Files.isSymbolicLink(path))
                     .map(this::fingerprint)
                     .sorted()
                     .reduce("", (left, right) -> left + "\n" + right);
         } catch (IOException e) {
             return null;
+        }
+        return contracts + scriptFingerprint();
+    }
+
+    private String scriptFingerprint() {
+        if (scriptDirectory.isBlank()) return "";
+        try (var paths = Files.walk(Path.of(scriptDirectory), 16)) {
+            return paths.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
+                    .filter(path -> !Files.isSymbolicLink(path))
+                    .map(path -> {
+                        try {
+                            return scriptDirectory + "/" + Path.of(scriptDirectory).relativize(path)
+                                    .toString().replace('\\', '/') + ":" + Files.size(path)
+                                    + ":" + Files.getLastModifiedTime(path).toMillis();
+                        } catch (IOException e) {
+                            return path + ":?";
+                        }
+                    })
+                    .sorted()
+                    .reduce("", (left, right) -> left + "\n" + right);
+        } catch (IOException e) {
+            return "\nscripts:?";
         }
     }
 
@@ -170,6 +207,45 @@ final class InterfaceCatalogService {
         } catch (IOException e) {
             return path + ":?";
         }
+    }
+
+    private static List<Map<String, Object>> scripts(InterfaceSnapshot snapshot) {
+        return snapshot.scripts().stream().map(info -> Values.map(
+                "interfaceId", info.interfaceId(),
+                "interfaceVersion", info.interfaceVersion(),
+                "watchId", info.watchId(),
+                "source", info.source(),
+                "file", info.file(),
+                "observation", info.observation(),
+                "affects", info.affects(),
+                "status", info.status(),
+                "sha256", info.sha256(),
+                "size", info.size(),
+                "error", info.error())).toList();
+    }
+
+    private static Map<String, String> scriptHashes(InterfaceSnapshot snapshot) {
+        var result = new LinkedHashMap<String, String>();
+        for (var info : snapshot.scripts()) {
+            if (info.sha256() != null) {
+                result.put(info.interfaceId() + "@" + info.interfaceVersion() + "#" + info.watchId(), info.sha256());
+            }
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    private List<Map<String, Object>> changedScripts(Map<String, String> current) {
+        var keys = new LinkedHashSet<String>(lastScriptHashes.keySet());
+        keys.addAll(current.keySet());
+        var changes = new ArrayList<Map<String, Object>>();
+        for (String key : keys) {
+            String previous = lastScriptHashes.get(key);
+            String now = current.get(key);
+            if (previous != null && !previous.equals(now)) {
+                changes.add(Values.map("watch", key, "previous", previous, "current", now));
+            }
+        }
+        return List.copyOf(changes);
     }
 
     private static List<Map<String, Object>> interfaces(InterfaceSnapshot snapshot) {
@@ -203,7 +279,8 @@ final class InterfaceCatalogService {
 
     private record Loaded(String source, String directory, String loadedAt, String revision,
                           int contractFiles, int catalogFiles,
-                          List<Map<String, Object>> interfaces, List<String> warnings) { }
+                          List<Map<String, Object>> interfaces, List<Map<String, Object>> scripts,
+                          List<String> warnings) { }
 
     private record Attempt(String at, boolean ok, List<String> errors) { }
 }

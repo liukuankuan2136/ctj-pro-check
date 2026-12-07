@@ -1,7 +1,7 @@
 # Pro Check 接口契约模板
 # 放到 PROCHECK_INTERFACE_DIR/contracts/<产品目录>/ 下，扩展名 .yml 或 .yaml。
 # 一个文件可以包含多个 interfaces；新增接口建议一个文件一个接口。
-# 只有下面标注“参与检测”的字段会被检测器读取，其余字段用于人工核验和文档。
+# 只有下面标注“参与检测”的字段会被检测器或脚本检查读取，其余字段用于人工核验和文档。
 formatVersion: 1
 source:
   product: <产品名称>                 # 接口没有单独写 product 时作为回退
@@ -54,6 +54,16 @@ interfaces:
         responseLocationLabel: 接口响应主体 data
         attributes:
           核验状态: 待核验
+    scriptWatch:                      # 可选：接口依赖的 SQL/映射脚本
+      - id: <脚本监控ID>              # 同一接口内唯一
+        source: LOCAL_DIRECTORY       # 当前支持本地目录；迁移 Git 后改为 GIT
+        file: <相对 PROCHECK_SCRIPT_DIR 的脚本路径>
+        observation: <脚本变化会影响响应的哪一部分，一句话>
+        affects:                      # 脚本变化可能影响的表、键和响应位置
+          - table: <表名，如 E_VOUCHER_UNIFORM_FIELDS>
+            keyColumns: [<键列，如 VOU_TYPE>, <TABLE_TYPE>, <UNIFORM_FIELD_NAME>]
+            responseLocation: <响应位置，如 data.jsonData 解密后的 vouContent>
+            voucherTypes: ['1100', '1801', '3000']   # 可选
     assertions:                       # 不参与自动检测，供评审和后续契约测试参考
       - id: <断言ID>
         title: <验证目标>

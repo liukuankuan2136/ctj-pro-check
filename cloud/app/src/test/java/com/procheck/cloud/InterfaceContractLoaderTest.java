@@ -120,11 +120,57 @@ class InterfaceContractLoaderTest {
     }
 
     @Test
+    void inspectsLocalScriptWatch() throws Exception {
+        write("contracts/a.yml", contractWithScript("db/7.sql"));
+        Path script = root.resolve("scripts/db/7.sql");
+        Files.createDirectories(script.getParent());
+        Files.writeString(script, "INSERT INTO E_VOUCHER_UNIFORM_FIELDS VALUES ('1');", StandardCharsets.UTF_8);
+
+        var result = new InterfaceContractLoader(InterfaceContractLoader.Limits.defaults())
+                .loadExternal(root, root.resolve("scripts"), InterfaceContractLoader.Limits.defaults(),
+                        Set.of(), Set.of());
+
+        assertTrue(result.valid(), () -> String.join("；", result.errors()));
+        assertEquals(1, result.snapshot().scripts().size());
+        var scriptInfo = result.snapshot().scripts().get(0);
+        assertEquals("OK", scriptInfo.status());
+        assertNotNull(scriptInfo.sha256());
+        assertEquals("db/7.sql", scriptInfo.file());
+        assertEquals("E_VOUCHER_UNIFORM_FIELDS", scriptInfo.affects().get(0).get("table"));
+        assertEquals(java.util.List.of("VOU_TYPE", "TABLE_TYPE", "UNIFORM_FIELD_NAME"),
+                scriptInfo.affects().get(0).get("keyColumns"));
+    }
+
+    @Test
+    void reportsMissingScriptWithoutRejectingContract() throws Exception {
+        write("contracts/a.yml", contractWithScript("db/missing.sql"));
+
+        var result = new InterfaceContractLoader(InterfaceContractLoader.Limits.defaults())
+                .loadExternal(root, root.resolve("scripts"), InterfaceContractLoader.Limits.defaults(),
+                        Set.of(), Set.of());
+
+        assertTrue(result.valid(), () -> String.join("；", result.errors()));
+        assertEquals("MISSING", result.snapshot().scripts().get(0).status());
+        assertTrue(result.warnings().stream().anyMatch(warning -> warning.contains("脚本监控")), result.warnings()::toString);
+    }
+
+    @Test
+    void marksScriptNotConfiguredWhenDirectoryIsAbsent() throws Exception {
+        write("contracts/a.yml", contractWithScript("db/7.sql"));
+
+        var result = load();
+
+        assertTrue(result.valid(), () -> String.join("；", result.errors()));
+        assertEquals("NOT_CONFIGURED", result.snapshot().scripts().get(0).status());
+    }
+
+    @Test
     void loadsClasspathFallback() {
         var result = new InterfaceContractLoader(InterfaceContractLoader.Limits.defaults()).loadClasspathFallback();
 
         assertTrue(result.valid(), () -> String.join("；", result.errors()));
         assertTrue(result.snapshot().detectors().containsKey("mr-code-change.evasp.voucher.download-by-id@1"));
+        assertTrue(result.snapshot().detectors().containsKey("mr-code-change.evasp.voucher.download-by-id@2"));
         assertTrue(result.snapshot().catalog().containsKey("API-01.voucher-download-change@1"));
         assertTrue(result.warnings().isEmpty(), result.warnings()::toString);
     }
@@ -163,6 +209,35 @@ class InterfaceContractLoaderTest {
                         symbol: %s
                         observation: 监控点
                 """.formatted(id, version, id, extra, id, file, symbol);
+    }
+
+    private static String contractWithScript(String scriptFile) {
+        return """
+                formatVersion: 1
+                source:
+                  product: 默认产品
+                interfaces:
+                  - id: api.one
+                    version: 1
+                    title: 接口一
+                    endpoint: {method: GET, path: /x}
+                    alertTriggers:
+                      - {id: T1, type: mr-code-change, enabled: true, scope: codeWatch}
+                    codeWatch:
+                      - file: src/One.java
+                        symbol: One
+                        observation: 监控点
+                    scriptWatch:
+                      - id: MAPPING
+                        source: LOCAL_DIRECTORY
+                        file: %s
+                        observation: 映射脚本
+                        affects:
+                          - table: E_VOUCHER_UNIFORM_FIELDS
+                            keyColumns: [VOU_TYPE, TABLE_TYPE, UNIFORM_FIELD_NAME]
+                            responseLocation: data.jsonData
+                            voucherTypes: ['1801', '3000']
+                """.formatted(scriptFile);
     }
 
     private static String catalog(String ruleId, String detectorId, String detectorVersion) {
