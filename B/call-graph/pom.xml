@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.procheck</groupId><artifactId>call-graph</artifactId><version>0.1.0</version>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+    <jacg.version>4.2.0</jacg.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.github.adrninistrator</groupId><artifactId>java-all-call-graph</artifactId><version>${jacg.version}</version>
+      <!-- 只复用方法签名工具和底层解析器，无需引入数据库、Spring 和 Neo4j。 -->
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>com.github.adrninistrator</groupId><artifactId>java-callgraph2</artifactId><version>${jacg.version}</version></dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><artifactId>maven-clean-plugin</artifactId><version>3.4.1</version></plugin>
+    <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+    <plugin><artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version>
+      <executions><execution><phase>compile</phase><goals><goal>copy-dependencies</goal></goals></execution></executions>
+    </plugin>
+  </plugins></build>
+</project>

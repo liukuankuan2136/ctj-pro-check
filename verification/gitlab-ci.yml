@@ -1,0 +1,29 @@
+# 在独立受保护的监督项目引入。PC_APPROVED 是只读、按已批准版本检出的 Pro Check。
+# PC_CANDIDATE 是待核验的 Pro Check 干净副本。两者都不由产品 MR 提供。
+procheck-integrity:
+  stage: test
+  script:
+    - python -I "$PC_APPROVED/verification/guard.py" "$PC_CANDIDATE"
+    - cd "$PC_APPROVED"
+    - python -I verification/boundaries.py
+
+# 独立任务使用已批准的可写临时副本和隔离的产品集成环境。
+procheck-acceptance:
+  stage: test
+  needs: [procheck-integrity]
+  script:
+    - cd "$PC_TRUSTED_WORK"
+    - python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
+    - mvn -B clean verify
+    - python verification/test_cloud.py -v
+    - python B/demo/verify_rule_progress.py
+    - mvn -B -f B/call-graph/pom.xml clean compile
+    - python verification/test_acceptance.py -v
+    - PROOF=$(python -I verification/collect.py "$PC_INPUTS")
+    - test -n "$PROOF"
+    - unset PC_READ_TOKEN
+    - python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
+    - python -I C/governance/accept.py --manifest "$PC_INPUTS/manifest.json" --policy B/assets/evcsp/impact.json --base "$PC_BASE_SHA" --head "$PC_HEAD_SHA" --sha256 "$PROOF" > "$CI_PROJECT_DIR/verdict.json"
+  artifacts:
+    when: always
+    paths: [verdict.json]

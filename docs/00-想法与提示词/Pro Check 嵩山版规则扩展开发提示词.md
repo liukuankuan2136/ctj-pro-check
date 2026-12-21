@@ -51,6 +51,6 @@
 从仓库根目录执行当前验收入口。新增场景纳入自动测试，并说明运行方式。
 
 ```powershell
-mvn -B -f cloud/pom.xml clean verify
-python demo/verify.py
+mvn -B -f pom.xml clean verify
+python B/demo/verify.py
 ```

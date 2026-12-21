@@ -2,7 +2,13 @@
 
 Pro Check 在合并请求上运行代码规约检查，记录证据并分发待办，支持开发者在 IDEA 查看问题以及评审人在云端跟踪复验。
 
-## 当前阶段 · 2026-12-01
+## 工程入口
+
+产品仓库 A 独立交付。B 保存 [规则和接口契约](B/assets)、[源码检测器](B/review-engine)、[调用图适配器](B/call-graph) 和 [验收样例](B/demo)。C 提供 [云端服务](C/cloud/README.md) 和 [独立判定入口](C/governance/accept.py)。[外部监督](verification) 从受保护的版本运行。
+
+从根目录使用 `mvn -B clean verify` 构建云端。原 `cloud/pom.xml` 已移至根目录。调用图和独立验收是可选的第二条 CI 流程，接入方法见 [B、C 分层与独立验收](docs/02-架构与设计/B-C分层与独立验收.md)。现有 GitLab Webhook 仍只提示。
+
+## 初始验收范围 · 2026-12-01
 
 **v0.1 云端、六条项目规约和嵩山版首批四条规约已完成本地验收。开发环境已部署 v0.1 演示实例。** 当前采用提示模式。下一阶段是 IDEA 实机联调、公司 GitLab 试点和依据证据扩充检查能力。
 
@@ -21,18 +27,18 @@ Pro Check 在合并请求上运行代码规约检查，记录证据并分发待�
 - **接手规则扩展**从[嵩山版规则扩展开发提示词](<docs/00-想法与提示词/Pro Check 嵩山版规则扩展开发提示词.md>)开始。Java 开发与自审遵循[项目 Java 开发规约与设计模式](docs/03-开发手册/Java开发规约与设计模式.md)，条款按[嵩山版逐条索引](docs/04-参考资料/嵩山版规则索引.md)查阅。
 - 嵩山版的规则编号、既有功能映射、取证边界、浏览器和 HTTP 验收见[扩展验收](docs/06-验收与进度/嵩山版扩展验收.md)。
 - 核对当前六条规约和业务扩展接口的交付范围时，阅读[v0.1 开发提示词](<docs/00-想法与提示词/Pro Check v0.1 开发提示词.txt>)、[整体设计](docs/02-架构与设计/整体设计.md)、[云端详细设计](docs/02-架构与设计/云端详细设计.md)和[IDEA 端详细设计](docs/02-架构与设计/IDEA端详细设计.md)。
-- 云端构建和启动见 [cloud/README.md](cloud/README.md)。现场演示、API 命令和期望结果见 [demo/README.md](demo/README.md)。
-- 云端执行和复验从 [Runs.java](cloud/app/src/main/java/com/procheck/cloud/Runs.java) 入手，规则发布与模块适用判定位于 [Rules.java](cloud/app/src/main/java/com/procheck/cloud/Rules.java)，HTTP 接口位于 [Api.java](cloud/app/src/main/java/com/procheck/cloud/Api.java)。
-- 检测器输入输出定义在 [Review.java](review-engine/java-static/src/main/java/com/procheck/engine/Review.java)，内置检测器登记在 [StaticDetectors.java](review-engine/java-static/src/main/java/com/procheck/engine/StaticDetectors.java)，业务接入见 [业务引擎说明](review-engine/business/README.md)。
+- 云端构建和启动见 [C/cloud/README.md](C/cloud/README.md)。现场演示、API 命令和期望结果见 [B/demo/README.md](B/demo/README.md)。
+- 云端执行和复验从 [Runs.java](C/cloud/app/src/main/java/com/procheck/cloud/Runs.java) 入手，规则发布与模块适用判定位于 [Rules.java](C/cloud/app/src/main/java/com/procheck/cloud/Rules.java)，HTTP 接口位于 [Api.java](C/cloud/app/src/main/java/com/procheck/cloud/Api.java)。
+- 检测器输入输出定义在 [Review.java](B/review-engine/java-static/src/main/java/com/procheck/engine/Review.java)，内置检测器登记在 [StaticDetectors.java](B/review-engine/java-static/src/main/java/com/procheck/engine/StaticDetectors.java)，业务接入见 [业务引擎说明](B/review-engine/business/README.md)。
 
 从仓库根目录复跑交付验收。
 
 ```powershell
-mvn -B -f cloud/pom.xml clean verify
-python demo/verify.py
+mvn -B -f pom.xml clean verify
+python B/demo/verify.py
 ```
 
-预期首轮生成六条开发待办和五条依赖变更。修复后沿用六个原 `findingId`，状态更新为 `RESOLVED`，处理历史可追溯。当前样例的未解析依赖版本仍显示为未覆盖。[开发者列表](demo/api-examples/idea-findings.json) · [依赖明细](demo/api-examples/dependency-changes.json) · [复验后列表](demo/api-examples/idea-resolved.json) · [问题历史](demo/api-examples/resolved-finding.json)
+预期首轮生成六条开发待办和五条依赖变更。修复后沿用六个原 `findingId`，状态更新为 `RESOLVED`，处理历史可追溯。当前样例的未解析依赖版本仍显示为未覆盖。[开发者列表](B/demo/api-examples/idea-findings.json) · [依赖明细](B/demo/api-examples/dependency-changes.json) · [复验后列表](B/demo/api-examples/idea-resolved.json) · [问题历史](B/demo/api-examples/resolved-finding.json)
 
 ## 下一阶段
 
