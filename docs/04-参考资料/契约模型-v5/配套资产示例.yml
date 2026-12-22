@@ -1,0 +1,76 @@
+# 设计示例。按类型列出独立资产，可拆文件存储。只演示引用关系，不是现行 impact.json。
+schemas:
+  example.response@1:
+    type: object
+    required: [data]
+    properties:
+      data:
+        type: object
+        required: [id, enabled]
+        properties:
+          id: {type: string}
+          enabled: {type: boolean}
+  voucher.download-response@1:
+    type: object
+    required: [data]
+    properties:
+      data:
+        type: object
+        required: [vouId, secretKey]
+        properties:
+          vouId: {type: string}
+          userId: {type: [string, 'null']}
+          vouType: {type: [string, 'null']}
+          sourceMark: {type: [string, 'null']}
+          jsonData: {type: [string, 'null']}
+          secretKey:
+            type: object
+            required: [key, version]
+            properties:
+              key: {type: string, pattern: '\S'}
+              version: {type: integer}
+          files:
+            type: [array, 'null']
+            items:
+              type: object
+              required: [fileName, fileType, fileBase64, fileHash, isStandard]
+              properties:
+                fileName: {type: string, pattern: '\S'}
+                fileType: {type: string, pattern: '\S'}
+                fileBase64: {type: string, pattern: '\S'}
+                fileHash: {type: string, pattern: '\S'}
+                isStandard: {type: integer}
+resources:
+  voucher.uniform-fields@1:
+    table: E_VOUCHER_UNIFORM_FIELDS
+    keys: [VOU_TYPE, TABLE_TYPE, UNIFORM_FIELD_NAME]
+    source: LOCAL_DIRECTORY
+    file: 电子凭证应用子平台/V3.1.0/oracle/7.初始化统一字段配置映射.sql
+payloadModels:
+  voucher.content@1:
+    transforms: [decrypt, parse-json]
+    discriminator: /vouType
+    content: /vouContent
+    # 两个票种的结构与金额口径仍需正式样例和映射确认。
+    pendingProfiles: ['1801', '3000']
+businessRules:
+  voucher.decrypt@1: {executor: null, objective: 解密后与原始样例核对}
+  voucher.shape-by-type@1: {executor: null, objective: 按票种核对字段与类型}
+  voucher.meaning-by-type@1: {executor: null, objective: 核对金额来源与计算口径}
+# 项目级绑定只记录代码定位与用例选择。保留 v4 监控直到图与源码覆盖对账通过。
+bindings:
+  evasp.voucher.download-by-id@5:
+    repositoryId: evcsp-be
+    entry: 'com.ctjsoft.evasp.external.voucher.controller.EVoucherController:queryFileByVouId'
+    fixtures: [download-modes@1]
+    watchBaseline: evasp.voucher.download-by-id@4
+  example.user.get@1:
+    repositoryId: example
+    entry: 'example.UserController:get'
+    fixtures: [get-user@1]
+fixtures:
+  download-modes@1:
+    body: {vouId: SYNTHETIC-001}
+    matrix: {/body/filter: [1, 2, 3]}
+  get-user@1:
+    path: {id: U001}

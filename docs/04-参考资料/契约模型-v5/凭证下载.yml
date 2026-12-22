@@ -1,0 +1,41 @@
+# v4 迁移候选。只用于设计评审，尚未发布。参数、响应和用例均限受控完整样例。
+formatVersion: 2
+id: evasp.voucher.download-by-id
+version: 5
+title: 按凭证 ID 下载文件或结构化数据
+endpoint: {method: POST, path: /api/external/downLoadFileByVouId}
+request:
+  body:
+    vouId: {type: string, required: true, nonBlank: true}
+    # 样例必须覆盖这三个模式，其他值是否合法仍待确认。
+    filter: {type: integer, required: true, documentedValues: [1, 2, 3]}
+response:
+  status: 200
+  schema: voucher.download-response@1
+payload: {path: /data/jsonData, model: voucher.content@1}
+dependencies:
+  - {resource: voucher.uniform-fields@1, affects: /data/jsonData}
+assertions:
+  - id: echo-voucher
+    checks:
+      - {path: /data/vouId, op: equalsRequest, from: /body/vouId}
+  - id: files-only
+    when: {path: /body/filter, equals: 1}
+    checks:
+      - {path: /data/files, op: notEmpty}
+      - {path: /data/jsonData, op: absentOrNull}
+  - id: data-only
+    when: {path: /body/filter, equals: 2}
+    checks:
+      - {path: /data/jsonData, op: notEmpty}
+      - {path: /data/files, op: absentOrNull}
+  - id: both
+    when: {path: /body/filter, equals: 3}
+    checks:
+      - {path: /data/files, op: notEmpty}
+      - {path: /data/jsonData, op: notEmpty}
+# 下列三项沿用 v4 的验收目标。未配执行器时逐项报告 INCOMPLETE。
+businessRules:
+  - voucher.decrypt@1
+  - voucher.shape-by-type@1
+  - voucher.meaning-by-type@1

@@ -1,0 +1,17 @@
+# 虚构的第二个接口。演示 GET、路径参数和布尔字段，不依赖凭证业务。
+formatVersion: 2
+id: example.user.get
+version: 1
+title: 查询用户
+endpoint: {method: GET, path: '/users/{id}'}
+request:
+  path:
+    id: {type: string, required: true, nonBlank: true}
+response:
+  status: 200
+  schema: example.response@1
+assertions:
+  - id: echo-user
+    checks:
+      - {path: /data/id, op: equalsRequest, from: /path/id}
+      - {path: /data/enabled, op: exists}

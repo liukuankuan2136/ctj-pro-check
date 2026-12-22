@@ -1,6 +1,6 @@
 # Pro Check 云端服务
 
-本页说明 C/cloud 的构建与 MR 扫描。`COMPLETE` 表示本次扫描完成。调用图分析和独立判定由[另一条流程](../../docs/02-架构与设计/B-C分层与独立验收.md)启动，Webhook 不会自动执行它们。
+本页说明 C/cloud 的构建与 MR 扫描。`COMPLETE` 表示本次扫描完成。按 [MR 调用图接入](../../docs/05-部署与联调/MR调用图接入.md)配置后，Webhook 触发异步分析。运行详情的 `graphImpact` 单独记录调用路径及覆盖缺口。[独立验收](../../docs/02-架构与设计/B-C分层与独立验收.md)仍由受保护的流程启动。
 
 云端由 Spring Boot 3.5.8、H2 文件库和两个审查引擎库组成。管理页使用 REST 服务，IDEA 联调可参考 [DTO 样例](../../B/demo/api-examples)。演示和测试需要 JDK 17 或 21、Maven 3.6.3+、Git 2.28+、Python 3.10+。本地启动使用 JDK，其中的 Java 编译器仅用于源码语法树解析。
 

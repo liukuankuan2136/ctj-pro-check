@@ -11,6 +11,8 @@ flowchart TD
     B --> R["C 运行记录、待办与接口预警"]
     A -->|独立构建| J["base 和 head 两版制品"]
     J --> G["B 调用图差分"]
+    R -->|已配置时异步分析| M["MR 详情展示调用路径与缺口"]
+    J -->|按提交提取两版调用图| M
     R -->|独立取证| V["C 选择受影响的契约"]
     G --> V
     V --> T["B 在隔离部署执行 HTTP 断言"]
@@ -20,7 +22,9 @@ flowchart TD
 
 **日常 MR** 走上方的源码扫描路径。规则新增命中按派发策略生成待办，接口预警单列在 `interfaceAlerts`。`codeWatch` 指定触发范围，`relatedSymbols` 补充 AI 上下文，`scriptWatch` 的脚本变化只进入状态和日志。
 
-**独立验收** 由额外任务启动。C 的判定程序与 B 同仓，实际独立性取决于谁能修改运行版本、输入与执行环境。若候选分支能同时改判定程序和验收依据，结果仍可被自行改写。监督方需要从受保护版本运行，独立获取证据并用已知负例检查判定行为。接入状态见[工程建设进度](../06-验收与进度/工程建设进度.md)。
+[可选的 MR 调用图](../05-部署与联调/MR调用图接入.md)由 C 的 `GraphJobs` 调度 B 的 `mr_impact.py`。它复用 `graph.compare`，按已启用的契约映射取证。异步结果写回同一运行的 `graphImpact`。源码预警为空也会执行，分支审查不触发。
+
+**独立验收** 由额外任务启动。独立流程仍会重新计算图差分。C 的判定程序与 B 同仓，实际独立性取决于谁能修改运行版本、输入与执行环境。若候选分支能同时改判定程序和验收依据，结果仍可被自行改写。监督方需要从受保护版本运行，独立获取证据并用已知负例检查判定行为。接入状态见[工程建设进度](../06-验收与进度/工程建设进度.md)。
 
 ## 分工
 
@@ -45,6 +49,7 @@ mvn -B clean verify
 mvn -B -f B/call-graph/pom.xml clean compile
 python -I verification/boundaries.py
 python verification/test_watch_audit.py -v
+python verification/test_mr_impact.py -v
 python verification/test_acceptance.py -v
 python verification/test_cloud.py -v
 python B/demo/verify_rule_progress.py

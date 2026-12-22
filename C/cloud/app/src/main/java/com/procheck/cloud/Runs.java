@@ -29,6 +29,7 @@ final class Runs {
     private final EvidenceReports evidence;
     private final MirrorSync mirror;
     private final AiConfig aiConfig;
+    private final GraphJobs graphs;
     private final ApplicationEventPublisher events;
     private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(1), task -> new Thread(task, "procheck-scan"), new ThreadPoolExecutor.AbortPolicy());
@@ -36,7 +37,8 @@ final class Runs {
     private volatile boolean ready;
 
     Runs(Datastore db, Access access, Rules rules, EvidenceReports evidence, MirrorSync mirror,
-         AiConfig aiConfig, ApplicationEventPublisher events) {
+         AiConfig aiConfig, ApplicationEventPublisher events, GraphJobs graphs) {
+        this.graphs = graphs;
         this.db = db; this.access = access; this.rules = rules; this.evidence = evidence; this.mirror = mirror;
         this.aiConfig = aiConfig; this.events = events;
     }
@@ -52,6 +54,12 @@ final class Runs {
     @EventListener(ApplicationReadyEvent.class)
     void recover() {
         db.atomic(() -> {
+            for (var run : db.many("SELECT payload FROM runs WHERE payload LIKE '%\"graphImpact\"%PENDING%'")) {
+                if (graphPending(run)) {
+                    run.put("graphImpact", map("status", "INTERRUPTED"));
+                    saveRun(run);
+                }
+            }
             if (access.demo) {
                 var repo = access.repo(Access.DEMO_REPO);
                 demoBase(repo);
@@ -567,6 +575,7 @@ final class Runs {
                     "createdFindingCount", dispatches.values().stream().filter(dispatch -> "CREATED".equals(dispatch.disposition)).count(),
                     "reason", scan.reason));
             run.putAll(scan.summaries);
+            if (graphs.applies(run)) run.put("graphImpact", map("status", "PENDING"));
             // 先标 PENDING 再落库：页面在 AI 完成前就能显示“生成中”；
             // 模型调用本身在事务提交后由 InterfaceAlertsReady 事件异步触发。
             if (aiConfig.enabled()) markAiPending(run);
@@ -579,9 +588,24 @@ final class Runs {
             }
             return null;
         });
+        if (graphPending(run)) {
+            graphs.submit(run, result -> db.atomic(() -> {
+                // Reload to preserve AI and MR updates committed during extraction.
+                var latest = run(str(run, "runId"));
+                if (graphPending(latest)) {
+                    latest.put("graphImpact", result);
+                    saveRun(latest);
+                }
+                return null;
+            }));
+        }
         if (aiConfig.enabled() && hasPendingAi(run)) {
             events.publishEvent(new InterfaceAlertsReady(str(run, "runId")));
         }
+    }
+
+    private static boolean graphPending(Map<String, Object> run) {
+        return run.get("graphImpact") instanceof Map<?, ?> graph && "PENDING".equals(graph.get("status"));
     }
 
     /**

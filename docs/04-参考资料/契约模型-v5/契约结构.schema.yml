@@ -1,0 +1,108 @@
+# JSON Schema 2020-12 的 YAML 表示，只校验单份接口契约。
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [formatVersion, id, version, title, endpoint, response, assertions]
+properties:
+  formatVersion: {const: 2}
+  id: {$ref: '#/$defs/id'}
+  version: {type: integer, minimum: 1}
+  title: {type: string, pattern: '\S'}
+  endpoint:
+    type: object
+    additionalProperties: false
+    required: [method, path]
+    properties:
+      method: {enum: [GET, POST, PUT, PATCH, DELETE]}
+      path: {type: string, pattern: '^/(?!/)[^?#\s]*$'}
+  request:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      path: {$ref: '#/$defs/fields'}
+      query: {$ref: '#/$defs/fields'}
+      body: {$ref: '#/$defs/fields'}
+  response:
+    type: object
+    additionalProperties: false
+    required: [status, schema]
+    properties:
+      status: {type: integer, minimum: 100, maximum: 599}
+      schema: {$ref: '#/$defs/ref'}
+  payload:
+    type: object
+    additionalProperties: false
+    required: [path, model]
+    properties:
+      path: {$ref: '#/$defs/pointer'}
+      model: {$ref: '#/$defs/ref'}
+  dependencies:
+    type: array
+    uniqueItems: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [resource, affects]
+      properties:
+        resource: {$ref: '#/$defs/ref'}
+        affects: {$ref: '#/$defs/pointer'}
+  assertions:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, checks]
+      properties:
+        id: {$ref: '#/$defs/id'}
+        when:
+          type: object
+          additionalProperties: false
+          required: [path, equals]
+          properties:
+            path: {$ref: '#/$defs/requestPointer'}
+            equals: {$ref: '#/$defs/scalar'}
+        checks:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [path, op]
+            properties:
+              path: {$ref: '#/$defs/pointer'}
+              op: {enum: [exists, notEmpty, absentOrNull, equalsRequest, equals]}
+              from: {$ref: '#/$defs/requestPointer'}
+              value: {$ref: '#/$defs/scalar'}
+            allOf:
+              - if: {properties: {op: {const: equalsRequest}}}
+                then: {required: [from]}
+                else: {not: {required: [from]}}
+              - if: {properties: {op: {const: equals}}}
+                then: {required: [value]}
+                else: {not: {required: [value]}}
+  businessRules:
+    type: array
+    uniqueItems: true
+    items: {$ref: '#/$defs/ref'}
+$defs:
+  id: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,200}$'}
+  ref: {type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,200}@[1-9][0-9]*$'}
+  pointer: {type: string, pattern: '^(/([^~/]|~[01])*)+$'}
+  requestPointer: {type: string, pattern: '^/(path|query|body)(/([^~/]|~[01])*)+$'}
+  scalar: {type: [string, number, boolean, 'null']}
+  fields:
+    type: object
+    minProperties: 1
+    additionalProperties:
+      type: object
+      additionalProperties: false
+      required: [type, required]
+      properties:
+        type: {enum: [string, integer, number, boolean, array, object]}
+        required: {type: boolean}
+        nonBlank: {type: boolean}
+        documentedValues: {type: array, minItems: 1, uniqueItems: true, items: {$ref: '#/$defs/scalar'}}
+      if: {required: [nonBlank]}
+      then: {properties: {type: {const: string}}}

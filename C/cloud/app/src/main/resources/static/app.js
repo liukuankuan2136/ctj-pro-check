@@ -510,6 +510,7 @@ async function openRun(id) {
     "生成待办":r.mrIid == null ? "分支审查不生成待办" : (r.createdFindingCount ?? 0) + " 个"
   };
   if (interfaceAlerts.length) details["接口预警"]=interfaceAlerts.length + " 处";
+  if (r.graphImpact) details["调用图"]=el("span",graphSummary(r.graphImpact));
   if (dependencies.length) details["依赖变更"]=dependencies.length + " 项";
   if (!(r.newHits ?? []).length && (interfaceAlerts.length || dependencies.length)) {
     const names=[interfaceAlerts.length ? "接口变更预警" : null, dependencies.length ? "依赖变更" : null].filter(Boolean);
@@ -547,6 +548,24 @@ async function openRun(id) {
           dimensions[item.dimension] ?? item.dimension,ruleName(item.ruleId),
           item.ruleVersion ? "v" + item.ruleVersion : "—",label(item.status),
           idList(item.headEvidenceIds),item.reason])));
+    }
+  }
+  if (r.graphImpact) {
+    const slot=el("div");
+    target.append(slot);
+    showGraph(r,slot);
+    if (r.graphImpact.status==="PENDING") {
+      const pollGraph=async()=>{
+        if (!slot.isConnected || target.dataset.run!==id) return;
+        const updated=await api("/runs/"+id);
+        if (!slot.isConnected || target.dataset.run!==id) return;
+        if (updated.graphImpact?.status==="PENDING") return setTimeout(()=>safely(pollGraph),4000);
+        if (!updated.graphImpact) return;
+        details["调用图"].textContent=graphSummary(updated.graphImpact);
+        slot.replaceChildren();
+        showGraph(updated,slot);
+      };
+      setTimeout(()=>safely(pollGraph),4000);
     }
   }
   if (interfaceAlerts.length) showInterfaceAlerts(interfaceAlerts, target, r.runId);
@@ -763,6 +782,33 @@ function watchAi(runId) {
       // 单次轮询失败不打断页面，下一轮继续。
     }
   }, 4000);
+}
+
+function graphSummary(g) {
+  const state={PENDING:"等待制品或分析中",NO_BINDING:"未匹配已启用的契约版本",MISSING_ARTIFACT:"缺少制品或清单，请补齐后重扫",
+    ERROR:"分析或制品校验失败",BUSY:"队列已满，请重扫",INTERRUPTED:"分析中断，请重扫",TIMEOUT:"分析超时"};
+  if (!["ANALYZED","PARTIAL"].includes(g.status)) return state[g.status] ?? "状态未知";
+  return (g.status==="PARTIAL" ? "覆盖不完整 · " : "") + g.changedCount+" 个变化方法 · "+g.pathCount+" 条影响路径";
+}
+
+function showGraph(run,target) {
+  const g=run.graphImpact;
+  const panel=section("调用图与接口影响",target);
+  panel.append(el("p",graphSummary(g)),el("p","静态路径用于选择需要复验的接口。路径可达并不能证明业务结果已变化。","secondary"));
+  if (g.skipped?.length) panel.append(el("p","未匹配契约版本的接口 · "+g.skipped.join("、")));
+  for (const row of g.missingEntries ?? []) panel.append(el("p",row.version+" 未找到入口 · "+row.id));
+  if (g.unmappedCount) panel.append(el("p","未关联入口的变化方法 "+g.unmappedCount+" 个，示例 "+g.unmappedSample.join("、")));
+  for (const row of g.paths ?? []) {
+    const node=el("details");
+    node.append(el("summary",row.title+" v"+row.contractVersion+" · "+row.version+" · "+row.path.at(-1)),
+      el("p",row.id+" · "+row.ruleId+" · "+(row.version==="base" ? run.baseSha : run.headSha)));
+    const chain=el("ol");
+    for (const method of row.path) chain.append(el("li",method));
+    node.style.overflowWrap="anywhere";
+    node.append(chain);
+    panel.append(node);
+  }
+  if (g.pathCount>g.paths?.length) panel.append(el("p","仅展示 "+g.paths.length+" 条代表路径。"));
 }
 
 function showEvidence(f, panel) {

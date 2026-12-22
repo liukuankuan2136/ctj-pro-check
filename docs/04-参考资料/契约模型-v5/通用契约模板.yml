@@ -1,0 +1,29 @@
+# v5 设计模板。复制后填写 <> 中的内容，替换示例字段和断言。不要放入现行热加载目录。
+formatVersion: 2
+# id 跨版本稳定。全新接口从 1 起，已发布接口按自身历史递增。
+id: <产品.资源.动作>
+version: 1
+title: <接口名称>
+# path 相对服务根地址。环境地址、凭据和分支绑定由外部提供。
+endpoint: {method: POST, path: /example}
+# 参数按所在位置分组。type 限定 JSON 类型，required 约束是否提供，nonBlank 排除纯空白字符串。
+request:
+  body:
+    id: {type: string, required: true, nonBlank: true}
+# schema 引用共享响应模型。asset-id@版本必须固定，示例中请换成实际模型。
+response:
+  status: 200
+  schema: example.response@1
+# 可选。共享数据资源变更后提示复核这些响应路径。
+# dependencies:
+#   - {resource: example.mapping@1, affects: /data}
+# 可选。需要解密或按业务分类解析时引用载荷模型。
+# payload: {path: /data/content, model: example.content@1}
+# 每组断言都要有稳定 id。省略 when 表示每次成功样例都执行。
+# path 从响应正文根开始，from 从请求分组根开始。
+assertions:
+  - id: echo-id
+    checks:
+      - {path: /data/id, op: equalsRequest, from: /body/id}
+# 可选。专用验证由审核过的执行器实现，禁止在契约内写可执行脚本。
+# businessRules: [example.consistency@1]

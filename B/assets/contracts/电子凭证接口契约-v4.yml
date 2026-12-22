@@ -1,48 +1,82 @@
 # 第 4 版。按固定源码版本补充调用依赖和响应断言。保留 v3 的业务说明与待确认项。
 # 仅用于同一张有文件和结构化内容的受控测试凭证。源码证据不代表已经在生产环境验收。
+# 【阅读顺序】先看 alertTriggers 和 codeWatch 判断什么会预警，再看 assertions 判断能验证什么。
+# scriptWatch 单独跟踪 SQL 文件，relatedSymbols 给 AI 补充上下文。调用图入口另在 B/assets/evcsp/impact.json 登记。
+
+# 【加载】契约文件的格式版本。当前云端解析器只接受 1，与下方接口的第 4 版分别管理。
 formatVersion: 1
+# 【说明】draft 标记业务口径仍待确认。云端是否执行检查取决于触发器和目标分支发布的规则绑定。
 status: draft
+# 【溯源】记录编写契约时核对的产品源码，供后续追溯和复跑。
 source:
+  # 业务产品名称，便于确认这份契约对应哪套系统。
   product: 电子凭证应用子平台
+  # 被检查的 A 仓库。云端调用图任务按 impact.json 的 repositoryId 匹配已登记仓库。
   repository: evcsp-be
+  # 取样时的分支。这里不会限制 MR 的目标分支。
   branch: evcsp-3.1.3
+  # 固定的取样提交。v4 回放脚本用它核对基准源码，日常 MR 比较该次运行的 base 和 head。
   commit: f443a262d7031029e3a84a19ddb7aae6b94c197e
+  # 说明 Java 文件路径从哪里起算。脚本文件另用 scriptWatch.source 指定的根目录。
   pathBase: server Git 仓库根目录
 
+# 【加载】每个列表项声明一个接口。一个文件可以承载多个接口。
 interfaces:
+  # 稳定接口标识。和 mr-code-change. 前缀组成检测器 ID，也用于关联调用图入口与验收断言。
   - id: evasp.voucher.download-by-id
+    # 接口契约版本。试点按接口 ID 和版本定位契约，变更检查行为时需升版并同步规则目录与发布绑定。
     version: 4
+    # 预警和调用路径中供人阅读的接口名称。
     title: 按凭证 ID 下载文件或结构化数据
+    # 产品归属。id 标识产品，name 用于展示，两个字段均不决定监控范围。
     product:
       id: evcsp
       name: 电子凭证应用子平台
+    # 【预警与验收】method 和 path 标识接口。独立验收将路径拼到受控环境地址，当前执行器只支持 POST。
     endpoint:
       method: POST
       path: /api/external/downLoadFileByVouId
+
+    # 【源码预警】每个接口使用一个启用的 mr-code-change 触发器。注册后还要向目标分支发布匹配的规则。
     alertTriggers:
+      # 触发器标识，供预警追溯，与接口 ID、规则 ID 各有用途。
       - id: DOWNLOAD-CODE-CHANGE
+        # 指定使用 MR 源码差异检测器。仅做这项检查时不会请求下载接口。
         type: mr-code-change
+        # 开启本条触发器。关闭后它不再参与源码预警。
         enabled: true
+        # 指定同一接口下的监控列表名。这里引用下方的 codeWatch。
         scope: codeWatch
+        # 以下四项描述预期行为，供评审和排查。检测器执行内置比较逻辑，改写文字不会改变判定。
         condition: MR 的 base/head 间，任一监控项的相关代码有变化即触发预警
+        # 说明怎样区分代码改动和纯格式变化。
         comparison: 类级监控比较类内代码，方法级监控包含方法声明、注解和方法体。路由基路径也纳入比较。仅注释和空白变化不算逻辑改动。
+        # 说明响应对象有哪些变化需要关注。能否列出字段差异取决于源码解析结果。
         responseModelComparison: 响应模型字段新增、删除、改名、改类型，或影响序列化的注解及访问方法变化时，按对应响应位置预警。能提取字段差异时展示变更前后字段。
+        # 预警应提供的证据清单。列表内容不控制页面列或报告模板。
         report:
           - 接口 ID、MR 和 base/head 提交
           - 命中的文件、符号与变更位置
           - 可从代码确定的影响环节和凭证类型
           - 凭证类型无法确定时标为待核验
-    # 脚本依赖在下面的 scriptWatch 登记。当前只读取本地目录并记录哈希，
-    # 脚本变化如何转成运行预警见待办 O35；迁移 Git 后 source 改为 GIT。
-    # 触发器产出预警，同一 MR 的多个命中可汇总到同一接口下。
-    # 下面的验证项用于说明影响，验证结果不作为首版预警的触发条件。
+
+    # 【请求与响应】为预警提供字段背景，为下载模式验收提供取值范围和类型依据。
     shape:
+      # 请求参数的约束用于准备正向样例。当前执行器不会自动生成缺参或越界反例。
       request:
+        # 凭证 ID 由测试夹具提供。required 要求提供此值，type 和 nonBlank 要求它是非空白字符串。
         vouId: { type: string, required: true, nonBlank: true }
+        # documentedValues 决定要覆盖的模式及顺序，必须与 expectation 的 value 逐项一致。
         filter: { type: integer, required: true, documentedValues: [1, 2, 3] }
+      # 响应结构说明。业务成功标识由独立验收的测试夹具提供。
       response:
+        # 记录外层响应包装类，便于定位源码。
         wrapper: Result
+        # 记录 data 对应的 Java 类型。实际监控该类仍需在 codeWatch 登记。
         dataModel: EVoucherFileVO
+        # 【字段类型表】键是响应路径，值是预期 JSON 类型。[] 表示数组的每个元素。
+        # 预警引用该表说明影响。验收只对 requestEcho、includes 和 requiredChildren 引用的路径做相应检查。
+        # 例如声明 data.userId 为 string 只说明类型，是否必返要看具体断言。
         trackedFields:
           data.vouId: string
           # 共用 VO 声明了 userId，但当前 processVoucher 没有为该字段赋值，不设必填。
@@ -59,14 +93,25 @@ interfaces:
           data.secretKey: object
           'data.secretKey.version': integer
           'data.secretKey.key': string
+
+    # 【业务口径】说明密文内部如何解释，供样例设计和人工核验。当前自动验收只检查外层 jsonData 的返回条件和类型。
     businessPayload:
+      # 密文在接口响应中的位置。
       field: data.jsonData
+      # 加密前的 Java 模型，用于追查字段来源。
       modelBeforeEncryption: VoucherInfoExternalVO
+      # 预计携带结构化数据的模式。自动检查以 DOWNLOAD-MODE-01 的 expectation 为准。
       presentForFilter: [2, 3]
+      # 从接口返回值还原业务对象所需的处理方式。
       representation: 加密字符串，解密后解析为 JSON 对象
+      # 解密后用于选择票种规则的字段名。
       typeField: vouType
+      # 解密后承载票种明细的路径。
       contentPath: vouContent
       # 字段路径以解密后的 JSON 对象为根。按凭证类型、有效映射和样例验证。
+      # 各票种共用同一结构。vouType 选择票种，title 给出名称，observedPath 记录从源码观察到的转换分支。
+      # fieldsToConfirm 逐项列出字段路径、候选含义、待核类型和适用条件。空列表表示尚无已列出的字段，pending 写明待补材料。
+      # sample 用输入和期望值区分业务口径。例如金额 100 与 113 均可符合数字类型，仍需核实 total 应取哪一个。
       profiles:
         - vouType: '1801'
           title: 数电票（增值税发票）专用发票
@@ -85,10 +130,22 @@ interfaces:
           observedPath: 跳过统一字段转换，沿用详情查询得到的凭证内容
           fieldsToConfirm: []
           pending: 用该票种的真实格式样例确定字段路径、类型和业务含义
+      # 【人工核验】说明同一响应字段如何由数据配置与程序逻辑共同产生。
       mapping:
+        # 查询字段来源时要核对的映射表。此处不会发起数据库查询。
         database: E_VOUCHER_UNIFORM_FIELDS 按凭证类型和表类型保存目标统一字段与原始取值路径或表达式
+        # 代码侧转换步骤及票种例外，用于解释同一映射是否实际生效。
         java: 负责选择转换路径、执行映射及格式和类型处理。3000 在详情接口跳过统一字段转换。
+        # 缺少有效映射时保留源码变更事实，具体字段影响留待复核。
         whenMappingUnavailable: 代码变更照常预警，具体字段含义或变化范围待核验
+
+    # 【源码预警】以下监控项结构相同。任一项命中即可产生接口预警，无需同时满足 assertions。
+    # file 必填，定位 A 仓库内的 Java 源文件，路径相对仓库根目录。
+    # symbol 必填。类名监控类内代码，类名#方法名聚焦指定方法。方法监控不会自动递归检查所有被调用方。
+    # observation 必填，说明这一处变化可能影响什么，供评审定位。文字本身不参与匹配。
+    # responseLocation 可选，标明代码对应的响应位置。responseLocationLabel 提供更易读的展示名称。
+    # attributes 可选，随预警附带额外说明。例如“票种核验”表示核验状态，不会据此筛选票种。
+    # 例如只改下游 getDateTypeMap 时，监控 convertDataType 可能没有预警。启用调用图后可另查间接影响路径。
     codeWatch:
       - file: evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/EVoucherController.java
         symbol: EVoucherController#queryFileByVouId
@@ -202,15 +259,26 @@ interfaces:
       - file: evasp/evasp-file/src/main/java/com/ctjsoft/evasp/file/service/dto/DownloadResult.java
         symbol: DownloadResult
         observation: 下载字节与文件摘要来源，影响文件内容和 fileHash
+
+    # 【脚本监控】按文件跟踪 SQL 依赖。变化进入接口状态和日志，当前不会单独触发 MR 预警或执行脚本。
     scriptWatch:
+      # 脚本监控项的唯一标识，便于追溯对应依赖。
       - id: VOUCHER-MAPPING-ORACLE
+        # 读取来源。当前只支持服务端本地目录 LOCAL_DIRECTORY。
         source: LOCAL_DIRECTORY
+        # 相对 PROCHECK_SCRIPT_DIR 的路径。读取文件并计算摘要，以便发现内容变化。
         file: 电子凭证应用子平台/V3.1.0/oracle/7.初始化统一字段配置映射.sql
+        # 说明脚本可能影响的业务环节，供排查使用。
         observation: 统一字段映射脚本变化会影响解密后的 jsonData.vouContent
+        # 按影响表描述如何解释脚本差异。无法提取行级差异时仍可报告文件摘要变化。
         affects:
+          # 指定要从 SQL 中识别的目标表。
           - table: E_VOUCHER_UNIFORM_FIELDS
+            # 这些列共同标识一条映射，用于对齐变更前后的 INSERT 记录，区分新增、删除和修改。
             keyColumns: [VOU_TYPE, TABLE_TYPE, UNIFORM_FIELD_NAME]
+            # 指出映射变化可能影响的响应位置，便于追查字段来源。
             responseLocation: data.jsonData 解密后的 vouContent
+            # 列出可能受影响的票种，供状态展示与人工核对。列表不会自动生成逐票种用例。
             voucherTypes:
               - '1100'
               - '1200'
@@ -247,8 +315,12 @@ interfaces:
               - '2900'
               - '2902'
               - '2999'
+
     # 解释某个监控点的变更时需要一起看的代码。它不参与触发判断，只补上下文。
     # 缺文件不会让契约失效，但会让对应预警的 AI 置信度降为 MEDIUM。
+    # file 和 symbol 定位关联代码，写法与 codeWatch 一致。relation 标注它与接口的关系。
+    # RESPONSE_MODEL 表示响应模型，REQUEST_DTO 表示请求参数，PAYLOAD 表示业务内容，CALLER 和 CALLEE 表示调用方和被调用方。
+    # 同一个符号同时出现在两张清单时，只有 codeWatch 中的登记负责触发源码预警。
     relatedSymbols:
       - file: evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/vo/EVoucherFileVO.java
         symbol: EVoucherFileVO
@@ -274,20 +346,32 @@ interfaces:
       - file: evasp/evasp-external/evasp-filesecert/src/main/java/com/ctjsoft/evasp/filesecret/entity/FileSecretKey.java
         symbol: FileSecretKey
         relation: RESPONSE_MODEL
+
+    # 【独立验收】选中接口后逐条执行。id 用于追踪断言结果，title 说明要验证的业务行为。
+    # verification.type 和 caseId 共同选择执行器。describe 和 reportChangeWhen 供人理解，不会被当作可执行表达式。
+    # 目前仅第一组有执行器。其余三组标为 INCOMPLETE / NO_EXECUTOR，第一组通过也不能认定整份契约通过。
     assertions:
+      # 【已接入执行器】同一凭证按三种下载模式分别发起请求，先确认业务成功，再核对返回内容。
       - id: DOWNLOAD-MODE-01
         title: 下载模式决定返回内容
+        # 从请求结构中选出控制模式的参数名，每轮用 expectation.value 覆盖该参数。
         selectionField: filter
         # 取自 processVoucher 的赋值、FileSecretKeyService.buildSecretKey 和响应模型。
         # 只检查共同字段与当前模式包含的容器。文件列表逐项验证。
+        # 键是响应路径，值是请求参数名。要求返回的凭证 ID 类型正确且与请求值一致，防止返回另一张凭证。
         requestEcho: {data.vouId: vouId}
+        # 只检查当前模式要求返回的容器。对象逐字段检查，数组逐条检查。类型查 trackedFields，字符串子字段不可全为空白。
         requiredChildren:
           data.secretKey: [key, version]
           data.files: [fileName, fileType, fileBase64, fileHash, isStandard]
+        # 记录断言的推导依据。sourceKind 说明证据类型，symbols 列出推导来源，runtime 记录实测范围。
         evidence:
           sourceKind: JAVA_SOURCE
           symbols: [EVoucherService#processVoucher, FileSecretKeyService#buildSecretKey, FileSecretKey, EncryptFileInfo]
           runtime: 未在真实业务环境验证
+        # 每组 value 对应一次请求。includes 中的容器或字符串须非空且类型匹配。
+        # omitsContent 中的字段只允许缺省或 null，空数组与空字符串均算已返回。未列入这两项的字段不据此判错。
+        # 模式 1 取文件，模式 2 取结构化数据，模式 3 两者都取。三种模式都要求返回密钥信息。
         expectation:
           - value: 1
             includes: [data.files, data.secretKey]
@@ -297,11 +381,14 @@ interfaces:
             omitsContent: [data.files]
           - value: 3
             includes: [data.files, data.jsonData, data.secretKey]
+        # 以下各组共用这套调度结构。当前只有 contract-test 与 voucher-download-modes 的组合可自动运行。
         verification:
           type: contract-test
           caseId: voucher-download-modes
           describe: 用同一张有可下载文件和结构化数据的测试凭证分别请求三种模式，检查实际响应。omitsContent 表示不返回对应内容，字段缺省或为 null 均视为无内容。
         reportChangeWhen: 同一 filter 的返回内容发生变化，或某个模式的既有请求不再被接受
+
+      # 【待实现】此项关注能否真正解密和还原。密钥字段齐全只能证明结构满足要求。
       - id: DOWNLOAD-DECRYPT-01
         title: 返回内容可以按现有技术约定解密
         expectation: 使用返回的密钥信息解密所请求的内容。文件解密后与样例文件一致，结构化数据解密后可解析并按票种验证。
@@ -310,6 +397,8 @@ interfaces:
           caseId: voucher-download-decrypt
           describe: 用合成凭证、测试密钥和固定解密样例核对文件与结构化数据。
         reportChangeWhen: 文件编码、密钥封装或解密约定变化
+
+      # 【待实现】此项关注解密后的字段形状，例如同一票种的明细键是否改名、类型是否变化。
       - id: DOWNLOAD-PAYLOAD-SHAPE-01
         title: 各票种的结构化数据格式
         expectation: 在 filter 为 2 或 3 时，按有效票种样例核对字段路径、JSON 类型、枚举、精度和空值约定
@@ -318,6 +407,8 @@ interfaces:
           caseId: voucher-download-payload-shape-by-type
           describe: 对比 VoucherInfoExternalVO 以核对解密后的固定字段。对 vouContent 用同一输入分别请求基准版本和待审版本，解密后按 vouType 比较实际字段，并记录代码、映射和样例版本。
         reportChangeWhen: 同票种字段被移除、改名、改类型、改变取值范围，或改变空值表现
+
+      # 【待实现】此项关注字段含义。即使字段名和类型相同，金额从含税改为不含税仍需识别。
       - id: DOWNLOAD-PAYLOAD-MEANING-01
         title: 同名同类型的字段仍具备约定的业务含义
         expectation: 按票种和有效映射核对取值来源、计算口径和特殊值含义
@@ -326,6 +417,8 @@ interfaces:
           caseId: voucher-download-payload-meaning-by-type
           describe: 采用能区分业务口径的样例。例如 1801 的不含税金额是 100.00，价税合计是 113.00。若有效映射确认 total 表示价税合计，预期应对应 113.00。可先用代码变化定位取值来源，再用解密后的样例验证。
         reportChangeWhen: 同票种字段的名称和类型保持一致，但来源、计算口径、条件或特殊值含义改变
+
+    # 【待确认】列出需要业务方、有效映射或受控样例确认的假设。此列表不会生成断言或自动豁免检查。
     toConfirm:
       - filter 的注解仅校验非空，枚举范围来自说明。未将 1、2、3 以外的请求推定为一定被拒绝。
       - 真实票种允许缺省的文件属性、密钥版本和 sourceMark 仍需按样例复核，本版子字段断言限受控完整样例。
