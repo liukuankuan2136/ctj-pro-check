@@ -41,7 +41,30 @@ test_acceptance.py 编译两个小型 JAR，通过本机 HTTP 测试服务注入
 4. 按契约向独立部署的测试环境发送三次 JSON POST。业务成功字段由测试夹具明确给定。按 includes 校验非空及声明类型，按 omitsContent 校验缺省或 null。v4 的 requestEcho 核对响应凭证 ID，requiredChildren 校验密钥和每个文件的子字段，类型取自 trackedFields。仅使用字段齐全的合成样例。云端 interfaceAlerts 也可触发验收，预警版本与验收契约不一致时记录覆盖缺口。日志仅保留响应摘要和差异字段，不保存正文。解密、票种结构、业务含义尚无执行器，逐条标记 NO_EXECUTOR。
 5. C/governance/accept.py 将云端运行与受保护输入核对后汇总。必查规则出现新增违规或断言失败返回 BLOCK（退出码 1）。缺材料、旧记录、缺入口、未映射改动、无适用用例、模拟环境或未执行断言返回 INCOMPLETE（2）。仅全部满足返回 PASS（0）。同时有违规和缺口时保留缺口并优先报 BLOCK。退出码只代表配置范围。
 
-当前一侧支持单个普通 JAR。多模块需要独立构建方提供包含被测类的合并制品。反射、动态代理、RPC、消息、配置数据、注解及 Mapper XML 的影响无法仅靠调用边判定。源码预警继续运行。分析结果不能证明运行时一定执行了某个方法。无匹配不自动放行。运行使用受限临时目录和隔离 runner，需给 runner 配置磁盘及内存配额。
+当前一侧支持单个普通 JAR。多模块可以由独立构建方按下节合并字节码。反射、动态代理、RPC、消息、配置数据、注解及 Mapper XML 的影响无法仅靠调用边判定。源码预警继续运行。分析结果不能证明运行时一定执行了某个方法。无匹配不自动放行。运行使用受限临时目录和隔离 runner，需给 runner 配置磁盘及内存配额。
+
+## 单版本调用图与 codeWatch 对账
+
+独立构建方在全新检出目录中编译产品。先核对 Git 提交及构建日志，确保目标模块和依赖完整，避免复用历史 target。下例中的 PRODUCT 指向产品检出根，OUT 指向全新的私有工作目录。按前面的命令编译 B/call-graph 后，在 Pro Check 根目录执行。
+
+```powershell
+$revision = git -C $PRODUCT rev-parse HEAD
+python B/analysis/merge_classes.py $PRODUCT "$OUT/application.jar"
+python B/analysis/audit_watch.py --policy B/assets/evcsp/impact.json --commit $revision --jar "$OUT/application.jar" --output "$OUT/audit.json"
+python verification/test_watch_audit.py
+```
+
+合并器只选有 pom.xml 模块的 target/classes 字节码，遇到同路径类会停止。审计器先按入口向下遍历，再用全限定类名对照 codeWatch。入口重载需要显式签名。类级登记含内部类，方法级按名字涵盖重载，与现有源码监控粒度一致。审计结果保留具体参数签名。
+
+| 结果 | 判读 |
+| --- | --- |
+| REACHABLE | 图中能沿启用的调用边抵达该对象。入口自身路径长度为零 |
+| TYPE_ONLY | 类仅在可达方法的参数或返回类型中被识别 |
+| NO_PATH | 发现定义，本次调用图没有抵达 |
+| MISSING_DEFINITION | 方法表未收录目标定义，先核对构建范围和符号 |
+| candidates | 可达但没有直接登记的符号，含生成代码、接口与实现；partlyWatched 标记同类已登记其他方法的情况 |
+
+结果用于评审，不会写回 YAML 或参与合并放行。调用图只提供静态关联。方法表未收录的外部目标单独计数，不能直接当作漏检。在受控目录保存 JAR 和完整路径清单，避免公开业务字节码。
 
 ## 外部监督接入
 
