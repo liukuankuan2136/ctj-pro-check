@@ -1,6 +1,8 @@
-# Pro Check v0.1 云端
+# Pro Check 云端服务
 
-云端由 Spring Boot 3.5.8、H2 文件库和两个审查引擎库组成。管理页和 IDEA 使用同一 REST 服务。演示和测试需要 JDK 17 或 21、Maven 3.6.3+、Git 2.28+、Python 3.10+。本地启动使用 JDK，其中的 Java 编译器仅用于源码语法树解析。
+本页说明 C/cloud 的构建与 MR 扫描。`COMPLETE` 表示本次扫描完成。调用图分析和独立判定由[另一条流程](../../docs/02-架构与设计/B-C分层与独立验收.md)启动，Webhook 不会自动执行它们。
+
+云端由 Spring Boot 3.5.8、H2 文件库和两个审查引擎库组成。管理页使用 REST 服务，IDEA 联调可参考 [DTO 样例](../../B/demo/api-examples)。演示和测试需要 JDK 17 或 21、Maven 3.6.3+、Git 2.28+、Python 3.10+。本地启动使用 JDK，其中的 Java 编译器仅用于源码语法树解析。
 
 在仓库根目录打开 PowerShell。
 
@@ -109,6 +111,6 @@ MySQL 保留字规则 `SS-05-01-04` 在发布时登记 `mysqlKeywordVersion`、`
 
 已登记的仓库也可以在「合并请求与运行」选择「审查最新提交」。这会读取服务器 Git 镜像中该分支的最新提交和它的第一父提交，使用该分支已发布的规则生成报告。
 
-内置版本由 [契约清单](../../B/assets/contracts/index.txt) 登记。新试点使用[接口契约 v4](../../B/assets/contracts/电子凭证接口契约-v4.yml)，v1 至 v3 保留给历史快照。外部热加载时需同步部署 v4 YAML 及对应规则目录，显式发布第 4 版后才切换。代码路径或监控符号随接口迁移时，更新契约版本和规则目录对应版本。v2 补充了查询、文件、密钥、响应模型和 `scriptWatch` 监控。`scriptWatch` 当前从 `PROCHECK_SCRIPT_DIR` 读取本地脚本，按 `affects.keyColumns` 从单条 `INSERT` 提取 `ADDED/REMOVED/CHANGED` 字段级差异；无法解析时退回 `CONTENT_CHANGED`。脚本迁移 Git 后把 `source` 改为 `GIT`；脚本变化转成运行预警仍待办。调用方影响和模型分析属于后续接入范围。
+内置版本由 [契约清单](../../B/assets/contracts/index.txt) 登记。新试点使用[接口契约 v4](../../B/assets/contracts/电子凭证接口契约-v4.yml)，v1 至 v3 保留给历史快照。外部热加载时按[部署手册](../../docs/05-部署与联调/接口契约热加载部署.md)保留历史版本并同步部署 v4 YAML 和配套规则，显式发布第 4 版后才切换。代码路径或监控符号随接口迁移时，更新契约版本和规则目录对应版本。v2 补充了查询、文件、密钥、响应模型和 `scriptWatch` 监控。`scriptWatch` 当前从 `PROCHECK_SCRIPT_DIR` 读取本地脚本，按 `affects.keyColumns` 从单条 `INSERT` 提取 `ADDED/REMOVED/CHANGED` 字段级差异；无法解析时退回 `CONTENT_CHANGED`。当前不支持 `GIT` 来源，脚本变化仅进入接口状态和日志。可选 AI 解读供人工复核。云端尚未自动分析跨仓调用方影响。
 
-构建后执行 `python B/demo/verify_interface_impact.py`，使用真实的临时 Git 提交核验规则发布、Webhook 触发、变更证据、去重和历史结果。[检测器结构图](../../B/assets/contracts/凭证下载变更预警结构图.html)
+构建后执行 `python B/demo/verify_interface_impact.py`，使用真实的临时 Git 提交核验规则发布、Webhook 触发、变更证据、去重和历史结果。[源码预警结构图（历史参考）](../../B/assets/contracts/凭证下载变更预警结构图.html)

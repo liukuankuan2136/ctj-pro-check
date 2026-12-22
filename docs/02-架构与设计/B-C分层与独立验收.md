@@ -1,6 +1,26 @@
 # Pro Check 的 B、C 分层与独立验收
 
-更新日期 2026-12-21。此流程可单独在 CI 复跑。现有云端运行状态、GitLab 提示模式及数据库结构保持兼容。独立验收不会自动回写 GitLab。
+更新日期 2026-12-22。此流程可单独在 CI 复跑。现有云端运行状态、GitLab 提示模式及数据库结构保持兼容。独立验收不会自动回写 GitLab。
+
+## 两条执行路径
+
+```mermaid
+flowchart TD
+    A["A 产品仓库 MR"] -->|Webhook| C["C 云端固定提交与规则快照"]
+    C --> B["B 源码与契约监控"]
+    B --> R["C 运行记录、待办与接口预警"]
+    A -->|独立构建| J["base 和 head 两版制品"]
+    J --> G["B 调用图差分"]
+    R -->|独立取证| V["C 选择受影响的契约"]
+    G --> V
+    V --> T["B 在隔离部署执行 HTTP 断言"]
+    T --> P["C 汇总判定"]
+    S["受保护的监督流程"] -->|核对版本与输入| P
+```
+
+**日常 MR** 走上方的源码扫描路径。规则新增命中按派发策略生成待办，接口预警单列在 `interfaceAlerts`。`codeWatch` 指定触发范围，`relatedSymbols` 补充 AI 上下文，`scriptWatch` 的脚本变化只进入状态和日志。
+
+**独立验收** 由额外任务启动。C 的判定程序与 B 同仓，实际独立性取决于谁能修改运行版本、输入与执行环境。若候选分支能同时改判定程序和验收依据，结果仍可被自行改写。监督方需要从受保护版本运行，独立获取证据并用已知负例检查判定行为。接入状态见[工程建设进度](../06-验收与进度/工程建设进度.md)。
 
 ## 分工
 
@@ -24,6 +44,7 @@ python -m pip install -r B/analysis/requirements.txt
 mvn -B clean verify
 mvn -B -f B/call-graph/pom.xml clean compile
 python -I verification/boundaries.py
+python verification/test_watch_audit.py -v
 python verification/test_acceptance.py -v
 python verification/test_cloud.py -v
 python B/demo/verify_rule_progress.py
@@ -31,7 +52,9 @@ python B/demo/verify_interface_impact.py
 python B/demo/verify.py
 ```
 
-test_acceptance.py 编译两个小型 JAR，通过本机 HTTP 测试服务注入正反例。测试中使用简化契约验证 PASS 分支，完整 v4 检查仍报告三项未覆盖。测试结果只证明验收工具在这些输入上的行为。test_cloud.py 启动打包后的演示服务，检查独立采集及无效凭据拒绝。
+`test_watch_audit.py` 检查单版监控对账逻辑。真实制品准备和隔离反例另见[下载接口 v4 调用图核验](../06-验收与进度/2026-12-22-下载接口v4调用图核验.md)。
+
+`test_acceptance.py` 编译两个小型 JAR，通过本机 HTTP 测试服务注入正反例。测试中使用简化契约验证 PASS 分支，完整 v4 检查仍报告三项未覆盖。测试结果只证明验收工具在这些输入上的行为。test_cloud.py 启动打包后的演示服务，检查独立采集及无效凭据拒绝。
 
 ## 从改动到用例
 

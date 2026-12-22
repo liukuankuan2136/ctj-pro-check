@@ -33,10 +33,14 @@ Pro Check 在 GitLab MR 上运行代码规约与业务规则检查，记录证�
 | `C/cloud/` | Spring Boot 3.5.8、H2、Flyway；REST API 与管理页 |
 | `B/review-engine/java-static/` | 确定性 Java、SQL、Maven 扫描器 |
 | `B/review-engine/business/` | 业务检测器接口 |
+| `B/assets/` | 规则、接口契约和项目入口绑定 |
+| `B/call-graph/`、`B/analysis/` | 字节码提取、图差分、监控对账和契约执行 |
+| `C/governance/` | 在独立流程中汇总判定 |
+| `verification/` | 外部取证、反例、边界检查和 CI 模板 |
 | `B/demo/` | 合成 Git 仓库、HTTP 样例与验收脚本 |
 | `docs/` | 按职责分层，入口见 `docs/README.md` |
 
-当前重点：`codex/voucher-interface-impact` 分支上的凭证下载接口变更预警；产品定位与通知策略见待办 `O19`–`O30`。
+交付状态见[工程建设进度](docs/06-验收与进度/工程建设进度.md)。产品 A 在外部仓库。涉及调用图、契约或判定时先读[分层与独立验收](docs/02-架构与设计/B-C分层与独立验收.md)，区分云端自动扫描与单独运行的验证流程。
 
 ## 构建与验收
 
@@ -45,8 +49,10 @@ Pro Check 在 GitLab MR 上运行代码规约与业务规则检查，记录证�
 ```powershell
 mvn -B -f pom.xml clean verify
 python B/demo/verify.py
-python B/demo/verify_songshan.py --example B/demo/api-examples/songshan-acceptance.json
+python B/demo/verify_songshan.py
 python B/demo/verify_interface_impact.py
+python B/demo/verify_rule_progress.py
+python -I verification/boundaries.py
 ```
 
 需要 JDK 17/21、Maven 3.6.3+、Git 2.28+、Python 3.10+。仓库没有 Maven Wrapper；本机没有 `mvn` 时先说明无法本地构建，不要假装验证通过。
