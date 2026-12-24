@@ -11,6 +11,107 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "B"))
 from analysis import graph
 
+DEFAULT_ADAPTER = ROOT / "B/assets/evcsp/acceptance-adapter.json"
+
+
+def load_adapter(args, manifest):
+    """Load the protected B adapter; missing configuration is an explicit gap."""
+    explicit = getattr(args, "adapter", None)
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit))
+    elif os.environ.get("PC_ACCEPTANCE_ADAPTER"):
+        candidates.append(Path(os.environ["PC_ACCEPTANCE_ADAPTER"]))
+    else:
+        local = args.policy.resolve().parent / "acceptance-adapter.json"
+        if local.is_file():
+            candidates.append(local)
+        if DEFAULT_ADAPTER.is_file():
+            candidates.append(DEFAULT_ADAPTER)
+    if not candidates:
+        return None, ["MISSING_ACCEPTANCE_ADAPTER"]
+    path = candidates[0]
+    if not path.is_file():
+        return None, ["MISSING_ACCEPTANCE_ADAPTER"]
+    try:
+        data = json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return None, ["INVALID_ACCEPTANCE_ADAPTER"]
+    if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("repositories"), dict):
+        return None, ["INVALID_ACCEPTANCE_ADAPTER"]
+    return data, []
+
+
+def _source_gate_checker(policy, repo, base, head, interface_id, check):
+    from analysis import source_gate
+    return source_gate.evaluate(policy, repo, base, head)
+
+
+def _knowledge_baseline_checker(policy, repo, base, head, interface_id, check):
+    from analysis import knowledge_baseline
+    baseline = check.get("baseline")
+    if not baseline:
+        raise ValueError("MISSING_BASELINE_CONFIG")
+    baseline_path = Path(baseline)
+    if not baseline_path.is_absolute():
+        baseline_path = ROOT / baseline_path
+    return knowledge_baseline.compare(baseline_path, repo, base, head, interface_id=interface_id)
+
+
+CHECKER_REGISTRY = {
+    "source_gate": _source_gate_checker,
+    "knowledge_baseline": _knowledge_baseline_checker,
+}
+
+
+def run_source_checks(args, asset, items, report, manifest):
+    adapter, adapter_gaps = load_adapter(args, manifest)
+    report["gaps"].extend(adapter_gaps)
+    if adapter is None:
+        return
+    repo_config = adapter.get("repositories", {}).get(manifest["repositoryId"], {})
+    checks = repo_config.get("sourceChecks", []) if isinstance(repo_config, dict) else []
+    if not isinstance(checks, list):
+        report["gaps"].append("INVALID_ACCEPTANCE_ADAPTER")
+        return
+    source = os.environ.get("PC_PRODUCT_GIT")
+    results = []
+    for check in checks:
+        if not isinstance(check, dict) or not check.get("interfaceId") or not check.get("checker"):
+            report["gaps"].append("INVALID_ACCEPTANCE_CONFIG")
+            continue
+        if check["interfaceId"] not in items:
+            continue
+        if "bundleVersion" in check and str(asset.get("bundleVersion")) != str(check["bundleVersion"]):
+            continue
+        name = str(check["checker"])
+        checker = CHECKER_REGISTRY.get(name)
+        if checker is None:
+            report["gaps"].append("UNKNOWN_CHECKER_" + re.sub("[^A-Za-z0-9_]", "_", name).upper())
+            continue
+        if check.get("requiresProductGit", True):
+            if not source:
+                report["gaps"].append("MISSING_PRODUCT_GIT")
+                continue
+            try:
+                result = checker(args.policy, Path(source), getattr(args, "base", None), getattr(args, "head", None),
+                                 check["interfaceId"], check)
+            except Exception as exc:
+                report["gaps"].append("SOURCE_ANALYSIS_" + type(exc).__name__)
+                continue
+        else:
+            result = {"status": "INCOMPLETE", "reason": "PRODUCT_GIT_REQUIRED"}
+        entry = {"interfaceId": check["interfaceId"], "checker": name, "result": result}
+        results.append(entry)
+        result_key = check.get("resultKey")
+        if result_key:
+            if result_key in report and isinstance(report[result_key], dict):
+                report["gaps"].append("DUPLICATE_SOURCE_CHECK_KEY")
+            else:
+                report[result_key] = result
+    if results:
+        report["sources"] = results
+
 
 def require(ok, reason):
     if not ok:
@@ -56,16 +157,7 @@ def evaluate(args, report):
     run = json.loads(run_bytes)
     report["cloud"] = cloud_run(run, manifest, asset)
     report["runSha256"] = manifest["run"]["sha256"]
-    if asset.get("bundleVersion") == 2 and "evasp.voucher.download-by-id" in items:
-        source = os.environ.get("PC_PRODUCT_GIT")
-        if not source:
-            report["gaps"].append("MISSING_PRODUCT_GIT")
-        else:
-            try:
-                from analysis import source_gate
-                report["source"] = source_gate.evaluate(args.policy, Path(source), args.base, args.head)
-            except Exception as exc:
-                report["gaps"].append("SOURCE_ANALYSIS_" + type(exc).__name__)
+    run_source_checks(args, asset, items, report, manifest)
     require(manifest["deployment"]["commit"] == args.head and
             manifest["deployment"]["sha256"] == manifest["head"]["sha256"], "STALE_DEPLOYMENT")
     report["environment"] = manifest["deployment"]["kind"]
@@ -116,12 +208,36 @@ def evaluate(args, report):
                 gaps.append("GRAPH_CONTRACT_MISMATCH")
                 continue
         report["cases"].extend(contracts.execute(items[key], manifest["fixtures"].get(key, {}), manifest["origin"]))
+    if getattr(args, "evidence_plan", None):
+        if not getattr(args, "evidence_manifest", None):
+            raise ValueError("MISSING_EVIDENCE_MANIFEST")
+        sys.path.insert(0, str(ROOT / "C/governance"))
+        import evidence_review
+        plan = json.loads(Path(args.evidence_plan).read_bytes())
+        evidence_file = getattr(args, "evidence_file", None)
+        if evidence_file is None:
+            evidence_manifest = json.loads(Path(args.evidence_manifest).read_bytes())
+            evidence_file = Path(evidence_manifest["evidence"]["file"])
+            if not evidence_file.is_absolute():
+                evidence_file = Path(args.evidence_manifest).resolve().parent / evidence_file
+        evidence_bytes = Path(evidence_file).read_bytes()
+        ev_manifest = json.loads(Path(args.evidence_manifest).read_bytes()) if getattr(args, "evidence_manifest", None) else None
+        report["evidenceReview"] = evidence_review.review(
+            plan, json.loads(evidence_bytes), manifest=ev_manifest,
+            trusted_run_id=getattr(args, "evidence_run_id", None),
+            evidence_sha256=hashlib.sha256(evidence_bytes).hexdigest())
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--manifest", type=Path, required=True)
     cli.add_argument("--policy", type=Path, required=True)
+    cli.add_argument("--adapter", type=Path)
+    cli.add_argument("--evidence-plan", type=Path)
+    cli.add_argument("--evidence-manifest", type=Path)
+    cli.add_argument("--evidence-file", type=Path)
+    cli.add_argument("--evidence-sha256")
+    cli.add_argument("--evidence-run-id")
     for key in ("base", "head", "sha256"):
         cli.add_argument("--" + key, required=True)
     args = cli.parse_args()
@@ -133,8 +249,16 @@ def main():
         code = str(exc) if type(exc) is ValueError and re.fullmatch("[A-Z_]+", str(exc)) else type(exc).__name__
         report["gaps"].append(code)
     states = [report.get("cloud", {}).get("status")] + [r["status"] for r in report["cases"]]
-    if "source" in report:
+    for source_entry in report.get("sources", []):
+        states.append(source_entry["result"]["status"])
+    if not report.get("sources") and isinstance(report.get("source"), dict):
         states.append(report["source"]["status"])
+    if isinstance(report.get("evidenceReview"), dict):
+        evidence_verdict = report["evidenceReview"].get("verdict")
+        if evidence_verdict in {"PASS", "BLOCK", "REVIEW"}:
+            states.append(evidence_verdict)
+        else:
+            report["gaps"].append("EVIDENCE_REVIEW_INCOMPLETE")
     if "BLOCK" in states:
         verdict = "BLOCK"
     elif "REVIEW" in states:

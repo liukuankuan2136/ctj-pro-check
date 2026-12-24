@@ -3,35 +3,141 @@
 procheck-integrity:
   stage: test
   script:
-    - python -I "$PC_APPROVED/verification/guard.py" "$PC_CANDIDATE"
-    - cd "$PC_APPROVED"
-    - python -I verification/boundaries.py
+    - |
+      set +e
+      DIAG="$CI_PROJECT_DIR/ci-diagnostics"
+      mkdir -p "$DIAG"
+      python -I "$PC_APPROVED/verification/guard.py" --coverage > "$DIAG/guard-coverage.json" 2>&1
+      python -I "$PC_APPROVED/verification/guard.py" "$PC_CANDIDATE" > "$DIAG/guard-diff.json" 2> "$DIAG/guard-error.txt"
+      guard_status=$?
+      (cd "$PC_APPROVED" && python -I verification/boundaries.py) > "$DIAG/boundaries.json" 2>&1
+      boundaries_status=$?
+      python - "$DIAG" "$PC_CANDIDATE" "$guard_status" "$boundaries_status" <<'PY'
+      import json, sys
+      from pathlib import Path
+      diag, candidate, guard, boundaries = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+      diff = {}
+      try:
+          diff = json.loads((diag / "guard-diff.json").read_text(encoding="utf-8"))
+      except Exception:
+          diff = {"error": "GUARD_OUTPUT_UNREADABLE"}
+      changed = bool(any(diff.get(k) for k in ("added", "removed", "changed"))) if isinstance(diff, dict) else True
+      state = "PENDING_APPROVAL" if guard != 0 and changed else ("PASS" if guard == 0 and boundaries == 0 else "FAILED")
+      summary = {
+          "mode": "CANDIDATE_MAY_DIFFER_PENDING_APPROVAL",
+          "candidate": candidate,
+          "guardExit": guard,
+          "boundariesExit": boundaries,
+          "candidateChangePendingApproval": bool(changed),
+          "guardDiff": diff,
+          "boundariesFile": "boundaries.json",
+          "coverageFile": "guard-coverage.json",
+          "status": state,
+          "note": "candidate changes are a pending-approval difference, not a product MR failure; approved copy is the trusted reference",
+      }
+      (diag / "integrity.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+      print(json.dumps({"status": state, "guardExit": guard, "boundariesExit": boundaries}))
+      sys.exit(0 if guard == 0 and boundaries == 0 else 1)
+      PY
+  artifacts:
+    when: always
+    paths:
+      - ci-diagnostics/
 
 # 独立任务使用已批准的可写临时副本和隔离的产品集成环境。
 procheck-acceptance:
   stage: test
   needs: [procheck-integrity]
   script:
-    - cd "$PC_TRUSTED_WORK"
-    - python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
-    - mvn -B clean verify
-    - python verification/test_cloud.py -v
-    - python B/demo/verify_rule_progress.py
-    - mvn -B -f B/call-graph/pom.xml clean compile
-    - python verification/test_acceptance.py -v
-    - python verification/test_v5.py -v
-    - python B/analysis/business_assets.py
-    - python verification/test_business_toolkit.py -v
-    - python verification/test_business_regressions.py -v
-    - python verification/test_g03_gate.py -v
-    - python verification/test_g03_r2.py -v
-    - python verification/test_g03_r2_neg.py -v
-    - python B/analysis/g03_gate.py --output "$CI_PROJECT_DIR/g03-evidence.json"
-    - PROOF=$(python -I verification/collect.py "$PC_INPUTS")
-    - test -n "$PROOF"
-    - unset PC_READ_TOKEN
-    - python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
-    - python -I C/governance/accept.py --manifest "$PC_INPUTS/manifest.json" --policy "${PC_POLICY:-B/assets/evcsp/impact.json}" --base "$PC_BASE_SHA" --head "$PC_HEAD_SHA" --sha256 "$PROOF" > "$CI_PROJECT_DIR/verdict.json"
+    - |
+      set +e
+      DIAG="$CI_PROJECT_DIR/ci-diagnostics"
+      mkdir -p "$DIAG/logs"
+      : > "$DIAG/status.tsv"
+      run_step() {
+        name="$1"; shift
+        echo "== $name"
+        "$@" > "$DIAG/logs/$name.log" 2>&1
+        code=$?
+        printf '%s\t%s\n' "$name" "$code" >> "$DIAG/status.tsv"
+        return $code
+      }
+      run_step_redir() {
+        name="$1"; output="$2"; shift 2
+        echo "== $name"
+        "$@" > "$output" 2> "$DIAG/logs/$name.log"
+        code=$?
+        printf '%s\t%s\n' "$name" "$code" >> "$DIAG/status.tsv"
+        return $code
+      }
+      cd "$PC_TRUSTED_WORK" || exit 2
+      run_step guard_before python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
+      run_step maven_verify mvn -B clean verify
+      run_step test_cloud python verification/test_cloud.py -v
+      run_step verify_rule_progress python B/demo/verify_rule_progress.py
+      run_step build_call_graph mvn -B -f B/call-graph/pom.xml clean compile
+      run_step test_acceptance python verification/test_acceptance.py -v
+      run_step test_v5 python verification/test_v5.py -v
+      run_step test_mr_impact python verification/test_mr_impact.py -v
+      run_step business_assets python B/analysis/business_assets.py
+      run_step test_business_toolkit python verification/test_business_toolkit.py -v
+      run_step test_business_regressions python verification/test_business_regressions.py -v
+      run_step test_g03_gate python verification/test_g03_gate.py -v
+      run_step test_g03_r2 python verification/test_g03_r2.py -v
+      run_step test_g03_r2_neg python verification/test_g03_r2_neg.py -v
+      run_step test_r3_governance python verification/test_r3_governance.py -v
+      run_step test_r3_knowledge python verification/test_r3_knowledge.py -v
+      run_step test_r3_release python verification/test_r3_release.py -v
+      run_step test_r3_evidence python verification/test_r3_evidence.py -v
+      run_step test_r3_selection python verification/test_r3_selection.py -v
+      run_step g03_gate python B/analysis/g03_gate.py --output "$CI_PROJECT_DIR/g03-evidence.json" --manifest-output "$CI_PROJECT_DIR/g03-manifest.json"
+      if [ -f "$CI_PROJECT_DIR/g03-evidence.json" ] && [ -f "$CI_PROJECT_DIR/g03-manifest.json" ]; then
+        MANIFEST_SHA=$(python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$CI_PROJECT_DIR/g03-manifest.json")
+        RUN_ID=$(python -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['runId'])" "$CI_PROJECT_DIR/g03-evidence.json")
+        run_step evidence_review python C/governance/evidence_review.py --plan B/assets/evcsp/business/g03-evidence-plan.json --evidence "$CI_PROJECT_DIR/g03-evidence.json" --manifest "$CI_PROJECT_DIR/g03-manifest.json" --manifest-sha256 "$MANIFEST_SHA" --run-id "$RUN_ID" --output "$CI_PROJECT_DIR/evidence-review.json"
+      else
+        printf 'evidence_review\t2\n' >> "$DIAG/status.tsv"
+      fi
+      run_step collect python -I verification/collect.py "$PC_INPUTS"
+      PROOF=$(cat "$DIAG/logs/collect.log" 2>/dev/null | tail -n 1)
+      if [ -n "$PROOF" ]; then
+        printf 'proof\t0\n' >> "$DIAG/status.tsv"
+      else
+        printf 'proof\t2\n' >> "$DIAG/status.tsv"
+      fi
+      unset PC_READ_TOKEN
+      run_step_redir accept "$CI_PROJECT_DIR/verdict.json" python -I C/governance/accept.py --manifest "$PC_INPUTS/manifest.json" --policy "${PC_POLICY:-B/assets/evcsp/impact.json}" --base "$PC_BASE_SHA" --head "$PC_HEAD_SHA" --sha256 "$PROOF"
+      run_step guard_after python -I "$PC_APPROVED/verification/guard.py" "$PC_TRUSTED_WORK"
+      python - "$DIAG" "$CI_PROJECT_DIR" <<'PY'
+      import json, sys
+      from pathlib import Path
+      diag, project = Path(sys.argv[1]), Path(sys.argv[2])
+      steps = []
+      for line in (diag / "status.tsv").read_text(encoding="utf-8").splitlines():
+          if "\t" in line:
+              name, code = line.split("\t", 1)
+              steps.append({"name": name, "exit": int(code)})
+      required = ["g03-evidence.json", "g03-manifest.json", "evidence-review.json", "verdict.json"]
+      missing = [name for name in required if not (project / name).is_file() or (project / name).stat().st_size == 0]
+      failed = [s for s in steps if s["exit"] != 0]
+      summary = {
+          "status": "PASS" if not failed and not missing else "INCOMPLETE",
+          "steps": steps,
+          "failedSteps": failed,
+          "missingRequiredArtifacts": missing,
+          "artifacts": {name: {"present": (project / name).is_file()} for name in required},
+          "mode": "PRODUCT_MR_APPROVED_WORK",
+      }
+      out = diag / "summary.json"
+      out.write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+      print(json.dumps({"status": summary["status"], "failedSteps": failed, "missing": missing}))
+      sys.exit(0 if not failed and not missing else 1)
+      PY
   artifacts:
     when: always
-    paths: [verdict.json]
+    paths:
+      - verdict.json
+      - g03-evidence.json
+      - g03-manifest.json
+      - evidence-review.json
+      - ci-diagnostics/

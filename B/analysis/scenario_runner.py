@@ -479,6 +479,9 @@ class ScenarioRunner:
             failures.append("READBACK_MIN_ROWS")
         row_assertions = rb.get("assert", [])
         details["assertions"] = len(row_assertions)
+        details["readbackAssertionIds"] = sorted({
+            assertion_key(a) for a in row_assertions
+        } | {assertion_key(a) for item in rb.get("byId", []) for a in item.get("assert", [])})
         raw_rows = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         failures.extend(self._run_assertions(row_assertions, 200, raw_rows, rows))
         by_id_results = []
@@ -509,7 +512,7 @@ class ScenarioRunner:
         result = self._execute_readback(readback, ctx, step_id)
         record.update({k: v for k, v in result.items() if k in {
             "readbackRows", "readbackSha256", "readbackData", "readbackIdentity", "assertions",
-            "byIdAssertions", "byIdResults"}})
+            "byIdAssertions", "byIdResults", "readbackAssertionIds"}})
         if result.get("failureStatus"):
             record.update(status=result["failureStatus"], failed=result.get("failed", []),
                           reason=result["reason"])
@@ -613,6 +616,7 @@ class ScenarioRunner:
                 if complete_on is not None:
                     all_assertions.append(complete_on)
                 record["assertions"] = len(all_assertions)
+                record["assertionIds"] = sorted({assertion_key(a) for a in all_assertions})
                 failures = self._run_assertions(all_assertions, status, raw, parsed)
                 if not status_ok:
                     failures.insert(0, f"HTTP_STATUS_MISMATCH:actual={status}:expected={expected_desc}")

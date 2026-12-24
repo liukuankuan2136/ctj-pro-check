@@ -1,0 +1,437 @@
+{
+  "manifestVersion": 1,
+  "protocol": "procheck-execution-manifest-v1",
+  "runId": "f8e6a783-5ec9-42a0-a1df-5d5903f5ba43",
+  "gateId": "G03",
+  "gateName": "票据渠道删除与状态约束门禁",
+  "releaseVersion": "142800a61e6fad30460ce7c0522130fabe9aecb798943d2bd9f644a249fe8c8b",
+  "policy": {
+    "kind": "G03_MOCK_POLICY",
+    "enforced": false
+  },
+  "rules": {
+    "AUTH-005-DELETE": {
+      "confirmation": "CONFIRMED",
+      "source": "2026-12-24 口径确认补录（演示管理员）",
+      "ruleDigest": "3731313d7715fdd3ae2c9cb7a6b64bb55320d99def3b61a2f17685bd6509a80b",
+      "present": true
+    },
+    "AUTH-005-STATUS": {
+      "confirmation": "CONFIRMED",
+      "source": "2026-12-24 口径确认补录（演示管理员）",
+      "ruleDigest": "f4c5b62000d83d370ac6033ddcee429fb195b037eff23f2e562ea0b7ddc1ca1b",
+      "present": true
+    },
+    "IDEM-001": {
+      "confirmation": "PENDING",
+      "source": "源码派生候选（待确认）",
+      "ruleDigest": "59eeee2cf9ff2abd0af6bcee30d2873701f8c0e4e4d9fe92ce4ee2167cee4d30",
+      "present": true
+    },
+    "SIDE-001": {
+      "confirmation": "CANDIDATE",
+      "source": "源码派生候选（门禁需求）",
+      "ruleDigest": "b95dcbe6d624ae4fbf17f44681d6ebc1dd8a5cb0323447670f9f64add52a6cff",
+      "present": true
+    },
+    "STATE-002": {
+      "confirmation": "CONFIRMED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "dfbdc246b85d0397ab0e58f42327fb5b771ded49af0e1829b42d5bcce144ae96",
+      "present": true
+    },
+    "STATE-003": {
+      "confirmation": "CONFIRMED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "9e68502c92b3b24231122b6fdf66657a700c6ff37cc71e96d8f31e1e9ddc5264",
+      "present": true
+    },
+    "STATE-004": {
+      "confirmation": "CONFIRMED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "a6cc0d52b78864b8ca96ff4f2293a78f0898118d98c43b093624ea338767d489",
+      "present": true
+    },
+    "STATE-005": {
+      "confirmation": "SKIPPED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "20b029c936a41105175e50532c8f2bf0cf6fe227b76864156d56af90e849f448",
+      "present": true
+    },
+    "STATE-006": {
+      "confirmation": "SKIPPED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "81c3efc7fd774aa6c47d5e72d007a52e13e7ca62e96d184e9e91ffde2b1aa76c",
+      "present": true
+    },
+    "STATE-007": {
+      "confirmation": "CONFIRMED",
+      "source": "2026-12-24 口径确认补录（演示管理员）",
+      "ruleDigest": "15d3dbb0510ed931b01e4ad5f966453024aee4bebfb75b3d076e30f3135e71af",
+      "present": true
+    },
+    "STATE-008": {
+      "confirmation": "CANDIDATE",
+      "source": "产品源码现状（非人工确认规则；R2业务指导明确按渠道处理，不自动升级为阻断门禁）",
+      "ruleDigest": "bef1514e8ec0d05532eb10e4b4f5f76bfeacca19338dca1ae063e48207b87d0a",
+      "present": true
+    },
+    "query.excludeDraft": {
+      "confirmation": "CONFIRMED",
+      "source": "193人工复核（演示管理员）",
+      "ruleDigest": "4a38282ce3c039cfc5fdf719f18b0a2999e0ebdba9fe24e13138ee54eaa59904",
+      "present": true
+    }
+  },
+  "scenarioRuleDependencies": {
+    "G03-SF0013": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0013-F006": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0014": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0015": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0016": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0017": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0018": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0001": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-SF0002": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH02": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH03": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH09": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH10": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH11": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH03-6009": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH04": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH05": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH06": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH07": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-CH08": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ],
+    "G03-COLLECT-MIXED": [
+      "AUTH-005-DELETE",
+      "AUTH-005-STATUS",
+      "IDEM-001",
+      "SIDE-001",
+      "STATE-002",
+      "STATE-003",
+      "STATE-004",
+      "STATE-005",
+      "STATE-006",
+      "STATE-007",
+      "STATE-008",
+      "query.excludeDraft"
+    ]
+  },
+  "decisionTable": {
+    "sha256": "7fd1b4d66f963e9403691abc5d6a973adcce52d1a779b1b6a2ab6d6294cddf2f"
+  },
+  "scenarios": {
+    "sha256": "ef3766d813f004e6a518bae07dde23703a0c5530eb2140960def40489c19fa89"
+  },
+  "requirements": {
+    "sha256": "9c0640d8338f4c7aa25684ee0bcf5d60e4a7bff84b4cb83d040ef2529d84db49"
+  },
+  "rulesAsset": {
+    "sha256": "1dae5749656880befe2ea35f7da8aa8eb8513451dc0be4adb04bf385a8500b05"
+  },
+  "gatesAsset": {
+    "sha256": "bb19a09a8abae097617040335b9d9b46c264c26ffa5fd73a2873eec6d53a08fe"
+  },
+  "knowledgeBaseline": {
+    "sha256": "98f068772cbc6011135ed5e21d1251fc50069ec224073da1b3d530def18a0289"
+  },
+  "executor": {
+    "name": "g03_gate",
+    "version": "g03-gate-v2.2",
+    "files": {
+      "B/analysis/g03_gate.py": "527daa847da5a3e9fe1fab3c8c615216c7b507b0a95cce5e32980fbd4f70d28d",
+      "B/analysis/scenario_runner.py": "9ed5064baa95fa2d6df7c84bc2bad788f1d6e0f8b844748166b5c0f64b845b98",
+      "B/analysis/release_manifest.py": "ce3d03c9e16db1dd5a40841f003157067811b6b7f47e52550cd17024872e8e32"
+    },
+    "executorDigest": "b8cbaccf41d4be9b9bdf8577c14caf9a208ee63fbc7651519221da5b0bf3f11d"
+  },
+  "sampleVersion": "1485bfa60876402bafd1b518f6dbf20dc36a5d4286f8d62b9fc4a6da27c0562b",
+  "productCommit": "f443a262d7031029e3a84a19ddb7aae6b94c197e",
+  "artifact": {
+    "applicable": false,
+    "reason": "SIMULATED_MOCK_NO_PRODUCT_ARTIFACT"
+  },
+  "environment": {
+    "kind": "isolated-mock",
+    "real": false,
+    "productEntryReachable": false,
+    "mockOnly": true
+  },
+  "inputsDigest": "eaf028ac20a2bcc3941a76b89ff224b157c56ffda08e7aecf25192123f8d3f11",
+  "evidenceKind": "SIMULATED_MOCK",
+  "evidence": {
+    "file": "final-evidence.json",
+    "sha256": "ef9ec49853c0101c4121528cb69b30846a4f7e2c36f79f13a03a23f7379207d1"
+  },
+  "status": "PASS",
+  "notRealBusinessAcceptance": true,
+  "gaps": [
+    "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
+    "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE: CH04-CH08 and collect mixed run through __g03_sim__/collect context injection only; current /api/external entry does not reach deleteEvoucherCollect and this is not real external-path evidence",
+    "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
+    "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
+    "ENTRY-002 target behavior (G03-C10) not yet automated in this suite"
+  ]
+}

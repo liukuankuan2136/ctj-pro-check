@@ -26,13 +26,17 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "B") not in sys.path:
     sys.path.insert(0, str(ROOT / "B"))
 try:
-    from . import scenario_runner
+    from . import scenario_runner, release_manifest
 except ImportError:
-    from analysis import scenario_runner
+    from analysis import scenario_runner, release_manifest
 ASSETS = ROOT / "B/assets/evcsp/business"
 DEFAULT_SCENARIOS = ASSETS / "g03-scenarios.json"
 DEFAULT_REQUIREMENTS = ASSETS / "g03-requirements.json"
 RULES_FILE = ASSETS / "rules.json"
+GATES_FILE = ASSETS / "gates.json"
+DECISION_TABLE_FILE = ASSETS / "g03-decision-table.json"
+KNOWLEDGE_BASELINE_FILE = ASSETS / "g03-knowledge-baseline.json"
+EXECUTOR_VERSION = "g03-gate-v2.2"
 DEFAULT_CONTEXT = {
     "sampleFileName1": "synthetic-1.xml", "sampleContent1": "eA==", "sampleHash1": "0" * 64,
     "sampleFileName2": "synthetic-2.xml", "sampleContent2": "eA==", "sampleHash2": "0" * 64,
@@ -466,36 +470,115 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
                                       send=mock.send, readback=mock.readback, contexts=merged_contexts)
     rules_raw = json.loads(RULES_FILE.read_text(encoding="utf-8"))
     rules_by_id = {r["id"]: r for r in rules_raw["rules"]}
-    rule_version = {rid: {"confirmation": rules_by_id.get(rid, {}).get("confirmation"),
-                          "version": "draft-2026-12-24"}
-                    for rid in sorted({r for case in config["cases"] for r in (case.get("ruleIds") or [])} |
-                                      {"STATE-007", "STATE-008", "AUTH-005-DELETE", "ENTRY-001", "ENTRY-002"})}
+    gates_raw = json.loads(GATES_FILE.read_text(encoding="utf-8"))
+    gate = next(g for g in gates_raw["gates"] if g.get("id") == "G03")
+    gate_rules = list(gate.get("rules", []))
+    scenario_rules: dict[str, list[str]] = {}
+    for case in config["cases"]:
+        resolved = sorted(set(gate_rules) | set(case.get("ruleIds") or []))
+        scenario_rules[case["id"]] = resolved
+    all_rules = sorted({rid for ids in scenario_rules.values() for rid in ids})
+    rule_version = {}
+    for rid in all_rules:
+        record = rules_by_id.get(rid)
+        if record is None:
+            rule_version[rid] = {"confirmation": None, "ruleDigest": None, "present": False}
+        else:
+            rule_version[rid] = {
+                "confirmation": record.get("confirmation"),
+                "source": record.get("source"),
+                "ruleDigest": release_manifest.semantic_digest(record),
+                "present": True,
+            }
+    for result in suite["results"]:
+        result["resolvedRules"] = scenario_rules.get(result.get("scenarioId"), [])
+
+    def _file_sha(path: Path) -> str:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+    release = release_manifest.build(ROOT)
+    executor_files = {
+        "B/analysis/g03_gate.py": _file_sha(Path(__file__)),
+        "B/analysis/scenario_runner.py": _file_sha(Path(scenario_runner.__file__)),
+        "B/analysis/release_manifest.py": _file_sha(Path(release_manifest.__file__)),
+    }
+    executor_digest = hashlib.sha256(release_manifest.canonical(executor_files).encode("utf-8")).hexdigest()
+    inputs = {
+        "rules.json": _file_sha(RULES_FILE),
+        "gates.json": _file_sha(GATES_FILE),
+        "g03-decision-table.json": _file_sha(DECISION_TABLE_FILE),
+        "g03-scenarios.json": _file_sha(Path(scenarios_path)),
+        "g03-requirements.json": _file_sha(Path(requirements_path)),
+        "g03-knowledge-baseline.json": _file_sha(KNOWLEDGE_BASELINE_FILE),
+    }
+    inputs_digest = hashlib.sha256(release_manifest.canonical(inputs).encode("utf-8")).hexdigest()
+    run_id = str(uuid.uuid4())
+    sample_version = hashlib.sha256(release_manifest.canonical(DEFAULT_CONTEXT).encode("utf-8")).hexdigest()
+    source_baseline = config.get("sourceBaseline", "f443a262d7031029e3a84a19ddb7aae6b94c197e")
+    execution = {
+        "protocol": "procheck-execution-evidence-v1",
+        "runId": run_id,
+        "gateId": "G03",
+        "releaseVersion": release["candidateDigest"],
+        "executor": {"name": "g03_gate", "version": EXECUTOR_VERSION,
+                     "files": executor_files, "executorDigest": executor_digest},
+        "inputs": inputs,
+        "inputsDigest": inputs_digest,
+        "policy": {"kind": "G03_MOCK_POLICY", "enforced": False},
+        "productCommit": source_baseline,
+        "artifact": {"applicable": False, "reason": "SIMULATED_MOCK_NO_PRODUCT_ARTIFACT"},
+        "environment": {"kind": "isolated-mock", "real": False,
+                        "productEntryReachable": False, "mockOnly": True},
+        "sampleVersion": sample_version,
+        "evidenceKind": "SIMULATED_MOCK",
+    }
+    gaps = list(suite["gaps"]) + [
+        "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
+        "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE: CH04-CH08 and collect mixed run through __g03_sim__/collect context injection only; current /api/external entry does not reach deleteEvoucherCollect and this is not real external-path evidence",
+        "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
+        "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
+        "ENTRY-002 target behavior (G03-C10) not yet automated in this suite",
+    ]
+    passed = sum(1 for r in suite["results"] if r.get("status") == "PASS")
     evidence = {
-        "runId": str(uuid.uuid4()),
+        "runId": run_id,
         "gateId": "G03",
         "gateName": "票据渠道删除与状态约束门禁",
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "evidenceKind": "SIMULATED_MOCK",
+        "execution": execution,
+        "releaseVersion": release["candidateDigest"],
         "environment": "isolated-mock (MockEvcsp + in-memory readback; not a real product/db)",
         "productVersion": "mock-source-model-f443a262",
         "ruleVersions": rule_version,
+        "scenarioRuleDependencies": scenario_rules,
         "scenarioIds": [s["id"] for s in scenario_list],
-        "requirementsSha256": hashlib.sha256(Path(requirements_path).read_bytes()).hexdigest(),
+        "requirementsSha256": inputs["g03-requirements.json"],
         "status": suite["status"],
+        "report": {
+            "toolSimulation": {"status": suite["status"], "scenarios": len(suite["results"]),
+                               "passed": passed, "evidenceKind": "SIMULATED_MOCK"},
+            "businessCoverage": {
+                "gate": "G03",
+                "implementedScenarios": [s["id"] for s in scenario_list],
+                "externalReachableCases": [c["id"] for c in config["cases"]
+                                           if c.get("channel", "EXTERNAL_NON_COLLECT") == "EXTERNAL_NON_COLLECT"],
+                "simulatedOnlyCases": [c["id"] for c in config["cases"] if c.get("channel") == "COLLECT"],
+                "gaps": list(gaps),
+            },
+            "productAcceptance": {"status": "NOT_VERIFIED", "realEnvironmentVerified": False,
+                                  "reason": "REAL_ENV_NOT_RUN",
+                                  "note": "tool simulation is not real product/database acceptance"},
+        },
         "channelSimulation": {
             "externalNonCollectCases": [c["id"] for c in config["cases"]
                                         if c.get("channel", "EXTERNAL_NON_COLLECT") == "EXTERNAL_NON_COLLECT"],
             "collectContextInjectionCases": [c["id"] for c in config["cases"] if c.get("channel") == "COLLECT"],
             "collectSimulationBasePath": "/__g03_sim__/collect",
             "collectExternalEntryReachable": False,
+            "simulationPathsAreProductEntries": False,
         },
-        "gaps": list(suite["gaps"]) + [
-            "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
-            "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE: CH04-CH08 and collect mixed run through __g03_sim__/collect context injection only; current /api/external entry does not reach deleteEvoucherCollect and this is not real external-path evidence",
-            "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
-            "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
-            "ENTRY-002 target behavior (G03-C10) not yet automated in this suite",
-        ],
+        "gaps": gaps,
         "notRealBusinessAcceptance": True,
         "results": suite["results"],
         "mockCalls": list(mock.calls),
@@ -503,9 +586,44 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
     return evidence
 
 
+def build_manifest(evidence: Mapping[str, Any], evidence_sha256: str,
+                   evidence_filename: str = "g03-evidence.json") -> dict[str, Any]:
+    execution = evidence["execution"]
+    inputs = execution["inputs"]
+    return {
+        "manifestVersion": 1,
+        "protocol": "procheck-execution-manifest-v1",
+        "runId": evidence["runId"],
+        "gateId": evidence["gateId"],
+        "gateName": evidence["gateName"],
+        "releaseVersion": evidence["releaseVersion"],
+        "policy": execution["policy"],
+        "rules": evidence["ruleVersions"],
+        "scenarioRuleDependencies": evidence["scenarioRuleDependencies"],
+        "decisionTable": {"sha256": inputs["g03-decision-table.json"]},
+        "scenarios": {"sha256": inputs["g03-scenarios.json"]},
+        "requirements": {"sha256": inputs["g03-requirements.json"]},
+        "rulesAsset": {"sha256": inputs["rules.json"]},
+        "gatesAsset": {"sha256": inputs["gates.json"]},
+        "knowledgeBaseline": {"sha256": inputs["g03-knowledge-baseline.json"]},
+        "executor": execution["executor"],
+        "sampleVersion": execution["sampleVersion"],
+        "productCommit": execution["productCommit"],
+        "artifact": execution["artifact"],
+        "environment": execution["environment"],
+        "inputsDigest": execution["inputsDigest"],
+        "evidenceKind": evidence["evidenceKind"],
+        "evidence": {"file": evidence_filename, "sha256": evidence_sha256},
+        "status": evidence["status"],
+        "notRealBusinessAcceptance": evidence.get("notRealBusinessAcceptance", True),
+        "gaps": evidence.get("gaps", []),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--manifest-output", type=Path)
     parser.add_argument("--scenarios", type=Path, default=DEFAULT_SCENARIOS)
     parser.add_argument("--requirements", type=Path, default=DEFAULT_REQUIREMENTS)
     args = parser.parse_args()
@@ -513,6 +631,11 @@ def main() -> int:
     text = json.dumps(evidence, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.write_text(text, encoding="utf-8")
+        if args.manifest_output:
+            digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            manifest = build_manifest(evidence, digest, args.output.name)
+            args.manifest_output.write_text(
+                json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
         print(text)
     status = evidence["status"]

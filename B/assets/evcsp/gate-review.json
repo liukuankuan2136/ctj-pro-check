@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "adapterId": "evcsp-gate-review-v1",
+  "candidateResources": [
+    {
+      "name": "voucher-proposals",
+      "resource": "voucher-proposals.json",
+      "reportId": "voucher-proposals-v1",
+      "interfaceIds": ["evasp.voucher.download-by-id"],
+      "requiredCapabilities": ["download", "detail", "batch"],
+      "decisions": ["ADOPT", "REVISE", "SKIP", "PENDING"]
+    }
+  ],
+  "reportReview": {
+    "interfaceIds": ["evasp.voucher.download-by-id"],
+    "requiredCapabilities": ["download", "detail", "batch"],
+    "decisions": ["KEEP", "ALLOW", "PENDING"]
+  },
+  "history": {
+    "legacyReportIds": ["voucher-proposals-v1"],
+    "mappings": [
+      {
+        "legacyReportId": "voucher-proposals-v1",
+        "resourceName": "voucher-proposals",
+        "preserveRevisions": true,
+        "versionedByReport": false
+      }
+    ]
+  }
+}

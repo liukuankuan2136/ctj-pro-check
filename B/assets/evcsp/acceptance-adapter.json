@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "adapterId": "evcsp-acceptance-v1",
+  "checkerRegistry": ["source_gate", "knowledge_baseline"],
+  "repositories": {
+    "evcsp-be": {
+      "sourceChecks": [
+        {
+          "interfaceId": "evasp.voucher.download-by-id",
+          "checker": "source_gate",
+          "bundleVersion": 2,
+          "requiresProductGit": true,
+          "resultKey": "source"
+        }
+      ]
+    }
+  },
+  "reportScope": "configured-rules-and-contracts"
+}

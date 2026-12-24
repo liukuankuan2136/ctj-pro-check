@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "repositoryId": "evcsp-ai-pro/server",
+  "sourceType": "PRODUCT_SOURCE",
+  "gates": ["G03"],
+  "interfaces": ["F004", "F001", "F002"],
+  "scenarios": ["SF0001", "SF0002", "SF0013", "SF0014", "SF0015", "SF0016", "SF0017", "SF0018"],
+  "methodRuleBindings": {
+    "externalAuth": ["AUTH-001", "AUTH-003", "STATE-008"],
+    "tokenAuth": ["AUTH-001", "AUTH-003"],
+    "getPtType": ["STATE-008"],
+    "getUploadType": ["STATE-008"],
+    "getUsciCode": ["STATE-008", "AUTH-003"],
+    "isEvcspCollect": ["STATE-008"],
+    "isMAIL": ["STATE-008"],
+    "isDirect": ["STATE-008"],
+    "deleteVoucher": ["STATE-007", "STATE-008", "AUTH-005-DELETE"],
+    "getVoucherList": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "query.excludeDraft", "query.deleted", "query.org", "AUTH-003"],
+    "getOrgId": ["STATE-008", "AUTH-003"],
+    "deleteEvoucher": ["STATE-008"],
+    "deleteEvoucherByVouIds": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "SIDE-001"],
+    "deleteEvoucherCollect": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "SIDE-001"],
+    "deleteDetail": ["STATE-008", "SIDE-001"],
+    "getVouId": ["STATE-007", "STATE-008", "AUTH-005-DELETE"]
+  },
+  "files": [
+    {
+      "path": "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java",
+      "rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "SIDE-001"],
+      "methods": {
+        "deleteVoucher": {"rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE"]},
+        "getVoucherList": {"rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "query.excludeDraft", "query.deleted", "query.org", "AUTH-003"]},
+        "deleteEvoucher": {"rules": ["STATE-008"]},
+        "deleteEvoucherByVouIds": {"rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "SIDE-001"]},
+        "deleteEvoucherCollect": {"rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE", "SIDE-001"]},
+        "deleteDetail": {"rules": ["STATE-008", "SIDE-001"]}
+      }
+    },
+    {
+      "path": "evasp/evasp-api-web/evasp-baseinfo-api-web/src/main/java/com/ctjsoft/evasp/common/filter/WebFilter.java",
+      "rules": ["AUTH-001", "AUTH-003", "STATE-008"],
+      "methods": {
+        "externalAuth": {"rules": ["AUTH-001", "AUTH-003", "STATE-008"]},
+        "tokenAuth": {"rules": ["AUTH-001", "AUTH-003"]}
+      }
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/context/CurrentInfoContext.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/context/CurrentInfoUtil.java",
+      "rules": ["STATE-008", "AUTH-003"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/context/CurrentInfo.java",
+      "rules": ["STATE-008", "AUTH-003"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/PlatformTypeEnum.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/voucher/UploadTypeEnum.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/voucher/UseStatusEnum.java",
+      "rules": ["STATE-007"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/voucher/EntryStatusEnum.java",
+      "rules": ["STATE-007"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/voucher/ArchivedStatusEnum.java",
+      "rules": ["STATE-007"]
+    },
+    {
+      "path": "evasp/evasp-common/evasp-common-core/src/main/java/com/ctjsoft/evasp/common/enums/CodeEnum.java",
+      "rules": ["STATE-007", "STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/detail/config/PilotDetailHandlerFactory.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/detail/impl/NoPilotDetailServiceImpl.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/detail/handler/Type1600Handler.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/detail/handler/Type1800Handler.java",
+      "rules": ["STATE-008"]
+    },
+    {
+      "path": "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/utils/GwVouIdUtil.java",
+      "rules": ["STATE-007", "STATE-008", "AUTH-005-DELETE"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "adapterId": "sample-acceptance-v1",
+  "checkerRegistry": ["knowledge_baseline"],
+  "repositories": {
+    "sample-service": {
+      "sourceChecks": [
+        {
+          "interfaceId": "sample.user.query",
+          "checker": "knowledge_baseline",
+          "requiresProductGit": true,
+          "resultKey": "source"
+        }
+      ]
+    }
+  },
+  "reportScope": "configured-rules-and-contracts"
+}

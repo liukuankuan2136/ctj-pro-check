@@ -39,6 +39,14 @@ flowchart TD
 
 云端构建入口移到根 pom.xml。C/cloud/app/target/pro-check-cloud.jar 为原服务。规则 JSON 从 B/assets/rules 打包到 rules/，YAML 从 B/assets/contracts 打包到 interface-contracts/。内置契约需在同目录 index.txt 登记，缺失或重复将报错。外部目录热加载逻辑保持原样。B/demo 中的历史样例属于本地回归材料，不作为当前产品的运行凭据。
 
+## R3 摘要职责与证据复核
+
+各类摘要的保护对象、计算/比较时机、可信参照、审批与失败处理见[摘要职责与独立监督](摘要职责与独立监督.md)。分层要点：
+
+- C 不硬编码产品/接口/候选资源/能力组合/报告范围/历史映射；`C/governance/accept.py` 按 B 受保护 `acceptance-adapter.json` 与受控检查器注册表调度（`source_gate`、`knowledge_baseline`），缺配置或未知检查器为显式缺口；`C/cloud/.../GateReviews.java` 按 `gate-review.json` 通用加载候选资源。
+- `B/analysis/knowledge_baseline.py` 从不可变 Git 原始 blob 生成/比较源码知识基线；`B/analysis/release_manifest.py` 只生成候选清单并只读比较独立批准清单；`B/analysis/change_selection.py` 合并源码预警、调用图、知识基线与规则依赖，只输出静态选检，不作为执行证据。
+- `C/governance/evidence_review.py` 按受保护执行计划复核实际步骤/断言/回读身份/版本/运行ID/清单摘要；`verification/gitlab-ci.yml` 在成功/失败时归档脱敏证据、清单、守卫差异与结论；未验证现场 CI 权限和真实联调。
+
 ## 本地复跑
 
 在干净的根目录使用 JDK 17 或 21、Maven、Git 和 Python 3.10+。建议使用专用 Python 虚拟环境。验收依赖 PyYAML，独立编译调用图适配器，避免向 Spring Boot 引入分析工具的依赖。

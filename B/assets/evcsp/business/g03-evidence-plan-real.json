@@ -1,0 +1,911 @@
+{
+  "protocol": "procheck-evidence-protocol-v1",
+  "planId": "g03-evidence-plan-real-v1",
+  "gateId": "G03",
+  "gateName": "票据渠道删除与状态约束门禁",
+  "acceptanceMode": "REAL_REQUIRED",
+  "allowedEvidenceKinds": [
+    "REAL_API_DB"
+  ],
+  "allowedGapPrefixes": [
+    "REAL_ENV_NOT_RUN",
+    "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE",
+    "DELETE_DETAIL_HANDLER_NOT_SIMULATED",
+    "NONEXISTENT_DRAFT_DELETE",
+    "ENTRY-002"
+  ],
+  "requiredScenarios": {
+    "G03-SF0013": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0013-F006": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-entry": {
+          "requiredAssertions": [
+            "f006-http",
+            "f006-code",
+            "f006-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "snapshot-entry-count": {
+          "requiredReadbackAssertions": [
+            "entryCount-minRows",
+            "entryCount-value"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0014": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-useStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-useStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-useStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0015": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-archivedStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-archivedStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-archivedStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0016": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-verTruthStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-verTruthStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0017": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-payStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-payStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-payStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0018": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-2": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-3": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0001": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-SF0002": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-2": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-3": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH02": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH03": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-orgId",
+            "before-agencyCode",
+            "before-uploadType"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-orgId",
+            "afterDelete-agencyCode"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH09": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-useStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus",
+            "afterDelete-useStatus",
+            "afterDelete-uploadType"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH10": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-2": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH11": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-2": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "update-status": {
+          "requiredAssertions": [
+            "update-status-http",
+            "update-code",
+            "update-text"
+          ]
+        },
+        "snapshot-after-update": {
+          "requiredReadbackAssertions": [
+            "afterUpdate-isDeleted",
+            "afterUpdate-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH03-6009": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-agencyCode",
+            "before-uploadType",
+            "before-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-agencyCode"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH04": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-entryStatus"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH05": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-entryStatus",
+            "afterDelete-userId"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH06": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-entryStatus",
+            "afterDelete-userId",
+            "afterDelete-userName"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH07": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-userId",
+            "afterDelete-userName"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-CH08": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-agencyCode",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-agencyCode",
+            "afterDelete-userId",
+            "afterDelete-userName"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    },
+    "G03-COLLECT-MIXED": {
+      "steps": {
+        "upload-1": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "upload-2": {
+          "requiredAssertions": [
+            "upload-status",
+            "upload-code",
+            "upload-count"
+          ]
+        },
+        "snapshot-before": {
+          "requiredReadbackAssertions": [
+            "before-isDeleted",
+            "before-uploadType",
+            "before-entryStatus",
+            "before-userId",
+            "before-userName"
+          ],
+          "readbackIdentity": "id_set"
+        },
+        "delete": {
+          "requiredAssertions": [
+            "delete-status",
+            "delete-code",
+            "delete-text"
+          ]
+        },
+        "snapshot-after-delete": {
+          "requiredReadbackAssertions": [
+            "afterDelete-isDeleted",
+            "afterDelete-uploadType",
+            "afterDelete-entryStatus",
+            "afterDelete-userId",
+            "afterDelete-userName"
+          ],
+          "readbackIdentity": "id_set"
+        }
+      }
+    }
+  },
+  "trustedExecution": {
+    "releaseVersion": "142800a61e6fad30460ce7c0522130fabe9aecb798943d2bd9f644a249fe8c8b",
+    "inputsDigest": "eaf028ac20a2bcc3941a76b89ff224b157c56ffda08e7aecf25192123f8d3f11",
+    "executorDigest": "b8cbaccf41d4be9b9bdf8577c14caf9a208ee63fbc7651519221da5b0bf3f11d",
+    "productCommit": "f443a262d7031029e3a84a19ddb7aae6b94c197e",
+    "sampleVersion": "1485bfa60876402bafd1b518f6dbf20dc36a5d4286f8d62b9fc4a6da27c0562b"
+  }
+}
