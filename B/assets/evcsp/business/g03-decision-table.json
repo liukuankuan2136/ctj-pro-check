@@ -2,7 +2,7 @@
   "gateId": "G03",
   "title": "票据渠道删除与状态约束门禁决策表",
   "gateName": "票据渠道删除与状态约束门禁",
-  "version": "2.0-draft",
+  "version": "2.1-draft",
   "updatedAt": "2026-12-24",
   "sourceBaseline": "f443a262d7031029e3a84a19ddb7aae6b94c197e",
   "scope": "F003上传后的F005状态更新/F006入账生成与F004删除约束；按产品源码区分删除渠道(non-collect/collect)、凭证来源(uploadType)与实际删除行为(LOGICAL_DELETE/UNLINK_PERSONAL_FOLDER/REJECT_DELETE)；不验证票据金额/内容真实性；不将业务作废(F009)等同数据删除。",
@@ -19,7 +19,9 @@
       "deleteMethod": "deleteEvoucherByVouIds",
       "orgCheckPosition": "per-item validation loop L659 after uploadType check; getVoucherList already filters orgId from usicCode before delete",
       "writeBehavior": "all validation before update; on success isDeleted=YES, updateTime, deleteDetail(infoList)",
-      "detailHandling": "deleteDetail(infoList) shared entry; per-ticket handlers differ (pilot handler factory vs noPilotDetailService), not uniformly physical file deletion"
+      "detailHandling": "deleteDetail(infoList) shared entry; per-ticket handlers differ (pilot handler factory vs noPilotDetailService), not uniformly physical file deletion",
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     "collect": {
       "condition": "PlatformTypeEnum.isEvcspCollect(CurrentInfoContext.getPtType()) == true",
@@ -28,7 +30,10 @@
       "deleteMethod": "deleteEvoucherCollect",
       "orgCheckPosition": "L702 only inside different-upload branch (after MAIL/DIRECT classification); same-upload branch adds mailList with no org check inside that branch",
       "writeBehavior": "validation loop before writes; directList updates userId=null,userName=null,updateTime (no isDeleted, no deleteDetail); mailList updates isDeleted=YES,updateTime and deleteDetail only for mail items",
-      "detailHandling": "deleteDetail only on mailList items; directList does not delete detail or voucher row"
+      "detailHandling": "deleteDetail only on mailList items; directList does not delete detail or voucher row",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "simulationBasePath": "/__g03_sim__/collect"
     }
   },
   "detailHandlingNotes": {
@@ -39,15 +44,37 @@
   },
   "rows": [
     {
-      "caseId": "G03-C01", "chId": "CH01",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传(WebFilter.externalAuth MANUAL_ORG)",
-      "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
+      "caseId": "G03-C01",
+      "chId": "CH01",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传(WebFilter.externalAuth MANUAL_ORG)",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
       "currentState": "未删除、非草稿、本单位、上传方式一致；useStatus/entryStatus/archivedStatus均不等于1",
       "stateSource": "F003上传初始状态（接口/采集初始化）",
       "f005BizTypeAndParams": null,
-      "preconditions": ["凭证存在且可见", "删除前读取DB快照成功", "vouId/uploadType/agencyCode匹配"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus", "useStatus", "archivedStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus"],
+      "preconditions": [
+        "凭证存在且可见",
+        "删除前读取DB快照成功",
+        "vouId/uploadType/agencyCode匹配"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus",
+        "useStatus",
+        "archivedStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -60,18 +87,43 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007 ADOPT) / 业务明确删除规则",
       "jmxAssertion": "二级平台274API集成场景.jmx：F004-1/F004-2断言“删除成功”",
       "automatedCaseId": "G03-SF0001|G03-SF0002",
-      "sourceScenarioRefs": ["SF0001", "SF0002"]
+      "sourceScenarioRefs": [
+        "SF0001",
+        "SF0002"
+      ]
     },
     {
-      "caseId": "G03-C02", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C02",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "useStatus=1（已报销）",
       "stateSource": "F005 updateVoucherStatus(bizType=2,status=1)",
-      "f005BizTypeAndParams": {"bizType": 2, "status": 1},
-      "preconditions": ["凭证可见", "F005更新成功并回读useStatus=1"],
-      "preconditionFields": ["vouId", "isDeleted", "useStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "useStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 2,
+        "status": 1
+      },
+      "preconditions": [
+        "凭证可见",
+        "F005更新成功并回读useStatus=1"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "useStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "useStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -84,18 +136,43 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007) / JMX期望（非人工逐条确认）",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-2“更新成功”→“F004-4”断言“删除失败：凭证状态为已使用无法删除”",
       "automatedCaseId": "G03-SF0014",
-      "sourceScenarioRefs": ["SF0014"]
+      "sourceScenarioRefs": [
+        "SF0014"
+      ]
     },
     {
-      "caseId": "G03-C03", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C03",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "entryStatus=1，通过F005 bizType=1 status=1更新（无入账文件）",
       "stateSource": "F005 updateVoucherStatus(bizType=1,status=1)",
-      "f005BizTypeAndParams": {"bizType": 1, "status": 1},
-      "preconditions": ["凭证可见", "F005更新成功并回读entryStatus=1", "该路径不生成voucher_entry记录"],
-      "preconditionFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 1,
+        "status": 1
+      },
+      "preconditions": [
+        "凭证可见",
+        "F005更新成功并回读entryStatus=1",
+        "该路径不生成voucher_entry记录"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -108,18 +185,40 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007) / JMX期望（非人工逐条确认）",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-1更新入账状态→F004-3断言“删除失败：凭证状态为已使用无法删除”",
       "automatedCaseId": "G03-SF0013",
-      "sourceScenarioRefs": ["SF0013"]
+      "sourceScenarioRefs": [
+        "SF0013"
+      ]
     },
     {
-      "caseId": "G03-C04", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传+F006入账",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C04",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传+F006入账",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "entryStatus=1且存在入账文件/入账记录（通过F006生成）",
       "stateSource": "F006 generateEvoucherEntry（entryInfo或receiverXbrlContent）",
       "f005BizTypeAndParams": null,
-      "preconditions": ["F006生成成功且回读entryStatus=1及入账记录存在（与G03-C03区分）"],
-      "preconditionFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode", "entryCount"],
-      "postReadbackFields": ["vouId", "isDeleted", "entryStatus", "entryCount", "uploadType", "agencyCode"],
+      "preconditions": [
+        "F006生成成功且回读entryStatus=1及入账记录存在（与G03-C03区分）"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode",
+        "entryCount"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "entryCount",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -132,18 +231,43 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007) / F006副作用为源码现状",
       "jmxAssertion": "SF0003等入账流程F004删除前先F007撤销；JMX未直接覆盖F006后直接删除",
       "automatedCaseId": "G03-SF0013-F006",
-      "sourceScenarioRefs": ["SF0003", "SF0013"]
+      "sourceScenarioRefs": [
+        "SF0003",
+        "SF0013"
+      ]
     },
     {
-      "caseId": "G03-C05", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C05",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "archivedStatus=1（已归档）",
       "stateSource": "F005 updateVoucherStatus(bizType=3,status=1)",
-      "f005BizTypeAndParams": {"bizType": 3, "status": 1},
-      "preconditions": ["凭证可见", "F005更新成功并回读archivedStatus=1"],
-      "preconditionFields": ["vouId", "isDeleted", "archivedStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "archivedStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 3,
+        "status": 1
+      },
+      "preconditions": [
+        "凭证可见",
+        "F005更新成功并回读archivedStatus=1"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "archivedStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "archivedStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -156,18 +280,42 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007) / JMX期望（非人工逐条确认）",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-3更新归档状态→F004-5断言“删除失败：凭证状态为已使用无法删除”",
       "automatedCaseId": "G03-SF0015",
-      "sourceScenarioRefs": ["SF0015"]
+      "sourceScenarioRefs": [
+        "SF0015"
+      ]
     },
     {
-      "caseId": "G03-C06", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
+      "caseId": "G03-C06",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
       "currentState": "verTruthStatus按F005 bizType=4更新（源码转换后为1）",
       "stateSource": "F005 updateVoucherStatus(bizType=4,status=1)",
-      "f005BizTypeAndParams": {"bizType": 4, "status": 1},
-      "preconditions": ["凭证可见", "F005更新成功"],
-      "preconditionFields": ["vouId", "isDeleted", "verTruthStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "verTruthStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 4,
+        "status": 1
+      },
+      "preconditions": [
+        "凭证可见",
+        "F005更新成功"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "verTruthStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "verTruthStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -180,18 +328,42 @@
       "manualConfirmationStatus": "CODE / JMX断言删除成功（需与人工业务口径再确认，不自动升级人工确认）",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-4更新验真状态→F004-7断言“删除成功”",
       "automatedCaseId": "G03-SF0016",
-      "sourceScenarioRefs": ["SF0016"]
+      "sourceScenarioRefs": [
+        "SF0016"
+      ]
     },
     {
-      "caseId": "G03-C07", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
+      "caseId": "G03-C07",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
       "currentState": "payStatus=1（已支付）",
       "stateSource": "F005 updateVoucherStatus(bizType=5,status=1)",
-      "f005BizTypeAndParams": {"bizType": 5, "status": 1},
-      "preconditions": ["凭证可见", "F005更新成功并回读payStatus=1"],
-      "preconditionFields": ["vouId", "isDeleted", "payStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "payStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 5,
+        "status": 1
+      },
+      "preconditions": [
+        "凭证可见",
+        "F005更新成功并回读payStatus=1"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "payStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "payStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -204,18 +376,43 @@
       "manualConfirmationStatus": "CODE / JMX断言删除成功（需与人工业务口径再确认，不自动升级人工确认）",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-5更新支付状态→F004-8断言“删除成功”",
       "automatedCaseId": "G03-SF0017",
-      "sourceScenarioRefs": ["SF0017"]
+      "sourceScenarioRefs": [
+        "SF0017"
+      ]
     },
     {
-      "caseId": "G03-C08", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C08",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "批量3条凭证，F005 bizType=1,status=1批量更新后entryStatus=1",
       "stateSource": "F005 updateVoucherStatus(bizType=1,status=1) 批量3条",
-      "f005BizTypeAndParams": {"bizType": 1, "status": 1, "batchCount": 3},
-      "preconditions": ["3条凭证均存在且可见", "批量更新成功"],
-      "preconditionFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 1,
+        "status": 1,
+        "batchCount": 3
+      },
+      "preconditions": [
+        "3条凭证均存在且可见",
+        "批量更新成功"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher批量",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -228,18 +425,34 @@
       "manualConfirmationStatus": "CODE+HUMAN(STATE-007) / JMX期望",
       "jmxAssertion": "二级平台274API集成场景.jmx：F005-6批量更新状态→F004-7多张异常断言“删除失败：凭证状态为已使用无法删除”",
       "automatedCaseId": "G03-SF0018",
-      "sourceScenarioRefs": ["SF0018"]
+      "sourceScenarioRefs": [
+        "SF0018"
+      ]
     },
     {
-      "caseId": "G03-C09", "chId": "CH03",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传/历史数据",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C09",
+      "chId": "CH03",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传/历史数据",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "凭证不存在/已删除/草稿/异单位/不可见",
       "stateSource": "无或技术状态isDeleted=1/isDraft=1/orgId不匹配",
       "f005BizTypeAndParams": null,
-      "preconditions": ["删除请求包含不存在或不可见凭证"],
-      "preconditionFields": ["vouId", "isDeleted", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "agencyCode"],
+      "preconditions": [
+        "删除请求包含不存在或不可见凭证"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -252,18 +465,38 @@
       "manualConfirmationStatus": "CODE；草稿query.excludeDraft KEEP",
       "jmxAssertion": "现有JMX未覆盖全不可见/异单位删除异常；已补模拟场景G03-CH03，不存在/草稿仍待补",
       "automatedCaseId": "G03-CH03",
-      "sourceScenarioRefs": ["CH03"]
+      "sourceScenarioRefs": [
+        "CH03"
+      ]
     },
     {
-      "caseId": "G03-C10", "chId": null,
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "外部接口上传+F006入账",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C10",
+      "chId": null,
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "外部接口上传+F006入账",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "存在入账文件（voucher_entry），尝试F005 bizType=1 status=2置未入账",
       "stateSource": "F006生成入账文件后",
-      "f005BizTypeAndParams": {"bizType": 1, "status": 2},
-      "preconditions": ["凭证存在入账文件"],
-      "preconditionFields": ["vouId", "isDeleted", "entryStatus", "entryCount"],
-      "postReadbackFields": ["vouId", "entryStatus", "entryCount"],
+      "f005BizTypeAndParams": {
+        "bizType": 1,
+        "status": 2
+      },
+      "preconditions": [
+        "凭证存在入账文件"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "entryCount"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "entryStatus",
+        "entryCount"
+      ],
       "operation": "F005 updateVoucherStatus",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -279,15 +512,33 @@
       "sourceScenarioRefs": []
     },
     {
-      "caseId": "G03-C11", "chId": "CH02",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "其他上传方式(示例MANUAL=2)的凭证",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C11",
+      "chId": "CH02",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "其他上传方式(示例MANUAL=2)的凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "凭证可见但 voucher.uploadType != 调用方 uploadType(22)",
       "stateSource": "模拟前置：voucher uploadType=2，调用方 externalAuth uploadType=22",
       "f005BizTypeAndParams": null,
-      "preconditions": ["凭证可见且未删除、单位一致", "调用方上传方式与凭证原始上传方式不同"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode"],
+      "preconditions": [
+        "凭证可见且未删除、单位一致",
+        "调用方上传方式与凭证原始上传方式不同"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -300,18 +551,39 @@
       "manualConfirmationStatus": "CODE(源码现状) + SIMULATED_MOCK",
       "jmxAssertion": "JMX未覆盖；补充场景CH02",
       "automatedCaseId": "G03-CH02",
-      "sourceScenarioRefs": ["CH02"]
+      "sourceScenarioRefs": [
+        "CH02"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "caseId": "G03-C12", "chId": "CH03",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "异单位凭证",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "currentState": "agencyCode与调用方usicCode不一致，经getVoucherList按orgId过滤后不可见",
-      "stateSource": "模拟前置：voucher agencyCode=USCI-OTHER",
+      "caseId": "G03-C12",
+      "chId": "CH03",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "异单位凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "currentState": "凭证orgId与调用方单位orgId不一致，经getVoucherList按orgId过滤后不可见",
+      "stateSource": "模拟前置：voucher orgId=ORG-OTHER(agencyCode=USCI-OTHER)",
       "f005BizTypeAndParams": null,
-      "preconditions": ["传入凭证不属于当前单位"],
-      "preconditionFields": ["vouId", "isDeleted", "agencyCode", "uploadType"],
-      "postReadbackFields": ["vouId", "isDeleted", "agencyCode"],
+      "preconditions": [
+        "传入凭证不属于当前单位"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "orgId",
+        "agencyCode",
+        "uploadType"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "orgId",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -320,22 +592,47 @@
       "deleteFlagChange": "isDeleted保持0",
       "otherStateChanges": "agencyCode不变；不触发deleteDetail",
       "relatedDataChanges": "无写入",
-      "basis": "getVoucherList过滤isDeleted=0/isDraft=0/orgId(usicCode)后无可见项 -> deleteEvoucherByVouIds:649 6008；deleteEvoucherByVouIds:659 6009仅对已可见项生效，外部流程未触达",
+      "basis": "getVoucherList过滤isDeleted=0/isDraft=0/orgId后无可见项 -> deleteEvoucherByVouIds:649 6008；agencyCode校验6009见G03-C21；getVoucherList按orgId而非agencyCode过滤",
       "manualConfirmationStatus": "CODE(源码现状) + SIMULATED_MOCK；6009分支保留为覆盖缺口",
-      "jmxAssertion": "JMX未覆盖；补充场景CH03(验证6008可见性过滤，不伪造6009)",
+      "jmxAssertion": "JMX未覆盖；补充场景CH03(不同orgId不可见6008)与CH03-6009(同orgId但agencyCode不一致6009)",
       "automatedCaseId": "G03-CH03",
-      "sourceScenarioRefs": ["CH03"]
+      "sourceScenarioRefs": [
+        "CH03"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "caseId": "G03-C13", "chId": "CH04",
-      "channel": "COLLECT", "uploadType": "任意(与调用方一致)", "voucherSource": "采集端上传",
-      "deleteBehavior": "LOGICAL_DELETE", "externalReachable": false,
+      "caseId": "G03-C13",
+      "chId": "CH04",
+      "channel": "COLLECT",
+      "uploadType": "任意(与调用方一致)",
+      "voucherSource": "采集端上传",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": false,
       "currentState": "采集端调用，凭证uploadType == 调用方uploadType，状态可删",
       "stateSource": "deleteEvoucherCollect L675 相同上传方式分支",
       "f005BizTypeAndParams": null,
-      "preconditions": ["platformType=PT_EVCSP_COLLECT(3)", "uploadType一致", "状态非已使用"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus", "useStatus", "archivedStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode"],
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType一致",
+        "状态非已使用"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus",
+        "useStatus",
+        "archivedStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "deleteVoucher -> deleteEvoucherCollect",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -347,19 +644,46 @@
       "basis": "deleteEvoucherCollect:686-716 相同uploadType -> mailList",
       "manualConfirmationStatus": "SOURCE_ONLY(不可由当前/api/external触达)；需内部/采集入口确认",
       "jmxAssertion": "无外部JMX覆盖",
-      "automatedCaseId": null,
-      "sourceScenarioRefs": []
+      "automatedCaseId": "G03-CH04",
+      "sourceScenarioRefs": [
+        "CH04"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "caseId": "G03-C14", "chId": "CH05",
-      "channel": "COLLECT", "uploadType": "MAIL(3)", "voucherSource": "邮箱采集(MAIL=3)",
-      "deleteBehavior": "LOGICAL_DELETE", "externalReachable": false,
+      "caseId": "G03-C14",
+      "chId": "CH05",
+      "channel": "COLLECT",
+      "uploadType": "MAIL(3)",
+      "voucherSource": "邮箱采集(MAIL=3)",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": false,
       "currentState": "采集端调用，凭证uploadType != 调用方uploadType，凭证来源为MAIL(3)，单位一致，状态可删",
       "stateSource": "deleteEvoucherCollect L690 UploadTypeEnum.isMAIL",
       "f005BizTypeAndParams": null,
-      "preconditions": ["platformType=PT_EVCSP_COLLECT(3)", "uploadType不同", "voucher.uploadType=3", "agencyCode一致", "状态非已使用"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus", "useStatus", "archivedStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode"],
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType不同",
+        "voucher.uploadType=3",
+        "agencyCode一致",
+        "状态非已使用"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus",
+        "useStatus",
+        "archivedStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "deleteVoucher -> deleteEvoucherCollect",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -371,19 +695,48 @@
       "basis": "deleteEvoucherCollect:690-692 MAIL -> mailList; L702 org check in diff branch",
       "manualConfirmationStatus": "SOURCE_ONLY(外部入口不可达)",
       "jmxAssertion": "无外部JMX覆盖",
-      "automatedCaseId": null,
-      "sourceScenarioRefs": []
+      "automatedCaseId": "G03-CH05",
+      "sourceScenarioRefs": [
+        "CH05"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "caseId": "G03-C15", "chId": "CH06",
-      "channel": "COLLECT", "uploadType": "DIRECT(1)", "voucherSource": "直连采集(DIRECT=1)",
-      "deleteBehavior": "UNLINK_PERSONAL_FOLDER", "externalReachable": false,
+      "caseId": "G03-C15",
+      "chId": "CH06",
+      "channel": "COLLECT",
+      "uploadType": "DIRECT(1)",
+      "voucherSource": "直连采集(DIRECT=1)",
+      "deleteBehavior": "UNLINK_PERSONAL_FOLDER",
+      "externalReachable": false,
       "currentState": "采集端调用，凭证uploadType != 调用方uploadType，凭证来源为DIRECT(1)，单位一致，状态可删",
       "stateSource": "deleteEvoucherCollect L693 UploadTypeEnum.DIRECT",
       "f005BizTypeAndParams": null,
-      "preconditions": ["platformType=PT_EVCSP_COLLECT(3)", "uploadType不同", "voucher.uploadType=1", "agencyCode一致", "状态非已使用", "已存在个人票夹关联(userId/userName)"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "userId", "userName"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "userId", "userName"],
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType不同",
+        "voucher.uploadType=1",
+        "agencyCode一致",
+        "状态非已使用",
+        "已存在个人票夹关联(userId/userName)"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "userId",
+        "userName"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "userId",
+        "userName"
+      ],
       "operation": "deleteVoucher -> deleteEvoucherCollect",
       "deleteAllowed": true,
       "expectedHttpStatus": 200,
@@ -395,19 +748,45 @@
       "basis": "deleteEvoucherCollect:693-716 DIRECT -> directList -> update userId=null,userName=null,updateTime",
       "manualConfirmationStatus": "SOURCE_ONLY(外部入口不可达)；成功不等于逻辑删除",
       "jmxAssertion": "无外部JMX覆盖",
-      "automatedCaseId": null,
-      "sourceScenarioRefs": []
+      "automatedCaseId": "G03-CH06",
+      "sourceScenarioRefs": [
+        "CH06"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "caseId": "G03-C16", "chId": "CH07",
-      "channel": "COLLECT", "uploadType": "不支持来源(非3非1)", "voucherSource": "其他来源(如MANUAL=2/MANUAL_EVASP=21)",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": false,
+      "caseId": "G03-C16",
+      "chId": "CH07",
+      "channel": "COLLECT",
+      "uploadType": "不支持来源(非3非1)",
+      "voucherSource": "其他来源(如MANUAL=2/MANUAL_EVASP=21)",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": false,
       "currentState": "采集端调用，uploadType不同且来源既非MAIL也非DIRECT",
       "stateSource": "deleteEvoucherCollect L695-697 else 抛错",
       "f005BizTypeAndParams": null,
-      "preconditions": ["platformType=PT_EVCSP_COLLECT(3)", "uploadType不同", "来源非MAIL/DIRECT", "状态非已使用"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus", "useStatus", "archivedStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode"],
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType不同",
+        "来源非MAIL/DIRECT",
+        "状态非已使用"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus",
+        "useStatus",
+        "archivedStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "deleteVoucher -> deleteEvoucherCollect",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -419,19 +798,45 @@
       "basis": "deleteEvoucherCollect:696 VOUCHER_DELETE_UPLOAD_TYPE_ERROR",
       "manualConfirmationStatus": "SOURCE_ONLY(外部入口不可达)",
       "jmxAssertion": "无外部JMX覆盖",
-      "automatedCaseId": null,
-      "sourceScenarioRefs": []
+      "automatedCaseId": "G03-CH07",
+      "sourceScenarioRefs": [
+        "CH07"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "caseId": "G03-C17", "chId": "CH08",
-      "channel": "COLLECT", "uploadType": "MAIL(3)或DIRECT(1)", "voucherSource": "邮箱/直连来源",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": false,
+      "caseId": "G03-C17",
+      "chId": "CH08",
+      "channel": "COLLECT",
+      "uploadType": "MAIL(3)或DIRECT(1)",
+      "voucherSource": "邮箱/直连来源",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": false,
       "currentState": "采集端调用，uploadType不同，来源为MAIL或DIRECT，但agencyCode与usicCode不一致",
       "stateSource": "deleteEvoucherCollect L702 不同上传分支内单位校验",
       "f005BizTypeAndParams": null,
-      "preconditions": ["platformType=PT_EVCSP_COLLECT(3)", "uploadType不同", "来源MAIL/DIRECT", "agencyCode不一致"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "userId", "userName"],
-      "postReadbackFields": ["vouId", "isDeleted", "agencyCode", "userId", "userName"],
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType不同",
+        "来源MAIL/DIRECT",
+        "agencyCode不一致"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "userId",
+        "userName"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "agencyCode",
+        "userId",
+        "userName"
+      ],
       "operation": "deleteVoucher -> deleteEvoucherCollect",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -440,22 +845,47 @@
       "deleteFlagChange": "isDeleted保持0",
       "otherStateChanges": "userId/userName不变；单位校验仅在不同上传方式分支执行，不与非采集端统一",
       "relatedDataChanges": "无写入",
-      "basis": "deleteEvoucherCollect:702 ExternalAssert agencyCode -> VOUCHER_DELETE_USCICODE_ERROR(6009)",
+      "basis": "deleteEvoucherCollect L702 ExternalAssert agencyCode -> VOUCHER_DELETE_USCICODE_ERROR(6009); 模拟以同orgId不同agencyCode触达该分支(上游getVoucherList按orgId过滤)",
       "manualConfirmationStatus": "SOURCE_ONLY(外部入口不可达)；单位校验位置差异保留",
       "jmxAssertion": "无外部JMX覆盖",
-      "automatedCaseId": null,
-      "sourceScenarioRefs": []
+      "automatedCaseId": "G03-CH08",
+      "sourceScenarioRefs": [
+        "CH08"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "caseId": "G03-C18", "chId": "CH09",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "已入账/已报销且上传方式不一致的凭证",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C18",
+      "chId": "CH09",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "已入账/已报销且上传方式不一致的凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "entryStatus=1且useStatus=1，同时voucher.uploadType=2 != 调用方22",
       "stateSource": "模拟前置：已使用状态 + 其他上传渠道",
       "f005BizTypeAndParams": null,
-      "preconditions": ["凭证可见", "状态已使用且渠道不一致"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus", "useStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "entryStatus", "useStatus", "uploadType", "agencyCode"],
+      "preconditions": [
+        "凭证可见",
+        "状态已使用且渠道不一致"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus",
+        "useStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "useStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -468,18 +898,41 @@
       "manualConfirmationStatus": "CODE + SIMULATED_MOCK",
       "jmxAssertion": "JMX有单状态删除失败，无状态+渠道组合；补充CH09",
       "automatedCaseId": "G03-CH09",
-      "sourceScenarioRefs": ["CH09"]
+      "sourceScenarioRefs": [
+        "CH09"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "caseId": "G03-C19", "chId": "CH10",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "同批凭证上传方式不同(22与2)",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C19",
+      "chId": "CH10",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "同批凭证上传方式不同(22与2)",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "同一批次2条凭证，uploadType分别为22与2，状态均可删",
       "stateSource": "模拟前置：uploadTypes=[22,2]",
       "f005BizTypeAndParams": null,
-      "preconditions": ["同批凭证来源不同", "调用方uploadType=22"],
-      "preconditionFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus"],
-      "postReadbackFields": ["vouId", "isDeleted", "uploadType", "agencyCode", "entryStatus"],
+      "preconditions": [
+        "同批凭证来源不同",
+        "调用方uploadType=22"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
       "operation": "F004 deleteVoucher批量",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -492,18 +945,47 @@
       "manualConfirmationStatus": "CODE + SIMULATED_MOCK",
       "jmxAssertion": "无JMX覆盖；补充CH10",
       "automatedCaseId": "G03-CH10",
-      "sourceScenarioRefs": ["CH10"]
+      "sourceScenarioRefs": [
+        "CH10"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "caseId": "G03-C20", "chId": "CH11",
-      "channel": "NON_COLLECT", "uploadType": 22, "voucherSource": "同批混合可删与已入账凭证",
-      "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
+      "caseId": "G03-C20",
+      "chId": "CH11",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "同批混合可删与已入账凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
       "currentState": "同批2条：1条可删(entryStatus=2)，1条已入账(entryStatus=1)",
       "stateSource": "F005对第2条更新entryStatus=1",
-      "f005BizTypeAndParams": {"bizType": 1, "status": 1, "targets": [2]},
-      "preconditions": ["同批包含允许与拒绝状态", "调用方同一单位与上传方式"],
-      "preconditionFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
-      "postReadbackFields": ["vouId", "isDeleted", "entryStatus", "uploadType", "agencyCode"],
+      "f005BizTypeAndParams": {
+        "bizType": 1,
+        "status": 1,
+        "targets": [
+          2
+        ]
+      },
+      "preconditions": [
+        "同批包含允许与拒绝状态",
+        "调用方同一单位与上传方式"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "entryStatus",
+        "uploadType",
+        "agencyCode"
+      ],
       "operation": "F004 deleteVoucher批量",
       "deleteAllowed": false,
       "expectedHttpStatus": 200,
@@ -516,7 +998,254 @@
       "manualConfirmationStatus": "CODE + SIMULATED_MOCK",
       "jmxAssertion": "JMX有批量入账删除失败，无混合可删/不可删；补充CH11",
       "automatedCaseId": "G03-CH11",
-      "sourceScenarioRefs": ["CH11"]
+      "sourceScenarioRefs": [
+        "CH11"
+      ],
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
+    },
+    {
+      "caseId": "G03-C21",
+      "chId": "CH03",
+      "channel": "NON_COLLECT",
+      "uploadType": 22,
+      "voucherSource": "同orgId但agencyCode不一致的凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH",
+      "currentState": "凭证orgId与调用方一致(可见)，但agencyCode != 调用方usicCode",
+      "stateSource": "模拟前置：agencyCode=USCI-OTHER，orgId保持ORG-EXT",
+      "f005BizTypeAndParams": null,
+      "preconditions": [
+        "凭证可见(未删/非草稿/同orgId)",
+        "agencyCode与调用方usicCode不一致"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "orgId",
+        "agencyCode",
+        "uploadType",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode"
+      ],
+      "operation": "F004 deleteVoucher",
+      "deleteAllowed": false,
+      "expectedHttpStatus": 200,
+      "expectedBusinessCode": "6009",
+      "expectedBusinessMessage": "删除失败：单位统一社会信用代码不匹配",
+      "deleteFlagChange": "isDeleted保持0",
+      "otherStateChanges": "agencyCode/uploadType不变；不触发deleteDetail",
+      "relatedDataChanges": "无写入；校验在update前",
+      "basis": "deleteEvoucherByVouIds:659 ExternalAssert StrUtil.equalsIgnoreCase(usicCode,item.getAgencyCode()) -> VOUCHER_DELETE_USCICODE_ERROR(6009)",
+      "manualConfirmationStatus": "CODE(源码现状) + SIMULATED_MOCK；同orgId不同agencyCode为数据不一致前置",
+      "jmxAssertion": "JMX未覆盖；补充场景CH03-6009",
+      "automatedCaseId": "G03-CH03-6009",
+      "sourceScenarioRefs": [
+        "CH03"
+      ]
+    },
+    {
+      "caseId": "G03-C22",
+      "chId": "CH05+CH06",
+      "channel": "COLLECT",
+      "uploadType": "caller=23; vouchers=[3(MAIL),1(DIRECT)]",
+      "voucherSource": "同批混合邮箱来源与直连来源",
+      "deleteBehavior": "LOGICAL_DELETE",
+      "resultBehaviors": [
+        "LOGICAL_DELETE",
+        "UNLINK_PERSONAL_FOLDER"
+      ],
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "currentState": "采集端调用，uploadType=23与两张凭证不同；凭证1 MAIL(3)进mailList，凭证2 DIRECT(1)进directList；状态可删、单位一致",
+      "stateSource": "模拟前置：uploadTypes=[3,1]，两凭证均有个人票夹关联(user-1/synthetic-user)",
+      "f005BizTypeAndParams": null,
+      "preconditions": [
+        "platformType=PT_EVCSP_COLLECT(3)",
+        "uploadType与两凭证均不同",
+        "来源分别为MAIL(3)/DIRECT(1)",
+        "单位一致",
+        "状态非已使用",
+        "userId/userName存在"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "userId",
+        "userName",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "entryStatus",
+        "userId",
+        "userName"
+      ],
+      "operation": "deleteVoucher -> deleteEvoucherCollect 混合批次",
+      "deleteAllowed": true,
+      "expectedHttpStatus": 200,
+      "expectedBusinessCode": "0000",
+      "expectedBusinessMessage": "删除成功",
+      "deleteFlagChange": "凭证A(MAIL) isDeleted 0->1；凭证B(DIRECT) isDeleted保持0",
+      "otherStateChanges": "凭证B userId/userName->null，凭证A userId/userName保持；updateTime更新(不比较)；两凭证主体均仍存在",
+      "relatedDataChanges": "mailList执行deleteDetail；directList不调用deleteDetail；不假定统一删除方式",
+      "basis": "deleteEvoucherCollect:686-716同时划分mailList/directList，全部校验在写操作前；按业务ID逐张核对",
+      "manualConfirmationStatus": "SOURCE_ONLY + SIMULATED_MOCK(采集上下文注入；外部入口不可达)",
+      "jmxAssertion": "无外部JMX覆盖；补充模拟场景G03-COLLECT-MIXED",
+      "automatedCaseId": "G03-COLLECT-MIXED",
+      "sourceScenarioRefs": [
+        "CH05",
+        "CH06"
+      ]
+    },
+    {
+      "caseId": "G03-C23",
+      "chId": "CH05+CH06",
+      "channel": "COLLECT",
+      "uploadType": "caller=23; vouchers=[3(MAIL),1(DIRECT)]",
+      "voucherSource": "混合来源批次中含已使用状态凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": false,
+      "simulationReachable": false,
+      "simulationMode": "SOURCE_ONLY",
+      "currentState": "采集端批量混合MAIL/DIRECT来源，其中任一凭证useStatus/entryStatus/archivedStatus=1",
+      "stateSource": "源码deleteEvoucherCollect状态校验位于循环内、写操作前",
+      "f005BizTypeAndParams": null,
+      "preconditions": [
+        "采集端上下文",
+        "任一凭证已使用状态"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "useStatus",
+        "entryStatus",
+        "archivedStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "entryStatus",
+        "useStatus",
+        "archivedStatus"
+      ],
+      "operation": "deleteVoucher -> deleteEvoucherCollect 混合批次",
+      "deleteAllowed": false,
+      "expectedHttpStatus": 200,
+      "expectedBusinessCode": "6010",
+      "expectedBusinessMessage": "删除失败：凭证状态为已使用无法删除",
+      "deleteFlagChange": "全部凭证isDeleted保持0，无部分执行",
+      "otherStateChanges": "无mailList/directList写入； userId/userName保持",
+      "relatedDataChanges": "无写入；校验循环在写集合之前",
+      "basis": "deleteEvoucherCollect校验循环遍历全部infoList，异常即抛出，update/directList处理之后才执行",
+      "manualConfirmationStatus": "SOURCE_ONLY(本轮未单独自动化混合拒绝场景，保留覆盖缺口)",
+      "jmxAssertion": "无",
+      "automatedCaseId": null,
+      "sourceScenarioRefs": []
+    },
+    {
+      "caseId": "G03-C24",
+      "chId": "CH07",
+      "channel": "COLLECT",
+      "uploadType": "caller=23; vouchers=[3,2]",
+      "voucherSource": "混合来源批次中含不支持来源(MANUAL=2)",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": false,
+      "simulationReachable": false,
+      "simulationMode": "SOURCE_ONLY",
+      "currentState": "采集端批量混合合法来源与不支持来源(uploadType=2)",
+      "stateSource": "源码deleteEvoucherCollect else抛VOUCHER_DELETE_UPLOAD_TYPE_ERROR",
+      "f005BizTypeAndParams": null,
+      "preconditions": [
+        "采集端上下文",
+        "批内存在非MAIL/DIRECT且与caller不同的来源"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType"
+      ],
+      "operation": "deleteVoucher -> deleteEvoucherCollect 混合批次",
+      "deleteAllowed": false,
+      "expectedHttpStatus": 200,
+      "expectedBusinessCode": "6010",
+      "expectedBusinessMessage": "删除失败：包含上传类型不匹配的凭证",
+      "deleteFlagChange": "全部isDeleted保持0，无部分执行",
+      "otherStateChanges": "无写入",
+      "relatedDataChanges": "无写入；校验在写操作前",
+      "basis": "deleteEvoucherCollect:696 不支持来源抛错，异常中断整批",
+      "manualConfirmationStatus": "SOURCE_ONLY(覆盖缺口)",
+      "jmxAssertion": "无",
+      "automatedCaseId": null,
+      "sourceScenarioRefs": []
+    },
+    {
+      "caseId": "G03-C25",
+      "chId": "CH08",
+      "channel": "COLLECT",
+      "uploadType": "caller=23; vouchers=[3,1]",
+      "voucherSource": "混合来源批次中含单位不一致凭证",
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": false,
+      "simulationReachable": false,
+      "simulationMode": "SOURCE_ONLY",
+      "currentState": "采集端批量混合来源，其中一张与不同上传分支单位校验不匹配",
+      "stateSource": "源码deleteEvoucherCollect L702不同上传分支机构校验",
+      "f005BizTypeAndParams": null,
+      "preconditions": [
+        "采集端上下文",
+        "uploadType不同",
+        "同orgId但agencyCode不一致"
+      ],
+      "preconditionFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "entryStatus"
+      ],
+      "postReadbackFields": [
+        "vouId",
+        "isDeleted",
+        "uploadType",
+        "agencyCode",
+        "userId",
+        "userName"
+      ],
+      "operation": "deleteVoucher -> deleteEvoucherCollect 混合批次",
+      "deleteAllowed": false,
+      "expectedHttpStatus": 200,
+      "expectedBusinessCode": "6009",
+      "expectedBusinessMessage": "删除失败：单位统一社会信用代码不匹配",
+      "deleteFlagChange": "全部isDeleted保持0，无部分执行",
+      "otherStateChanges": "userId/userName保持，无解除关联",
+      "relatedDataChanges": "无写入，校验循环在写操作前",
+      "basis": "deleteEvoucherCollect:702 单位校验仅位于不同上传方式分支，异常中断整批",
+      "manualConfirmationStatus": "SOURCE_ONLY(覆盖缺口)",
+      "jmxAssertion": "无",
+      "automatedCaseId": null,
+      "sourceScenarioRefs": []
     }
   ]
 }

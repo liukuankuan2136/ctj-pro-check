@@ -114,7 +114,21 @@ def mojibake_fragments(text: str) -> list[str]:
 
 
 def control_chars(text: str) -> list[str]:
-    return [f"U+{ord(ch):04X}" for ch in text if ord(ch) < 32 and ch not in "\t\n\r"]
+    """C0 (except tab/newline/CR), DEL U+007F and C1 U+0080-U+009F are invalid data."""
+    return [f"U+{ord(ch):04X}" for ch in text
+            if (ord(ch) < 32 and ch not in "\t\n\r") or ord(ch) == 0x7F or 0x80 <= ord(ch) <= 0x9F]
+
+
+def suspicious_codes(text: str, limit: int = 12) -> list[str]:
+    codes: list[str] = []
+    for ch in text:
+        if ord(ch) >= 0x80 or ord(ch) == 0x7F or ord(ch) < 32:
+            code = f"U+{ord(ch):04X}"
+            if code not in codes:
+                codes.append(code)
+                if len(codes) >= limit:
+                    break
+    return codes
 
 
 def content_issue(value: Any) -> str | None:
@@ -122,22 +136,34 @@ def content_issue(value: Any) -> str | None:
         return None
     if "�" in value:
         return "REPLACEMENT_CHAR"
-    if control_chars(value):
-        return "CONTROL_CHAR"
+    # Mojibake is checked before C1 controls because double-encoded UTF-8 bytes
+    # commonly land in U+0080-U+009F; report the recoverable encoding damage.
     if mojibake_fragments(value):
         return "MOJIBAKE"
+    if control_chars(value):
+        return "CONTROL_CHAR"
     return None
 
 
-def _walk_strings(node: Any, path: str = ""):
+def _walk_texts(node: Any, path: str = ""):
+    """Yield (path, text, kind) for every string value AND JSON object key."""
     if isinstance(node, str):
-        yield path, node
+        yield path, node, "value"
     elif isinstance(node, Mapping):
         for key, value in node.items():
-            yield from _walk_strings(value, f"{path}.{key}" if path else str(key))
+            raw_key = str(key)
+            key_path = f"{path}.{raw_key}" if path else raw_key
+            yield key_path, raw_key, "key"
+            yield from _walk_texts(value, key_path)
     elif isinstance(node, list):
         for index, value in enumerate(node):
-            yield from _walk_strings(value, f"{path}[{index}]")
+            yield from _walk_texts(value, f"{path}[{index}]")
+
+
+def _walk_strings(node: Any, path: str = ""):
+    """Compatibility helper: all text values and keys."""
+    for text_path, text, _ in _walk_texts(node, path):
+        yield text_path, text
 
 
 def _record_id(record: Mapping[str, Any]) -> str:
@@ -163,6 +189,23 @@ EMPTY_FIELDS_ALLOWED = {
 }
 
 
+def _check_text(collection: str, rid: str, path: str, value: str, kind: str, errors: list[str]) -> None:
+    issue = content_issue(value)
+    if issue is None:
+        return
+    scope = "key" if kind == "key" else "value"
+    if issue == "CONTROL_CHAR":
+        chars = ",".join(control_chars(value))
+        detail = f"scope={scope} chars={chars}"
+    elif issue == "MOJIBAKE":
+        sample = "; ".join(mojibake_fragments(value))[:80]
+        codes = ",".join(suspicious_codes(value))
+        detail = f"scope={scope} decodable fragment e.g. {sample} codes={codes}"
+    else:
+        detail = f"scope={scope} U+FFFD present"
+    errors.append(f"{FILES[collection]}: record={rid} field={path} type={issue} detail={detail}")
+
+
 def _check_quality(collection: str, records: list[Mapping[str, Any]], errors: list[str]) -> None:
     for record in records:
         rid = _record_id(record)
@@ -174,16 +217,23 @@ def _check_quality(collection: str, records: list[Mapping[str, Any]], errors: li
                     errors.append(f"{FILES[collection]}: record={rid} field={field} type=INVALID_FIELD detail=expected list/object/string")
             elif not _required_ok(record[field]):
                 errors.append(f"{FILES[collection]}: record={rid} field={field} type=EMPTY_FIELD detail=required business field is empty")
-        for path, value in _walk_strings(record):
-            issue = content_issue(value)
-            if issue == "CONTROL_CHAR":
-                chars = ",".join(control_chars(value))
-                errors.append(f"{FILES[collection]}: record={rid} field={path} type=CONTROL_CHAR detail={chars}")
-            elif issue == "MOJIBAKE":
-                sample = "; ".join(mojibake_fragments(value))[:80]
-                errors.append(f"{FILES[collection]}: record={rid} field={path} type=MOJIBAKE detail=decodable fragment e.g. {sample}")
-            elif issue == "REPLACEMENT_CHAR":
-                errors.append(f"{FILES[collection]}: record={rid} field={path} type=REPLACEMENT_CHAR detail=U+FFFD present")
+        for path, value, kind in _walk_texts(record):
+            _check_text(collection, rid, path, value, kind, errors)
+
+
+MAIN_KEYS = {"interfaces": "interfaces", "scenarios": "scenarios", "rules": "rules",
+             "gates": "gates", "review": "records"}
+
+
+def _check_meta_quality(collection: str, asset: Mapping[str, Any], errors: list[str]) -> None:
+    """Check top-level metadata such as summary/categories keys and values too."""
+    main_key = MAIN_KEYS.get(collection)
+    for key, value in asset.items():
+        if key == main_key:
+            continue
+        meta = {key: value}
+        for path, text, kind in _walk_texts(meta):
+            _check_text(collection, "-", path, text, kind, errors)
 
 
 def _check_unique(items: list[dict[str, Any]], key: str, label: str, errors: list[str]) -> dict[str, dict]:
@@ -260,6 +310,7 @@ def validate_assets(assets: dict[str, Any], ledgers: dict[str, Any] | None = Non
     for collection, records in (("interfaces", interfaces), ("scenarios", scenarios), ("rules", rules),
                                 ("gates", gates), ("review", review_records)):
         _check_quality(collection, records, errors)
+        _check_meta_quality(collection, assets.get(collection, {}), errors)
 
     for scenario in scenarios:
         for iface in scenario.get("interfaces", []):

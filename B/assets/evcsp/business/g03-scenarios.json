@@ -1,23 +1,23 @@
 {
   "gateId": "G03",
   "gateName": "票据渠道删除与状态约束门禁",
-  "version": "2.0-draft",
+  "version": "2.1-draft",
   "status": "EXECUTABLE_WITH_MOCK; REAL_ENV_PENDING_SUP-04_05_06_07",
   "updatedAt": "2026-12-24",
   "sourceBaseline": "f443a262d7031029e3a84a19ddb7aae6b94c197e",
   "notes": [
     "场景由 B/analysis/g03_gate.py 展开为 scenario_runner 可执行步骤；占位上下文由受控测试样本注入，不得使用真实业务票据。",
-    "外部入口 /api/external/deleteVoucher 经 WebFilter.externalAuth 设置 uploadType=MANUAL_ORG(22)，platformType 保持默认0，走非采集端 deleteEvoucherByVouIds；当前外部入口不能进入 deleteEvoucherCollect 采集端分支。",
-    "采集端分支(CH04-CH08)仅保留源码分析与决策表条目，不在外部接口模拟中伪造场景；coverageGap 明确标注。",
+    "外部入口 /api/external/deleteVoucher 经 WebFilter.externalAuth 设置 uploadType=MANUAL_ORG(22)，platformType 保持默认0，走非采集端 deleteEvoucherByVouIds；可见性过滤按 orgId，agencyCode 在删除循环内校验(6009)。",
+    "采集端分支(CH04-CH08及混合采集批次)当前外部入口不可达，使用独立模拟路径 /__g03_sim__/collect/* 注入 platformType=3/callerUploadType=23 上下文进行模拟验证；不冒充真实外部入口场景，真实联调仍需内部/采集入口确认。",
     "readback SQL 为待现场核对的草稿（表/列名以实际隔离库为准）；真实运行前需按 SUP-06 确认只读账号与查询白名单。每步回读必须证明目标 vouId 集合一致，单笔与批量均按业务ID断言。",
-    "R2-05：删除后只比较源码有明确依据的字段；逻辑删除比较 isDeleted，个人票夹解绑比较 userId/userName 且不把 isDeleted=1 当统一结果；不比较整行记录、不扩大 payStatus/verTruthStatus 等未确认字段范围。updateTime 不要求相等。",
-    "模拟环境仅验证门禁程序行为，不代表真实产品业务验收通过。"
+    "R2-05：删除后只比较源码有明确依据的字段；逻辑删除比较 isDeleted，个人票夹解绑比较 userId/userName 且不把 isDeleted=1 当统一结果；解除关联前验证 userId/userName 存在；不比较整行记录、不扩大 payStatus/verTruthStatus 等未确认字段范围。updateTime 不要求相等。",
+    "R2-08：模拟产品行为与验收预期独立配置，支持注入HTTP异常、错误业务码、错误凭证ID、回读缺失、错误上传渠道、错误机构、错误逻辑删除、错误解除关联与批量结果错配；模拟≠真实业务验收。"
   ],
   "channelModel": {
     "nonCollect": {
       "condition": "PlatformTypeEnum.isEvcspCollect(CurrentInfoContext.getPtType()) == false",
       "externalEntryReachable": true,
-      "externalEntryEvidence": "WebFilter.externalAuth:514-550 sets CurrentInfo.collectType/uploadType=MANUAL_ORG(22), platformType not set -> CurrentInfoUtil.getPtType default 0",
+      "externalEntryEvidence": "WebFilter.externalAuth:514-550 sets CurrentInfo.collectType/uploadType=MANUAL_ORG(22), platformType not set -> CurrentInfoUtil.getPtType default 0; getVoucherList filters orgId (not agencyCode); deleteEvoucherByVouIds checks agencyCode -> 6009",
       "deleteMethod": "deleteEvoucherByVouIds",
       "checks": [
         "list non-empty (getVoucherList filters isDeleted=0, isDraft=0, orgId derived from usicCode; empty -> 6008)",
@@ -31,7 +31,7 @@
     "collect": {
       "condition": "PlatformTypeEnum.isEvcspCollect(CurrentInfoContext.getPtType()) == true",
       "externalEntryReachable": false,
-      "externalEntryGap": "No current /api/external path sets platformType to PT_EVCSP_COLLECT(3); externalAuth overwrites uploadType=22 and leaves platformType default 0. Requires internal/collect entry confirmation before external scenario could exist.",
+      "externalEntryGap": "Current /api/external entry WebFilter.externalAuth sets uploadType=MANUAL_ORG(22), leaves platformType default 0; no current external path reaches deleteEvoucherCollect. CH04-CH08/collect mixed are simulated only via /__g03_sim__/collect context injection (not real external-path evidence).",
       "deleteMethod": "deleteEvoucherCollect",
       "checks": [
         "list non-empty (6008)",
@@ -41,7 +41,10 @@
         "org check agencyCode equalsIgnoreCase usicCode only inside different-upload branch (L702), after mail/direct classification",
         "all validation before writes; directList updates userId=null,userName=null,updateTime without isDeleted/deleteDetail; mailList updates isDeleted=YES,updateTime and deleteDetail for mail items only"
       ],
-      "deleteBehavior": "mail/self-upload -> LOGICAL_DELETE; direct source (different upload) -> UNLINK_PERSONAL_FOLDER; unsupported source or org mismatch -> REJECT_DELETE"
+      "deleteBehavior": "mail/self-upload -> LOGICAL_DELETE; direct source (different upload) -> UNLINK_PERSONAL_FOLDER; unsupported source or org mismatch -> REJECT_DELETE",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "simulationBasePath": "/__g03_sim__/collect"
     },
     "detailDeletion": {
       "entry": "deleteDetail(infoList)",
@@ -54,215 +57,1295 @@
   "queries": {
     "voucherState": {
       "sql": "SELECT VOU_ID AS vouId, IS_DELETED AS isDeleted, ENTRY_STATUS AS entryStatus, USE_STATUS AS useStatus, ARCHIVED_STATUS AS archivedStatus, PAY_STATUS AS payStatus, VER_TRUTH_STATUS AS verTruthStatus, UPLOAD_TYPE AS uploadType, AGENCY_CODE AS agencyCode, USER_ID AS userId, USER_NAME AS userName FROM E_VOUCHER_INFO WHERE VOU_ID = ?",
-      "params": ["vouId"]
+      "params": [
+        "vouId"
+      ]
     },
     "voucherStates": {
       "sql": "SELECT VOU_ID AS vouId, IS_DELETED AS isDeleted, ENTRY_STATUS AS entryStatus, USE_STATUS AS useStatus, ARCHIVED_STATUS AS archivedStatus, PAY_STATUS AS payStatus, VER_TRUTH_STATUS AS verTruthStatus, UPLOAD_TYPE AS uploadType, AGENCY_CODE AS agencyCode, USER_ID AS userId, USER_NAME AS userName FROM E_VOUCHER_INFO WHERE VOU_ID IN (?,?,?) ORDER BY VOU_ID",
-      "params": ["vouId1", "vouId2", "vouId3"]
+      "params": [
+        "vouId1",
+        "vouId2",
+        "vouId3"
+      ]
     },
     "entryCount": {
       "sql": "SELECT VOU_ID AS vouId, COUNT(*) AS entryCount FROM E_VOUCHER_ENTRY WHERE VOU_ID = ? GROUP BY VOU_ID",
-      "params": ["vouId"]
+      "params": [
+        "vouId"
+      ]
     }
   },
   "cases": [
     {
-      "id": "G03-SF0013", "sourceScenario": "SF0013", "caseId": "G03-C03", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
-      "update": {"type": "F005", "bizType": 1, "status": 1, "expect": {"entryStatus": 1}},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
-      "jmxEvidence": "F005-1 更新入账状态 -> F004-3 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "id": "G03-SF0013",
+      "sourceScenario": "SF0013",
+      "caseId": "G03-C03",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 1,
+        "status": 1,
+        "expect": {
+          "entryStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "entryStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-1 更新入账状态 -> F004-3 断言删除失败",
+      "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-SF0013-F006", "sourceScenario": "SF0013", "caseId": "G03-C04", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
-      "update": {"type": "F006", "expect": {"entryStatus": 1}, "entryCount": 1},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
-      "jmxEvidence": "无直接JMX组合；用于区分F005状态更新与F006生成入账的数据副作用", "manualConfirmation": "源码现状+ENTRY-001/002口径，待真实环境验证",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "f006-http", "f006-code", "f006-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "entryCount-minRows", "entryCount-value", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "id": "G03-SF0013-F006",
+      "sourceScenario": "SF0013",
+      "caseId": "G03-C04",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
+      "update": {
+        "type": "F006",
+        "expect": {
+          "entryStatus": 1
+        },
+        "entryCount": 1
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "entryStatus": 1
+        }
+      },
+      "jmxEvidence": "无直接JMX组合；用于区分F005状态更新与F006生成入账的数据副作用",
+      "manualConfirmation": "源码现状+ENTRY-001/002口径，待真实环境验证",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "f006-http",
+        "f006-code",
+        "f006-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-entryStatus",
+        "entryCount-minRows",
+        "entryCount-value",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-SF0014", "sourceScenario": "SF0014", "caseId": "G03-C02", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"useStatus": 2},
-      "update": {"type": "F005", "bizType": 2, "status": 1, "expect": {"useStatus": 1}},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "useStatus": 1}},
-      "jmxEvidence": "F005-2 更新报销状态 -> F004-4 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-useStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-useStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-useStatus"]
+      "id": "G03-SF0014",
+      "sourceScenario": "SF0014",
+      "caseId": "G03-C02",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "useStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 2,
+        "status": 1,
+        "expect": {
+          "useStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "useStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-2 更新报销状态 -> F004-4 断言删除失败",
+      "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-useStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-useStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-useStatus"
+      ]
     },
     {
-      "id": "G03-SF0015", "sourceScenario": "SF0015", "caseId": "G03-C05", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"archivedStatus": 2},
-      "update": {"type": "F005", "bizType": 3, "status": 1, "expect": {"archivedStatus": 1}},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "archivedStatus": 1}},
-      "jmxEvidence": "F005-3 更新归档状态 -> F004-5 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-archivedStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-archivedStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-archivedStatus"]
+      "id": "G03-SF0015",
+      "sourceScenario": "SF0015",
+      "caseId": "G03-C05",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "archivedStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 3,
+        "status": 1,
+        "expect": {
+          "archivedStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "archivedStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-3 更新归档状态 -> F004-5 断言删除失败",
+      "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-archivedStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-archivedStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-archivedStatus"
+      ]
     },
     {
-      "id": "G03-SF0016", "sourceScenario": "SF0016", "caseId": "G03-C06", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
+      "id": "G03-SF0016",
+      "sourceScenario": "SF0016",
+      "caseId": "G03-C06",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
       "initialExpect": {},
-      "update": {"type": "F005", "bizType": 4, "status": 1, "expect": {"verTruthStatus": 1}},
-      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "verTruthStatus": 1}},
-      "jmxEvidence": "F005-4 更新验真状态 -> F004-7 断言删除成功", "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-verTruthStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-verTruthStatus"]
+      "update": {
+        "type": "F005",
+        "bizType": 4,
+        "status": 1,
+        "expect": {
+          "verTruthStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "verTruthStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-4 更新验真状态 -> F004-7 断言删除成功",
+      "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-verTruthStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-verTruthStatus"
+      ]
     },
     {
-      "id": "G03-SF0017", "sourceScenario": "SF0017", "caseId": "G03-C07", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
-      "initialExpect": {"payStatus": 2},
-      "update": {"type": "F005", "bizType": 5, "status": 1, "expect": {"payStatus": 1}},
-      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "payStatus": 1}},
-      "jmxEvidence": "F005-5 更新支付状态 -> F004-8 断言删除成功", "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-payStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-payStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-payStatus"]
+      "id": "G03-SF0017",
+      "sourceScenario": "SF0017",
+      "caseId": "G03-C07",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "payStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 5,
+        "status": 1,
+        "expect": {
+          "payStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "payStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-5 更新支付状态 -> F004-8 断言删除成功",
+      "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-payStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-payStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-payStatus"
+      ]
     },
     {
-      "id": "G03-SF0018", "sourceScenario": "SF0018", "caseId": "G03-C08", "chId": "CH09", "uploads": 3,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
-      "update": {"type": "F005", "bizType": 1, "status": 1, "batch": true, "expect": {"entryStatus": 1}},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
-      "jmxEvidence": "F005-6 批量更新状态 -> F004-7 多张异常断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "id": "G03-SF0018",
+      "sourceScenario": "SF0018",
+      "caseId": "G03-C08",
+      "chId": "CH09",
+      "uploads": 3,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 1,
+        "status": 1,
+        "batch": true,
+        "expect": {
+          "entryStatus": 1
+        }
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "entryStatus": 1
+        }
+      },
+      "jmxEvidence": "F005-6 批量更新状态 -> F004-7 多张异常断言删除失败",
+      "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-SF0001", "sourceScenario": "SF0001", "caseId": "G03-C01", "chId": "CH01", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
+      "id": "G03-SF0001",
+      "sourceScenario": "SF0001",
+      "caseId": "G03-C01",
+      "chId": "CH01",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
       "update": null,
-      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "entryStatus": 2}},
-      "jmxEvidence": "基础上传-删除场景；F004-1断言删除成功", "manualConfirmation": "源码现状+JMX断言；基础删除",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "entryStatus": 2
+        }
+      },
+      "jmxEvidence": "基础上传-删除场景；F004-1断言删除成功",
+      "manualConfirmation": "源码现状+JMX断言；基础删除",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-SF0002", "sourceScenario": "SF0002", "caseId": "G03-C01", "chId": "CH01", "uploads": 3,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "LOGICAL_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
+      "id": "G03-SF0002",
+      "sourceScenario": "SF0002",
+      "caseId": "G03-C01",
+      "chId": "CH01",
+      "uploads": 3,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
       "update": null,
-      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "entryStatus": 2}},
-      "jmxEvidence": "基础批量上传-批量删除；F004-2断言删除成功", "manualConfirmation": "源码现状+JMX断言；基础删除",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "entryStatus": 2
+        }
+      },
+      "jmxEvidence": "基础批量上传-批量删除；F004-2断言删除成功",
+      "manualConfirmation": "源码现状+JMX断言；基础删除",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-CH02", "sourceScenario": "CH02", "caseId": "G03-C11", "chId": "CH02", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "mockSetup": {"uploadType": 2},
-      "initialExpect": {"uploadType": 2, "entryStatus": 2},
+      "id": "G03-CH02",
+      "sourceScenario": "CH02",
+      "caseId": "G03-C11",
+      "chId": "CH02",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "mockSetup": {
+        "uploadType": 2
+      },
+      "initialExpect": {
+        "uploadType": 2,
+        "entryStatus": 2
+      },
       "update": null,
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：包含上传类型不匹配的凭证", "unchanged": {"isDeleted": 0, "uploadType": 2}},
-      "jmxEvidence": "现有JMX未覆盖上传方式不匹配删除；源码VOUCHER_DELETE_UPLOAD_TYPE_ERROR", "manualConfirmation": "源码现状+模拟前置造数；待真实环境验证",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-uploadType", "before-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-uploadType"]
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：包含上传类型不匹配的凭证",
+        "unchanged": {
+          "isDeleted": 0,
+          "uploadType": 2
+        }
+      },
+      "jmxEvidence": "现有JMX未覆盖上传方式不匹配删除；源码VOUCHER_DELETE_UPLOAD_TYPE_ERROR",
+      "manualConfirmation": "源码现状+模拟前置造数；待真实环境验证",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType"
+      ]
     },
     {
-      "id": "G03-CH03", "sourceScenario": "CH03", "caseId": "G03-C12", "chId": "CH03", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "mockSetup": {"agencyCode": "USCI-OTHER"},
-      "initialExpect": {"agencyCode": "USCI-OTHER", "uploadType": 22},
+      "id": "G03-CH03",
+      "sourceScenario": "CH03",
+      "caseId": "G03-C12",
+      "chId": "CH03",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "mockSetup": {
+        "orgId": "ORG-OTHER",
+        "agencyCode": "USCI-OTHER"
+      },
+      "initialExpect": {
+        "orgId": "ORG-OTHER",
+        "agencyCode": "USCI-OTHER",
+        "uploadType": 22
+      },
       "update": null,
-      "delete": {"allowed": false, "code": "6008", "message": "删除失败：凭证不存在或已删除", "unchanged": {"isDeleted": 0}, "postExpect": {"agencyCode": "USCI-OTHER"}},
-      "jmxEvidence": "现有JMX未覆盖异单位删除；源码getVoucherList按orgId过滤后全不可见返回6008", "manualConfirmation": "源码现状；6009分支在外部可见流程中未触达，列为覆盖缺口",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-agencyCode", "before-uploadType", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-agencyCode"]
+      "delete": {
+        "allowed": false,
+        "code": "6008",
+        "message": "删除失败：凭证不存在或已删除",
+        "unchanged": {
+          "isDeleted": 0
+        },
+        "postExpect": {
+          "orgId": "ORG-OTHER",
+          "agencyCode": "USCI-OTHER"
+        }
+      },
+      "jmxEvidence": "现有JMX未覆盖异单位删除；源码getVoucherList按orgId过滤后全不可见返回6008",
+      "manualConfirmation": "源码现状；6009分支另由G03-CH03-6009覆盖(同orgId/agencyCode不一致)",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-orgId",
+        "before-agencyCode",
+        "before-uploadType",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-orgId",
+        "afterDelete-agencyCode"
+      ]
     },
     {
-      "id": "G03-CH09", "sourceScenario": "CH09", "caseId": "G03-C18", "chId": "CH09", "uploads": 1,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "mockSetup": {"uploadType": 2, "initialState": {"entryStatus": 1, "useStatus": 1}},
-      "initialExpect": {"uploadType": 2, "entryStatus": 1, "useStatus": 1},
+      "id": "G03-CH09",
+      "sourceScenario": "CH09",
+      "caseId": "G03-C18",
+      "chId": "CH09",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "mockSetup": {
+        "uploadType": 2,
+        "initialState": {
+          "entryStatus": 1,
+          "useStatus": 1
+        }
+      },
+      "initialExpect": {
+        "uploadType": 2,
+        "entryStatus": 1,
+        "useStatus": 1
+      },
       "update": null,
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1, "useStatus": 1, "uploadType": 2}},
-      "jmxEvidence": "状态与渠道约束组合；源码单项循环先判状态再判上传类型", "manualConfirmation": "源码现状+模拟前置造数；状态优先于上传类型错误",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-uploadType", "before-entryStatus", "before-useStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus", "afterDelete-useStatus", "afterDelete-uploadType"]
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "entryStatus": 1,
+          "useStatus": 1,
+          "uploadType": 2
+        }
+      },
+      "jmxEvidence": "状态与渠道约束组合；源码单项循环先判状态再判上传类型",
+      "manualConfirmation": "源码现状+模拟前置造数；状态优先于上传类型错误",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-useStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus",
+        "afterDelete-useStatus",
+        "afterDelete-uploadType"
+      ]
     },
     {
-      "id": "G03-CH10", "sourceScenario": "CH10", "caseId": "G03-C19", "chId": "CH10", "uploads": 2,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "mockSetup": {"uploadTypes": [22, 2]},
-      "initialExpect": {"uploadType": [22, 2], "entryStatus": 2},
+      "id": "G03-CH10",
+      "sourceScenario": "CH10",
+      "caseId": "G03-C19",
+      "chId": "CH10",
+      "uploads": 2,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "mockSetup": {
+        "uploadTypes": [
+          22,
+          2
+        ]
+      },
+      "initialExpect": {
+        "uploadType": [
+          22,
+          2
+        ],
+        "entryStatus": 2
+      },
       "update": null,
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：包含上传类型不匹配的凭证", "unchanged": {"isDeleted": 0, "uploadType": [22, 2], "entryStatus": 2}},
-      "jmxEvidence": "同批不同来源凭证；源码逐项校验全部通过后才更新", "manualConfirmation": "源码现状+模拟前置造数；整批校验无部分删除",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-uploadType", "before-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-uploadType", "afterDelete-entryStatus"]
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：包含上传类型不匹配的凭证",
+        "unchanged": {
+          "isDeleted": 0,
+          "uploadType": [
+            22,
+            2
+          ],
+          "entryStatus": 2
+        }
+      },
+      "jmxEvidence": "同批不同来源凭证；源码逐项校验全部通过后才更新",
+      "manualConfirmation": "源码现状+模拟前置造数；整批校验无部分删除",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-entryStatus"
+      ]
     },
     {
-      "id": "G03-CH11", "sourceScenario": "CH11", "caseId": "G03-C20", "chId": "CH11", "uploads": 2,
-      "channel": "EXTERNAL_NON_COLLECT", "uploadType": 22, "deleteBehavior": "REJECT_DELETE", "externalReachable": true,
-      "initialExpect": {"entryStatus": 2},
-      "update": {"type": "F005", "bizType": 1, "status": 1, "targets": [2], "expect": {"entryStatus": [2, 1]}},
-      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": [2, 1]}},
-      "jmxEvidence": "同批混合可删与已入账凭证；源码校验循环位于写操作前", "manualConfirmation": "源码现状；整批拒绝，无部分删除",
-      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "update-status-http", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "delete-status", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+      "id": "G03-CH11",
+      "sourceScenario": "CH11",
+      "caseId": "G03-C20",
+      "chId": "CH11",
+      "uploads": 2,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "initialExpect": {
+        "entryStatus": 2
+      },
+      "update": {
+        "type": "F005",
+        "bizType": 1,
+        "status": 1,
+        "targets": [
+          2
+        ],
+        "expect": {
+          "entryStatus": [
+            2,
+            1
+          ]
+        }
+      },
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：凭证状态为已使用无法删除",
+        "unchanged": {
+          "isDeleted": 0,
+          "entryStatus": [
+            2,
+            1
+          ]
+        }
+      },
+      "jmxEvidence": "同批混合可删与已入账凭证；源码校验循环位于写操作前",
+      "manualConfirmation": "源码现状；整批拒绝，无部分删除",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-entryStatus",
+        "update-status-http",
+        "update-code",
+        "update-text",
+        "afterUpdate-isDeleted",
+        "afterUpdate-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-entryStatus"
+      ]
+    },
+    {
+      "id": "G03-CH03-6009",
+      "sourceScenario": "CH03",
+      "caseId": "G03-C21",
+      "chId": "CH03",
+      "uploads": 1,
+      "channel": "EXTERNAL_NON_COLLECT",
+      "uploadType": 22,
+      "deleteBehavior": "REJECT_DELETE",
+      "externalReachable": true,
+      "mockSetup": {
+        "agencyCode": "USCI-OTHER"
+      },
+      "initialExpect": {
+        "agencyCode": "USCI-OTHER",
+        "uploadType": 22,
+        "entryStatus": 2
+      },
+      "update": null,
+      "delete": {
+        "allowed": false,
+        "code": "6009",
+        "message": "删除失败：单位统一社会信用代码不匹配",
+        "unchanged": {
+          "isDeleted": 0,
+          "uploadType": 22
+        },
+        "postExpect": {
+          "agencyCode": "USCI-OTHER"
+        }
+      },
+      "jmxEvidence": "现有JMX未覆盖机构编码不匹配删除；源码deleteEvoucherByVouIds L659 agencyCode校验",
+      "manualConfirmation": "源码现状+模拟前置造数(同orgId但agencyCode不同)",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-agencyCode",
+        "before-uploadType",
+        "before-entryStatus",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-agencyCode"
+      ]
+    },
+    {
+      "id": "G03-CH04",
+      "sourceScenario": "CH04",
+      "caseId": "G03-C13",
+      "chId": "CH04",
+      "uploads": 1,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "mockSetup": {
+        "platformType": 3,
+        "uploadType": 23,
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT"
+      },
+      "initialExpect": {
+        "uploadType": 23,
+        "entryStatus": 2,
+        "userId": "user-1",
+        "userName": "synthetic-user"
+      },
+      "update": null,
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "uploadType": 23,
+          "entryStatus": 2
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端；源码deleteEvoucherCollect同uploadType分支",
+      "manualConfirmation": "源码现状+模拟采集上下文注入；外部入口不可达",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-entryStatus"
+      ]
+    },
+    {
+      "id": "G03-CH05",
+      "sourceScenario": "CH05",
+      "caseId": "G03-C14",
+      "chId": "CH05",
+      "uploads": 1,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "mockSetup": {
+        "platformType": 3,
+        "uploadType": 3,
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT"
+      },
+      "initialExpect": {
+        "uploadType": 3,
+        "entryStatus": 2,
+        "userId": "user-1",
+        "userName": "synthetic-user"
+      },
+      "update": null,
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 1,
+          "uploadType": 3,
+          "entryStatus": 2,
+          "userId": "user-1"
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端；源码deleteEvoucherCollect不同uploadType+MAIL(3)分支",
+      "manualConfirmation": "源码现状+模拟采集上下文注入；外部入口不可达",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-entryStatus",
+        "afterDelete-userId"
+      ]
+    },
+    {
+      "id": "G03-CH06",
+      "sourceScenario": "CH06",
+      "caseId": "G03-C15",
+      "chId": "CH06",
+      "uploads": 1,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "UNLINK_PERSONAL_FOLDER",
+      "mockSetup": {
+        "platformType": 3,
+        "uploadType": 1,
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT"
+      },
+      "initialExpect": {
+        "uploadType": 1,
+        "entryStatus": 2,
+        "userId": "user-1",
+        "userName": "synthetic-user"
+      },
+      "update": null,
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": 0,
+          "uploadType": 1,
+          "entryStatus": 2,
+          "userId": null,
+          "userName": null
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端；源码deleteEvoucherCollect不同uploadType+DIRECT(1)分支",
+      "manualConfirmation": "源码现状+模拟采集上下文注入；解除关联不等于删除",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-entryStatus",
+        "afterDelete-userId",
+        "afterDelete-userName"
+      ]
+    },
+    {
+      "id": "G03-CH07",
+      "sourceScenario": "CH07",
+      "caseId": "G03-C16",
+      "chId": "CH07",
+      "uploads": 1,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "REJECT_DELETE",
+      "mockSetup": {
+        "platformType": 3,
+        "uploadType": 2,
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT"
+      },
+      "initialExpect": {
+        "uploadType": 2,
+        "entryStatus": 2,
+        "userId": "user-1",
+        "userName": "synthetic-user"
+      },
+      "update": null,
+      "delete": {
+        "allowed": false,
+        "code": "6010",
+        "message": "删除失败：包含上传类型不匹配的凭证",
+        "unchanged": {
+          "isDeleted": 0,
+          "uploadType": 2
+        },
+        "postExpect": {
+          "userId": "user-1",
+          "userName": "synthetic-user"
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端；源码deleteEvoucherCollect不支持来源else抛6010",
+      "manualConfirmation": "源码现状+模拟采集上下文注入",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-userId",
+        "afterDelete-userName"
+      ]
+    },
+    {
+      "id": "G03-CH08",
+      "sourceScenario": "CH08",
+      "caseId": "G03-C17",
+      "chId": "CH08",
+      "uploads": 1,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "REJECT_DELETE",
+      "mockSetup": {
+        "platformType": 3,
+        "uploadType": 3,
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT",
+        "agencyCode": "USCI-OTHER"
+      },
+      "initialExpect": {
+        "uploadType": 3,
+        "agencyCode": "USCI-OTHER",
+        "entryStatus": 2,
+        "userId": "user-1",
+        "userName": "synthetic-user"
+      },
+      "update": null,
+      "delete": {
+        "allowed": false,
+        "code": "6009",
+        "message": "删除失败：单位统一社会信用代码不匹配",
+        "unchanged": {
+          "isDeleted": 0,
+          "uploadType": 3
+        },
+        "postExpect": {
+          "agencyCode": "USCI-OTHER",
+          "userId": "user-1",
+          "userName": "synthetic-user"
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端；源码deleteEvoucherCollect不同上传分支L702单位校验",
+      "manualConfirmation": "源码现状+模拟采集上下文注入；同orgId但agencyCode不一致以触达L702",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-agencyCode",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-agencyCode",
+        "afterDelete-userId",
+        "afterDelete-userName"
+      ]
+    },
+    {
+      "id": "G03-COLLECT-MIXED",
+      "sourceScenario": "CH05+CH06",
+      "caseId": "G03-C22",
+      "chId": "CH05",
+      "uploads": 2,
+      "channel": "COLLECT",
+      "externalReachable": false,
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION",
+      "uploadType": 23,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "resultBehaviors": [
+        "LOGICAL_DELETE",
+        "UNLINK_PERSONAL_FOLDER"
+      ],
+      "mockSetup": {
+        "platformType": 3,
+        "uploadTypes": [
+          3,
+          1
+        ],
+        "callerUploadType": 23,
+        "callerAgency": "USCI-EXT",
+        "callerOrgId": "ORG-EXT"
+      },
+      "initialExpect": {
+        "uploadType": [
+          3,
+          1
+        ],
+        "entryStatus": 2,
+        "userId": [
+          "user-1",
+          "user-1"
+        ],
+        "userName": [
+          "synthetic-user",
+          "synthetic-user"
+        ]
+      },
+      "update": null,
+      "delete": {
+        "allowed": true,
+        "code": "0000",
+        "message": "删除成功",
+        "changed": {
+          "isDeleted": [
+            1,
+            0
+          ],
+          "uploadType": [
+            3,
+            1
+          ],
+          "entryStatus": 2,
+          "userId": [
+            "user-1",
+            null
+          ],
+          "userName": [
+            "synthetic-user",
+            null
+          ]
+        }
+      },
+      "jmxEvidence": "外部JMX不覆盖采集端混合批次；源码deleteEvoucherCollect同时划分mailList/directList",
+      "manualConfirmation": "源码现状+模拟采集上下文注入；按业务ID逐张核对",
+      "requiredAssertions": [
+        "upload-status",
+        "upload-code",
+        "upload-count",
+        "before-isDeleted",
+        "before-uploadType",
+        "before-entryStatus",
+        "before-userId",
+        "before-userName",
+        "delete-status",
+        "delete-code",
+        "delete-text",
+        "afterDelete-isDeleted",
+        "afterDelete-uploadType",
+        "afterDelete-entryStatus",
+        "afterDelete-userId",
+        "afterDelete-userName"
+      ]
     }
   ],
   "channelScenarios": [
     {
-      "id": "CH01", "title": "非采集端同上传方式/本单位/状态可删", "externalReachable": true,
-      "deleteBehavior": "LOGICAL_DELETE", "executableCases": ["G03-SF0001", "G03-SF0002"],
+      "id": "CH01",
+      "title": "非采集端同上传方式/本单位/状态可删",
+      "externalReachable": true,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "executableCases": [
+        "G03-SF0001",
+        "G03-SF0002"
+      ],
       "sourceBasis": "deleteEvoucher -> deleteEvoucherByVouIds:648; state!=1, uploadType equal, agencyCode equal -> isDeleted=YES/updateTime/deleteDetail",
-      "coverageGap": null
+      "coverageGap": null,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "id": "CH02", "title": "非采集端不同上传方式拒绝", "externalReachable": true,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": ["G03-CH02"],
+      "id": "CH02",
+      "title": "非采集端不同上传方式拒绝",
+      "externalReachable": true,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH02"
+      ],
       "sourceBasis": "deleteEvoucherByVouIds L657 uploadType mismatch -> 6010 VOUCHER_DELETE_UPLOAD_TYPE_ERROR before update",
-      "coverageGap": null
+      "coverageGap": null,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "id": "CH03", "title": "非采集端单位不匹配", "externalReachable": true,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": ["G03-CH03"],
-      "sourceBasis": "getVoucherList filters orgId from usicCode; all invisible -> 6008 VOUCHER_DELETE_NOTFOUND_ERROR; deleteEvoucherByVouIds L659 agencyCode check -> 6009 only if visible item reaches it",
-      "coverageGap": "6009 VOUCHER_DELETE_USCICODE_ERROR not reached from external visible flow (org filter runs first); source-only branch retained in decision table"
+      "id": "CH03",
+      "title": "非采集端单位不匹配",
+      "externalReachable": true,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH03",
+        "G03-CH03-6009"
+      ],
+      "sourceBasis": "getVoucherList filters orgId from usicCode; different orgId -> invisible -> 6008 (G03-CH03); same orgId but agencyCode mismatch -> deleteEvoucherByVouIds L659 -> 6009 (G03-CH03-6009)",
+      "coverageGap": null,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "id": "CH04", "title": "采集端相同上传方式逻辑删除", "externalReachable": false,
-      "deleteBehavior": "LOGICAL_DELETE", "executableCases": [],
+      "id": "CH04",
+      "title": "采集端相同上传方式逻辑删除",
+      "externalReachable": false,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "executableCases": [
+        "G03-CH04"
+      ],
       "sourceBasis": "deleteEvoucher -> deleteEvoucherCollect L675; uploadType equal -> mailList -> isDeleted=YES/updateTime/deleteDetail; same-upload branch has no org check inside it",
-      "coverageGap": "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: externalAuth does not set platformType to PT_EVCSP_COLLECT; requires internal/collect entry confirmation"
+      "coverageGap": "EXTERNAL_ENTRY_NOT_REACHABLE: simulated via COLLECT_CONTEXT_INJECTION at /__g03_sim__/collect only; current /api/external does not reach deleteEvoucherCollect",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "id": "CH05", "title": "采集端不同上传方式-邮箱来源逻辑删除", "externalReachable": false,
-      "deleteBehavior": "LOGICAL_DELETE", "executableCases": [],
+      "id": "CH05",
+      "title": "采集端不同上传方式-邮箱来源逻辑删除",
+      "externalReachable": false,
+      "deleteBehavior": "LOGICAL_DELETE",
+      "executableCases": [
+        "G03-CH05",
+        "G03-COLLECT-MIXED"
+      ],
       "sourceBasis": "deleteEvoucherCollect L690 uploadType differs + UploadTypeEnum.isMAIL(voucher.uploadType=3) -> mailList; org check in different-upload branch L702 -> isDeleted=YES/deleteDetail for mail items",
-      "coverageGap": "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: no current external entry reaches deleteEvoucherCollect"
+      "coverageGap": "EXTERNAL_ENTRY_NOT_REACHABLE: simulated via COLLECT_CONTEXT_INJECTION at /__g03_sim__/collect only; current /api/external does not reach deleteEvoucherCollect",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "id": "CH06", "title": "采集端不同上传方式-直连来源解除个人票夹关系", "externalReachable": false,
-      "deleteBehavior": "UNLINK_PERSONAL_FOLDER", "executableCases": [],
+      "id": "CH06",
+      "title": "采集端不同上传方式-直连来源解除个人票夹关系",
+      "externalReachable": false,
+      "deleteBehavior": "UNLINK_PERSONAL_FOLDER",
+      "executableCases": [
+        "G03-CH06",
+        "G03-COLLECT-MIXED"
+      ],
       "sourceBasis": "deleteEvoucherCollect L693 uploadType differs + UploadTypeEnum.DIRECT(1) -> directList; org check L702; directList update userId=null,userName=null,updateTime; isDeleted NOT set, no deleteDetail",
-      "coverageGap": "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: no current external entry reaches deleteEvoucherCollect"
+      "coverageGap": "EXTERNAL_ENTRY_NOT_REACHABLE: simulated via COLLECT_CONTEXT_INJECTION at /__g03_sim__/collect only; current /api/external does not reach deleteEvoucherCollect",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "id": "CH07", "title": "采集端不支持来源拒绝", "externalReachable": false,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": [],
+      "id": "CH07",
+      "title": "采集端不支持来源拒绝",
+      "externalReachable": false,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH07"
+      ],
       "sourceBasis": "deleteEvoucherCollect L696 uploadType differs and neither MAIL nor DIRECT -> 6010 VOUCHER_DELETE_UPLOAD_TYPE_ERROR before any write",
-      "coverageGap": "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: no current external entry reaches deleteEvoucherCollect"
+      "coverageGap": "EXTERNAL_ENTRY_NOT_REACHABLE: simulated via COLLECT_CONTEXT_INJECTION at /__g03_sim__/collect only; current /api/external does not reach deleteEvoucherCollect",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "id": "CH08", "title": "采集端不同上传方式且单位不匹配拒绝", "externalReachable": false,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": [],
+      "id": "CH08",
+      "title": "采集端不同上传方式且单位不匹配拒绝",
+      "externalReachable": false,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH08"
+      ],
       "sourceBasis": "deleteEvoucherCollect L702 org check only inside different-upload branch -> 6009 VOUCHER_DELETE_USCICODE_ERROR; validation loop before writes",
-      "coverageGap": "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: org check position differs by branch; do not unify with non-collect check; requires collect entry confirmation"
+      "coverageGap": "EXTERNAL_ENTRY_NOT_REACHABLE: simulated via COLLECT_CONTEXT_INJECTION at /__g03_sim__/collect only; current /api/external does not reach deleteEvoucherCollect; same orgId+agencyCode mismatch exercises L702",
+      "simulationReachable": true,
+      "simulationMode": "COLLECT_CONTEXT_INJECTION"
     },
     {
-      "id": "CH09", "title": "已入账/已报销/已归档状态与渠道约束组合", "externalReachable": true,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": ["G03-SF0013", "G03-SF0013-F006", "G03-SF0014", "G03-SF0015", "G03-SF0016", "G03-SF0017", "G03-SF0018", "G03-CH09"],
+      "id": "CH09",
+      "title": "已入账/已报销/已归档状态与渠道约束组合",
+      "externalReachable": true,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-SF0013",
+        "G03-SF0013-F006",
+        "G03-SF0014",
+        "G03-SF0015",
+        "G03-SF0016",
+        "G03-SF0017",
+        "G03-SF0018",
+        "G03-CH09"
+      ],
       "sourceBasis": "state check useStatus=1/entryStatus=1/archivedStatus=1 -> 6010 VOUCHER_DELETE_ERROR_USED; non-collect loop checks state before uploadType; SF0016/17 verTruthStatus/payStatus not delete blockers",
-      "coverageGap": null
+      "coverageGap": null,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "id": "CH10", "title": "同一批次不同凭证来源", "externalReachable": true,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": ["G03-CH10"],
+      "id": "CH10",
+      "title": "同一批次不同凭证来源",
+      "externalReachable": true,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH10"
+      ],
       "sourceBasis": "deleteEvoucherByVouIds loop validates every item (state, uploadType, agencyCode) before update; mixed source batch with uploadType mismatch -> 6010 whole batch, no partial update",
-      "coverageGap": null
+      "coverageGap": null,
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     },
     {
-      "id": "CH11", "title": "同一批次混合可删/不可删", "externalReachable": true,
-      "deleteBehavior": "REJECT_DELETE", "executableCases": ["G03-CH11"],
+      "id": "CH11",
+      "title": "同一批次混合可删/不可删",
+      "externalReachable": true,
+      "deleteBehavior": "REJECT_DELETE",
+      "executableCases": [
+        "G03-CH11"
+      ],
       "sourceBasis": "deleteEvoucherByVouIds validation loop before voucherInfoService.update; one blocked voucher rejects whole batch; isDeleted stays 0 for all",
-      "coverageGap": "Collect branch mixed direct+mail batch behavior source-only (deleteEvoucherCollect may split lists only after full validation); not externally fabricated"
+      "coverageGap": "Collect branch mixed direct+mail batch behavior source-only (deleteEvoucherCollect may split lists only after full validation); not externally fabricated",
+      "simulationReachable": true,
+      "simulationMode": "EXTERNAL_PATH"
     }
   ]
 }

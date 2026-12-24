@@ -25,7 +25,7 @@ class BusinessAssetTests(unittest.TestCase):
         self.assertEqual([], errors)
         self.assertEqual(33, summary["interfaces"])
         self.assertEqual(22, summary["scenarios"])
-        self.assertEqual(91, summary["rules"])
+        self.assertEqual(92, summary["rules"])
         self.assertEqual(11, summary["gates"])
         self.assertEqual(46, summary["confirmations"]["CONFIRMED"])
 

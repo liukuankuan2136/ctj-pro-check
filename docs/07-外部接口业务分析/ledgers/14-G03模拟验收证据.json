@@ -1,8 +1,8 @@
 {
-  "runId": "0db02399-0926-4532-a429-364e5ff459d8",
+  "runId": "d90fa117-f8c3-46f9-a040-7e70d4e3e8c6",
   "gateId": "G03",
   "gateName": "票据渠道删除与状态约束门禁",
-  "generatedAt": "2026-12-24T06:56:02.815160+00:00",
+  "generatedAt": "2026-12-24T07:19:25.390979+00:00",
   "evidenceKind": "SIMULATED_MOCK",
   "environment": "isolated-mock (MockEvcsp + in-memory readback; not a real product/db)",
   "productVersion": "mock-source-model-f443a262",
@@ -22,6 +22,10 @@
     "STATE-007": {
       "confirmation": "CONFIRMED",
       "version": "draft-2026-12-24"
+    },
+    "STATE-008": {
+      "confirmation": "CANDIDATE",
+      "version": "draft-2026-12-24"
     }
   },
   "scenarioIds": [
@@ -38,13 +42,49 @@
     "G03-CH03",
     "G03-CH09",
     "G03-CH10",
-    "G03-CH11"
+    "G03-CH11",
+    "G03-CH03-6009",
+    "G03-CH04",
+    "G03-CH05",
+    "G03-CH06",
+    "G03-CH07",
+    "G03-CH08",
+    "G03-COLLECT-MIXED"
   ],
-  "requirementsSha256": "eafb26b657a939aed19aa2e1353b542bf6e3cc96dd3359684ecc80ffa15df982",
+  "requirementsSha256": "9c0640d8338f4c7aa25684ee0bcf5d60e4a7bff84b4cb83d040ef2529d84db49",
   "status": "PASS",
+  "channelSimulation": {
+    "externalNonCollectCases": [
+      "G03-SF0013",
+      "G03-SF0013-F006",
+      "G03-SF0014",
+      "G03-SF0015",
+      "G03-SF0016",
+      "G03-SF0017",
+      "G03-SF0018",
+      "G03-SF0001",
+      "G03-SF0002",
+      "G03-CH02",
+      "G03-CH03",
+      "G03-CH09",
+      "G03-CH10",
+      "G03-CH11",
+      "G03-CH03-6009"
+    ],
+    "collectContextInjectionCases": [
+      "G03-CH04",
+      "G03-CH05",
+      "G03-CH06",
+      "G03-CH07",
+      "G03-CH08",
+      "G03-COLLECT-MIXED"
+    ],
+    "collectSimulationBasePath": "/__g03_sim__/collect",
+    "collectExternalEntryReachable": false
+  },
   "gaps": [
     "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
-    "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: CH04-CH08 source-only (externalAuth does not set collect platformType); no fabricated external scenario",
+    "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE: CH04-CH08 and collect mixed run through __g03_sim__/collect context injection only; current /api/external entry does not reach deleteEvoucherCollect and this is not real external-path evidence",
     "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
     "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
     "ENTRY-002 target behavior (G03-C10) not yet automated in this suite"
@@ -73,7 +113,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "65f59cf3ceb9acfe150db06bdfe46250f3566a851a404f2cc79658d4958769e2",
+          "readbackSha256": "1890d5967e3da1be281c08c0fd6a073173cefc87c60a57eed6fe3d92f1294c33",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -85,6 +125,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -138,7 +179,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "6530ca66a5704702d72719a3e7fd2cd227eabd606b794c62ea6068fe0728b23a",
+          "readbackSha256": "34934cff37b9422a53777f064aa9fade70057c3ebb260e5ab1f35c65e35a6f7a",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -150,6 +191,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -203,7 +245,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "6530ca66a5704702d72719a3e7fd2cd227eabd606b794c62ea6068fe0728b23a",
+          "readbackSha256": "34934cff37b9422a53777f064aa9fade70057c3ebb260e5ab1f35c65e35a6f7a",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -215,6 +257,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -279,7 +322,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "d22168e3a6b22889d2b25beb8c89217fb8be7a5e1ddf68888661d2f9f1f88b69",
+          "readbackSha256": "5ddc3d958f87db50eabc1afe459f790c2766eee4b1dbcd2285ddaa0d9545bd77",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -291,6 +334,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -344,7 +388,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "7f13f659cf31c7793951aa0d56df5735f9c1022e6ea2bb3d90d4c756c4e453ba",
+          "readbackSha256": "149cf31ab67abc36146a2ccf067918651ed1d836b226b8e03aca3d99530029cd",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -356,6 +400,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -450,7 +495,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "7f13f659cf31c7793951aa0d56df5735f9c1022e6ea2bb3d90d4c756c4e453ba",
+          "readbackSha256": "149cf31ab67abc36146a2ccf067918651ed1d836b226b8e03aca3d99530029cd",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -462,6 +507,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -526,7 +572,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "d2b22b4ee203117d665072789fa548f467b91693198ef503cee71bc7810c1c2a",
+          "readbackSha256": "1f46f3c3ad520091cf3811406ece20b48941254dfbbcdad7520ceb3b94f45a30",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -538,6 +584,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -591,7 +638,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "50dc838530cb67d5d802ab501a0a6f5b48c367f852b1ebc12909a71d8c971084",
+          "readbackSha256": "b77bfd54b3e4980768807d46d10722756dd02f9fa50104e78bf846a9a988724d",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -603,6 +650,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -656,7 +704,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "50dc838530cb67d5d802ab501a0a6f5b48c367f852b1ebc12909a71d8c971084",
+          "readbackSha256": "b77bfd54b3e4980768807d46d10722756dd02f9fa50104e78bf846a9a988724d",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -668,6 +716,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -732,7 +781,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "b14f0cd3814ffd60f543e82926a066a090dfaebae33e880232ccb2659aacf3f5",
+          "readbackSha256": "610d38389a1aeb589df30006ba2ef9a6e2f41c9a5fe9402d85bad1a9b7cf369b",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -744,6 +793,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -797,7 +847,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "9a977c729e442d7a71f32b9747a041163f65d6756500d9a4c5764c3602e953b6",
+          "readbackSha256": "1635a9a149b3da3b8b6d8a911f20ec7ae9259cbb1d9bd77fdc53404bf6eff204",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -809,6 +859,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -862,7 +913,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "9a977c729e442d7a71f32b9747a041163f65d6756500d9a4c5764c3602e953b6",
+          "readbackSha256": "1635a9a149b3da3b8b6d8a911f20ec7ae9259cbb1d9bd77fdc53404bf6eff204",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -874,6 +925,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -938,7 +990,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "26c2b4b0f83f3631b99f772537d152081f9c61b4a3dd9c256e131d078687a5a8",
+          "readbackSha256": "9f1d9c8193f783283a7a34a5f1a707789f0bb2cebc5a06d771dbd14e32cc8f7a",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -950,6 +1002,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1003,7 +1056,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "5fd4f8ddd781557db0b40979dcc39c6b80591641174ddff82d2c894e1c8fd2d3",
+          "readbackSha256": "cfe91b4ebb6ab5121884976c1a61c444641d1e621163d653bbed7c717eceb5e6",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -1015,6 +1068,7 @@
               "verTruthStatus": 1,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1068,7 +1122,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "280d250334b354b03a734337426683888ac3fc1f9972eb07714d165b243c54ca",
+          "readbackSha256": "82c2e091410a25b213e3c541d49b677b016a3549e481fc8ced419701ae66efd4",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -1080,6 +1134,7 @@
               "verTruthStatus": 1,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1144,7 +1199,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "4ecb369b73e79b131962c98bc783147d5feaec16861bb86b53518350e656a02a",
+          "readbackSha256": "5a1f0f4192074bf71c23428691b1af7cfe21a752470a8832b305d87bbadde42c",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -1156,6 +1211,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1209,7 +1265,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "4f53f4119fb5c0dfc7c8254fa3a751045dcb685f33dd24b200dac4bf6cbce90e",
+          "readbackSha256": "bc7ed14f9b33b620919dc6786a7b7188084502d365be5cfb1755ecc791db0dbe",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -1221,6 +1277,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1274,7 +1331,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "f0ac4714ed4df56353d3433b9b9c2294a003e57b2cd49686220bac33eb0cbfd6",
+          "readbackSha256": "07b165cf56aa01b256f42b6f3d362c30fb12a169d122dd4c716610cb65465b63",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -1286,6 +1343,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1380,7 +1438,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 3,
-          "readbackSha256": "2875b8a0d5fd9c7ca4892e181fdc4714f383582911e12cf77c17cc23aebaf3c0",
+          "readbackSha256": "54817080b6ad065617e32d76e19beccdd4b9b3f3d70e0d2cc3c14a8d35dd99f9",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -1392,6 +1450,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1405,6 +1464,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1418,6 +1478,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1485,7 +1546,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 3,
-          "readbackSha256": "0dae1fa5727fedcfe90bf1a47047522b3acf9879f09d7020feb1b8449bf5e146",
+          "readbackSha256": "523a1f8206be986fd6f053612c5996fdc33bf3b069154a71ccc158aed68632f7",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -1497,6 +1558,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1510,6 +1572,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1523,6 +1586,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1590,7 +1654,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 3,
-          "readbackSha256": "0dae1fa5727fedcfe90bf1a47047522b3acf9879f09d7020feb1b8449bf5e146",
+          "readbackSha256": "523a1f8206be986fd6f053612c5996fdc33bf3b069154a71ccc158aed68632f7",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -1602,6 +1666,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1615,6 +1680,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1628,6 +1694,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1708,7 +1775,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "e03bd01a51aff4a61f394637096778994e048cc1a39fc30d3a80787fc5e04b22",
+          "readbackSha256": "b6d8825c2de4185e806e5922a1af3c415217cc15d8e083161d31a38d5181ee14",
           "readbackData": [
             {
               "vouId": "V0010",
@@ -1720,6 +1787,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1773,7 +1841,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "185a0b45fbe559a9150320fe7d6a0a495519c01bcebadec8239acec3178825e9",
+          "readbackSha256": "7e35b77f99c53437ccaaedeb7541e299ac871ae4c52a2261bc072fe0ceb59c24",
           "readbackData": [
             {
               "vouId": "V0010",
@@ -1785,6 +1853,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1879,7 +1948,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 3,
-          "readbackSha256": "dd082ddc6c5a328b3368d76008db4709c560edd42309b9b6c2917b7d1c548602",
+          "readbackSha256": "0a3062d829655dc919e782ca008835f992613aed5fbcbcca5bc779b3e6ce3e3c",
           "readbackData": [
             {
               "vouId": "V0011",
@@ -1891,6 +1960,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1904,6 +1974,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -1917,6 +1988,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -1984,7 +2056,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 3,
-          "readbackSha256": "57be466e5cc9c443d116997451f58892461933300b35999ce3715e493bf72ffe",
+          "readbackSha256": "366d2f44df040267d1b28c04586e0f4ae4e65f858fe7e8450a06b26a4f2345ef",
           "readbackData": [
             {
               "vouId": "V0011",
@@ -1996,6 +2068,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2009,6 +2082,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2022,6 +2096,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2102,7 +2177,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "dcd38acc0109a7db8c922ce884f115be13c7691f21c47ae3a7dd239f32ed0a1b",
+          "readbackSha256": "9d9100473574b47a2609e90550b4f36f4f3603f29652b8ac3703bea02a244397",
           "readbackData": [
             {
               "vouId": "V0014",
@@ -2114,6 +2189,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2167,7 +2243,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "dcd38acc0109a7db8c922ce884f115be13c7691f21c47ae3a7dd239f32ed0a1b",
+          "readbackSha256": "9d9100473574b47a2609e90550b4f36f4f3603f29652b8ac3703bea02a244397",
           "readbackData": [
             {
               "vouId": "V0014",
@@ -2179,6 +2255,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2243,7 +2320,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "6b2b29ff0db30afaea9b9e427d2061a9ee36cc5ab5b5f59ebc6cce178df15093",
+          "readbackSha256": "5b6c1429d6e435eae5e511a089767f9db61d9e14d8c83fdbcaf165b3115cf8d3",
           "readbackData": [
             {
               "vouId": "V0015",
@@ -2255,11 +2332,12 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-OTHER",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
           ],
-          "byIdAssertions": 3,
+          "byIdAssertions": 4,
           "readbackIdentity": {
             "mode": "id_set",
             "field": "vouId",
@@ -2308,7 +2386,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "6b2b29ff0db30afaea9b9e427d2061a9ee36cc5ab5b5f59ebc6cce178df15093",
+          "readbackSha256": "5b6c1429d6e435eae5e511a089767f9db61d9e14d8c83fdbcaf165b3115cf8d3",
           "readbackData": [
             {
               "vouId": "V0015",
@@ -2320,11 +2398,12 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-OTHER",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
           ],
-          "byIdAssertions": 2,
+          "byIdAssertions": 3,
           "readbackIdentity": {
             "mode": "id_set",
             "field": "vouId",
@@ -2384,7 +2463,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "52e2c5c8568decbd31bd9954214d7034560d3b4b379bbadfb7690dbdc2f9e10f",
+          "readbackSha256": "7d4e38bb8ad2b97dfb5e68872006f178ee0c222a5072ba4b09a94c5134ac212b",
           "readbackData": [
             {
               "vouId": "V0016",
@@ -2396,6 +2475,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2449,7 +2529,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 1,
-          "readbackSha256": "52e2c5c8568decbd31bd9954214d7034560d3b4b379bbadfb7690dbdc2f9e10f",
+          "readbackSha256": "7d4e38bb8ad2b97dfb5e68872006f178ee0c222a5072ba4b09a94c5134ac212b",
           "readbackData": [
             {
               "vouId": "V0016",
@@ -2461,6 +2541,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2540,7 +2621,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 2,
-          "readbackSha256": "e74e56bc57de582562ed08cf274d6e9f8e16e8cbda8df91df05a8fc335f263da",
+          "readbackSha256": "dbf1cda09f1bbfe957b675b1be3f2f28384d5fc498e4ee89f22afbb007da5631",
           "readbackData": [
             {
               "vouId": "V0017",
@@ -2552,6 +2633,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2565,6 +2647,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2625,7 +2708,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 2,
-          "readbackSha256": "e74e56bc57de582562ed08cf274d6e9f8e16e8cbda8df91df05a8fc335f263da",
+          "readbackSha256": "dbf1cda09f1bbfe957b675b1be3f2f28384d5fc498e4ee89f22afbb007da5631",
           "readbackData": [
             {
               "vouId": "V0017",
@@ -2637,6 +2720,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2650,6 +2734,7 @@
               "verTruthStatus": 2,
               "uploadType": 2,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2737,7 +2822,7 @@
           "id": "snapshot-before",
           "role": "readback",
           "readbackRows": 2,
-          "readbackSha256": "a4f2409f051d240ca14729e67399c6d27228906e670402dd32d79c02447a7b4f",
+          "readbackSha256": "712d4fd61b63c3f0e549261e1ccfc9037cb3d2946b24beaae50fac05b6adba4b",
           "readbackData": [
             {
               "vouId": "V0019",
@@ -2749,6 +2834,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2762,6 +2848,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2822,7 +2909,7 @@
           "id": "snapshot-after-update",
           "role": "readback",
           "readbackRows": 2,
-          "readbackSha256": "cc569b34bf6d67ef1b18ec457d259dc79ca6064487e1c3e18f5a3e4eff52c550",
+          "readbackSha256": "0708cc65e407df5295ea58c2fedc8a9a0dd79124d156383d9952d036ae582de9",
           "readbackData": [
             {
               "vouId": "V0019",
@@ -2834,6 +2921,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2847,6 +2935,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2907,7 +2996,7 @@
           "id": "snapshot-after-delete",
           "role": "readback",
           "readbackRows": 2,
-          "readbackSha256": "cc569b34bf6d67ef1b18ec457d259dc79ca6064487e1c3e18f5a3e4eff52c550",
+          "readbackSha256": "0708cc65e407df5295ea58c2fedc8a9a0dd79124d156383d9952d036ae582de9",
           "readbackData": [
             {
               "vouId": "V0019",
@@ -2919,6 +3008,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             },
@@ -2932,6 +3022,7 @@
               "verTruthStatus": 2,
               "uploadType": 22,
               "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
               "userId": "user-1",
               "userName": "synthetic-user"
             }
@@ -2980,6 +3071,1065 @@
       "context": {
         "vouId1": "V0019",
         "vouId2": "V0020"
+      }
+    },
+    {
+      "scenarioId": "G03-CH03-6009",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "b701ed24aa7835b1f353abc0f01375d7833afafb08ae174ebe280b3fcd6ccf8e",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "6d6ea7c7d030b428379e15968767fd06579eb4d5a8af6d642d89c898a514d9c1",
+          "readbackData": [
+            {
+              "vouId": "V0021",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0021"
+            ],
+            "actualIds": [
+              "V0021"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0021"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0021",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "662df54e2ce52ac129433c11c03f41cf804200215657e821585b6a0af8f849d0",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "83aec2277d68ffeae4205b4ab5b36c99b4f8d720178b2f168c85cf3cba6dd7a9",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "6d6ea7c7d030b428379e15968767fd06579eb4d5a8af6d642d89c898a514d9c1",
+          "readbackData": [
+            {
+              "vouId": "V0021",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 3,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0021"
+            ],
+            "actualIds": [
+              "V0021"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0021"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0021",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0021"
+      }
+    },
+    {
+      "scenarioId": "G03-CH04",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "a169981fe0ba8551b20372d9ac5efcdf59eccf1e232d0fdd6463ea5dcbd3e39f",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "c37aa94fc3de82de80c3cc64e4515273482ad4a0b60c2792ef0382168c2824ee",
+          "readbackData": [
+            {
+              "vouId": "V0022",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 23,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0022"
+            ],
+            "actualIds": [
+              "V0022"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0022"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0022",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "8b013fb1a2574414217d9705d4a6cc06576017cd61f9c4d0e1b7eae91900dfae",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "a9ae0f356a6244a5b0e411f56268b7f03c7ca2780e9f8d2544cb7add9fefb589",
+          "readbackData": [
+            {
+              "vouId": "V0022",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 23,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 3,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0022"
+            ],
+            "actualIds": [
+              "V0022"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0022"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0022",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0022"
+      }
+    },
+    {
+      "scenarioId": "G03-CH05",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "317763192965d9ee714b481366b16ae1b6cc93e92c519f360c1971fee39c68d6",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "0940c99c3777bc5b9be84987ad59c29655c3038d57aac9c7e6b7425ca9cd44b6",
+          "readbackData": [
+            {
+              "vouId": "V0023",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0023"
+            ],
+            "actualIds": [
+              "V0023"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0023"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0023",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "a9668f642cb8e93c2dce51563276de57eadb5e5f7a6702a62b5afe27f2a59160",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "b6bbd4ed6ca82a12bb7068ea440f06b137f2fc10a32c87f32814c4b3cf773425",
+          "readbackData": [
+            {
+              "vouId": "V0023",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0023"
+            ],
+            "actualIds": [
+              "V0023"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0023"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0023",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0023"
+      }
+    },
+    {
+      "scenarioId": "G03-CH06",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "a3077a83ab9e5d014ae207292afef8c60e509954f5567d93b83625893745bf80",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "e91f0ff37963432a3144116d1566db1958a262378c0a10a9d759b717a342189a",
+          "readbackData": [
+            {
+              "vouId": "V0024",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 1,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0024"
+            ],
+            "actualIds": [
+              "V0024"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0024"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0024",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "2d97e1412eb6e2ffceded66753137cafcafbc7935b03b81de8874684ce61181d",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "1b39233acc07897fd94e023df256761cc601594847c779fa5ca31a6ae86c3f19",
+          "readbackData": [
+            {
+              "vouId": "V0024",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 1,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": null,
+              "userName": null
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0024"
+            ],
+            "actualIds": [
+              "V0024"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0024"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0024",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0024"
+      }
+    },
+    {
+      "scenarioId": "G03-CH07",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "284c46fe7a8c3aacb21becc576798694054aec5f33613fd595eaf2f72c4dc6c0",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "d67914cdddcdae8ee9d53132345974ea776a0fc575e242904bb4b4e27ca08175",
+          "readbackData": [
+            {
+              "vouId": "V0025",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0025"
+            ],
+            "actualIds": [
+              "V0025"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0025"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0025",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "357fd737a352f9caea6ede19bacf085693aee53767f29e2c49543e864d998ba5",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "6fe3ae5d3f4e68f7936875dce05feaaaaba9f9138360c3c685ad95c840de74a5",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "d67914cdddcdae8ee9d53132345974ea776a0fc575e242904bb4b4e27ca08175",
+          "readbackData": [
+            {
+              "vouId": "V0025",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0025"
+            ],
+            "actualIds": [
+              "V0025"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0025"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0025",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0025"
+      }
+    },
+    {
+      "scenarioId": "G03-CH08",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "a694f6d1ad0a86e78f3eb2c108be7de75d3ed79f8cf324dfb84c996126fba811",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "90201cd384d4aea6dff4c8d4c7ed94ed505fc416d3014d76558515c11c2fca3c",
+          "readbackData": [
+            {
+              "vouId": "V0026",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0026"
+            ],
+            "actualIds": [
+              "V0026"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0026"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0026",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "3b5653bccf018c34bc13f94c5b7448683ba84b43d2a3dd1fd4b4730b399ed05f",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "83aec2277d68ffeae4205b4ab5b36c99b4f8d720178b2f168c85cf3cba6dd7a9",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "90201cd384d4aea6dff4c8d4c7ed94ed505fc416d3014d76558515c11c2fca3c",
+          "readbackData": [
+            {
+              "vouId": "V0026",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-OTHER",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 5,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0026"
+            ],
+            "actualIds": [
+              "V0026"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0026"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0026",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0026"
+      }
+    },
+    {
+      "scenarioId": "G03-COLLECT-MIXED",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "b9df244f79d3977922bdb2477a09eb38e69676bd2bb0f9b8c840a08d08ccace6",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-2",
+          "role": "prepare",
+          "requestSha256": "7c1ccdc9b943279964a13e50980c0788497093ca7d83eb2b3268ef7703d4cc46",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "13db180eec11814eee25978e0b2ee59936d53f7ff6676f75d9e17241b31bf3da",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "fc7ae51dacad8803cc0e40d3142b86ec75fa9296c08bd3a4835f0a198c32e7b0",
+          "readbackData": [
+            {
+              "vouId": "V0027",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0028",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 1,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 10,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0027",
+              "V0028"
+            ],
+            "actualIds": [
+              "V0027",
+              "V0028"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0027",
+              "V0028"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0027",
+              "status": "PASS"
+            },
+            {
+              "key": "V0028",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "96a70a1d0ab9df339c4613ce18b695a5a39c9ca6b1dbe614f764569846c7e57e",
+          "method": "POST",
+          "path": "/__g03_sim__/collect/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "2f675b26c7da0aecc06ea1f598717ed30392df6bbcf17449cce560155eeb4be7",
+          "readbackData": [
+            {
+              "vouId": "V0027",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 3,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0028",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 1,
+              "agencyCode": "USCI-EXT",
+              "orgId": "ORG-EXT",
+              "userId": null,
+              "userName": null
+            }
+          ],
+          "byIdAssertions": 10,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0027",
+              "V0028"
+            ],
+            "actualIds": [
+              "V0027",
+              "V0028"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0027",
+              "V0028"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0027",
+              "status": "PASS"
+            },
+            {
+              "key": "V0028",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0027",
+        "vouId2": "V0028"
       }
     }
   ],
@@ -3151,6 +4301,66 @@
     {
       "method": "POST",
       "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/__g03_sim__/collect/deleteVoucher"
     }
   ]
 }

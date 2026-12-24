@@ -3401,6 +3401,27 @@
          "scenarios" : [],
          "scope" : "已有capabilities.yml/source_gate检查项，非人工确认业务规则",
          "source" : "现有源码检查资产"
+      },
+      {
+         "automation" : "PARTIAL",
+         "basis" : "产品源码基线f443a262：VoucherBizApiServiceImpl.deleteVoucher/deleteEvoucher/deleteEvoucherByVouIds/deleteEvoucherCollect/deleteDetail/getVoucherList；WebFilter.externalAuth、PlatformTypeEnum、UploadTypeEnum",
+         "confirmation" : "CANDIDATE",
+         "description" : "删除入口按平台类型分支：非采集端deleteEvoucherByVouIds成功为LOGICAL_DELETE；采集端deleteEvoucherCollect按caller与凭证上传方式、来源分为LOGICAL_DELETE(mail/相同上传)、UNLINK_PERSONAL_FOLDER(DIRECT=1且上传方式不同)与REJECT_DELETE(状态/来源/单位校验失败)，拒绝不写数据。",
+         "evidenceRequirement" : "G03模拟场景/单元测试覆盖；真实环境需按渠道入口、只读DB回读与明细处理器核对",
+         "example" : "采集端不同上传方式且凭证来源为DIRECT(1)：删除成功仅将userId/userName置空，isDeleted保持0；来源为MAIL(3)则为逻辑删除isDeleted=1。",
+         "exceptions" : "外部入口当前platformType默认0只能进入非采集端；采集端分支为源码分析与模拟上下文注入，真实入口待确认。",
+         "expected" : "非采集端可见凭证经状态/上传方式/单位校验通过后写isDeleted=YES/updateTime并调用deleteDetail；采集端相同上传方式或MAIL(3)加入mailList逻辑删除；DIRECT(1)且上传方式不同加入directList仅清userId/userName/updateTime，不改isDeleted且不调用deleteDetail；其他来源/状态/单位不满足拒绝；单位校验在采集端仅位于不同上传方式分支。",
+         "id" : "STATE-008",
+         "interfaces" : [
+            "F004"
+         ],
+         "layer" : "object",
+         "name" : "删除渠道与删除结果类型（源码派生候选）",
+         "object" : "Voucher",
+         "openQuestions" : "采集端内部/采集入口可达性、同上传分支缺少显式单位校验是否依赖上游orgId过滤、各票种deleteDetail处理器差异待真实环境确认。",
+         "scenarios" : [],
+         "scope" : "F004删除渠道/来源与结果类型",
+         "source" : "产品源码现状（非人工确认规则；R2业务指导明确按渠道处理，不自动升级为阻断门禁）"
       }
    ],
    "summary" : {

@@ -43,7 +43,8 @@ CALLER_UPLOAD_TYPE = 22  # UploadTypeEnum.MANUAL_ORG set by WebFilter.externalAu
 CALLER_AGENCY = "USCI-EXT"
 DELETE_BEHAVIORS = {"LOGICAL_DELETE", "UNLINK_PERSONAL_FOLDER", "REJECT_DELETE"}
 READBACK_FIELDS = ("isDeleted", "entryStatus", "useStatus", "archivedStatus",
-                   "payStatus", "verTruthStatus", "uploadType", "agencyCode", "userId", "userName")
+                   "payStatus", "verTruthStatus", "uploadType", "agencyCode", "orgId",
+                   "userId", "userName")
 MESSAGES = {
     "6008": "删除失败：凭证不存在或已删除",
     "6009": "删除失败：单位统一社会信用代码不匹配",
@@ -62,7 +63,13 @@ def _case_id_from(headers: Mapping[str, str] | None) -> str | None:
 
 
 class MockEvcsp:
-    """Stateful model of external non-collect F003 upload / F005 / F006 / F004 delete."""
+    """Stateful model of F003 upload / F005 / F006 / F004 delete.
+
+    Default caller context models current /api/external entry (non-collect,
+    uploadType=MANUAL_ORG=22, orgId=ORG-EXT). Collect cases inject a simulated
+    collect context (platformType=3, callerUploadType=23) via case setup; they
+    are not current external-entry evidence.
+    """
 
     def __init__(self, *, faults: Mapping[str, Any] | None = None,
                  initial_override: Mapping[str, Any] | None = None,
@@ -81,9 +88,10 @@ class MockEvcsp:
         vou_id = f"V{self.counter:04d}"
         setup = self.case_setups.get(case_id or "", {})
         state: dict[str, Any] = {
-            "isDeleted": 0, "entryStatus": 2, "useStatus": 2, "archivedStatus": 2,
+            "isDeleted": 0, "isDraft": 0, "entryStatus": 2, "useStatus": 2, "archivedStatus": 2,
             "payStatus": 2, "verTruthStatus": 2, "uploadType": CALLER_UPLOAD_TYPE,
-            "agencyCode": CALLER_AGENCY, "userId": "user-1", "userName": "synthetic-user",
+            "agencyCode": CALLER_AGENCY, "orgId": "ORG-EXT",
+            "userId": "user-1", "userName": "synthetic-user",
             "updateTime": "T0", "entryCount": 0, "detailDeleted": False,
         }
         state.update(self.initial_override)
@@ -94,8 +102,9 @@ class MockEvcsp:
             state["uploadType"] = int(upload_types[index])
         elif "uploadType" in setup:
             state["uploadType"] = int(setup["uploadType"])
-        if "agencyCode" in setup:
-            state["agencyCode"] = str(setup["agencyCode"])
+        for key in ("agencyCode", "orgId", "userId", "userName"):
+            if key in setup:
+                state[key] = setup[key]
         if isinstance(setup.get("initialState"), Mapping):
             state.update(setup["initialState"])
         self.vouchers[vou_id] = state
@@ -111,9 +120,72 @@ class MockEvcsp:
             state["updateTime"] = "T-DELETED"
             state["detailDeleted"] = True
 
+    def _reject(self, code: str, reason: str, visible: list[str]):
+        if self.faults.get("report_fail_but_delete") or self.faults.get("reject_deletes_target"):
+            self._logical_delete(visible)
+        if self.faults.get("reject_clears_unlink"):
+            for vou_id in visible:
+                self.vouchers[vou_id]["userId"] = None
+                self.vouchers[vou_id]["userName"] = None
+        return self._json(200, {"code": code, "reason": reason})
+
+    def _delete_collect(self, visible: list[str], caller_upload: int, caller_agency: str, caller_org: str):
+        direct_list: list[str] = []
+        mail_list: list[str] = []
+        for vou_id in visible:
+            state = self.vouchers[vou_id]
+            if any(state.get(k) == 1 for k in ("useStatus", "entryStatus", "archivedStatus")):
+                return self._reject("6010", MESSAGES["6010_USED"], visible)
+            voucher_upload = state.get("uploadType")
+            if voucher_upload == caller_upload:
+                mail_list.append(vou_id)
+            elif voucher_upload == 3:
+                mail_list.append(vou_id)
+                if str(state.get("agencyCode", "")).lower() != caller_agency.lower():
+                    return self._reject("6009", MESSAGES["6009"], visible)
+            elif voucher_upload == 1:
+                direct_list.append(vou_id)
+                if str(state.get("agencyCode", "")).lower() != caller_agency.lower():
+                    return self._reject("6009", MESSAGES["6009"], visible)
+            else:
+                return self._reject("6010", MESSAGES["6010_UPLOAD_TYPE"], visible)
+        if self.faults.get("report_success_no_delete"):
+            return self._json(200, {"code": "0000", "reason": "删除成功"})
+        if self.faults.get("http500_on_delete"):
+            return self._json(500, {"code": "0000", "reason": "删除成功"})
+        if self.faults.get("mixed_swap"):
+            for vou_id in direct_list:
+                self._logical_delete([vou_id])
+            for vou_id in mail_list:
+                self.vouchers[vou_id]["userId"] = None
+                self.vouchers[vou_id]["userName"] = None
+                self.vouchers[vou_id]["updateTime"] = "T-UNLINKED"
+            return self._json(200, {"code": "0000", "reason": "删除成功"})
+        if direct_list:
+            for vou_id in direct_list:
+                state = self.vouchers[vou_id]
+                if not self.faults.get("unlink_keeps_user_id"):
+                    state["userId"] = None
+                if not self.faults.get("unlink_keeps_user_name"):
+                    state["userName"] = None
+                if self.faults.get("unlink_sets_deleted"):
+                    state["isDeleted"] = 1
+                state["updateTime"] = "T-UNLINKED"
+        if mail_list:
+            if self.faults.get("logical_delete_unlinks_only"):
+                for vou_id in mail_list:
+                    state = self.vouchers[vou_id]
+                    state["userId"] = None
+                    state["userName"] = None
+                    state["updateTime"] = "T-UNLINKED"
+            else:
+                self._logical_delete(mail_list)
+        return self._json(200, {"code": "0000", "reason": "删除成功"})
+
     def send(self, method: str, origin: str, path: str, body: bytes | None, headers):
         data = json.loads(body.decode("utf-8")) if body else {}
         case_id = _case_id_from(headers)
+        setup = self.case_setups.get(case_id or "", {})
         self.calls.append({"method": method, "path": path})
         if path.endswith("/batchUploadVoucher"):
             files = data.get("files", [])
@@ -149,27 +221,26 @@ class MockEvcsp:
             return self._json(200, {"code": "0000", "reason": "生成入账信息成功"})
         if path.endswith("/deleteVoucher"):
             vou_ids = [str(v) for v in data.get("vouIds", [])]
-            caller_agency = CALLER_AGENCY
-            caller_upload = CALLER_UPLOAD_TYPE
+            platform_type = int(setup.get("platformType", 0))
+            caller_agency = str(setup.get("callerAgency", CALLER_AGENCY))
+            caller_upload = int(setup.get("callerUploadType", CALLER_UPLOAD_TYPE))
+            caller_org = str(setup.get("callerOrgId", "ORG-EXT"))
             visible = [v for v in vou_ids if v in self.vouchers
                        and self.vouchers[v].get("isDeleted") == 0
-                       and str(self.vouchers[v].get("agencyCode", "")).lower() == caller_agency.lower()]
+                       and self.vouchers[v].get("isDraft", 0) == 0
+                       and str(self.vouchers[v].get("orgId", "")) == caller_org]
             if not visible:
                 return self._json(200, {"code": "6008", "reason": MESSAGES["6008"]})
+            if platform_type == 3:
+                return self._delete_collect(visible, caller_upload, caller_agency, caller_org)
             for vou_id in visible:
                 state = self.vouchers[vou_id]
                 if any(state.get(k) == 1 for k in ("useStatus", "entryStatus", "archivedStatus")):
-                    if self.faults.get("report_fail_but_delete"):
-                        self._logical_delete(visible)
-                    return self._json(200, {"code": "6010", "reason": MESSAGES["6010_USED"]})
+                    return self._reject("6010", MESSAGES["6010_USED"], visible)
                 if state.get("uploadType") != caller_upload:
-                    if self.faults.get("report_fail_but_delete"):
-                        self._logical_delete(visible)
-                    return self._json(200, {"code": "6010", "reason": MESSAGES["6010_UPLOAD_TYPE"]})
+                    return self._reject("6010", MESSAGES["6010_UPLOAD_TYPE"], visible)
                 if str(state.get("agencyCode", "")).lower() != caller_agency.lower():
-                    if self.faults.get("report_fail_but_delete"):
-                        self._logical_delete(visible)
-                    return self._json(200, {"code": "6009", "reason": MESSAGES["6009"]})
+                    return self._reject("6009", MESSAGES["6009"], visible)
             if self.faults.get("report_success_no_delete"):
                 return self._json(200, {"code": "0000", "reason": "删除成功"})
             if self.faults.get("http500_on_delete"):
@@ -261,12 +332,18 @@ def _headers(case: Mapping[str, Any]) -> dict[str, str]:
     return {"X-G03-Case": case["id"]} if case.get("mockSetup") else {}
 
 
+def _base_path(case: Mapping[str, Any]) -> str:
+    if case.get("channel", "EXTERNAL_NON_COLLECT") == "COLLECT":
+        return "/__g03_sim__/collect"
+    return "/api/external"
+
+
 def _upload_steps(case: Mapping[str, Any]) -> list[dict[str, Any]]:
     steps = []
     for index in range(1, int(case["uploads"]) + 1):
         steps.append({
             "id": f"upload-{index}", "role": "prepare", "method": "POST",
-            "path": "/api/external/batchUploadVoucher", "headers": _headers(case),
+            "path": _base_path(case) + "/batchUploadVoucher", "headers": _headers(case),
             "expectedHttpStatus": 200,
             "body": {"files": [{"fileName": "${sampleFileName%d}" % index,
                                  "content": "${sampleContent%d}" % index,
@@ -286,8 +363,11 @@ def build_scenario(case: Mapping[str, Any]) -> dict[str, Any]:
     behavior = case.get("deleteBehavior", "LOGICAL_DELETE")
     if behavior not in DELETE_BEHAVIORS:
         raise ValueError("UNSUPPORTED_DELETE_BEHAVIOR")
-    if case.get("channel", "EXTERNAL_NON_COLLECT") != "EXTERNAL_NON_COLLECT":
-        raise ValueError("ONLY_EXTERNAL_NON_COLLECT_IS_EXECUTABLE_FROM_EXTERNAL_API")
+    channel = case.get("channel", "EXTERNAL_NON_COLLECT")
+    if channel not in {"EXTERNAL_NON_COLLECT", "COLLECT"}:
+        raise ValueError("UNSUPPORTED_CHANNEL")
+    if channel == "COLLECT" and case.get("externalReachable", True):
+        raise ValueError("COLLECT_CASE_MUST_NOT_CLAIM_EXTERNAL_REACHABLE")
     params = [f"${{vouId{i}}}" for i in range(1, uploads + 1)]
     query = "voucherState" if uploads == 1 else "voucherStates"
     rparams = ["${vouId1}"] if uploads == 1 else params
@@ -306,7 +386,7 @@ def build_scenario(case: Mapping[str, Any]) -> dict[str, Any]:
                          "remark": "G03 synthetic"} for i in targets]
             steps.append({
                 "id": "update-status", "role": "business", "method": "POST",
-                "path": "/api/external/updateVoucherStatus", "headers": _headers(case),
+                "path": _base_path(case) + "/updateVoucherStatus", "headers": _headers(case),
                 "expectedHttpStatus": 200,
                 "body": {"bizType": update["bizType"], "vouInfo": vou_info},
                 "assert": [
@@ -318,7 +398,7 @@ def build_scenario(case: Mapping[str, Any]) -> dict[str, Any]:
         elif update["type"] == "F006":
             steps.append({
                 "id": "update-entry", "role": "business", "method": "POST",
-                "path": "/api/external/generateEvoucherEntry", "headers": _headers(case),
+                "path": _base_path(case) + "/generateEvoucherEntry", "headers": _headers(case),
                 "expectedHttpStatus": 200,
                 "body": {"entryInfos": [{"vouId": "${vouId1}", "entryInfo": "${entryInfo}"}]},
                 "assert": [
@@ -342,7 +422,7 @@ def build_scenario(case: Mapping[str, Any]) -> dict[str, Any]:
     delete = case["delete"]
     vou_ids = ["${vouId1}"] if uploads == 1 else params
     steps.append({
-        "id": "delete", "role": "business", "method": "POST", "path": "/api/external/deleteVoucher",
+        "id": "delete", "role": "business", "method": "POST", "path": _base_path(case) + "/deleteVoucher",
         "headers": _headers(case), "expectedHttpStatus": 200,
         "body": {"vouIds": vou_ids},
         "assert": [
@@ -389,7 +469,7 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
     rule_version = {rid: {"confirmation": rules_by_id.get(rid, {}).get("confirmation"),
                           "version": "draft-2026-12-24"}
                     for rid in sorted({r for case in config["cases"] for r in (case.get("ruleIds") or [])} |
-                                      {"STATE-007", "AUTH-005-DELETE", "ENTRY-001", "ENTRY-002"})}
+                                      {"STATE-007", "STATE-008", "AUTH-005-DELETE", "ENTRY-001", "ENTRY-002"})}
     evidence = {
         "runId": str(uuid.uuid4()),
         "gateId": "G03",
@@ -402,9 +482,16 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
         "scenarioIds": [s["id"] for s in scenario_list],
         "requirementsSha256": hashlib.sha256(Path(requirements_path).read_bytes()).hexdigest(),
         "status": suite["status"],
+        "channelSimulation": {
+            "externalNonCollectCases": [c["id"] for c in config["cases"]
+                                        if c.get("channel", "EXTERNAL_NON_COLLECT") == "EXTERNAL_NON_COLLECT"],
+            "collectContextInjectionCases": [c["id"] for c in config["cases"] if c.get("channel") == "COLLECT"],
+            "collectSimulationBasePath": "/__g03_sim__/collect",
+            "collectExternalEntryReachable": False,
+        },
         "gaps": list(suite["gaps"]) + [
             "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
-            "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: CH04-CH08 source-only (externalAuth does not set collect platformType); no fabricated external scenario",
+            "COLLECT_BRANCH_EXTERNAL_ENTRY_NOT_REACHABLE: CH04-CH08 and collect mixed run through __g03_sim__/collect context injection only; current /api/external entry does not reach deleteEvoucherCollect and this is not real external-path evidence",
             "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
             "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
             "ENTRY-002 target behavior (G03-C10) not yet automated in this suite",
