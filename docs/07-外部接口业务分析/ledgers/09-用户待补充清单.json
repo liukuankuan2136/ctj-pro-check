@@ -1,0 +1,213 @@
+{
+   "generatedAt" : "2026-12-24",
+   "items" : [
+      {
+         "affects" : "FILE-003/009/010、G05、CAP-04",
+         "blocking" : true,
+         "category" : "业务口径",
+         "deliverable" : "书面口径或需求/接口文档章节，指明样例与算法",
+         "id" : "SUP-01",
+         "item" : "FILE-009 文件摘要最终约定：MD5还是SM3；计算对象（原始文件字节/解密后内容/衍生文件）；计算时机；存储位置；比较方式；上传fileHash是否必须与服务端计算摘要比对",
+         "priority" : "P0",
+         "why" : "任务口径称MD5，源码自定义DigestUtil实际为SM3且JMX样例fileHash为64位十六进制；未裁定前不能启用摘要断言"
+      },
+      {
+         "affects" : "MODE-004、G04/G09、CAP-09",
+         "blocking" : true,
+         "category" : "业务口径",
+         "deliverable" : "决策记录：现状门禁/整改目标/待代码修复后切换",
+         "id" : "SUP-02",
+         "item" : "MODE-004 filter非法值（0/4/空/缺省）门禁口径：按现行源码（非1非2返回两者）还是按整改目标（直接拒绝）",
+         "priority" : "P0",
+         "why" : "人工REVISE与现行源码冲突；JMX场景只覆盖filter=2"
+      },
+      {
+         "affects" : "AUTH-002/003/006、CHECK-003、G01、CAP-01",
+         "blocking" : true,
+         "category" : "业务口径/安全",
+         "deliverable" : "确认补偿层位置或安排隔离环境越权实测；给出CHECK-003结论",
+         "id" : "SUP-03",
+         "item" : "F006/F007/F008/F0010 服务层未按orgId过滤是否为网关/切面补偿；CHECK-003是否长期不校验统一社会信用代码",
+         "priority" : "P0",
+         "why" : "源码读取未见单位过滤/查验不校验USCI，与不支持跨单位口径冲突"
+      },
+      {
+         "affects" : "G01-G09、CAP-01/05/06/09",
+         "blocking" : true,
+         "category" : "测试环境",
+         "deliverable" : "环境地址、可用时间段、是否需要VPN/白名单",
+         "id" : "SUP-04",
+         "item" : "可调用隔离测试环境地址/端口/上下文路径与访问窗口；是否已有可用部署",
+         "priority" : "P0",
+         "why" : "本地无法访问真实产品接口；只能模拟服务验证框架"
+      },
+      {
+         "affects" : "G01/G03/G04、CAP-01",
+         "blocking" : true,
+         "category" : "测试凭据",
+         "deliverable" : "受保护渠道提供（如环境变量/密钥库），不要发到聊天或提交git",
+         "id" : "SUP-05",
+         "item" : "测试应用身份：appId、usicCode、单位私钥/签名方式（SM2私钥Base64或受保护签名服务）；两个测试单位A/B及权限配置",
+         "priority" : "P0",
+         "why" : "外部接口需SM2签名与单位授权；不能把密钥写入仓库"
+      },
+      {
+         "affects" : "G03/G04/G06、CAP-05/13",
+         "blocking" : true,
+         "category" : "数据库访问",
+         "deliverable" : "只读账号与白名单；测试库地址/库名",
+         "id" : "SUP-06",
+         "item" : "只读数据库访问：JDBC/连接方式、只读账号、允许查询的表/视图（VoucherInfo/VoucherEntry/VoucherFile/EFile/日志等）；禁止写操作确认",
+         "priority" : "P0",
+         "why" : "状态/入账/文件关联/失败无副作用需DB回读，不能只信HTTP成功"
+      },
+      {
+         "affects" : "G02/G04/G05、CAP-03/07/18",
+         "blocking" : true,
+         "category" : "测试数据/样本",
+         "deliverable" : "受保护样本目录或测试对象存储只读访问方式（脱敏）",
+         "id" : "SUP-07",
+         "item" : "各票种合成或脱敏文件样本（至少1100/1200/1800/1801/1400/1500/1900/1300/1600等）、入账entryInfo样例、receiverXbrlContent样例；是否允许访问JMX所用MinIO测试数据",
+         "priority" : "P0",
+         "why" : "JMX引用了MinIO/测试库并含硬编码凭据，未获授权不能使用；完整入账/文件断言需要样本"
+      },
+      {
+         "affects" : "CAP-14/15/17、G01-G11",
+         "blocking" : true,
+         "category" : "审批/权限",
+         "deliverable" : "CI runner/项目、审批人名单、策略边界、迁移批准",
+         "id" : "SUP-08",
+         "item" : "受保护CI、审批人/规则基线负责人、哪些门禁允许从observe升级为block；确认是否需要将193复核历史迁移到规则库",
+         "priority" : "P0",
+         "why" : "独立监督与基线挂账需要权限和审批机制；不能由开发/执行方自行批准"
+      },
+      {
+         "affects" : "STATE-007、G03、CAP-05",
+         "blocking" : false,
+         "category" : "业务口径",
+         "deliverable" : "确认或修订口径记录",
+         "id" : "SUP-09",
+         "item" : "确认JMX期望（SF0016验真后删除成功、SF0017支付后删除成功、SF0013/14/15/18删除失败文案）与人工业务口径一致；F005 9998报销警告时状态已写入的期望处理；状态迁移合法性",
+         "priority" : "P1",
+         "why" : "JMX脚本期望已核对但与人工确认不同源，状态迁移未定义"
+      },
+      {
+         "affects" : "ENTRY-*, IDEM-001、G04/G10、CAP-10/13",
+         "blocking" : false,
+         "category" : "业务口径",
+         "deliverable" : "逐接口重复调用期望表",
+         "id" : "SUP-10",
+         "item" : "IDEM-001：F006重复生成入账是否允许；F007按vouIds无入账记录响应；entryIds不存在响应；重复删除/状态更新幂等预期",
+         "priority" : "P1",
+         "why" : "源码未见重复入账拦截与幂等文档"
+      },
+      {
+         "affects" : "TYPE-1801/3000、G04、CAP-07",
+         "blocking" : false,
+         "category" : "业务口径",
+         "deliverable" : "结构要求与范围确认",
+         "id" : "SUP-11",
+         "item" : "TYPE-1801/3000最终结构要求；TYPE-1801是否移除“金额与原件一致”表述以符合不验证票据金额/内容真实性边界",
+         "priority" : "P1",
+         "why" : "现有PENDING候选含金额与原件一致样例，与任务边界冲突"
+      },
+      {
+         "affects" : "API-008/009、F001/F004/F009/F0010、G08/G09",
+         "blocking" : false,
+         "category" : "响应协议",
+         "deliverable" : "接口文档/实测响应样例（脱敏）",
+         "id" : "SUP-12",
+         "item" : "F001-F0010业务成功码/错误码及响应结构确认，特别是F0010无入账返回（空对象 vs 6046/6018）、secretKey.version类型、F009无记录返回与uniqueCode key格式、F004入参字符串格式、F001 vouId形态",
+         "priority" : "P1",
+         "why" : "工作簿示例与源码/契约不一致或未约定"
+      },
+      {
+         "affects" : "G03/G04/G06、CAP-05/13",
+         "blocking" : false,
+         "category" : "测试数据管理",
+         "deliverable" : "隔离库重置流程或测试数据清理接口/权限",
+         "id" : "SUP-13",
+         "item" : "测试数据重置/清理机制（隔离DB快照恢复、允许删除/撤销的测试数据范围、执行后清理责任）",
+         "priority" : "P1",
+         "why" : "已入账/归档/报销凭证无法直接F004删除，重复执行需环境重置"
+      },
+      {
+         "affects" : "G07、CHECK-001/002、CAP-11",
+         "blocking" : false,
+         "category" : "第三方依赖",
+         "deliverable" : "桩服务地址或测试开关方式",
+         "id" : "SUP-14",
+         "item" : "F008凭证查验：第三方查验测试桩/沙箱或配置开关，及第三方失败/超时模拟方式",
+         "priority" : "P1",
+         "why" : "当前无第三方环境无法验证调用/结果/日志/异常处理"
+      },
+      {
+         "affects" : "文档同步、CAP-17",
+         "blocking" : false,
+         "category" : "DevOps/CI",
+         "deliverable" : "工作项ID与推送账号权限",
+         "id" : "SUP-15",
+         "item" : "内部GitLab `scrum -e` 工作项编号（文档提交推送被hook拒绝需要）；受保护CI接入权限",
+         "priority" : "P1",
+         "why" : "GitLab pre-receive hook 要求代码/配置提交包含scrum -e；当前文档提交尚未能推送abc"
+      },
+      {
+         "affects" : "GW-001、G11、CAP-20",
+         "blocking" : false,
+         "category" : "公务之家",
+         "deliverable" : "GW回归清单或暂缓决定",
+         "id" : "SUP-16",
+         "item" : "GW-001回归样本/接口基线/确认人；如不推进G11可标记暂缓",
+         "priority" : "P2",
+         "why" : "通用规则不覆盖GW语义，但需防共享代码影响"
+      },
+      {
+         "affects" : "G01/G02/G04/G09、CAP-02/19",
+         "blocking" : false,
+         "category" : "范围确认",
+         "deliverable" : "纳入清单与负责人",
+         "id" : "SUP-17",
+         "item" : "未覆盖23个外部接口是否纳入后续门禁（X01/X02上传、X05查询、X07入账标识、X09采集状态等优先级）",
+         "priority" : "P2",
+         "why" : "本轮仅盘点，未逐字段契约分析"
+      },
+      {
+         "affects" : "测试资产安全、CAP-16/18",
+         "blocking" : false,
+         "category" : "资料/安全",
+         "deliverable" : "脱敏规则与归档位置",
+         "id" : "SUP-18",
+         "item" : "JMX脚本脱敏归档策略（含硬编码MinIO/DB凭据）；是否删除/替换zip与脚本内凭据",
+         "priority" : "P2",
+         "why" : "当前JMX未提交，但工作区存在真实测试环境凭据"
+      },
+      {
+         "affects" : "G02-G09、CAP-02/07",
+         "blocking" : false,
+         "category" : "资料补充",
+         "deliverable" : "指定文件/文档",
+         "id" : "SUP-19",
+         "item" : "单接口F001-F0010各自的MeterSphere脚本、单位端/DM库等其他JMX是否需分析；接口文档/业务码文档",
+         "priority" : "P2",
+         "why" : "当前只读解析3份JMX；场景脚本缺filter=1/3、F009断言等"
+      },
+      {
+         "affects" : "CAP-02/14/15/19",
+         "blocking" : false,
+         "category" : "治理",
+         "deliverable" : "发布/审批/回滚流程确认",
+         "id" : "SUP-20",
+         "item" : "确认规则/门禁资产正式发布流程与版本号约定（v5契约切换、ruleId/version、快照与回滚）",
+         "priority" : "P2",
+         "why" : "资产目前为草案，未发布不可变版本"
+      }
+   ],
+   "summary" : {
+      "P0" : 8,
+      "P1" : 8,
+      "P2" : 4,
+      "status" : "å¨é¨å¾è¡¥åï¼æªæä¾åç¸å³è½ååªè½åæ¬å°æ¨¡æ/èç¨¿",
+      "total" : 20
+   },
+   "title" : "需要用户/业务方补充的材料与口径清单"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "SF0003-flow-draft",
+  "title": "SF0003 增值税电子普通发票入账全生命周期（草稿）",
+  "status": "DRAFT_NOT_RUNNABLE_UNTIL_FIXTURES_AND_ENV_APPROVED",
+  "notes": [
+    "仅表达步骤/上下文/断言骨架；需注入受控样例、签名请求头、测试环境地址与只读DB查询。",
+    "F003/F002/F006/F0010/F007/F004的完整断言见 docs/07-外部接口业务分析/09-票据入账全生命周期门禁详细设计.md。"
+  ],
+  "steps": [
+    {
+      "id": "upload",
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher",
+      "body": {"files": [{"fileName": "${sampleFileName}", "content": "${sampleContent}", "fileHash": "${sampleHash}"}]},
+      "capture": {"vouId": "$.data.successList[0].vouId"},
+      "assert": [
+        {"type": "httpStatus", "equals": 200},
+        {"type": "jsonEquals", "path": "$.code", "equals": "0000"},
+        {"type": "jsonEquals", "path": "$.data.successCount", "equals": 1}
+      ]
+    },
+    {
+      "id": "list",
+      "method": "POST",
+      "path": "/api/external/getVouIdList",
+      "body": {"vouType": "1800", "startTime": "${startTime}", "endTime": "${endTime}", "pageSize": 100, "pageNo": 1},
+      "assert": [
+        {"type": "jsonEquals", "path": "$.code", "equals": "0000"},
+        {"type": "jsonContains", "path": "$..vouId", "value": "${vouId}"}
+      ]
+    },
+    {
+      "id": "download",
+      "method": "POST",
+      "path": "/api/external/downLoadFileByVouId",
+      "body": {"vouId": "${vouId}", "filter": 2},
+      "assert": [
+        {"type": "jsonEquals", "path": "$.code", "equals": "0000"},
+        {"type": "jsonEquals", "path": "$.data.vouId", "equals": "${vouId}"},
+        {"type": "jsonExists", "path": "$.data.secretKey.key"},
+        {"type": "jsonNotExists", "path": "$.data.files"}
+      ]
+    },
+    {
+      "id": "generate-entry",
+      "method": "POST",
+      "path": "/api/external/generateEvoucherEntry",
+      "body": {"entryInfos": [{"vouId": "${vouId}", "entryInfo": "${entryInfo}"}]},
+      "assert": [{"type": "bodyContains", "value": "生成入账信息成功"}],
+      "readback": {
+        "query": "voucher_entry_state",
+        "params": ["${vouId}"],
+        "assert": [
+          {"type": "jsonEquals", "path": "$[0].entryStatus", "equals": 1},
+          {"type": "jsonEquals", "path": "$[0].entryCount", "equals": 1}
+        ]
+      }
+    },
+    {
+      "id": "query-entry-file",
+      "method": "POST",
+      "path": "/api/external/queryEntryInfoByVouId",
+      "body": {"vouId": "${vouId}"},
+      "capture": {"entryId": "$.data.files[0].id"},
+      "assert": [
+        {"type": "jsonExists", "path": "$.data.secretKey.key"},
+        {"type": "jsonExists", "path": "$.data.files[0].fileBase64"}
+      ]
+    },
+    {
+      "id": "revoke-entry",
+      "method": "POST",
+      "path": "/api/external/revokeEvoucherEntry",
+      "body": {"vouIds": ["${vouId}"], "remark": ""},
+      "assert": [{"type": "bodyContains", "value": "撤销入账信息成功"}],
+      "readback": {
+        "query": "voucher_entry_state",
+        "params": ["${vouId}"],
+        "assert": [
+          {"type": "jsonEquals", "path": "$[0].entryStatus", "equals": 2},
+          {"type": "jsonEquals", "path": "$[0].entryCount", "equals": 0}
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "method": "POST",
+      "path": "/api/external/deleteVoucher",
+      "body": {"vouIds": ["${vouId}"]},
+      "assert": [{"type": "bodyContains", "value": "删除成功"}],
+      "readback": {
+        "query": "voucher_entry_state",
+        "params": ["${vouId}"],
+        "assert": [{"type": "jsonEquals", "path": "$[0].isDeleted", "equals": 1}]
+      }
+    }
+  ]
+}

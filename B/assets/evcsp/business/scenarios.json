@@ -1,0 +1,1302 @@
+{
+   "generatedAt" : "2026-12-24",
+   "meterSphereJmxAnalysis" : {
+      "analyzedAt" : "2026-12-24",
+      "confirmedFromJmx" : [
+         "SF0013: F005 bizType=1,status=1 后 F004断言“删除失败：凭证状态为已使用无法删除”",
+         "SF0014: F005 bizType=2,status=1 后 F004断言删除失败同上",
+         "SF0015: F005 bizType=3,status=1 后 F004断言删除失败同上",
+         "SF0016: F005 bizType=4,status=1 后 F004断言“删除成功”",
+         "SF0017: F005 bizType=5,status=1 后 F004断言“删除成功”",
+         "SF0018: F005 bizType=1,status=1 批量3条后 F004多张删除断言“删除失败：凭证状态为已使用无法删除”",
+         "F002场景请求均为filter=\"2\"（字符串），未覆盖1/3/非法值",
+         "F003上传样例fileHash为64位十六进制串（与SM3输出长度一致，与口径MD5不一致），包含10类上传含银行电子对账单/其他",
+         "F009 cancelMonth=\"202412\"，JDBCPreProcessor插入E_VOUCHER_CANCEL测试数据，但脚本未看到该请求后的响应断言"
+      ],
+      "files" : [
+         {
+            "controllers" : 22,
+            "coverage" : "与SF0001-SF0022对应的外部API集成场景；外部签名JSR223、JSON上下文提取(vouIds/ENTRY_id等)、JDBC造数/清理；断言以code/message/successCount为主",
+            "file" : "docs/99-测试用例导出/API接口/场景JMX文件集(1)/二级平台274API集成场景.jmx",
+            "httpSamplers" : 111,
+            "jdbcNodes" : 10,
+            "jsonPathAssertions" : 31,
+            "jsr223Nodes" : 149,
+            "responseAssertions" : 79
+         },
+         {
+            "controllers" : 15,
+            "coverage" : "管理端凭证效验规则2-6：自动验真、销售方抬头、发票违规商品、单位抬头一致性、印刷号码与机打号码；非外部开放接口场景",
+            "file" : "docs/99-测试用例导出/API接口/场景JMX文件集(1)/【S_SJ0002】凭证效验-集成场景【2~6】.jmx",
+            "httpSamplers" : 227,
+            "jsonPathAssertions" : 25,
+            "responseAssertions" : 199
+         },
+         {
+            "controllers" : 10,
+            "coverage" : "管理端凭证效验规则1/7-11：重复性、纸质/特殊票专用章、开票人复核人、发票连号、备注栏、财政验真；非外部开放接口场景",
+            "file" : "docs/99-测试用例导出/API接口/场景JMX文件集(1)/【S_SJ0003】凭证效验-集成场景【1、7-11】.jmx",
+            "httpSamplers" : 96,
+            "jsonPathAssertions" : 8,
+            "responseAssertions" : 85
+         }
+      ],
+      "gaps" : [
+         "外部场景脚本缺DB状态/文件解密/摘要/失败无副作用断言",
+         "F009无响应断言",
+         "F002未覆盖filter=1/3/非法值",
+         "F001查询覆盖9类vouType未含1700",
+         "S_SJ为管理端验效规则场景，不纳入外部接口门禁；JMX含硬编码环境凭据不应复制"
+      ]
+   },
+   "scenarios" : [
+      {
+         "applicableVouTypes" : [
+            "未在用例名称中限定"
+         ],
+         "caseCode" : "25000363",
+         "cleanup" : "测试环境按凭证ID删除/数据清理策略（工作簿未写）",
+         "contextPassing" : "F004 使用 F003 返回或查询得到的凭证ID",
+         "exceptionResult" : "未在用例中设计异常分支（如删除不存在/已入账凭证）",
+         "expectedResult" : "上传返回成功；删除返回成功；工作簿仅写“接口入参及出参符合单接口需求”",
+         "finalState" : "凭证逻辑删除（isDeleted=1），列表/下载不再可见",
+         "gaps" : [
+            "缺少删除后列表/下载/DB回读断言",
+            "缺少删除失败状态验证",
+            "未说明输入文件票种"
+         ],
+         "goal" : "验证单次上传后可直接删除",
+         "inputData" : [
+            "文件内容、fileHash",
+            "要删除的 vouId 列表"
+         ],
+         "interfaces" : [
+            "F003",
+            "F004"
+         ],
+         "intermediateState" : "凭证已入库、未入账/未报销/未归档",
+         "name" : "凭证上传-删除",
+         "preconditions" : [
+            "测试单位私钥鉴权信息放请求头",
+            "已存在可上传样例文件"
+         ],
+         "relatedRules" : [
+            "AUTH-005-UPLOAD",
+            "STATE-007",
+            "STATE-002",
+            "AUTH-005-DELETE"
+         ],
+         "scenarioId" : "SF0001",
+         "sequence" : [
+            "F003",
+            "F004-2"
+         ],
+         "sideEffects" : "删除凭证及明细清理；文件内容是否清理待回读",
+         "templateId" : "T4"
+      },
+      {
+         "applicableVouTypes" : [
+            "æªéå®ï¼æ¹éï¼"
+         ],
+         "caseCode" : "25000999",
+         "cleanup" : "æµè¯ç¯å¢æ°æ®æ¸çï¼æªåæï¼",
+         "contextPassing" : "F003è¿åå¤ä¸ªvouIdï¼F004ä»¥åè¡¨ä¼ å¥",
+         "exceptionResult" : "æªè®¾è®¡é¨åå é¤/å«ä¸å¯å å­è¯å¼å¸¸",
+         "expectedResult" : "æ¹éä¸ä¼ éæä»¶è¿åï¼æ¹éå é¤æå¯è§é¡¹å é¤ï¼å·¥ä½ç°¿ä»ååæ¥å£å¥ååºåç¬¦åéæ±",
+         "finalState" : "å¤ä¸ªå­è¯é»è¾å é¤ï¼ä¸å¯æ¥è¯¢/ä¸è½½",
+         "gaps" : [
+            "ç¼ºå°é¨åå¤±è´¥/æ··åç¶ææ¹éæ­è¨",
+            "æªæ ¡éªå é¤ååè¡¨/ä¸è½½/DBåè¯»"
+         ],
+         "goal" : "éªè¯æ¹éä¸ä¼ åæ¹éå é¤",
+         "inputData" : [
+            "å¤æä»¶åè¡¨",
+            "å¾å é¤vouIdsåè¡¨"
+         ],
+         "interfaces" : [
+            "F003",
+            "F004"
+         ],
+         "intermediateState" : "å¤ä¸ªå­è¯å¥åºãæªå¥è´¦/æªæ¥é/æªå½æ¡£",
+         "name" : "å­è¯æ¹éä¸ä¼ -æ¹éå é¤",
+         "preconditions" : [
+            "åä½ç§é¥è¯·æ±å¤´",
+            "å¤æä»¶æ¹éä¸ä¼ æ ·ä¾"
+         ],
+         "relatedRules" : [
+            "AUTH-005-UPLOAD",
+            "AUTH-005-DELETE",
+            "STATE-007",
+            "STATE-002"
+         ],
+         "scenarioId" : "SF0002",
+         "sequence" : [
+            "F003-11",
+            "F004-2"
+         ],
+         "sideEffects" : "å­è¯åæç»é»è¾å é¤",
+         "templateId" : "T4"
+      },
+      {
+         "applicableVouTypes" : [
+            "增值税电子普通发票（1100）"
+         ],
+         "caseCode" : "250010000",
+         "cleanup" : "删除凭证及测试数据（工作簿未细化）",
+         "contextPassing" : "上传返回/列表查询得到 vouId，后续F002/F006/F0010/F007/F004均使用该vouId或entryId",
+         "exceptionResult" : "无异常分支设计",
+         "expectedResult" : "各接口入参出参符合单接口需求（过于笼统，需拆为逐步骤断言）",
+         "finalState" : "删除后凭证不可见/不可下载；入账文件与关联应清理（待回读确认）",
+         "gaps" : [
+            "F0010未在步骤清单显式编号",
+            "未列出入账参数细节/票种具体code",
+            "缺跨接口状态与文件MD5断言",
+            "清理/重复执行要求未说明"
+         ],
+         "goal" : "验证增值税电子普通发票全生命周期主流程（入账→查询入账文件→撤销→删除）",
+         "inputData" : [
+            "增值税电子普通发票文件",
+            "入账 entryInfo 或 XBRL",
+            "vouId/filter参数"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "上传后：已入库、未入账；F006后：entryStatus=1 且生成入账文件；F007后：入账记录删除、entryStatus=2（全部撤销后）",
+         "name" : "凭证上传（增值税电子普通发票）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头",
+            "测试样例文件及入账参数"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0003",
+         "sequence" : [
+            "F003-1",
+            "F001-1",
+            "F002-1",
+            "F006-1",
+            "查询凭证入账文件",
+            "撤销入账信息",
+            "F004-1"
+         ],
+         "sideEffects" : "入账文件写入、流转日志、税局同步、删除清理",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "增值税电子专用发票（1200）"
+         ],
+         "caseCode" : "250010001",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "与SF0003同模板，可用于票种数据矩阵；缺票种差异断言"
+         ],
+         "goal" : "验证增值税电子专用发票全生命周期主流程",
+         "inputData" : [
+            "增值税电子专用发票文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（增值税电子专用发票）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头",
+            "专票样例及入账参数"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0004",
+         "sequence" : [
+            "F003-2",
+            "F001-1",
+            "F002-1",
+            "F006-2",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "数电票-普通发票（1800）"
+         ],
+         "caseCode" : "250010002",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "同模板可做票种矩阵；缺票种结构校验"
+         ],
+         "goal" : "验证数电普票全生命周期主流程",
+         "inputData" : [
+            "数电普票文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（数电票-普票）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0005",
+         "sequence" : [
+            "F003-3",
+            "F001-1",
+            "F002-1",
+            "F006-3",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "数电票-专用发票（1801）"
+         ],
+         "caseCode" : "250010003",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "TYPE-1801明细结构断言待确认"
+         ],
+         "goal" : "验证数电专票全生命周期主流程",
+         "inputData" : [
+            "数电专票文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（数电票-专票）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006",
+            "TYPE-1801"
+         ],
+         "scenarioId" : "SF0006",
+         "sequence" : [
+            "F003-3",
+            "F001-1",
+            "F002-1",
+            "F006-4",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "数电票-铁路电子客票（1400）"
+         ],
+         "caseCode" : "250010004",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "同模板票种差异"
+         ],
+         "goal" : "验证铁路电子客票全生命周期主流程",
+         "inputData" : [
+            "铁路电子客票文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（（数电票）铁路电子客票）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0007",
+         "sequence" : [
+            "F003-4",
+            "F001-1",
+            "F002-1",
+            "F006-5",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "数电票-航空运输电子客票行程单（1500）"
+         ],
+         "caseCode" : "250010005",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "同模板票种差异"
+         ],
+         "goal" : "验证航空行程单全生命周期主流程",
+         "inputData" : [
+            "航空行程单文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（数电票-航空运输电子客票行程单）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0008",
+         "sequence" : [
+            "F003-5",
+            "F001-1",
+            "F002-1",
+            "F006-6",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "财政电子票据（1900）"
+         ],
+         "caseCode" : "250010006",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "同模板票种差异"
+         ],
+         "goal" : "验证财政电子票据全生命周期主流程",
+         "inputData" : [
+            "财政电子票据文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（财政电子票据）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0009",
+         "sequence" : [
+            "F003-6",
+            "F001-1",
+            "F002-1",
+            "F006-7",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "电子非税收入一般缴款书（1300）"
+         ],
+         "caseCode" : "250010007",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "工作簿关联缺陷数=1（缺陷内容未提供），需补缺陷修复与回归场景"
+         ],
+         "goal" : "验证电子非税收入一般缴款书全生命周期主流程",
+         "inputData" : [
+            "非税缴款书文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（电子非税收入一般缴款书）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0010",
+         "sequence" : [
+            "F003-7",
+            "F001-1",
+            "F002-1",
+            "F006-8",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "银行电子回单（1600）"
+         ],
+         "caseCode" : "250010008",
+         "cleanup" : "同SF0003",
+         "contextPassing" : "同SF0003",
+         "exceptionResult" : "无",
+         "expectedResult" : "单接口入参出参符合需求",
+         "finalState" : "同SF0003",
+         "gaps" : [
+            "同模板票种差异；入账文件类型支持情况需确认"
+         ],
+         "goal" : "验证银行电子回单全生命周期主流程",
+         "inputData" : [
+            "银行电子回单文件"
+         ],
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "同SF0003",
+         "name" : "凭证上传（银行电子回单）-查询凭证列表-根据ID获取凭证信息-生成入账信息（单张）-查询凭证入账文件-撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头"
+         ],
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-002",
+            "STATE-003",
+            "STATE-007",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "FILE-003",
+            "DATA-004",
+            "DATA-006"
+         ],
+         "scenarioId" : "SF0011",
+         "sequence" : [
+            "F003-8",
+            "F001-1",
+            "F002-1",
+            "F006-9",
+            "F0010(步骤缺省)",
+            "F007",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0003",
+         "templateId" : "T1"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定（批量混合）"
+         ],
+         "caseCode" : "250010009",
+         "cleanup" : "工作簿未细化",
+         "contextPassing" : "上传返回多个vouId，批量入账/撤销/删除按列表传递",
+         "exceptionResult" : "无",
+         "expectedResult" : "各接口入参出参符合需求（未给出逐条/部分失败断言）",
+         "finalState" : "多条凭证删除后不可见",
+         "gaps" : [
+            "未说明撤销按vouIds还是entryIds（SF0021/0022分别覆盖两者）",
+            "缺少部分失败断言"
+         ],
+         "goal" : "验证批量上传→批量生成入账→撤销→删除流程",
+         "inputData" : [
+            "多文件列表",
+            "多凭证入账列表",
+            "撤销参数（方式待确认）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F006",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "多条凭证入库、批量入账成功、撤销后入账状态回退",
+         "name" : "凭证上传（批量）生成入账信息（批量）撤销入账信息-删除凭证",
+         "preconditions" : [
+            "单位私钥请求头",
+            "多文件批量上传"
+         ],
+         "relatedRules" : [
+            "AUTH-005-UPLOAD",
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "AUTH-005-DELETE",
+            "ENTRY-001",
+            "ENTRY-005"
+         ],
+         "scenarioId" : "SF0012",
+         "sequence" : [
+            "F003-11",
+            "F006-10",
+            "F007(编号缺省)",
+            "F004-1"
+         ],
+         "sideEffects" : "批量入账文件、批量状态修改、删除",
+         "templateId" : "T2"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010010",
+         "cleanup" : "需清理已入账测试凭证（可能需先撤销状态或直接数据清理）",
+         "contextPassing" : "使用上传生成的vouId",
+         "exceptionResult" : "工作簿名称标注“异常场景”，但未写具体错误码/数据回读结果",
+         "expectedResult" : "F004应返回删除失败（6010状态为已使用无法删除）；工作簿仅写单接口出参符合需求",
+         "finalState" : "删除被拒绝，凭证仍存在且entryStatus=1",
+         "gaps" : [
+            "未记录F005实际bizType/status入参",
+            "缺少删除被拒后DB/列表/下载回读断言",
+            "未验证返回失败是否保证无任何数据修改"
+         ],
+         "goal" : "验证F005设置入账状态后再删除应被拒绝（删除异常）",
+         "inputData" : [
+            "F005 bizType=1, status=1（按场景名推断，实际入参需补取）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "entryStatus=1（已入账）；源码此处F005不生成入账文件",
+         "jmxConfirmed" : "JMX断言：F005 bizType=1,status=1；F004删除返回“删除失败：凭证状态为已使用无法删除”",
+         "name" : "凭证上传-更新凭证状态（入账）-凭证删除异常场景",
+         "preconditions" : [
+            "凭证已上传",
+            "F005 bizType=1 status=1 更新成功"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "STATE-002",
+            "AUTH-005-DELETE",
+            "ENTRY-001",
+            "SIDE-001"
+         ],
+         "scenarioId" : "SF0013",
+         "sequence" : [
+            "F003",
+            "F005-1（入账）",
+            "F004-1（预期异常）"
+         ],
+         "sideEffects" : "无实际删除（事务前逐项校验）；状态/日志由F005写入",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010011",
+         "cleanup" : "需清理已报销状态凭证",
+         "contextPassing" : "使用上传生成的vouId",
+         "exceptionResult" : "异常场景预期为删除失败；具体码待补",
+         "expectedResult" : "F004返回删除失败（6010）；若他单位已报销可能返回9998警告（本条单张场景需确认）",
+         "finalState" : "删除被拒绝，凭证仍存在且useStatus=1",
+         "gaps" : [
+            "缺少入参bizType/status记录",
+            "缺少回读断言与报销状态编码验证"
+         ],
+         "goal" : "验证F005设置报销状态后删除应被拒绝",
+         "inputData" : [
+            "F005 bizType=2, status=1（按场景名推断）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "useStatus=1（已报销）",
+         "jmxConfirmed" : "JMX断言：F005 bizType=2,status=1；F004删除返回“删除失败：凭证状态为已使用无法删除”",
+         "name" : "凭证上传-更新凭证状态（报销）-凭证删除异常场景",
+         "preconditions" : [
+            "凭证已上传",
+            "F005 bizType=2 status=1 更新成功"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "STATE-002",
+            "AUTH-005-DELETE",
+            "DATA-005",
+            "SIDE-001"
+         ],
+         "scenarioId" : "SF0014",
+         "sequence" : [
+            "F003",
+            "F005-2（报销）",
+            "F004-1"
+         ],
+         "sideEffects" : "无实际删除；F005写状态/日志",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010012",
+         "cleanup" : "清理归档状态测试凭证",
+         "contextPassing" : "使用上传生成的vouId",
+         "exceptionResult" : "异常场景删除失败，具体码待补",
+         "expectedResult" : "F004返回删除失败（6010）",
+         "finalState" : "删除被拒绝，仍存在且archivedStatus=1",
+         "gaps" : [
+            "同SF0013"
+         ],
+         "goal" : "验证F005设置归档状态后删除应被拒绝",
+         "inputData" : [
+            "F005 bizType=3, status=1（推断）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "archivedStatus=1（已归档）",
+         "jmxConfirmed" : "JMX断言：F005 bizType=3,status=1；F004删除失败同上",
+         "name" : "凭证上传-更新凭证状态（归档）-凭证删除异常场景",
+         "preconditions" : [
+            "凭证已上传",
+            "F005 bizType=3 status=1 成功"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "STATE-002",
+            "AUTH-005-DELETE",
+            "SIDE-001"
+         ],
+         "scenarioId" : "SF0015",
+         "sequence" : [
+            "F003",
+            "F005-3（归档）",
+            "F004-1"
+         ],
+         "sideEffects" : "无实际删除",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010013",
+         "cleanup" : "删除完成即清理",
+         "contextPassing" : "使用上传生成的vouId",
+         "exceptionResult" : "未说明是否预期异常；需从MeterSphere确认",
+         "expectedResult" : "源码现状：删除应成功；工作簿仅写单接口出参符合需求",
+         "finalState" : "源码 deleteEvoucherByVouIds 未校验verTruthStatus，预期可删除成功（需与实际用例预期核对）",
+         "gaps" : [
+            "名称未标异常但不确定预期；需补具体bizType/status和期望结果"
+         ],
+         "goal" : "验证F005设置验真状态后删除流程（名称未标异常，按源码不应被状态拦截）",
+         "inputData" : [
+            "F005 bizType=4，status为TruthStatusEnum合法值（具体值待补）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "verTruthStatus更新（经TruthStatusEnum.convertDbStatus转换）；use/entry/archived未变",
+         "jmxConfirmed" : "JMX断言：F005 bizType=4,status=1；F004删除断言“删除成功”",
+         "name" : "凭证上传-更新凭证状态（验真）-凭证删除",
+         "preconditions" : [
+            "凭证已上传",
+            "F005 bizType=4 status合法"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "STATE-003",
+            "AUTH-005-DELETE",
+            "DATA-005"
+         ],
+         "scenarioId" : "SF0016",
+         "sequence" : [
+            "F003",
+            "F005-4（验真）",
+            "F004-1"
+         ],
+         "sideEffects" : "若删除成功则凭证逻辑删除",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010014",
+         "cleanup" : "删除完成",
+         "contextPassing" : "使用上传生成的vouId",
+         "exceptionResult" : "无",
+         "expectedResult" : "按源码应删除成功；工作簿仅笼统描述",
+         "finalState" : "源码删除不检查payStatus，预期删除成功（需与实际用例预期核对）",
+         "gaps" : [
+            "需确认期望是否删除成功",
+            "缺支付状态值校验断言"
+         ],
+         "goal" : "验证F005设置支付状态后删除流程",
+         "inputData" : [
+            "F005 bizType=5, status=1（推断）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "payStatus=1（已支付）；use/entry/archived未变",
+         "jmxConfirmed" : "JMX断言：F005 bizType=5,status=1；F004删除断言“删除成功”",
+         "name" : "凭证上传-更新凭证状态（支付）-凭证删除",
+         "preconditions" : [
+            "凭证已上传",
+            "F005 bizType=5 status=1"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "AUTH-005-DELETE"
+         ],
+         "scenarioId" : "SF0017",
+         "sequence" : [
+            "F003",
+            "F005-5（支付）",
+            "F004-1"
+         ],
+         "sideEffects" : "删除后凭证逻辑删除",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010015",
+         "cleanup" : "清理状态凭证",
+         "contextPassing" : "多个vouId",
+         "exceptionResult" : "异常场景",
+         "expectedResult" : "F004删除失败且无部分删除；具体错误码待补",
+         "finalState" : "删除被拒绝，所有凭证状态/数据不变",
+         "gaps" : [
+            "缺少bizType与status入参",
+            "缺批量部分失败/整批失败断言"
+         ],
+         "goal" : "验证批量F005更新状态后删除异常",
+         "inputData" : [
+            "F005批量入参（具体bizType待补）"
+         ],
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004"
+         ],
+         "intermediateState" : "批量状态更新；据场景名应触发删除拦截（入账/报销/归档之一）",
+         "jmxConfirmed" : "JMX断言：F005 bizType=1,status=1批量3条；F004多张删除断言“删除失败：凭证状态为已使用无法删除”",
+         "name" : "凭证上传-批量更新凭证状态-凭证删除异常场景",
+         "preconditions" : [
+            "凭证已上传",
+            "F005批量vouInfo多条状态更新成功"
+         ],
+         "relatedRules" : [
+            "STATE-007",
+            "AUTH-005-STATUS",
+            "AUTH-005-DELETE",
+            "SIDE-001"
+         ],
+         "scenarioId" : "SF0018",
+         "sequence" : [
+            "F003",
+            "F005-6（批量更新状态）",
+            "F004-1"
+         ],
+         "sideEffects" : "无删除副作用；校验在写入前",
+         "templateId" : "T3"
+      },
+      {
+         "applicableVouTypes" : [
+            "国库集中支付/其他（按数据）"
+         ],
+         "caseCode" : "250010016",
+         "cleanup" : "无",
+         "contextPassing" : "无后续接口",
+         "exceptionResult" : "无",
+         "expectedResult" : "出参data为凭证ID→撤销时间；工作簿示例 key 为“区划+年度+类型+凭证号”形式，源码返回 uniqueCode",
+         "finalState" : "返回 uniqueCode->撤销时间映射",
+         "gaps" : [
+            "示例与源码 key 格式/空月份入参需核对",
+            "未验证权限隔离与无记录时返回"
+         ],
+         "goal" : "验证F009按月份查询作废凭证清单",
+         "inputData" : [
+            "cancelMonth（yyyyMM，示例为空或具体月份）"
+         ],
+         "interfaces" : [
+            "F009"
+         ],
+         "intermediateState" : "只读查询",
+         "name" : "按月查询作废列表",
+         "preconditions" : [
+            "单位鉴权通过",
+            "E_VOUCHER_CANCEL 存在指定月份记录"
+         ],
+         "relatedRules" : [
+            "CANCEL-001",
+            "STATE-004"
+         ],
+         "scenarioId" : "SF0019",
+         "sequence" : [
+            "F009（cancelMonth）"
+         ],
+         "sideEffects" : "无",
+         "templateId" : "T6"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定（需支持验真票种）"
+         ],
+         "caseCode" : "250010017",
+         "cleanup" : "删除测试凭证",
+         "contextPassing" : "使用上传得到vouId",
+         "exceptionResult" : "无（未覆盖不存在/不支持票种/第三方失败）",
+         "expectedResult" : "接口入参出参符合需求；第三方结果与响应一致（不以真实性为验收目标）",
+         "finalState" : "返回truthStatus/billStatus/needUpdate；凭证状态是否变化待确认",
+         "gaps" : [
+            "工作簿场景内步骤写成F009-1而易与作废查询F009混淆，需统一编号",
+            "缺第三方异常、日志与状态回写断言"
+         ],
+         "goal" : "验证上传凭证后调用F008查验并返回结果",
+         "inputData" : [
+            "vouId"
+         ],
+         "interfaces" : [
+            "F003",
+            "F008"
+         ],
+         "intermediateState" : "调用第三方查验，记录日志",
+         "name" : "凭证上传-凭证查验",
+         "preconditions" : [
+            "凭证上传成功",
+            "票种支持验真",
+            "第三方查验服务可用"
+         ],
+         "relatedRules" : [
+            "CHECK-001",
+            "CHECK-002",
+            "CHECK-003",
+            "STATE-003"
+         ],
+         "scenarioId" : "SF0020",
+         "sequence" : [
+            "F003",
+            "F009-1（凭证查验，工作簿编号F009-1）"
+         ],
+         "sideEffects" : "验真日志记录",
+         "templateId" : "T5"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010018",
+         "cleanup" : "删除清理",
+         "contextPassing" : "F0010或入账返回得到entryIds，传入F007",
+         "exceptionResult" : "无",
+         "expectedResult" : "各步符合单接口需求；按entryIds撤销不校验存在性",
+         "finalState" : "删除凭证成功（若全部撤销后）",
+         "gaps" : [
+            "缺少部分撤销（同一凭证保留其他入账文件）场景",
+            "未校验entryIds不存在时的幂等响应"
+         ],
+         "goal" : "验证批量上传批量入账后按entryIds撤销再删除",
+         "inputData" : [
+            "files多文件",
+            "entryInfos多条",
+            "entryIds列表"
+         ],
+         "interfaces" : [
+            "F003",
+            "F006",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "批量入账文件生成；按entryIds删除后若各凭证无剩余入账文件则entryStatus回退2",
+         "name" : "凭证上传（批量）生成入账信息（批量）撤销入账信息（entryIds）-删除凭证",
+         "preconditions" : [
+            "批量上传成功",
+            "批量生成入账得到entryIds"
+         ],
+         "relatedRules" : [
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "ENTRY-005",
+            "STATE-007"
+         ],
+         "scenarioId" : "SF0021",
+         "sequence" : [
+            "F003-15",
+            "F006-12",
+            "F007-3（entryIds）",
+            "F004-1"
+         ],
+         "sideEffects" : "同SF0012",
+         "templateId" : "T2"
+      },
+      {
+         "applicableVouTypes" : [
+            "未限定"
+         ],
+         "caseCode" : "250010019",
+         "cleanup" : "删除清理",
+         "contextPassing" : "vouIds传入F006/F007/F004",
+         "exceptionResult" : "无",
+         "expectedResult" : "各步符合单接口需求",
+         "finalState" : "删除凭证成功（全部入账文件撤销后）",
+         "gaps" : [
+            "缺receiverXbrlContent内容合法性/格式校验断言",
+            "缺按vouIds撤销不存在时的整批失败断言"
+         ],
+         "goal" : "验证业务方提供入账XBRL内容批量入账后按vouIds撤销再删除",
+         "inputData" : [
+            "receiverXbrlContent、receiverXbrlFileName",
+            "vouIds列表"
+         ],
+         "interfaces" : [
+            "F003",
+            "F006",
+            "F007",
+            "F004"
+         ],
+         "intermediateState" : "F006直接入库入账文件并置entryStatus=1；F007按vouIds删除",
+         "name" : "凭证上传（批量）-生成入账信息（批量receiverXbrlContent）-撤销入账信息（vouids）-删除凭证",
+         "preconditions" : [
+            "批量上传成功",
+            "业务方持有合法入账XBRL base64内容"
+         ],
+         "relatedRules" : [
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "ENTRY-001",
+            "ENTRY-004",
+            "ENTRY-005",
+            "STATE-007"
+         ],
+         "scenarioId" : "SF0022",
+         "sequence" : [
+            "F003-15",
+            "F006-12（receiverXbrlContent）",
+            "F007-4（vouIds）",
+            "F004-1"
+         ],
+         "sideEffects" : "入账文件入库、流转日志、税局同步、删除",
+         "templateId" : "T2"
+      }
+   ],
+   "sourceWorkbook" : "docs/99-测试用例导出/API接口/API-场景.xlsx",
+   "summary" : {
+      "allExecutedSuccessfullyInWorkbook" : true,
+      "note" : "工作簿用例结果均为“成功”，预期结果均为“接口入参及出参符合单接口需求”；该描述不能作为完整业务验收标准。",
+      "templates" : 6,
+      "total" : 22
+   },
+   "templates" : [
+      {
+         "flow" : [
+            "F003上传",
+            "F001列表",
+            "F002按ID获取",
+            "F006生成入账",
+            "F0010查询入账文件",
+            "F007撤销入账",
+            "F004删除"
+         ],
+         "id" : "T1",
+         "name" : "单票种完整入账撤销删除流程",
+         "scenarioIds" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011"
+         ]
+      },
+      {
+         "flow" : [
+            "F003批量上传",
+            "F006批量生成入账",
+            "F007撤销入账",
+            "F004删除"
+         ],
+         "id" : "T2",
+         "name" : "批量上传-批量入账-撤销-删除",
+         "scenarioIds" : [
+            "SF0012",
+            "SF0021",
+            "SF0022"
+         ]
+      },
+      {
+         "flow" : [
+            "F003上传",
+            "F005更新状态",
+            "F004删除"
+         ],
+         "id" : "T3",
+         "name" : "上传-状态更新-删除",
+         "scenarioIds" : [
+            "SF0013",
+            "SF0014",
+            "SF0015",
+            "SF0016",
+            "SF0017",
+            "SF0018"
+         ]
+      },
+      {
+         "flow" : [
+            "F003上传",
+            "F004删除"
+         ],
+         "id" : "T4",
+         "name" : "上传-删除",
+         "scenarioIds" : [
+            "SF0001",
+            "SF0002"
+         ]
+      },
+      {
+         "flow" : [
+            "F003上传",
+            "F008凭证查验"
+         ],
+         "id" : "T5",
+         "name" : "上传-凭证查验",
+         "scenarioIds" : [
+            "SF0020"
+         ]
+      },
+      {
+         "flow" : [
+            "F009按月查询作废列表"
+         ],
+         "id" : "T6",
+         "name" : "作废列表查询",
+         "scenarioIds" : [
+            "SF0019"
+         ]
+      }
+   ]
+}

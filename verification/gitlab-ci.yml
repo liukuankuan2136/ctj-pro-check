@@ -20,6 +20,8 @@ procheck-acceptance:
     - mvn -B -f B/call-graph/pom.xml clean compile
     - python verification/test_acceptance.py -v
     - python verification/test_v5.py -v
+    - python B/analysis/business_assets.py
+    - python verification/test_business_toolkit.py -v
     - PROOF=$(python -I verification/collect.py "$PC_INPUTS")
     - test -n "$PROOF"
     - unset PC_READ_TOKEN

@@ -1,0 +1,1386 @@
+{
+   "generatedAt" : "2026-12-24",
+   "interfaces" : [
+      {
+         "auth" : "WebFilter 外部公私钥验签：请求头 appId/usicCode/random/timestamp/signature；校验应用与单位授权关系；不在 ExternalAuthService.SKIP_SIGN_PATH 中，需要签名。",
+         "businessCodes" : [
+            "0000 响应成功（框架 Result）",
+            "5904 日期范围不支持",
+            "9906 参数校验失败",
+            "5109 应用鉴权未通过",
+            "单位不存在时抛出 ORG_NOT_FOUND（以实际返回码为准）"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "日期范围>30天抛 E_VOUCHER_DATA_RANGE_UN_SUPPORT(5904)；参数错误 9906；缺单位 ORG_NOT_FOUND；鉴权失败 5109。",
+         "fileBehavior" : "不读取或返回文件内容",
+         "id" : "F001",
+         "method" : "POST",
+         "name" : "查询凭证列表",
+         "objects" : [
+            "Voucher",
+            "Org",
+            "App"
+         ],
+         "openQuestions" : [
+            "工作簿 F001 出参示例把 vouId 注为“国库集中支付凭证为区划+年度+类型+凭证号”，但源码返回 VoucherInfo.vouId（内部32位UUID，国库集中支付 uniqueCode 为区划+年度+类型+凭证号）。需确认外部调用方实际使用的 vouId 形态。",
+            "hasPlateType 为可选且空/0默认1的行为是否属于对外承诺，需确认。",
+            "checkDateRange 代码检查>30天，注释写“不支持跨月”，两处语义不一致。"
+         ],
+         "path" : "/api/external/getVouIdList",
+         "permissionScope" : "按请求头 usicCode 解析 orgId，只查询该单位；非跨单位授权。",
+         "postconditions" : [
+            "仅读，无业务写入"
+         ],
+         "preconditions" : [
+            "应用有效且与 usicCode 已授权",
+            "请求单位存在",
+            "日期范围<=30天",
+            "分页参数合法"
+         ],
+         "purpose" : "按票种、日期范围分页查询请求头鉴权单位下的凭证摘要列表。",
+         "readScope" : "E_VOUCHER_INFO：orgId=当前单位、vouType in 解析后的具体票种、createTime∈[start, end+1)、hasPlateType 匹配、isDeleted=0、isDraft=0；按 createTime 倒序。",
+         "relatedRules" : [
+            "AUTH-003",
+            "AUTH-006",
+            "AUTH-002",
+            "STATE-002",
+            "query.excludeDraft",
+            "query.deleted",
+            "query.org",
+            "QUERY-001",
+            "QUERY-002",
+            "API-004",
+            "API-009"
+         ],
+         "relatedScenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011"
+         ],
+         "repeatBehavior" : "只读查询，重复调用结果一致（受期间新增数据影响）。",
+         "request" : {
+            "body" : {
+               "admDivCode" : "可选，最长9位",
+               "agencyCode" : "可选",
+               "endTime" : "必填，yyyyMMdd；与开始日期相隔不得超过30天",
+               "hasPlateType" : "可选，1底账/2非底账；空或0默认1",
+               "pageNo" : "必填，>=1",
+               "pageSize" : "必填，50-2000",
+               "startTime" : "必填，yyyyMMdd",
+               "vouType" : "必填，9大类类型编码 1100/1200/1300/1400/1500/1600/1700/1800/1801/1900"
+            }
+         },
+         "response" : "Result<EPageInfo<EVoucherVO>>；EVoucherVO 含 vouId、vouType、businessTime(yyyyMMddHHmmss)、hasPlateType、createTime(yyyyMMddHHmmss)、isStandard(dataStandard)；分页字段为框架统一 EPageInfo。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/EVoucherController.java:67",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java:92",
+            "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/core/impl/VoucherInfoServiceImpl.java:1822",
+            "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/dao/core/manager/impl/VoucherInfoManagerImpl.java:593",
+            "evasp/evasp-api-web/evasp-baseinfo-api-web/src/main/java/com/ctjsoft/evasp/common/filter/WebFilter.java:509"
+         ],
+         "stateChanges" : "无",
+         "testCases" : [
+            "测试用例工作簿 F001（25000352）",
+            "场景 SF0003-SF0011、SF0012、SF0021、SF0022（流程含列表查询）"
+         ],
+         "writeScope" : "无"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签；非免验签路径。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "6005 凭证不存在",
+            "9906 参数错误",
+            "5109 鉴权失败",
+            "文件下载/存储异常使用框架业务异常码（如 5540/5512 等，按实际捕获返回）"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "凭证不存在抛 VOUCHER_NOEXIST(6005)；空 vouId或filter缺失由 Bean Validation 报 9906；下载文件失败在文件服务层抛业务异常。",
+         "fileBehavior" : "files 下载存储文件并以 base64 编码后再用应用密钥加密；fileHash 取自 downloadResult.getMd5()，其值来自 sys_file.file_summary。",
+         "id" : "F002",
+         "method" : "POST",
+         "name" : "根据凭证ID获取凭证信息（下载）",
+         "objects" : [
+            "Voucher",
+            "VoucherContent",
+            "VoucherFile",
+            "EFile",
+            "FileSecretKey",
+            "Org",
+            "App"
+         ],
+         "openQuestions" : [
+            "filter 为 0/4/空等非法值时源码未拒绝，而是“非1且非2→jsonData+files”；与 MODE-004 业务复核口径“不是1,2,3直接拒绝”冲突，待裁定是现状门禁还是整改目标。",
+            "downloadResult.getMd5() 实际来自 sys_file.file_summary，FileServiceImpl 使用自定义 DigestUtil（SM3）计算；接口字段/文档称 MD5/fileHash，算法口径待确认。",
+            "JSON/ENTRY fileType 通过 notInFileType 参数被排除出下载列表；需确认这是期望行为而非接入参数反转。",
+            "GZIP/OFD/XML/PDF 等文件类型与 fileName 扩展名是否一致需按票种确认。"
+         ],
+         "path" : "/api/external/downLoadFileByVouId",
+         "permissionScope" : "按 usicCode 解析 orgId；getVoucherInfo 过滤 isDeleted=0、isDraft=0、orgId=当前单位；vouId 经 GwVouIdUtil.getVouId 截取最后一个下划线后的值后再查库。",
+         "postconditions" : [
+            "仅读凭证/文件并生成临时密钥，不修改凭证数据"
+         ],
+         "preconditions" : [
+            "应用已授权当前单位",
+            "凭证存在、未删除、非草稿且属于当前单位"
+         ],
+         "purpose" : "按 vouId 和 filter 返回加密后的结构化凭证数据（jsonData）和/或凭证文件列表。",
+         "readScope" : "VoucherInfo、VoucherContent、VoucherFile（排除 fileType=JSON、ENTRY 的文件，即 listFileByVouId 的 notInFileType 参数）、sys_file 文件内容和摘要。",
+         "relatedRules" : [
+            "MODE-001",
+            "MODE-002",
+            "MODE-003",
+            "MODE-004",
+            "API-001",
+            "API-002",
+            "API-003",
+            "API-006",
+            "API-007",
+            "API-009",
+            "FILE-001",
+            "FILE-002",
+            "FILE-003",
+            "FILE-005",
+            "FILE-006",
+            "DATA-001",
+            "DATA-002",
+            "DATA-003",
+            "DATA-004",
+            "STATE-002",
+            "STATE-003",
+            "STATE-004",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-003",
+            "CROSS-006",
+            "AUTH-003",
+            "AUTH-006",
+            "query.excludeDraft",
+            "files.exclude",
+            "files.digestSource"
+         ],
+         "relatedScenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011",
+            "SF0012",
+            "SF0021",
+            "SF0022"
+         ],
+         "repeatBehavior" : "只读；每次可能生成新的临时密钥或缓存密钥，业务数据不变。",
+         "request" : {
+            "body" : {
+               "filter" : "必填整数；1仅文件、2仅结构化数据、3全部；源码对非1/2的值按“两者都返回”处理，未做范围校验",
+               "vouId" : "必填，凭证唯一标识（可带 GwVouIdUtil 复合前缀，取最后一段）"
+            }
+         },
+         "response" : "Result<EVoucherFileVO>：data.vouId、vouType、sourceMark、secretKey{version,key}、jsonData（加密字符串，filter!=1时返回）、files[]（filter!=2时返回，entry: fileName、fileType、fileBase64（base64后加密）、isStandard、fileHash）；业务成功码由框架 Result(0000)。具体字段以 v4/v5 契约与工作簿示例为准。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/EVoucherController.java:91",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java:132",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/EVoucherService.java:262",
+            "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/service/file/impl/VoucherFileServiceImpl.java:194",
+            "evasp/evasp-file/src/main/java/com/ctjsoft/evasp/file/service/impl/FileServiceImpl.java:134"
+         ],
+         "stateChanges" : "无",
+         "testCases" : [
+            "测试用例工作簿 F002（25000353）",
+            "所有包含 F002-1 的组合场景（SF0003-SF0011）"
+         ],
+         "writeScope" : "无业务数据写入；可能生成/缓存应用密钥（fileSecretKeyService）。"
+      },
+      {
+         "auth" : "WebFilter 外部鉴权；ExternalAuthService.SKIP_SIGN_PATH 包含本路径：仍校验 appId/usicCode 与防重放，跳过签名比对。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "6002 凭证已存在",
+            "6011 凭证解析失败",
+            "5503 文件在列表中重复",
+            "5537 不支持的文件类型",
+            "其他解析/校验业务码按票种返回"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "DTO 校验失败 9906；上传开关关闭 BIZ_NOT_SUPPORT(5000)；同一请求中重复文件 5503；文件类型不支持 5537；解析失败 6011；单条失败进入 failList，不抛整体异常（除非流程异常）。",
+         "fileBehavior" : "解码 base64 到临时文件→解析/OCR→按文件摘要存储到 sys_file→建立凭证文件关联；上传请求中的 fileHash 目前仅在转换时写入 DTO，未见与系统计算摘要比对。",
+         "id" : "F003",
+         "method" : "POST",
+         "name" : "批量上传凭证",
+         "objects" : [
+            "Voucher",
+            "VoucherFile",
+            "EFile",
+            "VoucherContent",
+            "VoucherCollect"
+         ],
+         "openQuestions" : [
+            "请求 fileHash 注释为 SM3，但任务口径要求文件完整性以 MD5 为边界；当前未看到服务端用业务方 fileHash 与计算摘要核对的代码，需确认验收边界及算法。",
+            "响应 successList/fileHash 直接取 vcDTO.fileHash（业务方传入值）而非服务端计算摘要，是否需要改为服务端摘要或补充字段，待裁定。",
+            "文件大小上限、单次1-10限制与平台流式/异步上传边界需确认。",
+            "fileSignMap 为转换方法局部变量，跨文件去重依赖数据库/文件服务，需确认多文件重复的业务口径。"
+         ],
+         "path" : "/api/external/batchUploadVoucher",
+         "permissionScope" : "使用当前请求头 usicCode 的单位上下文；文件内容与业务唯一码重复按平台规则处理。",
+         "postconditions" : [
+            "成功文件写入凭证、内容、凭证文件关联和文件存储；失败文件不产生成功凭证；逐条返回结果"
+         ],
+         "preconditions" : [
+            "系统允许上传（isEnableUpload）",
+            "应用/单位鉴权通过",
+            "files 非空且数量1-10",
+            "文件类型在系统支持范围"
+         ],
+         "purpose" : "接收外部业务系统批量上传的 base64 文件，平台解析、入库凭证及文件，并按文件返回成功/失败明细。",
+         "readScope" : "系统参数（文件类型、上传开关）、应用/单位、唯一码查重、已有文件摘要。",
+         "relatedRules" : [
+            "AUTH-001",
+            "AUTH-003",
+            "AUTH-005-UPLOAD",
+            "UPLOAD-001",
+            "UPLOAD-002",
+            "UPLOAD-003",
+            "FILE-009",
+            "FILE-010",
+            "API-004",
+            "API-009"
+         ],
+         "relatedScenarios" : [
+            "SF0001",
+            "SF0002",
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011",
+            "SF0012",
+            "SF0013",
+            "SF0014",
+            "SF0015",
+            "SF0016",
+            "SF0017",
+            "SF0018",
+            "SF0020",
+            "SF0021",
+            "SF0022"
+         ],
+         "repeatBehavior" : "同一业务唯一码再次上传返回6002（凭证已存在）等错误；相同文件内容可由 sys_file 按摘要复用文件；单请求内 fileSignMap 检测重复文件。",
+         "request" : {
+            "body" : {
+               "files" : "必填，1-10个；每项 fileName（必填，可无扩展名由系统识别补齐）、content（必填，base64文件内容）、fileHash（必填，DTO注释为sm3哈希值）"
+            }
+         },
+         "response" : "Result<ExterBizCommonResultVO>：successCount、failCount、successList[{fileName,fileHash,vouId,sourceMark?}]、failList[{failCode,failMessage,fileName,vouId,fileHash}]；外层业务码通常0000，单文件成败在列表中体现。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:46",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:165",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherUploadBizServiceImpl.java:58",
+            "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/collect/converter/VoucherCollectConverter.java:233",
+            "evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/collect/handler/BizResultConvertHandler.java:20",
+            "evasp/evasp-file/src/main/java/com/ctjsoft/evasp/file/service/impl/FileServiceImpl.java:81"
+         ],
+         "stateChanges" : "新凭证初始为未删除、非草稿；entry/use/archived/pay等状态按票种初始化（通常未入账/未报销/未归档/不支持等）。",
+         "testCases" : [
+            "测试用例工作簿 F003（25000354）",
+            "SF0001-SF0018、SF0020、SF0021、SF0022 中作为上传步骤"
+         ],
+         "writeScope" : "写入 VoucherInfo、VoucherContent、VoucherFile、EFile（可复用已有摘要文件）、明细表、状态/流转日志；解析可能触发通知/同步。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "6008 删除失败：凭证不存在或已删除",
+            "6009 删除失败：单位统一社会信用代码不匹配",
+            "6010 删除失败：凭证状态为已使用无法删除 / 上传类型不匹配",
+            "9906 参数错误"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "无可删项抛 6008；逐项检查中任一已使用/已入账/已归档抛6010；单位不匹配6009；循环检查在写入前完成，失败不会先写部分删除。",
+         "fileBehavior" : "删除凭证不直接改变 sys_file 文件内容；相关明细清理见 deleteDetail。",
+         "id" : "F004",
+         "method" : "POST",
+         "name" : "批量删除凭证",
+         "objects" : [
+            "Voucher",
+            "VoucherContent",
+            "VoucherFile",
+            "VoucherDetail"
+         ],
+         "openQuestions" : [
+            "工作簿入参示例 vouIds:[1,2,3,4,5] 为数字，源码 DTO 为 List<String>；实际接口要求字符串编码，示例需修正/确认。",
+            "SF0016（验真后删除）、SF0017（支付后删除）名称未标“异常场景”，代码删除仅拦截 useStatus/entryStatus/archivedStatus，不拦截 verTruthStatus/payStatus，需确认与测试预期一致。",
+            "deleteDetail 的实际清理范围（文件表、内容表、明细表）需在 DB 回读验收中明确。",
+            "@Max(10) 作用在 List 上是否生效需验证。"
+         ],
+         "path" : "/api/external/deleteVoucher",
+         "permissionScope" : "按 usicCode 解析 orgId 过滤；只能删除本单位、未删除、非草稿且上传方式与当前调用一致的凭证。",
+         "postconditions" : [
+            "成功：VoucherInfo.isDeleted=1、updateTime更新；明细/文件关联等由 deleteDetail 清理（逻辑删除/清理范围以 deleteDetail 为准）"
+         ],
+         "preconditions" : [
+            "至少一个匹配当前单位、未删除、非草稿的凭证",
+            "凭证未报销(useStatus!=1)、未入账(entryStatus!=1)、未归档(archivedStatus!=1)",
+            "上传方式与当前请求一致",
+            "单位 usicCode 与凭证 agencyCode 一致"
+         ],
+         "purpose" : "按凭证ID批量软删除业务系统上传的凭证。",
+         "readScope" : "VoucherInfo 按未删除/非草稿/单位过滤；平台类型分支决定 deleteEvoucherCollect 或 deleteEvoucherByVouIds。",
+         "relatedRules" : [
+            "AUTH-005-DELETE",
+            "STATE-007",
+            "STATE-002",
+            "AUTH-003",
+            "AUTH-006",
+            "CROSS-004",
+            "SIDE-001",
+            "IDEM-001"
+         ],
+         "relatedScenarios" : [
+            "SF0001",
+            "SF0002",
+            "SF0013",
+            "SF0014",
+            "SF0015",
+            "SF0016",
+            "SF0017",
+            "SF0018",
+            "SF0021",
+            "SF0022"
+         ],
+         "repeatBehavior" : "已删除凭证在 getVoucherList 中过滤，再次调用按无可删项返回6008；重复请求不会重复删除。",
+         "request" : {
+            "body" : {
+               "vouIds" : "凭证唯一标识数组；DTO 声明@Max(10)（对集合约束是否生效待验证）；缺省/空时无可删项"
+            }
+         },
+         "response" : "Result<String>：成功返回0000/“删除成功”；失败按业务异常码返回（6008/6009/6010等）。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:64",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:180",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:636",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:648"
+         ],
+         "stateChanges" : "isDeleted 0→1（逻辑删除）；业务状态（报销/入账/归档）不因删除而在接口层修改。",
+         "testCases" : [
+            "测试用例工作簿 F004（25000355）",
+            "SF0001、SF0002、SF0003-SF0018、SF0021、SF0022 中的删除步骤"
+         ],
+         "writeScope" : "更新 E_VOUCHER_INFO.isDeleted、updateTime；deleteDetail 处理明细数据。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "9998 警告提示（报销状态已使用等）",
+            "9906 参数/状态枚举错误",
+            "6005 凭证不存在",
+            "5109 鉴权失败"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "bizType非法/状态枚举非法/必填缺失抛9906；任一凭证查不到抛6005并整批失败；更新记录数=0时不更新但返回成功（代码路径：list为空时跳过更新）；报销已使用返回警告9998（更新已执行）。",
+         "fileBehavior" : "无文件操作",
+         "id" : "F005",
+         "method" : "POST",
+         "name" : "更新凭证状态",
+         "objects" : [
+            "Voucher",
+            "VoucherStatusLog",
+            "VoucherInfo"
+         ],
+         "openQuestions" : [
+            "工作簿 F005 入参示例 bizType:1 仅展示入账；场景 SF0014/15/16/17/18 对应 bizType 值需从 MeterSphere 用例补取。",
+            "F005 bizType=1 与 F006 并存（ENTRY-001），但存在入账文件时通过F005置未入账的目标规则 ENTRY-002 当前代码未校验，属挂账只拦新增改动。",
+            "无状态迁移合法性校验：能否从已入账改回未入账、验真状态枚举转换规则需业务确认；当前按代码现状记录。",
+            "报销已使用返回9998时状态已写入，客户端如何依据警告处理需确认。"
+         ],
+         "path" : "/api/external/updateVoucherStatus",
+         "permissionScope" : "按 usicCode 解析 orgId；selectByVouIds 过滤 isDeleted=0、isDraft=0、orgId；更新 wrapper 也限定 orgId 和 isDeleted=0。",
+         "postconditions" : [
+            "对应状态字段更新为目标值；写入 voucher_status_log 流转日志；不改文件/内容；不写 voucher_entry/entry_time"
+         ],
+         "preconditions" : [
+            "bizType在1-5",
+            "vouInfo非空且条数<=800",
+            "每条 vouId/状态合法",
+            "全部 vouId 在当前单位存在且未删除非草稿"
+         ],
+         "purpose" : "业务系统按 bizType 批量更新凭证的入账/报销/归档/验真/支付状态位。",
+         "readScope" : "VoucherInfo（按单位、未删除、非草稿过滤）；报销状态会查询同 uniqueCode 的他单位已报销记录用于返回警告。",
+         "relatedRules" : [
+            "AUTH-005-STATUS",
+            "STATE-003",
+            "STATE-007",
+            "ENTRY-001",
+            "ENTRY-002",
+            "DATA-005",
+            "DATA-006",
+            "API-008",
+            "API-009",
+            "SIDE-001"
+         ],
+         "relatedScenarios" : [
+            "SF0013",
+            "SF0014",
+            "SF0015",
+            "SF0016",
+            "SF0017",
+            "SF0018"
+         ],
+         "repeatBehavior" : "幂等覆盖：重复提交相同状态多次写状态与日志，结果状态相同但日志新增。",
+         "request" : {
+            "body" : {
+               "bizType" : "必填，1入账、2报销、3归档、4验真、5支付",
+               "vouInfo" : "必填，1-800条；每项 vouId（必填，支持 GwVouIdUtil 截取）、status（必填）、remark（<=500）、accountVouNo（可选）"
+            }
+         },
+         "response" : "Result<List<VouUpdateStatusVO>>：通常0000“更新成功”；bizType=2 已报销/他单位已报销时返回 WRAN(9998) 警告及涉及凭证列表。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:76",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:191",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:825",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:1054",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:1111",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/model/dto/VoucherStatusDTO.java:1"
+         ],
+         "stateChanges" : "1↔2（或合法状态值）直接覆盖，无状态迁移校验；bizType=4 验真状态经 TruthStatusEnum.convertDbStatus 转换后写入；不校验当前值。",
+         "testCases" : [
+            "测试用例工作簿 F005（25000356）",
+            "SF0013、SF0014、SF0015、SF0016、SF0017、SF0018"
+         ],
+         "writeScope" : "VoucherInfo 对应状态列（entry_status/use_status/archived_status/pay_status/ver_truth_status）；voucher_status_log；不写 VoucherEntry、不写 entry_time、不触发税局同步。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "9906 参数错误",
+            "6005 凭证不存在",
+            "5800 票据类型不支持生成入账文件",
+            "5801/5802 入账字段为空/格式不符",
+            "6048/6049/6051 记账编号长度/重复校验错误",
+            "5109 鉴权失败"
+         ],
+         "caller" : "外部业务系统（核算/业务系统）",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "任一 vouId不存在整批6005；票种不支持5800；参数不合法5802；重复/记账编号问题6049/6051；事务异常回滚。",
+         "fileBehavior" : "请求方提供 receiverXbrlContent 时直接入库；否则根据 entryInfo 重建 XBRL 并上传为入账文件；一个凭证可对应多个记账信息/入账文件。",
+         "id" : "F006",
+         "method" : "POST",
+         "name" : "生成入账信息",
+         "objects" : [
+            "Voucher",
+            "VoucherEntry",
+            "VoucherFile",
+            "EFile",
+            "VoucherStatusLog"
+         ],
+         "openQuestions" : [
+            "F006 服务层查询/更新 voucherInfo 未按单位 orgId 过滤，与 AUTH-003“不支持跨单位”口径冲突；需确认是否有上层拦截并补规则/整改。",
+            "重复生成入账文件（已入账再次生成）当前允许，是否应报 VOUCHER_HAS_ENTRY_FILE(6019) 或保持现状待确认。",
+            "部分票种（1700/未知/非试点）不支持入账文件时接口返回成功但无文件无状态变化，需确认期望响应。",
+            "3000 跳过入账校验的长期行为与 TYPE-3000 待确认项关联。"
+         ],
+         "path" : "/api/external/generateEvoucherEntry",
+         "permissionScope" : "服务层按 vouId 查询 VoucherInfo 时未带 orgId 条件；generatePreCheck 使用 queryByVouIdList(vouIds)，无单位过滤。存在按编号跨单位访问的源码风险，须在 AUTH 规则与独立验收中关注。",
+         "postconditions" : [
+            "保存入账文件及 VoucherEntry 记录；凭证 entryStatus 置为1（已入账）；写流转日志；入账由NO→YES时触发税局入账同步并写 entry_time；不删除已有文件"
+         ],
+         "preconditions" : [
+            "入账信息列表非空且<=10",
+            "每条 vouId存在，且 entryInfo 或 receiverXbrlContent 非空",
+            "入账参数按票种校验通过（3000跳过校验；1700不生成）"
+         ],
+         "purpose" : "根据业务方提供的入账参数或已生成 XBRL 入账文件，生成并保存入账文件/入账记录，更新凭证入账状态。",
+         "readScope" : "VoucherInfo（in vouId，无单位条件）、凭证票种配置、入账模板/校验配置、文件服务。",
+         "relatedRules" : [
+            "AUTH-005-ENTRY",
+            "ENTRY-001",
+            "ENTRY-002",
+            "ENTRY-003",
+            "ENTRY-004",
+            "ENTRY-005",
+            "DATA-004",
+            "DATA-006",
+            "FILE-001",
+            "FILE-002",
+            "SIDE-001"
+         ],
+         "relatedScenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011",
+            "SF0012",
+            "SF0021",
+            "SF0022"
+         ],
+         "repeatBehavior" : "同一 vouId 重复调用可再次生成入账文件/新增入账记录（源码未在生成前校验是否已存在入账文件）；是否允许重复入账待确认。",
+         "request" : {
+            "body" : {
+               "entryInfos" : "必填，1-10条；每项 vouId必填、entryInfo（入账参数Map）与 receiverXbrlContent（已生成入账XBRL base64）二选一必填、receiverXbrlFileName可选、remark<=500"
+            }
+         },
+         "response" : "Result<?>：成功返回0000/“生成入账信息成功”；异常按业务码返回。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:89",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:119",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:198",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:394",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:751"
+         ],
+         "stateChanges" : "entryStatus 未入账→已入账(1)；若票种不支持或1700/未知票种，生成列表为空，状态不变但接口可能返回成功。",
+         "testCases" : [
+            "测试用例工作簿 F006（25000357）",
+            "SF0003-SF0012、SF0021、SF0022（含单张/批量/receiverXbrlContent 方式）"
+         ],
+         "writeScope" : "VoucherInfo.entryStatus/entry_time、VoucherFile（入账文件）、VoucherEntry、voucher_status_log；外部入账同步记录。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "9906 参数错误（两者同时为空或超过10条）",
+            "6005 凭证不存在（按 vouIds 校验时）",
+            "5109 鉴权失败"
+         ],
+         "caller" : "外部业务系统（核算系统）",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "参数为空/超10条9906；按 vouIds 任一不存在6005；按 entryIds 查不到不报错（空操作成功）；数据库异常回滚。",
+         "fileBehavior" : "删除入账记录关联的 VoucherFile；未删其他业务文件。",
+         "id" : "F007",
+         "method" : "POST",
+         "name" : "撤销入账信息",
+         "objects" : [
+            "Voucher",
+            "VoucherEntry",
+            "VoucherFile",
+            "EFile",
+            "VoucherStatusLog"
+         ],
+         "openQuestions" : [
+            "服务层按 vouIds/entryIds 查询未带单位 orgId 过滤，需确认安全拦截位置并补跨单位场景验证。",
+            "按 vouIds 撤销时若该凭证已无入账记录，接口返回成功还是错误待确认。",
+            "多条入账文件的撤销粒度（全部 vs 部分）与入账状态回退规则已有代码口径，待实际 DB 回读验证。"
+         ],
+         "path" : "/api/external/revokeEvoucherEntry",
+         "permissionScope" : "revokePreCheck 使用 queryByVouIdList(vouIdList)（无单位过滤）；按 entryIds 查询入账记录也未带单位过滤。服务层未见单位隔离条件，列为 AUTH/CHECK 待确认风险。",
+         "postconditions" : [
+            "删除匹配的 VoucherEntry 记录及对应入账文件；写流转日志；当某凭证已无任何入账记录时 entryStatus 置回2（未入账），触发撤销同步并清空 entry_time；若仍有剩余入账文件则保持1"
+         ],
+         "preconditions" : [
+            "vouIds 与 entryIds 至少一个非空",
+            "两类标识各自不超过10条",
+            "按 vouIds 撤销时所有 vouId 存在"
+         ],
+         "purpose" : "按凭证ID或入账文件ID撤销入账信息，删除入账记录与入账文件，全部撤销后回退凭证入账状态。",
+         "readScope" : "VoucherInfo（按 vouIds，无单位过滤）、VoucherEntry（按 vouIds 或 entryIds）、VoucherFile。",
+         "relatedRules" : [
+            "AUTH-005-REVOKE",
+            "ENTRY-001",
+            "ENTRY-002",
+            "ENTRY-005",
+            "STATE-002",
+            "SIDE-001",
+            "AUTH-003"
+         ],
+         "relatedScenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011",
+            "SF0012",
+            "SF0021",
+            "SF0022"
+         ],
+         "repeatBehavior" : "按 entryIds 重复撤销，第二次无可删记录但返回成功（幂等无副作用）；按 vouIds 第二次可能因凭证仍在但入账记录为空，仍需确认是否返回成功无操作。",
+         "request" : {
+            "body" : {
+               "entryIds" : "入账文件唯一标识数组，可选；源码限制<=10",
+               "remark" : "备注<=500",
+               "vouIds" : "凭证ID数组，可选（与 entryIds 至少一个非空）；源码限制<=10"
+            }
+         },
+         "response" : "Result<?>：成功0000/“撤销入账信息成功”。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:102",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:163",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:267",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:574"
+         ],
+         "stateChanges" : "entryStatus 1→2 仅当该凭证所有入账记录删光；部分撤销保持1。",
+         "testCases" : [
+            "测试用例工作簿 F007（25000358）",
+            "SF0003-SF0012、SF0021（entryIds）、SF0022（vouIds）"
+         ],
+         "writeScope" : "删除 VoucherEntry、入账 VoucherFile（可能连带文件记录）；更新 VoucherInfo.entryStatus、entry_time；写 voucher_status_log；触发撤销同步记录。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "6005 凭证不存在",
+            "6004 不支持的验真票据",
+            "查验服务失败/超时按 510? / 业务异常返回",
+            "框架错误 9999 等"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "凭证不存在6005；不支持票种6004；第三方返回失败时按结果构建 needUpdate/truthStatus；日志记录失败被try-catch吸收。",
+         "fileBehavior" : "无文件处理",
+         "id" : "F008",
+         "method" : "POST",
+         "name" : "凭证查验",
+         "objects" : [
+            "Voucher",
+            "CheckVoucherResult",
+            "VoucherStatusLog/VerifyLog"
+         ],
+         "openQuestions" : [
+            "平台不承担票据真实性责任：本接口仅验证调用第三方、结果接收、日志记录与异常处理；不将 truthStatus 是否符合真实情况作为验收目标。",
+            "源码未校验请求头单位且 getById 未过滤 deleted/draft，与 AUTH-003/006 口径冲突；需确认网关/上层是否有拦截及是否补规则。",
+            "查验结果记录与VoucherInfo.verTruthStatus/verSignStatus更新的关系需确认（哪个接口/流程负责写回）。",
+            "第三方查验失败时的响应码、needUpdate 语义和日志内容需真实/模拟服务验证。"
+         ],
+         "path" : "/api/external/checkVoucher",
+         "permissionScope" : "voucherInfoService.getById(dto.vouId) 未按单位/删除/草稿过滤；preCheck 注释写明“需求确定不校验发票查验统一社会信用代码”。属于源码现状，AUTH 风险待确认。",
+         "postconditions" : [
+            "返回查验结果；记录查验日志（失败也尝试记录）；源码未见更新 VoucherInfo 验真状态字段（由 F005 等另行更新）"
+         ],
+         "preconditions" : [
+            "凭证存在",
+            "票种支持 OCR/验真（VoucherTypeUtil.isOcrVerTruth）",
+            "第三方查验服务可用"
+         ],
+         "purpose" : "调用外部/税局查验服务对指定凭证查验，返回 truthStatus、billStatus、needUpdate 并记录查验日志。",
+         "readScope" : "VoucherInfo（按 id）、第三方查验返回、验真日志。",
+         "relatedRules" : [
+            "CHECK-001",
+            "CHECK-002",
+            "CHECK-003",
+            "STATE-003",
+            "AUTH-003",
+            "AUTH-006",
+            "API-008",
+            "API-009"
+         ],
+         "relatedScenarios" : [
+            "SF0020"
+         ],
+         "repeatBehavior" : "重复查验会再次调用第三方并记录日志；可能存在当日查验次数限制(6044)等第三方限制。",
+         "request" : {
+            "body" : {
+               "vouId" : "凭证ID，无DTO校验注解"
+            }
+         },
+         "response" : "Result<CheckVoucherVO>：data.truthStatus、billStatus、needUpdate（依据第三方查验结果构建）。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:110",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:220",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:1022"
+         ],
+         "stateChanges" : "本接口原则上只读取回查结果，不改变凭证主状态（需实测确认）。",
+         "testCases" : [
+            "测试用例工作簿 F008（25000359）",
+            "场景 SF0020（上传→凭证查验）"
+         ],
+         "writeScope" : "VoucherStatusLog/verify truth log（recordVoucherVerifyTruthLog，异常捕获不影响主流程）；不确认更新VoucherInfo。"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "9906 日期格式错误",
+            "5109 鉴权失败"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "cancelMonth 为空/格式错抛9906；单位不存在 orgId 为空返回空；数据库异常按框架错误。",
+         "fileBehavior" : "无文件处理",
+         "id" : "F009",
+         "method" : "POST",
+         "name" : "按月查询作废列表",
+         "objects" : [
+            "VoucherCancel",
+            "Org",
+            "Voucher(uniqueCode)"
+         ],
+         "openQuestions" : [
+            "工作簿出参示例 key 写作“500000+2024+1101+NO111”，源码实际为 uniqueCode 字符串拼接（ctp: admDivCode+stYear+vtCode+voucherNo，无“+”分隔），格式需按真实数据确认。",
+            "作废是业务作废，不应与凭证删除(isDeleted)混淆；作废后下载仍按 STATE-004 业务状态处理。",
+            "无记录时返回 data=null 还是空 Map，需按接口框架确认。"
+         ],
+         "path" : "/api/external/getCancelVouIds",
+         "permissionScope" : "按 usicCode 解析 orgId，仅查询 E_VOUCHER_CANCEL 中该 orgId 的记录。",
+         "postconditions" : [
+            "只读查询 E_VOUCHER_CANCEL，不修改凭证、文件或删除状态"
+         ],
+         "preconditions" : [
+            "cancelMonth 格式 yyyyMM",
+            "单位存在"
+         ],
+         "purpose" : "按撤销月份查询本单位业务作废（开具方撤销）凭证清单，返回凭证唯一码到撤销时间的映射。",
+         "readScope" : "E_VOUCHER_CANCEL：orgId=当前单位、cancelTime ∈ [月初00:00:00, 月末...]（源码用首日/末日字符串转换比较）。",
+         "relatedRules" : [
+            "CANCEL-001",
+            "STATE-004",
+            "AUTH-003"
+         ],
+         "relatedScenarios" : [
+            "SF0019"
+         ],
+         "repeatBehavior" : "只读查询；同一月份多次调用结果一致（受采集同步新数据影响）。",
+         "request" : {
+            "body" : {
+               "cancelMonth" : "必填，yyyyMM"
+            }
+         },
+         "response" : "Result<Map<String,String>>：key 为 VoucherCancel.uniqueCode，value 为撤销时间格式化字符串；无记录时可返回 null/空 data（源码 resMap 初始 null）。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:123",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java:205",
+            "evasp/evasp-baseinfo/src/main/java/com/ctjsoft/evasp/baseinfo/dao/external/entity/VoucherCancel.java:22",
+            "evasp/evasp-collect/src/main/java/com/ctjsoft/evasp/collect/service/collector/impl/EVoucherCancelCollectorServiceImpl.java:55"
+         ],
+         "stateChanges" : "无；业务作废不是数据删除 isDeleted",
+         "testCases" : [
+            "测试用例工作簿 F009（25000360）",
+            "场景 SF0019（按月查询作废列表）"
+         ],
+         "writeScope" : "无（作废记录由采集侧 EVoucherCancelCollectorServiceImpl 写入）"
+      },
+      {
+         "auth" : "请求头 appId/usicCode/random/timestamp/signature 验签。",
+         "businessCodes" : [
+            "0000 响应成功",
+            "9906 参数错误",
+            "5109 鉴权失败",
+            "文件不存在/下载失败按文件服务业务码"
+         ],
+         "caller" : "外部业务系统",
+         "category" : "外部开放-凭证业务",
+         "coveredByWorkbook" : true,
+         "errorBehavior" : "vouId 空由校验报9906；无入账记录返回空对象（不报错，与618? 不同）；文件读取异常抛出文件服务业务异常。",
+         "fileBehavior" : "读取入账文件，base64后加密返回；fileHash 来自 downloadResult.getMd5()（sys_file fileSummary，实际为 SM3 摘要，待确认）；解析 XML 取记账信息字段。",
+         "id" : "F0010",
+         "method" : "POST",
+         "name" : "查询凭证入账文件",
+         "objects" : [
+            "VoucherEntry",
+            "VoucherFile",
+            "EFile",
+            "FileSecretKey"
+         ],
+         "openQuestions" : [
+            "服务层未使用 usicCode 做单位过滤，且直接使用原 vouId（不截取Gw复合ID），与F002不同；需确认外部调用格式与安全拦截。",
+            "无入账文件时返回空对象还是错误码（VOUCHER_ENTRY_NOT_EXIST 6046 / VOUCHER_NOT_ENTRY_FILE 6018）源码未使用，待确认。",
+            "工作簿示例 secretKey.version 为字符串\"1\"，v5模型要求 integer，实际类型待真实响应确认。",
+            "工作簿场景标题含查询凭证入账文件，但步骤仅列 F006，需补取 MeterSphere 细步骤。"
+         ],
+         "path" : "/api/external/queryEntryInfoByVouId",
+         "permissionScope" : "服务方法接收 usicCode 但未使用；EntryQuery 仅按 dto.vouId 查询 VoucherEntryDO，未做单位/删除/草稿过滤；也未做 GwVouIdUtil 截取。源码风险，待确认拦截层。",
+         "postconditions" : [
+            "只读查询 VoucherEntry/VoucherFile/EFile，生成临时密钥，不修改数据"
+         ],
+         "preconditions" : [
+            "vouId 非空",
+            "对应凭证存在入账记录（由 F006 生成）"
+         ],
+         "purpose" : "按凭证ID查询平台已生成的入账文件，返回加密后的入账文件列表及记账信息摘要。",
+         "readScope" : "VoucherEntry（按 vouId）、VoucherFile（按 vouId）、sys_file 文件内容；未按单位过滤。",
+         "relatedRules" : [
+            "ENTRY-004",
+            "FILE-002",
+            "FILE-003",
+            "FILE-005",
+            "DATA-001",
+            "DATA-003",
+            "DATA-004",
+            "CROSS-001",
+            "AUTH-003",
+            "AUTH-006"
+         ],
+         "relatedScenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011"
+         ],
+         "repeatBehavior" : "只读；重复调用返回相同入账文件（密钥可能变化）。",
+         "request" : {
+            "body" : {
+               "vouId" : "必填，凭证唯一标识"
+            }
+         },
+         "response" : "Result<EntryInfoVO>：data.secretKey{version,key}、files[{id(entryId), accountDocNum, accountDocSummary, postingDate, createTime, fileName, fileBase64(加密字符串), fileHash}]；无入账记录时返回空 EntryInfoVO。",
+         "sourceRefs" : [
+            "evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/external/voucher/controller/VoucherBizApiController.java:130",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:181",
+            "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/EntryBizApiServiceImpl.java:775"
+         ],
+         "stateChanges" : "无",
+         "testCases" : [
+            "测试用例工作簿 F0010（25000361）",
+            "SF0003-SF0011 中“查询凭证入账文件”步骤（场景编号未显式列出 F0010，追溯缺口）"
+         ],
+         "writeScope" : "无业务写入；可能缓存应用密钥。"
+      },
+      {
+         "auth" : "免验签路径（SKIP_SIGN_PATH），保留appId/usicCode校验",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X01",
+         "method" : "POST",
+         "name" : "批量上传（JSON+凭证）",
+         "openQuestions" : [
+            "未纳入本轮10个接口测试工作簿，需后续补测定位"
+         ],
+         "path" : "/api/external/uploadJsonAndVoucher",
+         "purpose" : "批量上传JSON与凭证（试点/非试点）",
+         "relatedScenarios" : [],
+         "requestSummary" : "ExterBizVoucherJsonDTO（含文件/JSON等，详见源码）",
+         "responseSummary" : "Result<ExterBizCommonResultVO>",
+         "sourceRefs" : [
+            "VoucherBizApiController.java:39"
+         ]
+      },
+      {
+         "auth" : "外部验签（非免验签路径）",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X02",
+         "method" : "POST",
+         "name" : "单个凭证上传并返回解析结果",
+         "openQuestions" : [
+            "与F003批量上传部分能力重叠，是否纳入门禁待定"
+         ],
+         "path" : "/api/external/uploadVoucherWithResult",
+         "purpose" : "单文件上传并返回解析结果",
+         "relatedScenarios" : [],
+         "requestSummary" : "ExterBizFileDTO(fileName/content/fileHash)",
+         "responseSummary" : "Result<ExterBizCommonResultVO>",
+         "sourceRefs" : [
+            "VoucherBizApiController.java:53"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X03",
+         "method" : "POST",
+         "name" : "修改凭证数据",
+         "openQuestions" : [
+            "写接口未纳入测试用例，影响范围与权限待盘点"
+         ],
+         "path" : "/api/external/updateVoucherJson",
+         "purpose" : "更新凭证JSON内容",
+         "relatedScenarios" : [],
+         "requestSummary" : "VouJsonUpdateDTO + usicCode头",
+         "responseSummary" : "Result<?>",
+         "sourceRefs" : [
+            "VoucherBizApiController.java:137"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X04",
+         "method" : "POST",
+         "name" : "修改凭证数据（统一格式）",
+         "openQuestions" : [
+            "未覆盖；可能影响F002 jsonData结构"
+         ],
+         "path" : "/api/external/updateVoucherUnifiedContent",
+         "purpose" : "接收统一后凭证内容，转为原始格式更新",
+         "relatedScenarios" : [],
+         "requestSummary" : "VouUnifiedUpdateDTO + usicCode头",
+         "responseSummary" : "Result<?>",
+         "sourceRefs" : [
+            "VoucherBizApiController.java:145"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X05",
+         "method" : "POST",
+         "name" : "按会计信息查询凭证信息/文件/入账文件",
+         "openQuestions" : [
+            "未覆盖；与F0010入账文件查询存在职责重叠，需确认边界"
+         ],
+         "path" : "/api/external/queryInfoByAccountingInfo",
+         "purpose" : "按会计期间/凭证号查询凭证及文件、入账文件",
+         "relatedScenarios" : [],
+         "requestSummary" : "AccountingInfoDTO + usicCode头",
+         "responseSummary" : "Result<List<EVoucherFileVO>>",
+         "sourceRefs" : [
+            "VoucherBizApiController.java:154"
+         ]
+      },
+      {
+         "auth" : "WebFilter EXCLUDE_AUTHOR_URL包含本路径，跳过外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X06",
+         "method" : "POST",
+         "name" : "同步授权信息",
+         "openQuestions" : [
+            "未覆盖；跳过验签的身份来源需确认"
+         ],
+         "path" : "/api/external/sendAuthorMsg",
+         "purpose" : "同步请求验真/授权信息",
+         "relatedScenarios" : [],
+         "requestSummary" : "SyncRequestVerifyDTO",
+         "responseSummary" : "Result<Boolean>",
+         "sourceRefs" : [
+            "EVoucherController.java:80"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X07",
+         "method" : "POST",
+         "name" : "更新入账标识",
+         "openQuestions" : [
+            "未覆盖；与F006入账/税局同步边界待确认"
+         ],
+         "path" : "/api/external/updateEntryFlag",
+         "purpose" : "写入税局入账同步异步任务",
+         "relatedScenarios" : [],
+         "requestSummary" : "UpdateEntryFlagDTO",
+         "responseSummary" : "Result<Boolean>",
+         "sourceRefs" : [
+            "EVoucherController.java:105"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X08",
+         "method" : "POST",
+         "name" : "单位凭证汇总统计",
+         "openQuestions" : [
+            "未覆盖；只读统计接口，是否纳入门禁待定"
+         ],
+         "path" : "/api/external/getOrgVoucherStatistics",
+         "purpose" : "当日/当月/累计凭证汇总",
+         "relatedScenarios" : [],
+         "requestSummary" : "OrgVoucherStatisticsDTO",
+         "responseSummary" : "Result<OrgVoucherStatisticsVO>",
+         "sourceRefs" : [
+            "EVoucherController.java:119"
+         ]
+      },
+      {
+         "auth" : "外部验签（源码注释说明不校验CurrentInfo与请求USCI一致，安全由网关/接入认证保障）",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X09",
+         "method" : "POST",
+         "name" : "单位采集状态查询",
+         "openQuestions" : [
+            "未覆盖；存在跨单位查询可能，需确认网关授权"
+         ],
+         "path" : "/api/external/queryOrgCollectStatus",
+         "purpose" : "查询单位采集/企享云聚合状态",
+         "relatedScenarios" : [],
+         "requestSummary" : "OrgCollectStatusQueryDTO{socialCreditCode}",
+         "responseSummary" : "Result<OrgCollectStatusVO>",
+         "sourceRefs" : [
+            "EVoucherController.java:137"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-凭证业务-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X10",
+         "method" : "POST",
+         "name" : "凭证数量统计（按类型）",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/vouDetailView",
+         "purpose" : "按凭证类型统计数量",
+         "relatedScenarios" : [],
+         "requestSummary" : "无显式body",
+         "responseSummary" : "Result<List<StatVoucherVO>>",
+         "sourceRefs" : [
+            "EVoucherController.java:146"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X11",
+         "method" : "POST",
+         "name" : "外部邮箱批量创建",
+         "openQuestions" : [
+            "基础信息外部接口未纳入本轮业务门禁范围，列为待盘点"
+         ],
+         "path" : "/api/external/email/batchCreate",
+         "purpose" : "批量创建邮箱配置",
+         "relatedScenarios" : [],
+         "requestSummary" : "EmailManageBatchCreateDTO + 用户上下文",
+         "responseSummary" : "Result<EmailManageBatchCreateVO>",
+         "sourceRefs" : [
+            "EmailManageExternalController.java:49"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X12",
+         "method" : "POST",
+         "name" : "外部邮箱删除",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/email/delete",
+         "purpose" : "批量删除邮箱配置",
+         "relatedScenarios" : [],
+         "requestSummary" : "EmailManageBatchDeleteDTO",
+         "responseSummary" : "Result<String>",
+         "sourceRefs" : [
+            "EmailManageExternalController.java:69"
+         ]
+      },
+      {
+         "auth" : "外部路径前缀鉴权；注释说明multipart走免验签列表（实际SKIP_SIGN_PATH为platform/cert/upload，路径不完全一致待核对）",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X13",
+         "method" : "POST",
+         "name" : "平台证书上传",
+         "openQuestions" : [
+            "未覆盖；路径与SKIP_SIGN_PATH是否匹配需验证"
+         ],
+         "path" : "/api/external/platform/cert/uploadCertFile",
+         "purpose" : "上传平台证书文件(multipart)",
+         "relatedScenarios" : [],
+         "requestSummary" : "MultipartFile file",
+         "responseSummary" : "Result<String>",
+         "sourceRefs" : [
+            "ExternalPlatformCertController.java:28"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X14",
+         "method" : "POST",
+         "name" : "单位批量维护",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/org/batch-maintain",
+         "purpose" : "外部批量维护单位信息",
+         "relatedScenarios" : [],
+         "requestSummary" : "单位批量维护DTO + 用户上下文",
+         "responseSummary" : "Result<OrgBatchMaintainResult>",
+         "sourceRefs" : [
+            "OrgExternalController.java:34"
+         ]
+      },
+      {
+         "auth" : "EXCLUDE_AUTHOR_URL包含本路径，跳过外部验签（改用常规token鉴权）",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X15",
+         "method" : "POST",
+         "name" : "外部用户创建",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/user/create",
+         "purpose" : "创建外部同步用户",
+         "relatedScenarios" : [],
+         "requestSummary" : "UserSyncExternalDTO",
+         "responseSummary" : "Result<UserSyncExternalVO>",
+         "sourceRefs" : [
+            "UserExternalController.java:42"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X16",
+         "method" : "POST",
+         "name" : "外部用户维护",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/user/maintain",
+         "purpose" : "批量维护外部用户",
+         "relatedScenarios" : [],
+         "requestSummary" : "UserBatchMaintainDTO",
+         "responseSummary" : "Result<UserBatchMaintainResult>",
+         "sourceRefs" : [
+            "UserExternalController.java:53"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-基础信息-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X17",
+         "method" : "POST",
+         "name" : "外部用户删除",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/user/delete",
+         "purpose" : "批量删除外部用户",
+         "relatedScenarios" : [],
+         "requestSummary" : "UserBatchDeleteDTO",
+         "responseSummary" : "Result<Boolean>",
+         "sourceRefs" : [
+            "UserExternalController.java:69"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-采集登录-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X18",
+         "method" : "POST",
+         "name" : "采集登录状态检查",
+         "openQuestions" : [
+            "采集登录接口集群未覆盖；是否纳入票据采集门禁待定"
+         ],
+         "path" : "/api/external/collect/checkLoginStatus",
+         "purpose" : "检查采集登录状态",
+         "relatedScenarios" : [],
+         "requestSummary" : "无显式body",
+         "responseSummary" : "Result<String>",
+         "sourceRefs" : [
+            "CollectBizApiController.java:29"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-采集登录-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X19",
+         "method" : "POST",
+         "name" : "采集发送短信验证码",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/collect/sendSmsCode",
+         "purpose" : "采集流程发送短信验证码",
+         "relatedScenarios" : [],
+         "requestSummary" : "SendSmsCodeDTO",
+         "responseSummary" : "Result<String>",
+         "sourceRefs" : [
+            "CollectBizApiController.java:35"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-采集登录-未覆盖",
+         "coveredByWorkbook" : false,
+         "id" : "X20",
+         "method" : "POST",
+         "name" : "采集异步登录",
+         "openQuestions" : [
+            "未覆盖"
+         ],
+         "path" : "/api/external/collect/asyncLogin",
+         "purpose" : "采集流程异步登录",
+         "relatedScenarios" : [],
+         "requestSummary" : "AsyncLoginDTO",
+         "responseSummary" : "Result<Boolean>",
+         "sourceRefs" : [
+            "CollectBizApiController.java:41"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-公务之家",
+         "coveredByWorkbook" : false,
+         "id" : "G01",
+         "method" : "POST",
+         "name" : "公务之家-更新凭证状态",
+         "openQuestions" : [
+            "仅做边界保护：改共享代码不得影响 gw 路径"
+         ],
+         "path" : "/api/external/gw/updateVoucherStatus",
+         "permissionScope" : "公务之家专用逻辑，按业务确认保持独立，通用规则不覆盖",
+         "purpose" : "公务之家专用状态更新",
+         "relatedRules" : [
+            "GW-001"
+         ],
+         "relatedScenarios" : [],
+         "sourceRefs" : [
+            "GwVoucherBizApiController.java:37"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-公务之家",
+         "coveredByWorkbook" : false,
+         "id" : "G02",
+         "method" : "POST",
+         "name" : "公务之家-删除凭证",
+         "openQuestions" : [
+            "边界保护"
+         ],
+         "path" : "/api/external/gw/deleteVoucher",
+         "permissionScope" : "公务之家专用逻辑，保持独立",
+         "purpose" : "公务之家专用删除",
+         "relatedRules" : [
+            "GW-001"
+         ],
+         "relatedScenarios" : [],
+         "sourceRefs" : [
+            "GwVoucherBizApiController.java:44"
+         ]
+      },
+      {
+         "auth" : "外部验签",
+         "category" : "外部开放-公务之家",
+         "coveredByWorkbook" : false,
+         "id" : "G03",
+         "method" : "POST",
+         "name" : "公务之家-根据凭证ID获取凭证信息",
+         "openQuestions" : [
+            "GwVouIdUtil复合格式与Gw专用下载保持独立；普通接口不套用"
+         ],
+         "path" : "/api/external/gw/downLoadFileByVouId",
+         "permissionScope" : "公务之家专用逻辑，保持独立",
+         "purpose" : "公务之家专用下载（返回原始 vouContent 等特殊处理）",
+         "relatedRules" : [
+            "GW-001"
+         ],
+         "relatedScenarios" : [],
+         "sourceRefs" : [
+            "GwVoucherBizApiController.java:51",
+            "EVoucherService.java:196"
+         ]
+      }
+   ],
+   "managementNotExternal" : [
+      {
+         "name" : "按ID查询凭证明细",
+         "note" : "管理/内部接口，现有 capabilities.yml 中 detail 属此接口，不等于外部开放接口",
+         "path" : "/api/evoucher/queryEvoucherDetail",
+         "source" : "VoucherInfoQueryController"
+      },
+      {
+         "name" : "管理端批量下载",
+         "note" : "管理端接口，非外部开放接口；现有 capabilities.yml 中 batch 属此接口，与工作簿中的外部批量操作不同",
+         "path" : "/sys/evoucher/v2/batchDownload",
+         "source" : "VoucherDownloadController"
+      }
+   ],
+   "openapiSeparate" : [
+      {
+         "controller" : "ReceiveDataController.java:41",
+         "method" : "POST",
+         "note" : "开放数据接收通道，不在 /api/external 下，未纳入本轮10接口",
+         "path" : "/openapi/receive/data"
+      },
+      {
+         "controller" : "ReceiveDataController.java:65",
+         "method" : "POST",
+         "note" : "同上",
+         "path" : "/openapi/receive/org"
+      },
+      {
+         "controller" : "ReceiveDataController.java:83",
+         "method" : "POST",
+         "note" : "同上",
+         "path" : "/openapi/receive/user"
+      },
+      {
+         "controller" : "ReceiveDataController.java:101",
+         "method" : "POST",
+         "note" : "测试加密接口，非生产业务",
+         "path" : "/openapi/receive/enc"
+      },
+      {
+         "controller" : "ReceiveEmailController.java:34",
+         "method" : "POST",
+         "note" : "开放邮件接收通道",
+         "path" : "/openapi/receive/email"
+      }
+   ],
+   "source" : {
+      "baselineCommit" : "f443a262d7031029e3a84a19ddb7aae6b94c197e",
+      "baselineRef" : "origin/evcsp-313-lkktest",
+      "note" : "接口行为以基线源码为准；接口文档/测试用例约定与源码冲突时在 openQuestions 中记录，不自行覆盖人工确认口径。",
+      "productRepo" : "D:/code/evcsp/evcsp-ai-pro/server",
+      "readOnly" : true,
+      "workbooks" : [
+         "docs/99-测试用例导出/API接口/测试用例_电子凭证综合服务平台_1798018076575.xlsx",
+         "docs/99-测试用例导出/API接口/API-场景.xlsx"
+      ]
+   },
+   "summary" : {
+      "apiExternalEndpointsTotal" : 33,
+      "categories" : {
+         "å¤é¨å¼æ¾-å¬å¡ä¹å®¶" : 3,
+         "å¤é¨å¼æ¾-å­è¯ä¸å¡-å·²è¦ç" : 10,
+         "å¤é¨å¼æ¾-å­è¯ä¸å¡-æªè¦ç" : 10,
+         "å¤é¨å¼æ¾-åºç¡ä¿¡æ¯" : 7,
+         "å¤é¨å¼æ¾-ééç»å½" : 3
+      },
+      "coveredByWorkbook" : 10,
+      "openapiNotInApiExternal" : 5,
+      "uncoveredByWorkbook" : 23
+   }
+}

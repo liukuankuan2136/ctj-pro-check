@@ -1,0 +1,1020 @@
+{
+   "gates" : [
+      {
+         "assertions" : [
+            "鉴权失败业务码5109/权限码",
+            "越权请求不返回目标数据且业务表无变化",
+            "列表/查询结果仅含当前单位数据"
+         ],
+         "boundary" : "所有 /api/external/** 外部接口的身份认证、单位数据范围与按编号访问校验；公务之家业务语义另由G11保护；不判断票据真实性。",
+         "checkers" : [
+            "源码静态：单位条件/草稿/删除过滤检查（query.org等，已有部分）",
+            "HTTP鉴权与越权场景执行器（待补）",
+            "DB回读（验证无副作用）",
+            "调用图（评估改动影响接口）"
+         ],
+         "decisionRules" : [
+            "已确认规则被可复现证据证明违反→BLOCK；验证材料不足/未覆盖→INCOMPLETE；服务层未覆盖但无实测→不直接判PASS，进入REVIEW"
+         ],
+         "evidence" : [
+            "请求响应摘要（不含正文/密钥）",
+            "规则/策略版本、提交SHA",
+            "鉴权失败码与DB回读快照"
+         ],
+         "executionPolicy" : "先只提示/影子模式；待补齐鉴权签名夹具与越权用例后再考虑必过。",
+         "goal" : "确保外部调用方身份有效，且只能访问请求头鉴权单位自身数据，防止未授权应用、跨单位与替换凭证编号越权。",
+         "id" : "G01",
+         "interfaces" : [
+            "F001",
+            "F002",
+            "F003",
+            "F004",
+            "F005",
+            "F006",
+            "F007",
+            "F008",
+            "F009",
+            "F0010"
+         ],
+         "maturity" : "L2",
+         "missingCapabilities" : [
+            "多身份/多单位签名请求夹具",
+            "外部接口鉴权与越权自动化执行器",
+            "服务层组织过滤静态/动态验收",
+            "F006/F007/F008/F0010是否存在网关补偿的确认"
+         ],
+         "name" : "身份认证与单位隔离门禁",
+         "negativeCases" : [
+            "无签名/错误签名/过期应用访问应返回5109",
+            "甲单位请求乙单位vouId（F002/F004/F005/F006/F007/F008/F0010）应拒绝且无数据返回",
+            "批量请求混入异单位编号按各接口口径拒绝/忽略（见AUTH-005-*）"
+         ],
+         "originalCases" : [
+            "F001-F0010 用例前置条件：请求头携带基于用户获取的单位私钥鉴权信息"
+         ],
+         "positiveCases" : [
+            "有效应用请求本单位凭证列表/下载/删除/状态更新成功",
+            "合法授权应用仅访问自身授权范围成功"
+         ],
+         "rules" : [
+            "AUTH-001",
+            "AUTH-002",
+            "AUTH-003",
+            "AUTH-006",
+            "CHECK-003",
+            "query.org",
+            "query.deleted",
+            "query.conditionalOrg",
+            "query.excludeDraft"
+         ],
+         "scenarios" : [
+            "ALL（所有场景均以单位私钥请求头为前置；尚无专门越权/多单位异常场景）"
+         ],
+         "scope" : "外部通用接口 F001-F0010 及未覆盖的 /api/external 通用接口；管理端/内部接口不纳入。",
+         "sourcePaths" : [
+            "evasp/evasp-api-web/evasp-baseinfo-api-web/src/main/java/com/ctjsoft/evasp/common/filter/WebFilter.java",
+            "evasp/evasp-baseinfo/src/main/java/com/ctjsoft/evasp/baseinfo/service/auth/ExternalAuthService.java",
+            "对应 Controller 与 Service 的单位过滤逻辑"
+         ],
+         "testData" : [
+            "两个单位A/B及各自凭证",
+            "有效/无效/停用/过期应用私钥",
+            "不同请求头与vouId组合"
+         ],
+         "trigger" : [
+            "修改 WebFilter/ExternalAuthService/AppAuthService/OrgService",
+            "修改 Controller/Service 中按 usicCode/vouId 查询过滤条件",
+            "新增外部接口或修改契约授权范围"
+         ],
+         "uncoveredHandling" : "没有多单位/越权用例或无法验证接口记为INCOMPLETE，不自动放行；F006/F007/F008/F0010组织过滤疑似缺口先登记REVIEW/待确认。"
+      },
+      {
+         "assertions" : [
+            "外层code=0000且逐项successCount/failCount与输入一致",
+            "每个successList vouId可用于F001/F002查询",
+            "失败项不产生可查询凭证/孤立文件关联",
+            "文件摘要按约定算法计算并存储于sys_file.file_summary（算法待确认）"
+         ],
+         "boundary" : "F003批量上传及同类上传接口；不验证票据真实业务内容与金额真实性；文件完整性以摘要边界为准（算法待FILE-009确认）。",
+         "checkers" : [
+            "HTTP上传执行器（需文件base64夹具）",
+            "DB回读VoucherInfo/VoucherFile/EFile",
+            "摘要校验器（待明确算法）",
+            "源码检查（上传DTO/处理器/文件服务）"
+         ],
+         "decisionRules" : [
+            "违反已确认上传/唯一性规则且可复现→BLOCK；缺少票种夹具或执行器→INCOMPLETE；摘要算法未定→REVIEW"
+         ],
+         "evidence" : [
+            "上传请求响应（脱敏，不含真实票据）",
+            "DB凭证/文件关联快照",
+            "文件摘要计算结果与存储值对比",
+            "解析异常/失败码"
+         ],
+         "executionPolicy" : "隔离环境提示模式先行。",
+         "goal" : "验证批量上传能正确接收文件、解析入库并逐条返回结果，文件类型/摘要/唯一性符合约定，不误接收或丢失。",
+         "id" : "G02",
+         "interfaces" : [
+            "F003"
+         ],
+         "maturity" : "L1",
+         "missingCapabilities" : [
+            "文件上传/多票据夹具管理",
+            "文件摘要算法统一与独立计算校验",
+            "上传后DB回读执行器",
+            "异步解析/OCR结果等待机制"
+         ],
+         "name" : "票据上传与文件接收门禁",
+         "negativeCases" : [
+            "空文件列表/超过10个/缺少必填字段报参数错",
+            "不支持类型/损坏文件不生成成功凭证并返回对应错误码",
+            "重复唯一码返回6002，不重复入库",
+            "上传开关关闭返回5000"
+         ],
+         "originalCases" : [
+            "F003（25000354）",
+            "F003单接口使用说明及场景中全部F003步骤"
+         ],
+         "positiveCases" : [
+            "合法文件上传成功，successCount/successList/vouId/fileHash/响应结构符合约定",
+            "同一批1成功2失败返回部分成功及逐条失败原因",
+            "上传后DB凭证/文件关联正确（回读）"
+         ],
+         "rules" : [
+            "AUTH-005-UPLOAD",
+            "UPLOAD-001",
+            "UPLOAD-002",
+            "UPLOAD-003",
+            "FILE-009",
+            "FILE-010",
+            "STATE-007",
+            "file.bytes"
+         ],
+         "scenarios" : [
+            "SF0001",
+            "SF0002",
+            "SF0003-SF0018",
+            "SF0020",
+            "SF0021",
+            "SF0022"
+         ],
+         "scope" : "F003（及未覆盖的X01/X02如确认纳入）",
+         "sourcePaths" : [
+            "VoucherCollectConverter.base64ToVoucherCollect",
+            "VoucherUploadBizServiceImpl.batchUploadEvoucher",
+            "CollectHandler chain（解析/查重/保存）",
+            "FileServiceImpl.uploadFile"
+         ],
+         "testData" : [
+            "各票种合成票据文件（含有效/损坏/不支持扩展名/重复文件/重复唯一码）",
+            "带/不带扩展名文件名",
+            "请求fileHash正确/错误值"
+         ],
+         "trigger" : [
+            "文件上传/解析/保存流程改动",
+            "文件类型白名单/上传开关变化",
+            "sys_file摘要/存储逻辑改动",
+            "契约中F003请求响应结构变化"
+         ],
+         "uncoveredHandling" : "无对应票种样本或无法上传/解析时记录缺口，不判通过；X01/X02未覆盖接口单独标注范围外。"
+      },
+      {
+         "assertions" : [
+            "HTTP业务码及reason",
+            "DB回读isDeleted/状态列/明细/文件关联保持不变",
+            "F001列表不再返回已删凭证，F002下载返回6005",
+            "F005更新后F002/jsonData状态字段与DB一致（需解密/字段断言，当前部分缺失）",
+            "删除失败前后快照完全一致（无部分修改）"
+         ],
+         "boundary" : "F003上传后的F005状态更新（1入账/2报销/3归档/4验真/5支付）与F004删除的约束；不承担票据金额/票面真实性判断；不把业务作废(F009)等同于数据删除。",
+         "checkers" : [
+            "源码静态STATE-007/AUTH-005-DELETE（待实现）",
+            "HTTP多状态场景执行器",
+            "DB回读执行器（只读）",
+            "事务/副作用快照比较"
+         ],
+         "decisionRules" : [
+            "违反已确认STATE-007/AUTH-005-DELETE且可复现→BLOCK；测试数据/状态造数/回读缺失→INCOMPLETE；SF0016/17等预期未明确→先REVIEW"
+         ],
+         "evidence" : [
+            "脱敏请求响应",
+            "DB状态前后快照哈希",
+            "规则/契约版本与提交SHA",
+            "失败码与回滚证明"
+         ],
+         "executionPolicy" : "重点样板，先完成详细设计与负例，再隔离环境验证。",
+         "goal" : "验证状态更新与删除接口遵守已确认的状态/权限约束，删除失败时不产生任何误删或状态副作用。",
+         "id" : "G03",
+         "interfaces" : [
+            "F003",
+            "F005",
+            "F004",
+            "F001",
+            "F002"
+         ],
+         "maturity" : "L1",
+         "missingCapabilities" : [
+            "状态造数/夹具与清理",
+            "DB回读与快照比较执行器",
+            "F005状态与F002解密后jsonData映射断言",
+            "SF0013/14/16等的明确输入数据/期望提取"
+         ],
+         "name" : "票据状态与删除约束门禁",
+         "negativeCases" : [
+            "已入账/已报销/已归档单张或批量删除返回6010并回滚",
+            "删除异单位凭证整批6009/查不到",
+            "混合可删+不可删批次整批失败且全部未删除",
+            "删除后重复删除返回6008",
+            "F005批量含不存在凭证整批6005"
+         ],
+         "originalCases" : [
+            "F004（25000355）",
+            "F005（25000356）",
+            "F003（25000354）"
+         ],
+         "positiveCases" : [
+            "未报销/未入账/未归档本单位凭证删除成功，isDeleted=1且列表/下载不可见",
+            "F005更新状态成功后对应状态字段与日志正确",
+            "F004拒绝已入账/已报销/已归档凭证且原数据不变",
+            "F005无效bizType/状态值拒绝且不修改数据"
+         ],
+         "rules" : [
+            "STATE-007",
+            "STATE-002",
+            "STATE-003",
+            "STATE-004",
+            "STATE-005",
+            "STATE-006",
+            "AUTH-005-DELETE",
+            "AUTH-005-STATUS",
+            "SIDE-001",
+            "IDEM-001",
+            "query.excludeDraft"
+         ],
+         "scenarios" : [
+            "SF0013",
+            "SF0014",
+            "SF0015",
+            "SF0016",
+            "SF0017",
+            "SF0018",
+            "SF0001",
+            "SF0002"
+         ],
+         "scope" : "重点样板1；覆盖F003、F005、F004，辅以F001/F002回读。",
+         "sourcePaths" : [
+            "VoucherBizApiServiceImpl.deleteVoucher:180",
+            "deleteEvoucherByVouIds:648",
+            "updateVoucherStatus:191",
+            "updateVoucherByStatus:825",
+            "preUpdateStatusCheck:1054",
+            "VoucherInfoManagerImpl.selectByVouIds/pageByOrgIdAndVouType"
+         ],
+         "testData" : [
+            "多票种合成凭证",
+            "分别处于入账/报销/归档/验真/支付状态的凭证",
+            "异单位/草稿/已删除/不存在凭证",
+            "批量混合状态凭证"
+         ],
+         "trigger" : [
+            "deleteVoucher/updateVoucherStatus/deleteEvoucherByVouIds/deleteEvoucherCollect/getVoucherList 变更",
+            "状态字段/枚举/删除过滤条件变更",
+            "F004/F005 契约响应变化"
+         ],
+         "uncoveredHandling" : "状态/票种组合无样本或执行器时保留INCOMPLETE；不得用单接口返回成功替代DB回读。"
+      },
+      {
+         "assertions" : [
+            "每步HTTP业务码与结构断言（JSON Schema）",
+            "vouId/entryId上下文透传一致",
+            "DB回读Voucher/VoucherEntry/VoucherFile/EFile/状态与entry_time",
+            "文件摘要/MD5边界（待确认算法）",
+            "入账文件与凭证关联、F0010返回内容一致",
+            "跨接口公共字段（票种/金额展示/状态/文件）一致（金额仅做平台存储值一致性，不做业务真实性判断）",
+            "负例：接口返回失败时DB无副作用"
+         ],
+         "boundary" : "以SF0003为主样板的入账全生命周期；不验证金额真实性/票面真实性；文件摘要仅按FILE-009确认边界；F005入账状态同步入口与F006并存。",
+         "checkers" : [
+            "v5契约执行器（部分HTTP/JSON/条件断言，已有）",
+            "场景编排执行器（待补上下文变量/多步状态）",
+            "DB回读执行器（待补）",
+            "文件解码/摘要/ZIP校验器（待补）",
+            "解密/载荷结构检查器（待补）",
+            "源码调用图影响分析（已有部分）"
+         ],
+         "decisionRules" : [
+            "契约/已确认规则断言失败或跨接口不一致→BLOCK；缺解密/DB/样本/场景执行器→INCOMPLETE；票种/业务语义未确认→REVIEW"
+         ],
+         "evidence" : [
+            "每步脱敏请求响应、响应摘要",
+            "DB关键表快照/哈希",
+            "文件摘要计算记录与原始样本标识",
+            "规则/契约/代码版本及执行环境",
+            "负例/变异测试记录"
+         ],
+         "executionPolicy" : "先以受控合成数据在隔离环境验证；完整下载契约当前保留INCOMPLETE。",
+         "goal" : "验证上传→查询→下载→生成入账→查询入账文件→撤销入账→删除全链路中数据结构、状态、文件与跨接口一致性符合已确认规则。",
+         "id" : "G04",
+         "interfaces" : [
+            "F003",
+            "F001",
+            "F002",
+            "F006",
+            "F0010",
+            "F007",
+            "F004"
+         ],
+         "maturity" : "L2",
+         "missingCapabilities" : [
+            "多步场景编排与变量传递",
+            "外部鉴权签名请求客户端",
+            "解密/密钥处理与载荷结构断言",
+            "DB回读",
+            "文件摘要/ZIP校验",
+            "票种样本矩阵",
+            "F005/F006/F007/f0010单位过滤确认与修复验证"
+         ],
+         "name" : "票据入账全生命周期门禁",
+         "negativeCases" : [
+            "上传解析失败不影响其他成功项",
+            "F002 filter非法值按确认口径拒绝/按现状记录差异",
+            "F006缺入账参数/票种不支持等返回约定错误且不生成孤立文件",
+            "F007部分撤销保持entryStatus=1，全部撤销回退2",
+            "F006/F007/F0010/F008跨单位访问按AUTH确认口径拒绝",
+            "删除已入账凭证被拒且无副作用",
+            "缺文件/摘要不符/空内容被断言发现"
+         ],
+         "originalCases" : [
+            "F006（25000357）",
+            "F0010（25000361）",
+            "F007（25000358）",
+            "F002（25000353）",
+            "F001（25000352）",
+            "F004（25000355）"
+         ],
+         "positiveCases" : [
+            "完整链路每步成功且响应字段符合契约",
+            "入账后F0010可查到入账文件，F002 jsonData.entryStatus与DB一致",
+            "撤销全部入账文件后entryStatus回退2，F0010不再返回文件",
+            "删除成功后列表/下载不可见",
+            "同流程9种票种均按同一模板通过（票种差异规则单独校验）"
+         ],
+         "rules" : [
+            "ENTRY-001",
+            "ENTRY-002",
+            "ENTRY-003",
+            "ENTRY-004",
+            "ENTRY-005",
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "STATE-002",
+            "STATE-003",
+            "STATE-004",
+            "STATE-007",
+            "DATA-001",
+            "DATA-002",
+            "DATA-003",
+            "DATA-004",
+            "DATA-005",
+            "DATA-006",
+            "DATA-007",
+            "FILE-001",
+            "FILE-002",
+            "FILE-003",
+            "FILE-005",
+            "FILE-006",
+            "FILE-009",
+            "FILE-010",
+            "CROSS-001",
+            "CROSS-002",
+            "CROSS-005",
+            "CROSS-006",
+            "MODE-001",
+            "MODE-002",
+            "MODE-003",
+            "MODE-004"
+         ],
+         "scenarios" : [
+            "SF0003",
+            "SF0004",
+            "SF0005",
+            "SF0006",
+            "SF0007",
+            "SF0008",
+            "SF0009",
+            "SF0010",
+            "SF0011",
+            "SF0012",
+            "SF0021",
+            "SF0022"
+         ],
+         "scope" : "重点样板2；外部接口F003/F001/F002/F006/F0010/F007/F004；同流程不同票种通过数据矩阵覆盖。",
+         "sourcePaths" : [
+            "EVoucherService.processVoucher/getVoucherInfo",
+            "EntryBizApiServiceImpl.generateEvoucherEntry/revokeEvoucherEntry/queryEntryInfoByVouId/generateReceiverXbrl/dealVoucherEntryStatus",
+            "VoucherInfoServiceImpl.queryEvoucherDetial",
+            "VoucherFileServiceImpl.listFileByVouId",
+            "FileServiceImpl.downloadFile/uploadFile",
+            "VoucherFieldUniformUtil/解密/转换方法"
+         ],
+         "testData" : [
+            "16类票种合成样本按矩阵复用模板（至少覆盖SF0003对应票种）",
+            "entryInfo与receiverXbrlContent两种入账方式",
+            "多记账信息/多入账文件场景",
+            "不同filter=1/2/3",
+            "干净单位、测试应用密钥",
+            "每步依赖的vouId/entryId上下文"
+         ],
+         "trigger" : [
+            "入账生成/撤销/查询/下载/上传/列表/删除任一环节代码变更",
+            "F005 bizType=1 与 F006/F007 交互逻辑变更",
+            "票种转换/字段统一/解密/加密/文件存储变更",
+            "契约/票种数据模型变更"
+         ],
+         "uncoveredHandling" : "未实现解密的jsonData字段、未覆盖票种、未生成的入账文件场景明确INCOMPLETE；不得以HTTP 200或单接口成功替代。"
+      },
+      {
+         "assertions" : [
+            "文件条目必填字段与类型",
+            "解码后字节非空、可解析/打开（格式边界）",
+            "摘要与约定对象一致（原件vs衍生件区分）",
+            "文件列表与DB VoucherFile关联完全一致"
+         ],
+         "boundary" : "上传的文件、下载返回文件与入账文件的存储/关联/摘要/解码/分发；MD5/SM3算法与对象待FILE-009裁定；不逐项核对文件内部业务内容。",
+         "checkers" : [
+            "文件base64解码/摘要计算器（待补）",
+            "DB文件关联回读（待补）",
+            "v5契约文件字段断言（部分已有）",
+            "源码files.exclude/files.digestSource检查（已有）"
+         ],
+         "decisionRules" : [
+            "已确认文件规则违反→BLOCK；摘要算法/内容范围未确认→REVIEW；缺文件/执行器→INCOMPLETE"
+         ],
+         "evidence" : [
+            "受控文件样本SHA与摘要",
+            "响应/文件内容摘要（不暴露到共享产物）",
+            "DB关联记录",
+            "算法确认记录"
+         ],
+         "executionPolicy" : "先在隔离环境对合成文件验证。",
+         "goal" : "验证文件与凭证关联正确、文件内容非空且可读、文件摘要口径一致、下载分发不丢失/不串单/不泄露。",
+         "id" : "G05",
+         "interfaces" : [
+            "F003",
+            "F002",
+            "F0010"
+         ],
+         "maturity" : "L2",
+         "missingCapabilities" : [
+            "二进制文件下载/解包/摘要校验执行器",
+            "文件样本管理",
+            "MD5/SM3口径裁定",
+            "加解密可读性验证"
+         ],
+         "name" : "文件完整性与分发门禁",
+         "negativeCases" : [
+            "空内容/损坏文件不返回成功或按约定报错",
+            "摘要不符/使用文件ID代替摘要被检出",
+            "下载混入其他凭证文件被检出",
+            "解密失败/密钥缺失返回失败"
+         ],
+         "originalCases" : [
+            "F002/F003/F0010 单接口用例"
+         ],
+         "positiveCases" : [
+            "上传/下载/入账文件关联正确",
+            "文件base64可解码、内容非空、文件类型与名称匹配",
+            "摘要按确认算法计算并与存储/响应一致（待算法确认）",
+            "下载文件只属于请求凭证"
+         ],
+         "rules" : [
+            "FILE-001",
+            "FILE-002",
+            "FILE-003",
+            "FILE-005",
+            "FILE-006",
+            "FILE-007",
+            "FILE-008",
+            "FILE-009",
+            "FILE-010",
+            "DATA-001",
+            "DATA-003",
+            "DATA-004",
+            "CROSS-001",
+            "files.exclude",
+            "files.digestSource",
+            "file.bytes"
+         ],
+         "scenarios" : [
+            "SF0001",
+            "SF0002",
+            "SF0003-SF0012",
+            "SF0021",
+            "SF0022"
+         ],
+         "scope" : "涉及F003、F002、F0010及文件存储链路。",
+         "sourcePaths" : [
+            "FileServiceImpl.uploadFile/downloadFile",
+            "DigestUtil.digestHex（SM3）",
+            "VoucherFileServiceImpl.listFileByVouId",
+            "EVoucherService.processVoucher",
+            "EntryBizApiServiceImpl.buildEntryInfoVO"
+         ],
+         "testData" : [
+            "各格式合成文件（XML/PDF/OFD等）",
+            "空文件/损坏文件/同名不同内容文件",
+            "相同内容重复上传文件",
+            "带正确/错误摘要的样例"
+         ],
+         "trigger" : [
+            "FileService/文件存储/摘要/加解密/打包逻辑变更",
+            "VoucherFileService关联/查询逻辑变更",
+            "下载响应文件字段/加密逻辑变更"
+         ],
+         "uncoveredHandling" : "二进制文件/ZIP内容比对缺失时标INCOMPLETE；不得用文件名存在替代内容验证。"
+      },
+      {
+         "assertions" : [
+            "逐条响应数量/失败码",
+            "批量前后DB数量与状态一致/无部分写入",
+            "批量输入顺序不影响结果（若约定）"
+         ],
+         "boundary" : "F003上传、F004删除、F005状态、F006入账、F007撤销等批量请求；不把不同接口强行统一为同一批量策略。",
+         "checkers" : [
+            "HTTP批量场景执行器（待补）",
+            "DB回读",
+            "参数边界静态/HTTP检查"
+         ],
+         "decisionRules" : [
+            "违反按接口确认的批量规则→BLOCK；部分成功/整批语义未覆盖→INCOMPLETE"
+         ],
+         "evidence" : [
+            "批量请求响应摘要",
+            "DB前后快照",
+            "执行日志"
+         ],
+         "executionPolicy" : "先生成批量异常用例再启用。",
+         "goal" : "验证各批量接口在部分成功/整批失败、逐条授权、重复项及数量边界上的行为符合按接口分别定义的规则。",
+         "id" : "G06",
+         "interfaces" : [
+            "F003",
+            "F004",
+            "F005",
+            "F006",
+            "F007"
+         ],
+         "maturity" : "L1",
+         "missingCapabilities" : [
+            "批量矩阵夹具",
+            "批量响应逐项断言",
+            "事务回滚/无副作用DB验证"
+         ],
+         "name" : "批量业务处理门禁",
+         "negativeCases" : [
+            "混合状态删除包含已入账项整批失败且无部分删除",
+            "F005/F006含不存在ID整批6005且无部分更新",
+            "超过批量大小限制的参数错误"
+         ],
+         "originalCases" : [
+            "F003、F004、F005、F006、F007 单接口用例"
+         ],
+         "positiveCases" : [
+            "F003按文件逐条返回成功/失败明细",
+            "F004按当前单位/状态规则删除可见项，全部不可见返回6008",
+            "F005/F006/F007(vouIds)整批校验，任一不存在整批失败",
+            "F007(entryIds)查不到不报错无操作成功"
+         ],
+         "rules" : [
+            "AUTH-005-UPLOAD",
+            "AUTH-005-DELETE",
+            "AUTH-005-STATUS",
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "UPLOAD-001",
+            "UPLOAD-002",
+            "UPLOAD-003",
+            "SIDE-001"
+         ],
+         "scenarios" : [
+            "SF0002",
+            "SF0012",
+            "SF0018",
+            "SF0021",
+            "SF0022"
+         ],
+         "scope" : "批量请求相关外部接口。",
+         "sourcePaths" : [
+            "VoucherCollectConverter",
+            "BizResultConvertHandler",
+            "VoucherBizApiServiceImpl.deleteVoucher/updateVoucherStatus",
+            "EntryBizApiServiceImpl.generate/revoke"
+         ],
+         "testData" : [
+            "多凭证混合存在/不存在/异单位/不同状态",
+            "重复条目",
+            "超上限条目",
+            "全成功/部分成功/全失败批次"
+         ],
+         "trigger" : [
+            "批量DTO大小/校验变化",
+            "批量处理循环/失败处理/事务策略变化",
+            "响应逐条结果结构变化"
+         ],
+         "uncoveredHandling" : "当前工作簿未覆盖批量异常/部分失败，登记缺口。"
+      },
+      {
+         "assertions" : [
+            "请求确实发往约定第三方端点/参数结构",
+            "响应字段结构与业务码",
+            "日志记录关键信息（可脱敏）",
+            "无业务数据被错误修改"
+         ],
+         "boundary" : "F008调用第三方查验服务及日志/响应；第三方真实性、票面内容正确性不在验收目标。",
+         "checkers" : [
+            "第三方模拟服务/桩",
+            "HTTP断言",
+            "日志/状态表回读",
+            "契约测试"
+         ],
+         "decisionRules" : [
+            "流程/日志/异常处理违反已确认规则→BLOCK；缺模拟服务或口径未定→INCOMPLETE/REVIEW"
+         ],
+         "evidence" : [
+            "模拟第三方调用记录",
+            "响应摘要",
+            "日志记录",
+            "规则版本"
+         ],
+         "executionPolicy" : "本阶段仅分析，不启用阻断。",
+         "goal" : "验证查验接口的调用流程、前置校验、结果接收、日志记录和异常处理符合平台职责；不判断票据真实性。",
+         "id" : "G07",
+         "interfaces" : [
+            "F008"
+         ],
+         "maturity" : "L0",
+         "missingCapabilities" : [
+            "第三方服务替身/沙箱",
+            "查验日志读取与断言",
+            "CHECK-003权限口径确认"
+         ],
+         "name" : "票据查验流程门禁",
+         "negativeCases" : [
+            "凭证不存在6005，不支持票种6004",
+            "第三方失败/超时不导致系统异常崩溃，按约定返回",
+            "越权/跨单位（CHECK-003待定）按确认口径处理"
+         ],
+         "originalCases" : [
+            "F008（25000359）"
+         ],
+         "positiveCases" : [
+            "支持票种查验调用第三方并返回truthStatus/billStatus/needUpdate",
+            "成功/失败均写入查验日志（按约定）"
+         ],
+         "rules" : [
+            "CHECK-001",
+            "CHECK-002",
+            "CHECK-003",
+            "STATE-003",
+            "AUTH-001",
+            "AUTH-003",
+            "API-008"
+         ],
+         "scenarios" : [
+            "SF0020"
+         ],
+         "scope" : "F008凭证查验及未来纳入的查验相关接口。",
+         "sourcePaths" : [
+            "VoucherBizApiServiceImpl.checkVoucher/preCheck/recordCheckVoucherLog"
+         ],
+         "testData" : [
+            "支持验真票种合成凭证",
+            "不支持票种凭证",
+            "不存在vouId",
+            "可模拟第三方成功/失败/超时的测试替身"
+         ],
+         "trigger" : [
+            "checkVoucher/第三方查验适配/日志记录变更",
+            "查验票种支持范围变化"
+         ],
+         "uncoveredHandling" : "第三方不可模拟或口径未确认时只记录，不虚报通过。"
+      },
+      {
+         "assertions" : [
+            "返回Map键值格式与时间",
+            "按orgId隔离",
+            "调用前后DB无变化"
+         ],
+         "boundary" : "F009按月查询作废列表及E_VOUCHER_CANCEL数据边界；作废业务数据由采集/开具方同步，不在本门禁验证真实性。",
+         "checkers" : [
+            "DB造数/回读",
+            "HTTP断言"
+         ],
+         "decisionRules" : [
+            "违反已确认查询边界→BLOCK；key格式/空结果约定待确认→REVIEW"
+         ],
+         "evidence" : [
+            "请求响应摘要",
+            "DB记录快照"
+         ],
+         "executionPolicy" : "先补样本与DB造数能力。",
+         "goal" : "验证作废列表接口按单位与月份查询、key与时间格式正确，业务作废不混同数据删除。",
+         "id" : "G08",
+         "interfaces" : [
+            "F009"
+         ],
+         "maturity" : "L0",
+         "missingCapabilities" : [
+            "作废数据夹具",
+            "单位隔离多身份测试",
+            "uniqueCode格式确认"
+         ],
+         "name" : "作废票据查询门禁",
+         "negativeCases" : [
+            "格式错误月份报9906",
+            "查询不返回其他单位作废记录",
+            "查询不改动凭证删除/状态数据"
+         ],
+         "originalCases" : [
+            "F009（25000360）"
+         ],
+         "positiveCases" : [
+            "指定月份返回该单位作废 uniqueCode→撤销时间映射",
+            "无记录返回空结果符合接口约定"
+         ],
+         "rules" : [
+            "CANCEL-001",
+            "STATE-004",
+            "AUTH-003",
+            "AUTH-006"
+         ],
+         "scenarios" : [
+            "SF0019"
+         ],
+         "scope" : "F009及相关作废数据同步边界。",
+         "sourcePaths" : [
+            "VoucherBizApiServiceImpl.getCancelVouIds",
+            "VoucherCancel entity",
+            "EVoucherCancelCollectorServiceImpl"
+         ],
+         "testData" : [
+            "单位A/B在不同月份的作废记录",
+            "无记录月份",
+            "多次调用/重复查询"
+         ],
+         "trigger" : [
+            "getCancelVouIds/VoucherCancel查询/采集同步逻辑变更",
+            "uniqueCode生成规则变化"
+         ],
+         "uncoveredHandling" : "无作废样本时INCOMPLETE。"
+      },
+      {
+         "assertions" : [
+            "源码端点/字段/类型静态断言",
+            "HTTP响应JSON Schema与条件断言",
+            "业务成功码/错误码"
+         ],
+         "boundary" : "F001-F0010对外接口契约及响应结构/模式；内部重构不要求行为完全不变但不得改变对外承诺；GW单独G11。",
+         "checkers" : [
+            "source_gate源码检查（已有部分）",
+            "v5契约编译/执行器（已有部分）",
+            "反例/负例（部分已有，待补全）"
+         ],
+         "decisionRules" : [
+            "违反已确认API/模式契约→BLOCK；缺契约绑定/执行器→INCOMPLETE；业务码未确认→REVIEW"
+         ],
+         "evidence" : [
+            "契约版本摘要、执行结果、响应摘要、负例结果"
+         ],
+         "executionPolicy" : "已具备提示/独立验收基础，先扩展覆盖后灰度。",
+         "goal" : "验证对外接口路径、方法、请求/响应字段、类型、业务码与下载模式等兼容承诺不被破坏，变更能影响分析。",
+         "id" : "G09",
+         "interfaces" : [
+            "F001",
+            "F002",
+            "F003",
+            "F004",
+            "F005",
+            "F006",
+            "F007",
+            "F008",
+            "F009",
+            "F0010"
+         ],
+         "maturity" : "L2",
+         "missingCapabilities" : [
+            "F001/F003-F0010的契约与静态检查覆盖",
+            "外部鉴权签名HTTP客户端",
+            "解密/STRUCTURED断言",
+            "业务码文档化"
+         ],
+         "name" : "接口契约兼容性门禁",
+         "negativeCases" : [
+            "路径增加后缀/字段改名/类型变化/缺失必填/模式返回错误被检查出"
+         ],
+         "originalCases" : [
+            "F001-F0010 单接口用例出入参"
+         ],
+         "positiveCases" : [
+            "接口路径/方法/必填/响应字段/类型与契约一致",
+            "v5通用执行器对GET/POST模拟服务验证通过"
+         ],
+         "rules" : [
+            "API-001",
+            "API-002",
+            "API-003",
+            "API-004",
+            "API-006",
+            "API-007",
+            "API-008",
+            "API-009",
+            "MODE-001",
+            "MODE-002",
+            "MODE-003",
+            "MODE-004",
+            "ENTRY-001",
+            "endpoint",
+            "filter.range",
+            "filter.files",
+            "filter.jsonData",
+            "data.jsonData",
+            "data.vouType",
+            "files.fileName",
+            "files.fileType",
+            "files.fileBase64",
+            "files.fileHash",
+            "files.isStandard"
+         ],
+         "scenarios" : [
+            "SF0001-SF0022（全场景依赖接口出入参结构）"
+         ],
+         "scope" : "外部开放契约与v5模型；管理端/内部接口不在本门禁范围。",
+         "sourcePaths" : [
+            "external控制器、DTO/VO、EVoucherService、v5契约与source_gate检查"
+         ],
+         "testData" : [
+            "各接口受控请求/响应样例",
+            "filter=1/2/3及非法值样例"
+         ],
+         "trigger" : [
+            "Controller/DTO/VO/序列化配置变更",
+            "契约YAML变更",
+            "下载模式/响应结构变化"
+         ],
+         "uncoveredHandling" : "未覆盖接口（X/G）不纳入本门禁；未实现解密/结构化字段检查标INCOMPLETE。"
+      },
+      {
+         "assertions" : [
+            "重复调用前后记录数量与状态",
+            "业务码/响应幂等语义",
+            "无孤儿文件/状态"
+         ],
+         "boundary" : "写接口幂等/重复调用/异常恢复；工作簿目前没有对应异常或重复调用场景，先作为候选门禁与场景补齐清单。",
+         "checkers" : [
+            "并发/重复场景执行器（无）",
+            "DB回读"
+         ],
+         "decisionRules" : [
+            "当前不发布阻断，结果只作观察；重复语义未确认项保持REVIEW"
+         ],
+         "evidence" : [
+            "重复调用记录与DB快照"
+         ],
+         "executionPolicy" : "候选暂缓，待补业务口径与场景后启用。",
+         "goal" : "验证重复上传/删除/入账/撤销、超时重试、并发及失败恢复时不产生重复数据、孤儿文件或错误状态。",
+         "id" : "G10",
+         "interfaces" : [
+            "F002",
+            "F003",
+            "F004",
+            "F005",
+            "F006",
+            "F007",
+            "F009"
+         ],
+         "maturity" : "L0",
+         "missingCapabilities" : [
+            "重复/并发场景设计与数据",
+            "幂等语义业务确认",
+            "并发请求与异常注入执行能力"
+         ],
+         "name" : "重复调用与异常恢复门禁（候选，暂缓发布）",
+         "negativeCases" : [
+            "重复生成孤儿入账文件/重复删除错误修改/异常后部分提交应被检出"
+         ],
+         "originalCases" : [
+            "无专门用例；需新增"
+         ],
+         "positiveCases" : [
+            "重复调用符合幂等约定且无重复凭证/文件/入账记录"
+         ],
+         "rules" : [
+            "IDEM-001",
+            "SIDE-001",
+            "UPLOAD-002",
+            "UPLOAD-003",
+            "ENTRY-002",
+            "AUTH-005-REVOKE"
+         ],
+         "scenarios" : [
+            "无（待新增重复调用/异常恢复场景）"
+         ],
+         "scope" : "F003-F007为主，F002/F009只读幂等。",
+         "sourcePaths" : [
+            "VoucherUploadBizServiceImpl.releaseLockAfterTransaction/CheckRepeatHandler",
+            "FileServiceImpl摘要复用",
+            "EntryBizApiServiceImpl撤销/重复入账"
+         ],
+         "testData" : [
+            "并发/顺序重复上传样例",
+            "重复删除/撤销/状态更新",
+            "超时模拟/部分失败恢复"
+         ],
+         "trigger" : [
+            "并发锁/事务/异常处理/重试逻辑变更",
+            "唯一码/摘要判重变化"
+         ],
+         "uncoveredHandling" : "无场景=未覆盖，不能判定通过。"
+      },
+      {
+         "assertions" : [
+            "调用图路径命中GW入口清单",
+            "GW回归测试结果（待建）"
+         ],
+         "boundary" : "GW专用接口与GwVouIdUtil逻辑保持独立；通用外部接口业务规则不强制套用；只做边界与回归保护。",
+         "checkers" : [
+            "调用图可达性（已有能力，需纳入策略）",
+            "GW回归测试（待建）"
+         ],
+         "decisionRules" : [
+            "调用图命中GW链路但无回归证据→提示/复核；发现改变GW既有行为→按确认结果处理"
+         ],
+         "evidence" : [
+            "调用路径证据",
+            "GW回归结果/人工确认记录"
+         ],
+         "executionPolicy" : "提示模式。",
+         "goal" : "在不覆盖公务之家业务规则的前提下，确保修改共享代码不破坏 /api/external/gw/** 及 GwVouIdUtil 复合ID相关既有行为。",
+         "id" : "G11",
+         "interfaces" : [
+            "G01",
+            "G02",
+            "G03"
+         ],
+         "maturity" : "L1",
+         "missingCapabilities" : [
+            "GW入口与回归基线登记",
+            "调用图策略纳入GW路径",
+            "GW隔离回归样本"
+         ],
+         "name" : "公务之家边界保护门禁",
+         "negativeCases" : [
+            "共享下载/状态/删除/ID解析改动导致GW路径行为变化被提示"
+         ],
+         "originalCases" : [
+            "无（工作簿未覆盖GW接口）"
+         ],
+         "positiveCases" : [
+            "未命中GW路径的修改不要求跑GW规则",
+            "命中GW路径的修改回归通过/人工确认"
+         ],
+         "rules" : [
+            "GW-001"
+         ],
+         "scenarios" : [
+            "无（需后续补GW回归基线）"
+         ],
+         "scope" : "G01/G02/G03及GwVouIdUtil相关共享调用链。",
+         "sourcePaths" : [
+            "GwVoucherBizApiController",
+            "EVoucherService.processVoucherGw",
+            "GwVouIdUtil",
+            "共享VoucherBizApiService/EntryBizApiService等"
+         ],
+         "testData" : [
+            "GW专用回归样例（需业务提供）"
+         ],
+         "trigger" : [
+            "修改被GW接口或GwVouIdUtil调用的共享Service/工具类",
+            "新增或变更/call graph路径可达GW入口"
+         ],
+         "uncoveredHandling" : "无GW回归基线时标记未覆盖，不自动判PASS。"
+      }
+   ],
+   "generatedAt" : "2026-12-24",
+   "summary" : {
+      "boundaryGuardGates" : 1,
+      "businessGates" : 10,
+      "maturityScale" : {
+         "L0" : "概念分析，规则/边界未定",
+         "L1" : "规则与边界明确，尚无执行器/验收用例",
+         "L2" : "已有部分静态检查或契约断言，但未形成完整门禁",
+         "L3" : "可在隔离环境稳定复跑并有正反例证据",
+         "L4" : "受保护独立监督下可作合并/交付判定（当前无）"
+      },
+      "recommendedFirstSamples" : [
+         "G03",
+         "G04"
+      ],
+      "total" : 11
+   }
+}

@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-24",
+  "policy": "基线已有缺口挂账，只拦新增或扩大的违规；基线变更需受保护审批",
+  "issues": [
+    {
+      "ruleId": "ENTRY-002",
+      "title": "存在入账文件时，F005 updateVoucherStatus 仍可把 entryStatus 置为未入账",
+      "status": "GRANDFATHERED",
+      "file": "evasp/evasp-external/evasp-evoucher/src/main/java/com/ctjsoft/evasp/evoucher/service/impl/VoucherBizApiServiceImpl.java",
+      "symbol": "updateVoucherStatus",
+      "basis": "193人工确认（2026-12-24）：两者允许并存，目标规则要求有入账文件时不得经另一入口撤销；现行代码未校验voucher_entry，按挂账只拦新增改动。",
+      "owner": "待补充",
+      "reviewDate": "2026-12-24",
+      "note": "若后续修改扩大该行为或新增绕过路径，按新违规处理；代码整改完成后从基线移除。"
+    }
+  ]
+}
