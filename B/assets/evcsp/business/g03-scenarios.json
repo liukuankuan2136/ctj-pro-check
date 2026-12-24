@@ -1,0 +1,99 @@
+{
+  "gateId": "G03",
+  "version": "1.0-draft",
+  "status": "EXECUTABLE_WITH_MOCK; REAL_ENV_PENDING_SUP-04_05_06_07",
+  "updatedAt": "2026-12-24",
+  "notes": [
+    "场景由 B/analysis/g03_gate.py 展开为 scenario_runner 可执行步骤；占位上下文由受控测试样本注入，不得使用真实业务票据。",
+    "readback SQL 为待现场核对的草稿（表/列名以实际隔离库为准）；真实运行前需按 SUP-06 确认只读账号与查询白名单。",
+    "模拟环境仅验证门禁程序行为，不代表真实产品业务验收通过。"
+  ],
+  "queries": {
+    "voucherState": {
+      "sql": "SELECT VOU_ID AS vouId, IS_DELETED AS isDeleted, ENTRY_STATUS AS entryStatus, USE_STATUS AS useStatus, ARCHIVED_STATUS AS archivedStatus, PAY_STATUS AS payStatus, VER_TRUTH_STATUS AS verTruthStatus FROM E_VOUCHER_INFO WHERE VOU_ID = ?",
+      "params": ["vouId"]
+    },
+    "voucherStates": {
+      "sql": "SELECT VOU_ID AS vouId, IS_DELETED AS isDeleted, ENTRY_STATUS AS entryStatus, USE_STATUS AS useStatus, ARCHIVED_STATUS AS archivedStatus, PAY_STATUS AS payStatus, VER_TRUTH_STATUS AS verTruthStatus FROM E_VOUCHER_INFO WHERE VOU_ID IN (?,?,?) ORDER BY VOU_ID",
+      "params": ["vouId1", "vouId2", "vouId3"]
+    },
+    "entryCount": {
+      "sql": "SELECT COUNT(*) AS entryCount FROM E_VOUCHER_ENTRY WHERE VOU_ID = ?",
+      "params": ["vouId"]
+    }
+  },
+  "cases": [
+    {
+      "id": "G03-SF0013", "sourceScenario": "SF0013", "caseId": "G03-C03", "uploads": 1,
+      "initialExpect": {"entryStatus": 2},
+      "update": {"type": "F005", "bizType": 1, "status": 1, "expect": {"entryStatus": 1}},
+      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
+      "jmxEvidence": "F005-1 更新入账状态 -> F004-3 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+    },
+    {
+      "id": "G03-SF0013-F006", "sourceScenario": "SF0013", "caseId": "G03-C04", "uploads": 1,
+      "initialExpect": {"entryStatus": 2},
+      "update": {"type": "F006", "expect": {"entryStatus": 1}, "entryCount": 1},
+      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
+      "jmxEvidence": "无直接JMX组合；用于区分F005状态更新与F006生成入账的数据副作用", "manualConfirmation": "源码现状+ENTRY-001/002口径，待真实环境验证",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "f006-code", "f006-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "entryCount-minRows", "entryCount-value", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+    },
+    {
+      "id": "G03-SF0014", "sourceScenario": "SF0014", "caseId": "G03-C02", "uploads": 1,
+      "initialExpect": {"useStatus": 2},
+      "update": {"type": "F005", "bizType": 2, "status": 1, "expect": {"useStatus": 1}},
+      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "useStatus": 1}},
+      "jmxEvidence": "F005-2 更新报销状态 -> F004-4 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-useStatus", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-useStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-useStatus"]
+    },
+    {
+      "id": "G03-SF0015", "sourceScenario": "SF0015", "caseId": "G03-C05", "uploads": 1,
+      "initialExpect": {"archivedStatus": 2},
+      "update": {"type": "F005", "bizType": 3, "status": 1, "expect": {"archivedStatus": 1}},
+      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "archivedStatus": 1}},
+      "jmxEvidence": "F005-3 更新归档状态 -> F004-5 断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-archivedStatus", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-archivedStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-archivedStatus"]
+    },
+    {
+      "id": "G03-SF0016", "sourceScenario": "SF0016", "caseId": "G03-C06", "uploads": 1,
+      "initialExpect": {},
+      "update": {"type": "F005", "bizType": 4, "status": 1, "expect": {"verTruthStatus": 1}},
+      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "verTruthStatus": 1}},
+      "jmxEvidence": "F005-4 更新验真状态 -> F004-7 断言删除成功", "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-verTruthStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-verTruthStatus"]
+    },
+    {
+      "id": "G03-SF0017", "sourceScenario": "SF0017", "caseId": "G03-C07", "uploads": 1,
+      "initialExpect": {"payStatus": 2},
+      "update": {"type": "F005", "bizType": 5, "status": 1, "expect": {"payStatus": 1}},
+      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "payStatus": 1}},
+      "jmxEvidence": "F005-5 更新支付状态 -> F004-8 断言删除成功", "manualConfirmation": "JMX脚本期望删除成功；与源码一致但需人工业务口径确认",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-payStatus", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-payStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-payStatus"]
+    },
+    {
+      "id": "G03-SF0018", "sourceScenario": "SF0018", "caseId": "G03-C08", "uploads": 3,
+      "initialExpect": {"entryStatus": 2},
+      "update": {"type": "F005", "bizType": 1, "status": 1, "batch": true, "expect": {"entryStatus": 1}},
+      "delete": {"allowed": false, "code": "6010", "message": "删除失败：凭证状态为已使用无法删除", "unchanged": {"isDeleted": 0, "entryStatus": 1}},
+      "jmxEvidence": "F005-6 批量更新状态 -> F004-7 多张异常断言删除失败", "manualConfirmation": "JMX脚本期望（非人工逐条确认）",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "update-code", "update-text", "afterUpdate-isDeleted", "afterUpdate-entryStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+    },
+    {
+      "id": "G03-SF0001", "sourceScenario": "SF0001", "caseId": "G03-C01", "uploads": 1,
+      "initialExpect": {"entryStatus": 2},
+      "update": null,
+      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "entryStatus": 2}},
+      "jmxEvidence": "基础上传-删除场景；F004-1断言删除成功", "manualConfirmation": "源码现状+JMX断言；基础删除",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+    },
+    {
+      "id": "G03-SF0002", "sourceScenario": "SF0002", "caseId": "G03-C01", "uploads": 3,
+      "initialExpect": {"entryStatus": 2},
+      "update": null,
+      "delete": {"allowed": true, "code": "0000", "message": "删除成功", "changed": {"isDeleted": 1, "entryStatus": 2}},
+      "jmxEvidence": "基础批量上传-批量删除；F004-2断言删除成功", "manualConfirmation": "源码现状+JMX断言；基础删除",
+      "requiredAssertions": ["upload-status", "upload-code", "upload-count", "before-isDeleted", "before-entryStatus", "delete-code", "delete-text", "afterDelete-isDeleted", "afterDelete-entryStatus"]
+    }
+  ]
+}

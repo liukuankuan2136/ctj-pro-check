@@ -1,0 +1,75 @@
+{
+  "G03-SF0013": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-entryStatus"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-entryStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-entryStatus"]}
+  },
+  "G03-SF0013-F006": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-entryStatus"]},
+    "update-entry": {"assert": ["f006-code", "f006-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-entryStatus"]},
+    "snapshot-entry-count": {"readbackAssert": ["entryCount-minRows", "entryCount-value"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-entryStatus"]}
+  },
+  "G03-SF0014": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-useStatus"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-useStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-useStatus"]}
+  },
+  "G03-SF0015": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-archivedStatus"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-archivedStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-archivedStatus"]}
+  },
+  "G03-SF0016": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-verTruthStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-verTruthStatus"]}
+  },
+  "G03-SF0017": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-payStatus"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-payStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-payStatus"]}
+  },
+  "G03-SF0018": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "upload-2": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "upload-3": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-entryStatus"]},
+    "update-status": {"assert": ["update-code", "update-text"]},
+    "snapshot-after-update": {"readbackAssert": ["afterUpdate-isDeleted", "afterUpdate-entryStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-entryStatus"]}
+  },
+  "G03-SF0001": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-entryStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-entryStatus"]}
+  },
+  "G03-SF0002": {
+    "upload-1": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "upload-2": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "upload-3": {"assert": ["upload-status", "upload-code", "upload-count"]},
+    "snapshot-before": {"readbackAssert": ["before-isDeleted", "before-entryStatus"]},
+    "delete": {"assert": ["delete-code", "delete-text"]},
+    "snapshot-after-delete": {"readbackAssert": ["afterDelete-isDeleted", "afterDelete-entryStatus"]}
+  }
+}

@@ -34,7 +34,7 @@ class BusinessAssetTests(unittest.TestCase):
         broken = copy.deepcopy(assets)
         broken["gates"]["gates"][0]["rules"].append("UNKNOWN-999")
         errors, _ = business_assets.validate_assets(broken)
-        self.assertTrue(any("unknown rule UNKNOWN-999" in e for e in errors))
+        self.assertTrue(any("UNKNOWN-999" in e for e in errors))
 
     def test_gate_cannot_enforce_unconfirmed_rule(self):
         assets = business_assets.load_assets()

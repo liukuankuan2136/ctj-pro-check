@@ -193,6 +193,7 @@
             "DB回读执行器（只读）",
             "事务/副作用快照比较"
          ],
+         "continuousAcceptance" : false,
          "decisionRules" : [
             "违反已确认STATE-007/AUTH-005-DELETE且可复现→BLOCK；测试数据/状态造数/回读缺失→INCOMPLETE；SF0016/17等预期未明确→先REVIEW"
          ],
@@ -202,6 +203,7 @@
             "规则/契约版本与提交SHA",
             "失败码与回滚证明"
          ],
+         "evidenceKind" : "SIMULATED_MOCK",
          "executionPolicy" : "重点样板，先完成详细设计与负例，再隔离环境验证。",
          "goal" : "验证状态更新与删除接口遵守已确认的状态/权限约束，删除失败时不产生任何误删或状态副作用。",
          "id" : "G03",
@@ -212,7 +214,8 @@
             "F001",
             "F002"
          ],
-         "maturity" : "L1",
+         "maturity" : "L3",
+         "maturityNote" : "L3仅模拟验证：决策表、9个可执行场景、独立必需断言清单、MockEvcsp+内存只读回读模拟正反例通过；真实产品/DB联调未做(SUP-04~07)，非真实业务验收。",
          "missingCapabilities" : [
             "状态造数/夹具与清理",
             "DB回读与快照比较执行器",
@@ -238,6 +241,7 @@
             "F004拒绝已入账/已报销/已归档凭证且原数据不变",
             "F005无效bizType/状态值拒绝且不修改数据"
          ],
+         "realEnvironmentVerified" : false,
          "rules" : [
             "STATE-007",
             "STATE-002",
@@ -1004,12 +1008,13 @@
    "summary" : {
       "boundaryGuardGates" : 1,
       "businessGates" : 10,
+      "maturityAdjustment" : "原L3“隔离环境可稳定复跑”细化为允许离线/模拟但须标注证据类型；真实业务验收仍需L4。迁移：G03升L3但evidenceKind=SIMULATED_MOCK、realEnvironmentVerified=false，其余门禁不自动升级。",
       "maturityScale" : {
          "L0" : "概念分析，规则/边界未定",
          "L1" : "规则与边界明确，尚无执行器/验收用例",
-         "L2" : "已有部分静态检查或契约断言，但未形成完整门禁",
-         "L3" : "可在隔离环境稳定复跑并有正反例证据",
-         "L4" : "受保护独立监督下可作合并/交付判定（当前无）"
+         "L2" : "已有部分静态检查/契约断言或场景骨架，未形成完整门禁",
+         "L3" : "离线/模拟或隔离环境可稳定复跑并有正反例证据（须标注evidenceKind，不等同真实业务验收）",
+         "L4" : "真实隔离业务环境验证通过并经受保护独立监督/持续验收（当前无）"
       },
       "recommendedFirstSamples" : [
          "G03",

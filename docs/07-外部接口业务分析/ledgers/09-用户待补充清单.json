@@ -7,9 +7,11 @@
          "category" : "业务口径",
          "deliverable" : "书面口径或需求/接口文档章节，指明样例与算法",
          "id" : "SUP-01",
-         "item" : "FILE-009 文件摘要最终约定：MD5还是SM3；计算对象（原始文件字节/解密后内容/衍生文件）；计算时机；存储位置；比较方式；上传fileHash是否必须与服务端计算摘要比对",
+         "item" : "FILE-009：业务边界已明确为MD5；仍需确认哪些接口/场景必须比较原始文件MD5、比较对象/时机，以及产品当前SM3 fileHash字段的处置（确认/适配或由ProCheck独立计算原始MD5）",
          "priority" : "P0",
-         "why" : "任务口径称MD5，源码自定义DigestUtil实际为SM3且JMX样例fileHash为64位十六进制；未裁定前不能启用摘要断言"
+         "resolution" : "2026-12-24：业务边界MD5已写入FILE-009及文档；实现差距/比较范围仍待确认",
+         "status" : "PARTIAL_BUSINESS_BOUNDARY_CONFIRMED",
+         "why" : "业务定位以MD5为当前验收边界；源码DigestUtil实际SM3且对外fileHash为SM3摘要；不得将现有fileHash直接当MD5；未确认前摘要断言不启用"
       },
       {
          "affects" : "MODE-004、G04/G09、CAP-09",
@@ -147,9 +149,9 @@
          "category" : "DevOps/CI",
          "deliverable" : "工作项ID与推送账号权限",
          "id" : "SUP-15",
-         "item" : "åä¿æ¤CIæ¥å¥æéï¼åé¨GitLab scrum -e å·¥ä½é¡¹IDå·²æä¾ï¼26095241ï¼",
+         "item" : "受保护CI接入权限（内部GitLab scrum -e 工作项ID已提供：26095241）",
          "priority" : "P1",
-         "resolution" : "å·¥ä½é¡¹ID=26095241ï¼2026-12-24ç¨æ·æä¾ï¼å·²è®°å½å°CLAUDE.mdï¼åç»­æäº¤ç»ä¸ scrum -e 26095241ï¼ï¼åä¿æ¤CIæ¥å¥æéä»å¾æä¾",
+         "resolution" : "工作项ID=26095241（2026-12-24用户提供，已记录到CLAUDE.md，后续提交统一 scrum -e 26095241）；受保护CI接入权限仍待提供",
          "status" : "PROVIDED",
          "why" : "GitLab pre-receive hook 要求代码/配置提交包含scrum -e；当前文档提交尚未能推送abc"
       },
@@ -209,7 +211,7 @@
       "P1" : 8,
       "P2" : 4,
       "provided" : 1,
-      "status" : "å¨é¨å¾è¡¥åï¼æªæä¾åç¸å³è½ååªè½åæ¬å°æ¨¡æ/èç¨¿",
+      "status" : "全部待补充；未提供前相关能力只能做本地模拟/草稿",
       "total" : 20
    },
    "title" : "需要用户/业务方补充的材料与口径清单"

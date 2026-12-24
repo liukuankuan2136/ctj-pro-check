@@ -1,0 +1,1164 @@
+{
+  "runId": "cc0c3959-9342-496d-b51b-2795e65d9471",
+  "gateId": "G03",
+  "generatedAt": "2026-12-24T06:00:33.428732+00:00",
+  "evidenceKind": "SIMULATED_MOCK",
+  "environment": "isolated-mock (MockEvcsp + in-memory readback; not a real product/db)",
+  "productVersion": "mock-source-model-f443a262",
+  "ruleVersions": {
+    "AUTH-005-DELETE": {
+      "confirmation": "CONFIRMED",
+      "version": "draft-2026-12-24"
+    },
+    "ENTRY-001": {
+      "confirmation": "CONFIRMED",
+      "version": "draft-2026-12-24"
+    },
+    "ENTRY-002": {
+      "confirmation": "CONFIRMED",
+      "version": "draft-2026-12-24"
+    },
+    "STATE-007": {
+      "confirmation": "CONFIRMED",
+      "version": "draft-2026-12-24"
+    }
+  },
+  "scenarioIds": [
+    "G03-SF0013",
+    "G03-SF0013-F006",
+    "G03-SF0014",
+    "G03-SF0015",
+    "G03-SF0016",
+    "G03-SF0017",
+    "G03-SF0018",
+    "G03-SF0001",
+    "G03-SF0002"
+  ],
+  "requirementsSha256": "7af6a4248acc57ed9441865c9640da241b2878413176a43702766c701127e4f6",
+  "status": "PASS",
+  "gaps": [
+    "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
+    "G03-C09/G03-C10 not yet automated in this suite"
+  ],
+  "notRealBusinessAcceptance": true,
+  "results": [
+    {
+      "scenarioId": "G03-SF0013",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "9d43dc3a096d10ce16e04bb6cd15acdadd1cd09971c5433d9f5640e20099838c",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "c8b1c6d06487adfa02f44abc48fd6f4469ef6c95fa848af34bdef376a52a68cd",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0001",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "b3436b3916d0c361da6a607822ee2a10f2bd26073e9ab998cb5a28f194456128",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "2538f940c5b775e5b17313d2367c4de8e02f7f29af5bb316204b21426b4d472a",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0001",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "2b48806bc15c775722eecb8b68e5e2c850b7a29f92403b3749155123872d8066",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "2538f940c5b775e5b17313d2367c4de8e02f7f29af5bb316204b21426b4d472a",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0001",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0001"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0013-F006",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "2b48195142db0d1c1f07f1f9f0de7fda9510bea99365e86d17deae1f0403140d",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "b65c9dad3dc3b843d7b300cdefa71b6cffb5dde07841697c1063dd1b9f04449f",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0002",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-entry",
+          "role": "business",
+          "requestSha256": "6c41175834004d4c0e77dda9b57847f5511582231e7a81e7e644e6a8d12d6459",
+          "method": "POST",
+          "path": "/api/external/generateEvoucherEntry",
+          "httpStatus": 200,
+          "responseSha256": "8af9e3853bdb7cde16d816862d5d072ce4d4515fa7b22ded9c74b952a2cfb5a6",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "b9f37776b65a3be51696ffccd6ff1ec54d6ea852c145529b7586c6729c3d1045",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0002",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-entry-count",
+          "role": "readback",
+          "readbackSha256": "f998e32d9e2de5560755b3a15b1ddea56e9f84b150924dfd69c2fff1246968c4",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "entryCount": 1
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "6d44459caf3f054aa1a45f6652f7de1fea71dcb058becaacf1d07a0862e8aa48",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "b9f37776b65a3be51696ffccd6ff1ec54d6ea852c145529b7586c6729c3d1045",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0002",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0002"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0014",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "5a08e2e41146cec20bcaecedf14850e8e92e77938759ba26d2bff4660c30f1c9",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "b2e9ef8b06720cc35b129c889d78a0ecda0f2b2bdbf632c09acf0d90f3275586",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0003",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "f41287392e088a0953375002255c204a0c5cad88a756b4d62c65933fb7ec71de",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "b83c6f230eba201ec5b4b6b6c3a7cfb6a0a249569fa97234c389cade6799890b",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0003",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 1,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "9461d3823b58806ac7b8b05783872ed06df193fc0038aecdaad6c9f676d01c9b",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "b83c6f230eba201ec5b4b6b6c3a7cfb6a0a249569fa97234c389cade6799890b",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0003",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 1,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0003"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0015",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "78fb01c4f3268938773a0d42cddceaa7f3eb291c472c8e8e4811f5eccc334d21",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "6f4ef965b0140fe176683c97d355ba3612332617d7b85ac0d9c09acb82cc9400",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0004",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "2d6cce34276b8f6515cd82ce8b98c0ddb4d7448b0fef6acf5a226cae59027d79",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "7c97235c5d9338c9fb8541467bf5fb0d07bedf86abab52482f7f0fc3eade7560",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0004",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 1,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "34c7998d910670aabfb10dd3796cbfb5d1e095d72f797fa8a99d921719e95c89",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "7c97235c5d9338c9fb8541467bf5fb0d07bedf86abab52482f7f0fc3eade7560",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0004",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 1,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0004"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0016",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "8cd73bf41d93e8a69fde5e60a3de5cb2eb30b2e6e9b1b25a6ea142b4cea2037c",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "bab791ed7bcd073d9af2235c53b8c8892feb2268a0b6a9367206a247e2074e10",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0005",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 1,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "c37ee56021ef3be174d2daaa04e1080782bd310fa0121fac8b7d094f84080992",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "c41625ced8f4cc7bb862cc66253c47415498f7474a6b23950a938c36ace1bf1a",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0005",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 1
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "fb2aefa17d2687d94cd5dd90fa3e62642937fa3a00b08770576a0f556a19e25a",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "2ddb0fec8ebb040d9d9022fa920ac38a3bf6cdb40ac05a3a4b0ee3d29e497d4f",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0005",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 1
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0005"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0017",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "adc27ba76f28e90883dcb7eac95f78ee15bdd78630ea7aeb427f9ae0659d19d7",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "431ed46fda54212fa103ceb3ab739f9dd0c90cf3b0858a754e5b3c6c1d2b288f",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0006",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "59edfd107d8384b275d5adb94635dc83d6324ac14152f903b27a2404366caac7",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "e204241eab458fe32a24c08629713b0411777d2fdf14ce341f2b74de55a82761",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0006",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 1,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "1c1b226e17f66a2dae5caaeeef92016b1d6a45188387fe79943ac8bf0aa16b84",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "306c7f835666553875d88b81df4a77f18ebfd2665a7e565e735317774aee3820",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0006",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 1,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0006"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0018",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "8e87f9d951c88ac6c141055ef78fa8cdc3b05197f013774aab36f632988eadd5",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-2",
+          "role": "prepare",
+          "requestSha256": "7c1ccdc9b943279964a13e50980c0788497093ca7d83eb2b3268ef7703d4cc46",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "b354fef738cae0f621c74a32218228c74ac0e2a6b6775872d739c691d66a0dfd",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-3",
+          "role": "prepare",
+          "requestSha256": "618040482f04fea487051d69f6cd5d917a09de1c0fa0749d6a455129aebe222d",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "706bb8a6bd378de97d62ba346b2c454b875513be34694387c9c8e33e1c2b974e",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "675844e2f85774b1e4deee192d1f8c9184e071db0fc19117ce0d52dff0ff2133",
+          "readbackRows": 3,
+          "readbackData": [
+            {
+              "vouId": "V0007",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0008",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0009",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "e054e509a13014bdb17d588e92441ef52bfa8d560a6dcbcb0c023b081139a574",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackSha256": "91a4987f0de3d01a2fbc5e8020f9a6b261989888cc9222e2ad67984755498cb0",
+          "readbackRows": 3,
+          "readbackData": [
+            {
+              "vouId": "V0007",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0008",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0009",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "58b379b8ed9d226ee3bc6c535097da5b50c7967c12359f972c910438b6dba59b",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "91a4987f0de3d01a2fbc5e8020f9a6b261989888cc9222e2ad67984755498cb0",
+          "readbackRows": 3,
+          "readbackData": [
+            {
+              "vouId": "V0007",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0008",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0009",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0007",
+        "vouId2": "V0008",
+        "vouId3": "V0009"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0001",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "9e27629281cb8033c044a07509ec5ca98e87002b78d6264e293c65eb09f6bd2d",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "36108fb65188fe11327cfa4cf24f1e88ec4eb02e0e9e4a312c8394b7f5d625ff",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0010",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "67710c4e37a3dd65112d867c5269d4bef9337200022656953630555fd4b098c8",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "7841ab3d741743e5adf740ae98ec09c6968ab65a23ea5ada3111d953e7a19e2b",
+          "readbackRows": 1,
+          "readbackData": [
+            {
+              "vouId": "V0010",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0010"
+      }
+    },
+    {
+      "scenarioId": "G03-SF0002",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "1a55124594971e142bc5917ffc87c865a52421b13aa7f7663168ab44c99a73a1",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-2",
+          "role": "prepare",
+          "requestSha256": "7c1ccdc9b943279964a13e50980c0788497093ca7d83eb2b3268ef7703d4cc46",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "cf5f954f6963dbb288548c6480adb638c206bb85ddc4fc04614b15a960db3394",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-3",
+          "role": "prepare",
+          "requestSha256": "618040482f04fea487051d69f6cd5d917a09de1c0fa0749d6a455129aebe222d",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "responseSha256": "d9ef324c46e48ee06494ab7cf91ffd32cb87c3c8c0e1342a6152f67d54395f74",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackSha256": "48b8610f1b137af493802190ad3e1207af20f321ac38c251eb958da215828282",
+          "readbackRows": 3,
+          "readbackData": [
+            {
+              "vouId": "V0011",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0012",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0013",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "ca4ac6fca00c665048c8a05060fc68dacfbd38207ae341f3e0a1601c8b09ed3b",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
+          "assertions": 2,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackSha256": "d99fd5ecc436ee7ddc85cc31e633015dd1a2a5b1e0b965a9307350062cf58417",
+          "readbackRows": 3,
+          "readbackData": [
+            {
+              "vouId": "V0011",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0012",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            },
+            {
+              "vouId": "V0013",
+              "isDeleted": 1,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2
+            }
+          ],
+          "assertions": 2,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0011",
+        "vouId2": "V0012",
+        "vouId3": "V0013"
+      }
+    }
+  ],
+  "mockCalls": [
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/generateEvoucherEntry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    }
+  ]
+}

@@ -1,603 +1,603 @@
 {
-   "generatedAt" : "2026-12-24",
-   "records" : [
-      {
-         "author" : "演示管理员",
-         "basis" : "产品形态设计如此，草稿是技术状态，不是业务状态",
-         "capability" : "download",
-         "decision" : "KEEP",
-         "example" : "暂定",
-         "expected" : "所有的草稿状态的票据状态，均不得对外部业务系统访问",
-         "revision" : 1,
-         "rule" : "query.excludeDraft",
-         "time" : "2026-12-23T06:47:19.022853063Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 登记了旧地址。已有客户端按此地址请求。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "用老客户端的地址请求 A，应能正常下载。",
-         "expected" : "保留旧下载地址 /api/external/downLoadFileByVouId，新增地址时旧地址仍可用。",
-         "revision" : 1,
-         "rule" : "API-001",
-         "time" : "2026-12-23T09:12:48.036853072Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "现有接口契约使用 POST，旧客户端依赖该方法。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "用原来的 POST 请求下载 A，应被正常处理。",
-         "expected" : "继续支持 POST 请求下载。",
-         "revision" : 1,
-         "rule" : "API-002",
-         "time" : "2026-12-23T09:12:58.621490642Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 使用这两个字段指定凭证和下载模式。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "继续传 vouId 和 filter，应能识别编号和下载模式。",
-         "expected" : "继续识别原请求字段 vouId 和 filter。",
-         "revision" : 1,
-         "rule" : "API-003",
-         "time" : "2026-12-23T09:13:09.206317916Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "旧客户端不会发送新字段，增加必填项可能导致请求全部失败。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "不传新增字段，旧版合法请求仍应成功。",
-         "expected" : "原本合法的请求仍应成功。新增参数应允许旧客户端省略。",
-         "revision" : 1,
-         "rule" : "API-004",
-         "time" : "2026-12-23T09:13:14.941513576Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 的模式 2、3 均读取原字段。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "只取数据时，仍能从 jsonData 读取内容。",
-         "expected" : "需要结构化数据时继续返回 data.jsonData，不能只返回新字段名。",
-         "revision" : 1,
-         "rule" : "API-006",
-         "time" : "2026-12-23T09:13:26.686943679Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 响应结构将 vouType 定义为字符串或空值。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "凭证类型为 1801 时，客户端仍能读到字符串。",
-         "expected" : "保留对外字段类型，尤其是凭证类型 vouType 应为字符串。",
-         "revision" : 1,
-         "rule" : "API-007",
-         "time" : "2026-12-23T09:13:35.543037124Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "客户端按结果码处理失败。具体码值需对照接口文档确认。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "请求不存在的凭证，应返回约定的失败码。",
-         "expected" : "成功、未找到、无权限应按已发布协议返回对应结果码。",
-         "revision" : 1,
-         "rule" : "API-008",
-         "time" : "2026-12-23T09:13:49.735337147Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "Java 字段声明与最终输出可能因序列化配置而不同。",
-         "capability" : "proposal-api",
-         "decision" : "ADOPT",
-         "example" : "用旧客户端读取响应，必填字段应能正常解析。",
-         "expected" : "以客户端实际收到的响应校验必填字段、层级和类型。",
-         "revision" : 1,
-         "rule" : "API-009",
-         "time" : "2026-12-23T09:14:00.394158938Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "应用身份决定访问资格。知道凭证编号不代表有权下载。",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "用未授权应用请求凭证 A，应拿不到文件和明细。",
-         "expected" : "未授权、已停用或授权过期的应用不能获取凭证内容。",
-         "revision" : 1,
-         "rule" : "AUTH-001",
-         "time" : "2026-12-23T08:56:42.048814544Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä¸å¡ç¡®è®¤ï¼2026-12-24ï¼ï¼æ è·¨åä½ææåºæ¯ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "ç²åä½ç¨æ¬åä½ç§é¥è¯·æ±ä¹åä½çå­è¯ Aï¼åºè¢«æç»ï¼æ¿ä¸å°æä»¶åæç»ã",
-         "expected" : "å¹³å°ä¸æ¯æè·¨åä½ææï¼ææå¤é¨æ¥å£åªåè®¸è®¿é®è¯·æ±å¤´é´æåä½èªèº«çå­è¯ã",
-         "revision" : 1,
-         "rule" : "AUTH-003",
-         "time" : "2026-12-24T00:29:18.191416271Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ç°è¡ deleteVoucher å®ç°ï¼getVoucherList æ orgId ç­è¿æ»¤åäº¤ç» deleteEvoucherByVouIdsã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "ç²æäº¤æ¬åä½å­è¯ A åä¹åä½å­è¯ Bï¼åªå é¤ Aï¼åªæäº¤ B æ¶è¿åå é¤æªæ¾å°ï¼A å·²å¥è´¦æ¶æ´æ¹æ¥éã",
-         "expected" : "æè¯·æ±å¤´åä½ãæªå é¤ãéèç¨¿ç­éå¯å å­è¯ï¼ä»å é¤å¯è§é¡¹å¹¶å¿½ç¥ä¸å­å¨æéæ¬åä½ç¼å·ï¼ä¸ä¸ªå¯å é¡¹é½æ²¡ææ¶è¿å VOUCHER_DELETE_NOTFOUND_ERRORï¼å­å¨å·²æ¥é/å·²å¥è´¦/å·²å½æ¡£å­è¯æ¶æ´æ¹æ¥éã",
-         "revision" : 1,
-         "rule" : "AUTH-005-DELETE",
-         "time" : "2026-12-24T00:29:18.242542595Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ç°è¡ generatePreCheck æ¥è¯¢ vouId åè¡¨å¹¶æ­è¨æ ç¼ºå¤±ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "åæ¶æäº¤æ¬åä½å­è¯ A åä¸å­å¨çå­è¯ B çæå¥è´¦ï¼åºæ´ä½å¤±è´¥ï¼VOUCHER_NOEXISTï¼ï¼ä¸ä¸º A çæå¥è´¦æä»¶ã",
-         "expected" : "generateEvoucherEntry è¯·æ±ä¸­ä»»ä¸ vouId ä¸å­å¨æ¶æ´æ¹æç»ï¼å¨é¨å­å¨æç»§ç»­å¤çã",
-         "revision" : 1,
-         "rule" : "AUTH-005-ENTRY",
-         "time" : "2026-12-24T00:29:18.281871510Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ç°è¡ revokePreCheck åªå¯¹ vouIds åå­å¨æ§æ­è¨ï¼entryIds ç´æ¥è¿å¥å é¤æ¥è¯¢ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "æ vouIds æäº¤å­å¨ç A åä¸å­å¨ç B åºæ´æ¹å¤±è´¥ï¼æ entryIds æäº¤ä¸å­å¨çå¥è´¦æä»¶ç¼å·åä¸æ¥éãæ æä½æåè¿åã",
-         "expected" : "æ vouIds æ¤éæ¶ä»»ä¸å­è¯ä¸å­å¨æ´æ¹æç»ï¼VOUCHER_NOEXISTï¼ï¼æ entryIds æ¤éæ¶ä¸æ ¡éªå­å¨æ§ï¼æ¥ä¸å°åæ æä½æåè¿åã",
-         "revision" : 1,
-         "rule" : "AUTH-005-REVOKE",
-         "time" : "2026-12-24T00:29:18.300194014Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ç°è¡ preUpdateStatusCheck ä½¿ç¨ selectByVouIds(usicCode, vouIdList) å¹¶æ­è¨æ ç¼ºå¤±ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "åæ¶æäº¤æ¬åä½å­è¯ A åä¸å­å¨ï¼æå¼åä½ï¼å­è¯ B æ´æ°ç¶æï¼åºæ´ä½å¤±è´¥ï¼VOUCHER_NOEXISTï¼ï¼ä¸æ´æ° Aã",
-         "expected" : "updateVoucherStatus è¯·æ±ä¸­ä»»ä¸ vouId ä¸å­å¨æä¸å±äºæ¬åä½æ¶æ´æ¹æç»ï¼å¨é¨å­å¨ææ§è¡æ´æ°ã",
-         "revision" : 1,
-         "rule" : "AUTH-005-STATUS",
-         "time" : "2026-12-24T00:29:18.264158132Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ç°è¡ batchUploadVoucher å®ç°åè¿åç»æï¼æåºæ¯ç°ç¶å®ä¹ï¼ä¸åç»ä¸åéæï¼ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "ä¸ä¼  3 ä¸ªæä»¶ï¼1 ä¸ªæåã2 ä¸ªå¤±è´¥ï¼å­è¯å·²å­å¨ãè§£æå¤±è´¥ï¼ï¼åºé¨åæåå¹¶è¿å successListãfailList åéæ¡åå ã",
-         "expected" : "æ¹éä¸ä¼ ææä»¶éæ¡å¤çï¼åè®¸é¨åæåï¼è¿å successCountãfailCountãsuccessListãfailListã",
-         "revision" : 1,
-         "rule" : "AUTH-005-UPLOAD",
-         "time" : "2026-12-24T00:29:18.225575893Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä¸å¡ç¡®è®¤ï¼2026-12-24ï¼ï¼ä¸æ¯æè·¨åä½ï¼ä½ä¸ºåä½æ°æ®éç¦»çéªæ¶åºæ¯ã",
-         "capability" : "proposal-auth",
-         "decision" : "ADOPT",
-         "example" : "ç²åä½ç¨èªå·±çç§é¥ï¼æä¸è½½ãæ¥è¯¢å¥è´¦æä»¶æå é¤è¯·æ±ä¸­ç vouId æ¢æä¹åä½å­è¯ç¼å·ï¼åºè¢«æç»ã",
-         "expected" : "æ¯æ¬¡æ vouId æ¥è¯¢ãä¸è½½ãå é¤ãæ´æ°ç¶æãçæææ¤éå¥è´¦æ¶ï¼é½å¿é¡»æ ¡éªç®æ å­è¯å±äºè¯·æ±å¤´é´æåä½ï¼æ¿æ¢ç¼å·ä¸è½è¶æã",
-         "revision" : 1,
-         "rule" : "AUTH-006",
-         "time" : "2026-12-24T00:29:18.317804422Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä¸å¡ç¡®è®¤ï¼2026-12-24ï¼ï¼Gw ä»£è¡¨å¬å¡ä¹å®¶ï¼åä¿æå¬å¡ä¹å®¶é»è¾ç¬ç«ï¼åªè¦æ¹å«å¤ä¸å½±åå¬å¡ä¹å®¶ã",
-         "capability" : "proposal-boundary",
-         "decision" : "ADOPT",
-         "example" : "ä¿®æ¹éç¨ä¸è½½æç¶ææ´æ°é»è¾åï¼è¥è°ç¨å¾æ¾ç¤ºå½±å /api/external/gw/ ä¸ç updateVoucherStatusãdeleteVoucherãdownLoadFileByVouIdï¼åºæç¤ºåç¬åå½å¬å¡ä¹å®¶ï¼æªå½ä¸­æ¶ä¸ç¨å¥ç¨å¬å¡ä¹å®¶ä¸å¡è§åã",
-         "expected" : "/api/external/gw/** æ¥å£å GwVouIdUtilï¼vouType_uniqueCode_vouId å¤å IDï¼é»è¾ä»å¯¹å¬å¡ä¹å®¶çæï¼ä¿æç¬ç«ï¼éç¨å¤é¨æ¥å£è§åä¸è¦çå¶ä¸å¡è¯­ä¹ï¼ä¿®æ¹å±äº«ä»£ç ä¸å¾æ¹åå¬å¡ä¹å®¶æ¢æè¡ä¸ºï¼è°ç¨å¾å½ä¸­ gw é¾è·¯æ¶é¡»åå½ç¡®è®¤ã",
-         "revision" : 1,
-         "rule" : "GW-001",
-         "time" : "2026-12-24T00:29:18.385038872Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "批量下载改变包装方式，不应改变原件。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "分别单笔和批量下载 A，比对解包后的同一文件。",
-         "expected" : "同一版本的原件，单笔下载与批量解包后的内容应一致。",
-         "revision" : 1,
-         "rule" : "CROSS-001",
-         "time" : "2026-12-23T09:17:14.675950862Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "两个入口共享详情查询。对比时应排除票种允许的展示差异。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "查询并下载 A，两处的票种和金额应一致。",
-         "expected" : "详情与下载的公共字段在同一版本下应一致。",
-         "revision" : 1,
-         "rule" : "CROSS-002",
-         "time" : "2026-12-23T09:17:23.276355355Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "调用方可能直接使用已知编号请求详情或文件。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "甲无权查看乙的 A 时，也不能直接按编号下载 A。",
-         "expected" : "列表、详情和下载都应独立校验权限，不能靠隐藏列表来限制下载。",
-         "revision" : 1,
-         "rule" : "CROSS-003",
-         "time" : "2026-12-23T09:17:33.796832448Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "单一入口隐藏数据仍可能留下其他访问路径。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "删除 A 后，检查列表、详情和批量下载均不再提供 A。",
-         "expected" : "建议删除生效后，列表、详情和下载都不再提供该凭证。",
-         "revision" : 1,
-         "rule" : "CROSS-004",
-         "time" : "2026-12-23T09:17:38.293751214Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "若业务采用异步同步，需确认最长允许延迟。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "A 入账成功后立即查询和下载，两处均应显示已入账。",
-         "expected" : "建议状态更新成功后，下一次查询和下载就应展示新状态。",
-         "revision" : 1,
-         "rule" : "CROSS-005",
-         "time" : "2026-12-23T09:17:44.044671166Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "下载模式决定返回哪些内容，不应改变凭证身份。",
-         "capability" : "proposal-cross",
-         "decision" : "ADOPT",
-         "example" : "分别用模式 1、2、3 请求 A，凭证编号应一致。",
-         "expected" : "同一版本的凭证在三种下载模式下，公共字段应一致。",
-         "revision" : 1,
-         "rule" : "CROSS-006",
-         "time" : "2026-12-23T09:17:52.670045869Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "下载成功还需要接收方能够读取内容。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "用授权客户端打开 A，应能看到原始明细。",
-         "expected" : "合法接收方能用约定的客户端打开返回内容。",
-         "revision" : 1,
-         "rule" : "DATA-001",
-         "time" : "2026-12-23T09:15:34.614738311Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "现有服务将外部凭证对象转为 JSON 后再加密。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "下载 A 的数据后，应能正常解析为 JSON。",
-         "expected" : "结构化内容解密后应能解析为 JSON 对象。",
-         "revision" : 1,
-         "rule" : "DATA-002",
-         "time" : "2026-12-23T09:15:39.574988827Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 响应结构要求 key 为字符串、version 为整数。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "按协议读取 secretKey，应包含所需字段且类型正确。",
-         "expected" : "响应中的 secretKey 应含协议要求的 key 和 version，类型正确。",
-         "revision" : 1,
-         "rule" : "DATA-003",
-         "time" : "2026-12-23T09:15:45.183046912Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "同一请求只有一个凭证编号，两类数据不应串单。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "下载 A 的全部内容，文件和明细都应对应 A。",
-         "expected" : "同时下载时，文件和明细都应属于请求的凭证。",
-         "revision" : 1,
-         "rule" : "DATA-004",
-         "time" : "2026-12-23T09:15:51.800009293Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "来源对象使用整数编码。对外编码需业务确认。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "分别下载已使用和未使用的凭证，解密后 useStatus 应分别为 1 和 2。",
-         "expected" : "建议保留原有报销状态编码，1 为已使用，2 为未使用。",
-         "revision" : 1,
-         "rule" : "DATA-005",
-         "time" : "2026-12-23T09:16:04.328175516Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "调用方需要据此判断是否已入账，字段存在不代表取值正确。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "凭证 A 已入账，下载后不能显示为未入账。",
-         "expected" : "返回的入账状态应与同一时点的业务记录一致。",
-         "revision" : 1,
-         "rule" : "DATA-006",
-         "time" : "2026-12-23T09:16:18.641215071Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "票种决定采用哪套字段转换规则。",
-         "capability" : "proposal-data",
-         "decision" : "ADOPT",
-         "example" : "下载票种 1801 的凭证，结果也应是 1801。",
-         "expected" : "返回的票种编码与原始凭证一致，保留编码格式。",
-         "revision" : 1,
-         "rule" : "DATA-007",
-         "time" : "2026-12-23T09:16:47.442530863Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "内部对象可能含有调用方无需读取的数据。需确认允许输出的字段清单。",
-         "capability" : "proposal-data",
-         "decision" : "SKIP",
-         "example" : "下载 A 后检查结果，不应出现仅供内部使用的字段。",
-         "expected" : "仅返回对外协议允许的字段，不附带内部管理信息。",
-         "revision" : 1,
-         "rule" : "DATA-008",
-         "time" : "2026-12-23T09:16:53.203373300Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "三参数转换方法使用 items。1801 的必填字段清单仍待确认。",
-         "capability" : "proposal-data",
-         "decision" : "PENDING",
-         "example" : "下载有两行明细的 1801 凭证，items 应有两行，逐行金额与原件一致。",
-         "expected" : "建议保留主表关键字段和 items 明细，明细不得漏行或重复。",
-         "revision" : 1,
-         "rule" : "TYPE-1801",
-         "time" : "2026-12-23T09:17:02.460360485Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "当前详情服务对 3000 跳过统一字段转换，是否长期保留该行为待确认。",
-         "capability" : "proposal-data",
-         "decision" : "PENDING",
-         "example" : "下载 3000 凭证，原有明细字段名和内容应保持一致。",
-         "expected" : "建议保留 3000 的原始业务结构，不强制转换为统一明细格式。",
-         "revision" : 1,
-         "rule" : "TYPE-3000",
-         "time" : "2026-12-23T09:17:06.628907417Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä¸å¡ç¡®è®¤ï¼2026-12-24ï¼ï¼ä¸¤èåè®¸å¹¶å­ï¼ä½¿ç¨åºæ¯ä¸åï¼åç»­åè°æ´é»è¾ã",
-         "capability" : "proposal-entry",
-         "decision" : "ADOPT",
-         "example" : "ä¸å¡ç³»ç»éè¿ updateVoucherStatus(bizType=1) æå­è¯æ ä¸ºå·²å¥è´¦æ¶ï¼queryEntryInfoByVouId æ¥ä¸å°å¥è´¦æä»¶å±æ­£å¸¸ï¼éè¿ generateEvoucherEntry çæå¥è´¦æä»¶æ¶ï¼queryEntryInfoByVouId å¯æ¥å°æä»¶ä¸ entryStatus åä¸ºå·²å¥è´¦ã",
-         "expected" : "F005 updateVoucherStatus(bizType=1) åªåæ­¥ entryStatusï¼F006 generateEvoucherEntry çæå¥è´¦æä»¶/å¥è´¦è®°å½å¹¶ç½® entryStatus=1ï¼ä¸¤èåè®¸å¹¶å­ï¼ä½¿ç¨åºæ¯ä¸åï¼ä¸è¦æ±æ°æ®ä¸ä¸å¯¹åºã",
-         "revision" : 1,
-         "rule" : "ENTRY-001",
-         "time" : "2026-12-24T00:29:18.353323649Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä¸å¡ç¡®è®¤ç®æ è§åï¼2026-12-24ï¼ï¼æå¥è´¦æä»¶çæ°æ®ä¸åè®¸åéè¿å¦ä¸ä¸ªæ¥å£æ¤éï¼åç»­è°æ´ F005 é»è¾ãç°è¡ F005 æªæ ¡éª voucher_entryï¼å±åºçº¿å·²æç¼ºå£ã",
-         "capability" : "proposal-entry",
-         "decision" : "ADOPT",
-         "example" : "å­è¯ A æå¥è´¦æä»¶åè°ç¨ updateVoucherStatus(bizType=1, status=2)ï¼åºè¢«æç»æä¸çæï¼entryStatus ä»ä¸ºå·²å¥è´¦ï¼åªæéè¿ revokeEvoucherEntry æ¤éå¨é¨å¥è´¦æä»¶åï¼entryStatus æåä¸ºæªå¥è´¦ã",
-         "expected" : "å­å¨å¥è´¦æä»¶ï¼voucher_entry è®°å½ï¼æ¶ï¼ä¸åè®¸éè¿ F005 updateVoucherStatus(bizType=1, status=2) æ entryStatus ç½®ä¸ºæªå¥è´¦ï¼å¥è´¦æä»¶åªè½ç» F007 revokeEvoucherEntry æ¤éï¼å¨é¨æ¤éå entryStatus æåéæªå¥è´¦ã",
-         "revision" : 1,
-         "rule" : "ENTRY-002",
-         "time" : "2026-12-24T00:29:18.369151216Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "现有下载流程按凭证编号查询附件，批量下载还会按编号分组。",
-         "capability" : "proposal-file",
-         "decision" : "ADOPT",
-         "example" : "请求 A 时，文件列表不能包含 B 的附件。",
-         "expected" : "只返回请求凭证关联的文件，不混入其他凭证的附件。",
-         "revision" : 1,
-         "rule" : "FILE-001",
-         "time" : "2026-12-23T09:10:22.652311291Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 要求文件条目的 fileBase64 非空。仅有文件名无法使用。",
-         "capability" : "proposal-file",
-         "decision" : "ADOPT",
-         "example" : "下载有附件的 A，打开文件应能看到内容。",
-         "expected" : "成功返回的每个文件都应包含可读取的正文。",
-         "revision" : 1,
-         "rule" : "FILE-002",
-         "time" : "2026-12-23T09:10:45.126849161Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "原实现从文件摘要字段取值。具体摘要算法和计算对象以接口协议为准。",
-         "capability" : "proposal-file",
-         "decision" : "REVISE",
-         "example" : "下载 A 后按协议核对摘要，两者应相同。",
-         "expected" : "建议用原件内容核对 fileHash。",
-         "revision" : 1,
-         "rule" : "FILE-003",
-         "time" : "2026-12-23T09:11:04.088665908Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "调用方通常按扩展名选择打开文件的程序。",
-         "capability" : "proposal-file",
-         "decision" : "ADOPT",
-         "example" : "下载名为 A.pdf 的文件，应能用 PDF 阅读器打开。",
-         "expected" : "文件名、扩展名和实际格式保持一致，打包重命名不改变格式。",
-         "revision" : 1,
-         "rule" : "FILE-005",
-         "time" : "2026-12-23T09:11:21.401984433Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "现有文件服务会拒绝空内容，外层接口应保留失败信息。",
-         "capability" : "proposal-file",
-         "decision" : "ADOPT",
-         "example" : "存储暂时不可用时下载 A，应明确提示失败。",
-         "expected" : "读取失败或文件为空时，不能把该文件标记为下载成功。",
-         "revision" : 1,
-         "rule" : "FILE-006",
-         "time" : "2026-12-23T09:11:37.176389875Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "同名文件可能内容不同。仅按名称去重会漏附件。",
-         "capability" : "proposal-file",
-         "decision" : "SKIP",
-         "example" : "A 两次关联文件 F，另有同名文件 G。下载应各含一份 F 和 G。",
-         "expected" : "建议同一凭证内按文件编号去重，不按文件名去重。",
-         "revision" : 1,
-         "rule" : "FILE-007",
-         "time" : "2026-12-23T09:12:10.211027448Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "传输和打包可以改变外层格式，不能改变原件本身。",
-         "capability" : "proposal-file",
-         "decision" : "SKIP",
-         "example" : "上传一份 PDF 后再下载原件，文件内容应相同。",
-         "expected" : "下载原件后，文件内容应与存储的同一版本原件一致。",
-         "revision" : 1,
-         "rule" : "FILE-008",
-         "time" : "2026-12-23T09:12:26.717087511Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 的 files-only 断言要求文件列表非空。",
-         "capability" : "proposal-mode",
-         "decision" : "ADOPT",
-         "example" : "对有附件的 A 传 1，应收到文件且没有结构化数据。",
-         "expected" : "模式 1 返回文件，jsonData 不返回或为空。",
-         "revision" : 1,
-         "rule" : "MODE-001",
-         "time" : "2026-12-23T09:14:28.824146752Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 的 data-only 断言要求 jsonData 非空。",
-         "capability" : "proposal-mode",
-         "decision" : "ADOPT",
-         "example" : "对 A 传 2，应收到结构化数据且没有附件。",
-         "expected" : "模式 2 返回结构化数据，files 不返回或为空。",
-         "revision" : 1,
-         "rule" : "MODE-002",
-         "time" : "2026-12-23T09:14:34.394555521Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 的 both 断言要求两类内容都非空。",
-         "capability" : "proposal-mode",
-         "decision" : "ADOPT",
-         "example" : "对有附件和明细的 A 传 3，两类内容都应返回。",
-         "expected" : "模式 3 同时返回文件和结构化数据。",
-         "revision" : 1,
-         "rule" : "MODE-003",
-         "time" : "2026-12-23T09:14:42.115511735Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "v5 将 filter 定为必填，文档只列出三种模式。异常响应形式待确认。",
-         "capability" : "proposal-mode",
-         "decision" : "REVISE",
-         "example" : "",
-         "expected" : "不是1,2,3时，直接拒绝",
-         "revision" : 1,
-         "rule" : "MODE-004",
-         "time" : "2026-12-23T09:15:15.418040380Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "现有详情和批量查询都过滤删除标记，下载应保持一致。",
-         "capability" : "proposal-state",
-         "decision" : "ADOPT",
-         "example" : "删除 A 后再请求下载，应拿不到 A 的文件。",
-         "expected" : "已删除的凭证不得从正常下载入口返回文件或明细。",
-         "revision" : 1,
-         "rule" : "STATE-002",
-         "time" : "2026-12-23T09:01:49.431654385Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "凭证不存在时，以错误码的形式返回到调用客户端",
-         "capability" : "proposal-state",
-         "decision" : "ADOPT",
-         "example" : "输入不存在的编号，应提示找不到凭证。",
-         "expected" : "编号不存在时返回明确的失败结果，不返回空文件或成功提示。",
-         "revision" : 1,
-         "rule" : "STATE-003",
-         "time" : "2026-12-23T09:03:03.527572554Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "设计如此",
-         "capability" : "proposal-state",
-         "decision" : "REVISE",
-         "example" : "",
-         "expected" : "作为凭证，属于凭证的业务状态，不数据权限状态，和正常凭证同权限规则处理即可",
-         "revision" : 1,
-         "rule" : "STATE-004",
-         "time" : "2026-12-23T09:04:01.265358530Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "归档后查阅权限是否沿用原业务权限，还需档案负责人确认。",
-         "capability" : "proposal-state",
-         "decision" : "SKIP",
-         "example" : "甲能查阅归档的 A，乙没有查阅权限。甲能下载，乙不能。",
-         "expected" : "建议归档后仍按归档查阅权限下载，未获权限时拒绝。",
-         "revision" : 1,
-         "rule" : "STATE-005",
-         "time" : "2026-12-23T09:04:15.289680629Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "避免混用不同版本。需确认同一编号是否允许多版共存。",
-         "capability" : "proposal-state",
-         "decision" : "SKIP",
-         "example" : "A 有正式版 1、正式版 2 和草稿 3，默认下载应得到正式版 2。",
-         "expected" : "建议未指定版本时返回最新生效的正式版本，文件和明细必须来自同一版本。",
-         "revision" : 1,
-         "rule" : "STATE-006",
-         "time" : "2026-12-23T09:04:40.370426046Z"
-      },
-      {
-         "author" : "演示管理员",
-         "basis" : "ä»¥ç°è¡ deleteEvoucherByVouIds / deleteEvoucherCollect ä»£ç ä¸ºåï¼2026-12-24 ä¸å¡ç¡®è®¤æä»£ç ç°ç¶é¨ç¦ï¼ã",
-         "capability" : "proposal-state",
-         "decision" : "ADOPT",
-         "example" : "å¯¹å·²æ¥éãå·²å¥è´¦æå·²å½æ¡£çå­è¯ A è°ç¨ deleteVoucherï¼åºæ´æ¹æ¥éï¼å¯¹æªæ¥éãæªå¥è´¦ãæªå½æ¡£çæ¬åä½å­è¯å¯æ­£å¸¸å é¤ã",
-         "expected" : "æ¥éç¶æ=1ãå¥è´¦ç¶æ=1ãå½æ¡£ç¶æ=1 ä»»ä¸æç«æ¶ç¦æ­¢å é¤ï¼åæ¶ä¸ä¼ æ¹å¼é¡»ä¸å½åè°ç¨ä¸è´ãåä½é¡»ä¸ usicCode ä¸è´ï¼ä»»ä¸ä¸æ»¡è¶³æ´æ¹æ¥éã",
-         "revision" : 1,
-         "rule" : "STATE-007",
-         "time" : "2026-12-24T00:29:18.334645469Z"
-      }
-   ],
-   "reportId" : "bfe6bccf44dc33b9d7e24520551668af0561da3e9153c2aaa4a1fbd0f7941e7e",
-   "source" : "193 åªè¯»è¯»å gate_reviewï¼ä»åº evcsp-be åæ¯ evcsp-313-lkktestï¼",
-   "summary" : {
-      "addedOn20261224" : 11,
-      "byDecision" : {
-         "ADOPT" : 42,
-         "KEEP" : 1,
-         "PENDING" : 2,
-         "REVISE" : 3,
-         "SKIP" : 5
-      },
-      "note" : "åå§42æ¡ä¸ºé¡µé¢äººå·¥å¤æ ¸ï¼11æ¡ä¸º2026-12-24æä¸å¡å£å¾ç¡®è®¤è¡¥å½ï¼æ¼ç¤ºç®¡çåè´¦å·ï¼ï¼åæ¬AUTH-003ãAUTH-005-*ãAUTH-006ãSTATE-007ãENTRY-001/002ãGW-001",
-      "originalRecords" : 42,
-      "total" : 53
-   }
+  "generatedAt": "2026-12-24",
+  "records": [
+    {
+      "author": "演示管理员",
+      "basis": "产品形态设计如此，草稿是技术状态，不是业务状态",
+      "capability": "download",
+      "decision": "KEEP",
+      "example": "暂定",
+      "expected": "所有的草稿状态的票据状态，均不得对外部业务系统访问",
+      "revision": 1,
+      "rule": "query.excludeDraft",
+      "time": "2026-12-23T06:47:19.022853063Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 登记了旧地址。已有客户端按此地址请求。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "用老客户端的地址请求 A，应能正常下载。",
+      "expected": "保留旧下载地址 /api/external/downLoadFileByVouId，新增地址时旧地址仍可用。",
+      "revision": 1,
+      "rule": "API-001",
+      "time": "2026-12-23T09:12:48.036853072Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现有接口契约使用 POST，旧客户端依赖该方法。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "用原来的 POST 请求下载 A，应被正常处理。",
+      "expected": "继续支持 POST 请求下载。",
+      "revision": 1,
+      "rule": "API-002",
+      "time": "2026-12-23T09:12:58.621490642Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 使用这两个字段指定凭证和下载模式。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "继续传 vouId 和 filter，应能识别编号和下载模式。",
+      "expected": "继续识别原请求字段 vouId 和 filter。",
+      "revision": 1,
+      "rule": "API-003",
+      "time": "2026-12-23T09:13:09.206317916Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "旧客户端不会发送新字段，增加必填项可能导致请求全部失败。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "不传新增字段，旧版合法请求仍应成功。",
+      "expected": "原本合法的请求仍应成功。新增参数应允许旧客户端省略。",
+      "revision": 1,
+      "rule": "API-004",
+      "time": "2026-12-23T09:13:14.941513576Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 的模式 2、3 均读取原字段。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "只取数据时，仍能从 jsonData 读取内容。",
+      "expected": "需要结构化数据时继续返回 data.jsonData，不能只返回新字段名。",
+      "revision": 1,
+      "rule": "API-006",
+      "time": "2026-12-23T09:13:26.686943679Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 响应结构将 vouType 定义为字符串或空值。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "凭证类型为 1801 时，客户端仍能读到字符串。",
+      "expected": "保留对外字段类型，尤其是凭证类型 vouType 应为字符串。",
+      "revision": 1,
+      "rule": "API-007",
+      "time": "2026-12-23T09:13:35.543037124Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "客户端按结果码处理失败。具体码值需对照接口文档确认。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "请求不存在的凭证，应返回约定的失败码。",
+      "expected": "成功、未找到、无权限应按已发布协议返回对应结果码。",
+      "revision": 1,
+      "rule": "API-008",
+      "time": "2026-12-23T09:13:49.735337147Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "Java 字段声明与最终输出可能因序列化配置而不同。",
+      "capability": "proposal-api",
+      "decision": "ADOPT",
+      "example": "用旧客户端读取响应，必填字段应能正常解析。",
+      "expected": "以客户端实际收到的响应校验必填字段、层级和类型。",
+      "revision": 1,
+      "rule": "API-009",
+      "time": "2026-12-23T09:14:00.394158938Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "应用身份决定访问资格。知道凭证编号不代表有权下载。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "用未授权应用请求凭证 A，应拿不到文件和明细。",
+      "expected": "未授权、已停用或授权过期的应用不能获取凭证内容。",
+      "revision": 1,
+      "rule": "AUTH-001",
+      "time": "2026-12-23T08:56:42.048814544Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "业务确认（2026-12-24）：无跨单位授权场景。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "甲单位用本单位私钥请求乙单位的凭证 A，应被拒绝，拿不到文件和明细。",
+      "expected": "平台不支持跨单位授权，所有外部接口只允许访问请求头鉴权单位自身的凭证。",
+      "revision": 1,
+      "rule": "AUTH-003",
+      "time": "2026-12-24T00:29:18.191416271Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现行 deleteVoucher 实现：getVoucherList 按 orgId 等过滤后交给 deleteEvoucherByVouIds。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "甲提交本单位凭证 A 和乙单位凭证 B，只删除 A；只提交 B 时返回删除未找到；A 已入账时整批报错。",
+      "expected": "按请求头单位、未删除、非草稿筛选可删凭证，仅删除可见项并忽略不存在或非本单位编号；一个可删项都没有时返回 VOUCHER_DELETE_NOTFOUND_ERROR；存在已报销/已入账/已归档凭证时整批报错。",
+      "revision": 1,
+      "rule": "AUTH-005-DELETE",
+      "time": "2026-12-24T00:29:18.242542595Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现行 generatePreCheck 查询 vouId 列表并断言无缺失。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "同时提交本单位凭证 A 和不存在的凭证 B 生成入账，应整体失败（VOUCHER_NOEXIST），不为 A 生成入账文件。",
+      "expected": "generateEvoucherEntry 请求中任一 vouId 不存在时整批拒绝；全部存在才继续处理。",
+      "revision": 1,
+      "rule": "AUTH-005-ENTRY",
+      "time": "2026-12-24T00:29:18.281871510Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现行 revokePreCheck 只对 vouIds 做存在性断言；entryIds 直接进入删除查询。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "按 vouIds 提交存在的 A 和不存在的 B 应整批失败；按 entryIds 提交不存在的入账文件编号则不报错、无操作成功返回。",
+      "expected": "按 vouIds 撤销时任一凭证不存在整批拒绝（VOUCHER_NOEXIST）；按 entryIds 撤销时不校验存在性，查不到则无操作成功返回。",
+      "revision": 1,
+      "rule": "AUTH-005-REVOKE",
+      "time": "2026-12-24T00:29:18.300194014Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现行 preUpdateStatusCheck 使用 selectByVouIds(usicCode, vouIdList) 并断言无缺失。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "同时提交本单位凭证 A 和不存在（或异单位）凭证 B 更新状态，应整体失败（VOUCHER_NOEXIST），不更新 A。",
+      "expected": "updateVoucherStatus 请求中任一 vouId 不存在或不属于本单位时整批拒绝；全部存在才执行更新。",
+      "revision": 1,
+      "rule": "AUTH-005-STATUS",
+      "time": "2026-12-24T00:29:18.264158132Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现行 batchUploadVoucher 实现及返回结构（按场景现状定义，不做统一化重构）。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "上传 3 个文件，1 个成功、2 个失败（凭证已存在、解析失败），应部分成功并返回 successList、failList 及逐条原因。",
+      "expected": "批量上传按文件逐条处理，允许部分成功；返回 successCount、failCount、successList、failList。",
+      "revision": 1,
+      "rule": "AUTH-005-UPLOAD",
+      "time": "2026-12-24T00:29:18.225575893Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "业务确认（2026-12-24）：不支持跨单位，作为单位数据隔离的验收场景。",
+      "capability": "proposal-auth",
+      "decision": "ADOPT",
+      "example": "甲单位用自己的私钥，把下载、查询入账文件或删除请求中的 vouId 换成乙单位凭证编号，应被拒绝。",
+      "expected": "每次按 vouId 查询、下载、删除、更新状态、生成或撤销入账时，都必须校验目标凭证属于请求头鉴权单位；替换编号不能越权。",
+      "revision": 1,
+      "rule": "AUTH-006",
+      "time": "2026-12-24T00:29:18.317804422Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "业务确认（2026-12-24）：Gw 代表公务之家，先保持公务之家逻辑独立，只要改别处不影响公务之家。",
+      "capability": "proposal-boundary",
+      "decision": "ADOPT",
+      "example": "修改通用下载或状态更新逻辑后，若调用图显示影响 /api/external/gw/ 下的 updateVoucherStatus、deleteVoucher、downLoadFileByVouId，应提示单独回归公务之家；未命中时不用套用公务之家业务规则。",
+      "expected": "/api/external/gw/** 接口和 GwVouIdUtil（vouType_uniqueCode_vouId 复合 ID）逻辑仅对公务之家生效，保持独立，通用外部接口规则不覆盖其业务语义；修改共享代码不得改变公务之家既有行为，调用图命中 gw 链路时须回归确认。",
+      "revision": 1,
+      "rule": "GW-001",
+      "time": "2026-12-24T00:29:18.385038872Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "批量下载改变包装方式，不应改变原件。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "分别单笔和批量下载 A，比对解包后的同一文件。",
+      "expected": "同一版本的原件，单笔下载与批量解包后的内容应一致。",
+      "revision": 1,
+      "rule": "CROSS-001",
+      "time": "2026-12-23T09:17:14.675950862Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "两个入口共享详情查询。对比时应排除票种允许的展示差异。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "查询并下载 A，两处的票种和金额应一致。",
+      "expected": "详情与下载的公共字段在同一版本下应一致。",
+      "revision": 1,
+      "rule": "CROSS-002",
+      "time": "2026-12-23T09:17:23.276355355Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "调用方可能直接使用已知编号请求详情或文件。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "甲无权查看乙的 A 时，也不能直接按编号下载 A。",
+      "expected": "列表、详情和下载都应独立校验权限，不能靠隐藏列表来限制下载。",
+      "revision": 1,
+      "rule": "CROSS-003",
+      "time": "2026-12-23T09:17:33.796832448Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "单一入口隐藏数据仍可能留下其他访问路径。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "删除 A 后，检查列表、详情和批量下载均不再提供 A。",
+      "expected": "建议删除生效后，列表、详情和下载都不再提供该凭证。",
+      "revision": 1,
+      "rule": "CROSS-004",
+      "time": "2026-12-23T09:17:38.293751214Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "若业务采用异步同步，需确认最长允许延迟。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "A 入账成功后立即查询和下载，两处均应显示已入账。",
+      "expected": "建议状态更新成功后，下一次查询和下载就应展示新状态。",
+      "revision": 1,
+      "rule": "CROSS-005",
+      "time": "2026-12-23T09:17:44.044671166Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "下载模式决定返回哪些内容，不应改变凭证身份。",
+      "capability": "proposal-cross",
+      "decision": "ADOPT",
+      "example": "分别用模式 1、2、3 请求 A，凭证编号应一致。",
+      "expected": "同一版本的凭证在三种下载模式下，公共字段应一致。",
+      "revision": 1,
+      "rule": "CROSS-006",
+      "time": "2026-12-23T09:17:52.670045869Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "下载成功还需要接收方能够读取内容。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "用授权客户端打开 A，应能看到原始明细。",
+      "expected": "合法接收方能用约定的客户端打开返回内容。",
+      "revision": 1,
+      "rule": "DATA-001",
+      "time": "2026-12-23T09:15:34.614738311Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现有服务将外部凭证对象转为 JSON 后再加密。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "下载 A 的数据后，应能正常解析为 JSON。",
+      "expected": "结构化内容解密后应能解析为 JSON 对象。",
+      "revision": 1,
+      "rule": "DATA-002",
+      "time": "2026-12-23T09:15:39.574988827Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 响应结构要求 key 为字符串、version 为整数。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "按协议读取 secretKey，应包含所需字段且类型正确。",
+      "expected": "响应中的 secretKey 应含协议要求的 key 和 version，类型正确。",
+      "revision": 1,
+      "rule": "DATA-003",
+      "time": "2026-12-23T09:15:45.183046912Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "同一请求只有一个凭证编号，两类数据不应串单。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "下载 A 的全部内容，文件和明细都应对应 A。",
+      "expected": "同时下载时，文件和明细都应属于请求的凭证。",
+      "revision": 1,
+      "rule": "DATA-004",
+      "time": "2026-12-23T09:15:51.800009293Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "来源对象使用整数编码。对外编码需业务确认。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "分别下载已使用和未使用的凭证，解密后 useStatus 应分别为 1 和 2。",
+      "expected": "建议保留原有报销状态编码，1 为已使用，2 为未使用。",
+      "revision": 1,
+      "rule": "DATA-005",
+      "time": "2026-12-23T09:16:04.328175516Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "调用方需要据此判断是否已入账，字段存在不代表取值正确。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "凭证 A 已入账，下载后不能显示为未入账。",
+      "expected": "返回的入账状态应与同一时点的业务记录一致。",
+      "revision": 1,
+      "rule": "DATA-006",
+      "time": "2026-12-23T09:16:18.641215071Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "票种决定采用哪套字段转换规则。",
+      "capability": "proposal-data",
+      "decision": "ADOPT",
+      "example": "下载票种 1801 的凭证，结果也应是 1801。",
+      "expected": "返回的票种编码与原始凭证一致，保留编码格式。",
+      "revision": 1,
+      "rule": "DATA-007",
+      "time": "2026-12-23T09:16:47.442530863Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "内部对象可能含有调用方无需读取的数据。需确认允许输出的字段清单。",
+      "capability": "proposal-data",
+      "decision": "SKIP",
+      "example": "下载 A 后检查结果，不应出现仅供内部使用的字段。",
+      "expected": "仅返回对外协议允许的字段，不附带内部管理信息。",
+      "revision": 1,
+      "rule": "DATA-008",
+      "time": "2026-12-23T09:16:53.203373300Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "三参数转换方法使用 items。1801 的必填字段清单仍待确认。",
+      "capability": "proposal-data",
+      "decision": "PENDING",
+      "example": "下载有两行明细的 1801 凭证，items 应有两行，逐行金额与原件一致。",
+      "expected": "建议保留主表关键字段和 items 明细，明细不得漏行或重复。",
+      "revision": 1,
+      "rule": "TYPE-1801",
+      "time": "2026-12-23T09:17:02.460360485Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "当前详情服务对 3000 跳过统一字段转换，是否长期保留该行为待确认。",
+      "capability": "proposal-data",
+      "decision": "PENDING",
+      "example": "下载 3000 凭证，原有明细字段名和内容应保持一致。",
+      "expected": "建议保留 3000 的原始业务结构，不强制转换为统一明细格式。",
+      "revision": 1,
+      "rule": "TYPE-3000",
+      "time": "2026-12-23T09:17:06.628907417Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "业务确认（2026-12-24）：两者允许并存，使用场景不同，后续再调整逻辑。",
+      "capability": "proposal-entry",
+      "decision": "ADOPT",
+      "example": "业务系统通过 updateVoucherStatus(bizType=1) 把凭证标为已入账时，queryEntryInfoByVouId 查不到入账文件属正常；通过 generateEvoucherEntry 生成入账文件时，queryEntryInfoByVouId 可查到文件且 entryStatus 变为已入账。",
+      "expected": "F005 updateVoucherStatus(bizType=1) 只同步 entryStatus，F006 generateEvoucherEntry 生成入账文件/入账记录并置 entryStatus=1；两者允许并存，使用场景不同，不要求数据一一对应。",
+      "revision": 1,
+      "rule": "ENTRY-001",
+      "time": "2026-12-24T00:29:18.353323649Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "业务确认目标规则（2026-12-24）：有入账文件的数据不允许再通过另一个接口撤销，后续调整 F005 逻辑。现行 F005 未校验 voucher_entry，属基线已有缺口。",
+      "capability": "proposal-entry",
+      "decision": "ADOPT",
+      "example": "凭证 A 有入账文件后调用 updateVoucherStatus(bizType=1, status=2)，应被拒绝或不生效，entryStatus 仍为已入账；只有通过 revokeEvoucherEntry 撤销全部入账文件后，entryStatus 才变为未入账。",
+      "expected": "存在入账文件（voucher_entry 记录）时，不允许通过 F005 updateVoucherStatus(bizType=1, status=2) 把 entryStatus 置为未入账；入账文件只能经 F007 revokeEvoucherEntry 撤销，全部撤销后 entryStatus 才回退未入账。",
+      "revision": 1,
+      "rule": "ENTRY-002",
+      "time": "2026-12-24T00:29:18.369151216Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现有下载流程按凭证编号查询附件，批量下载还会按编号分组。",
+      "capability": "proposal-file",
+      "decision": "ADOPT",
+      "example": "请求 A 时，文件列表不能包含 B 的附件。",
+      "expected": "只返回请求凭证关联的文件，不混入其他凭证的附件。",
+      "revision": 1,
+      "rule": "FILE-001",
+      "time": "2026-12-23T09:10:22.652311291Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 要求文件条目的 fileBase64 非空。仅有文件名无法使用。",
+      "capability": "proposal-file",
+      "decision": "ADOPT",
+      "example": "下载有附件的 A，打开文件应能看到内容。",
+      "expected": "成功返回的每个文件都应包含可读取的正文。",
+      "revision": 1,
+      "rule": "FILE-002",
+      "time": "2026-12-23T09:10:45.126849161Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "原实现从文件摘要字段取值。具体摘要算法和计算对象以接口协议为准。",
+      "capability": "proposal-file",
+      "decision": "REVISE",
+      "example": "下载 A 后按协议核对摘要，两者应相同。",
+      "expected": "建议用原件内容核对 fileHash。",
+      "revision": 1,
+      "rule": "FILE-003",
+      "time": "2026-12-23T09:11:04.088665908Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "调用方通常按扩展名选择打开文件的程序。",
+      "capability": "proposal-file",
+      "decision": "ADOPT",
+      "example": "下载名为 A.pdf 的文件，应能用 PDF 阅读器打开。",
+      "expected": "文件名、扩展名和实际格式保持一致，打包重命名不改变格式。",
+      "revision": 1,
+      "rule": "FILE-005",
+      "time": "2026-12-23T09:11:21.401984433Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现有文件服务会拒绝空内容，外层接口应保留失败信息。",
+      "capability": "proposal-file",
+      "decision": "ADOPT",
+      "example": "存储暂时不可用时下载 A，应明确提示失败。",
+      "expected": "读取失败或文件为空时，不能把该文件标记为下载成功。",
+      "revision": 1,
+      "rule": "FILE-006",
+      "time": "2026-12-23T09:11:37.176389875Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "同名文件可能内容不同。仅按名称去重会漏附件。",
+      "capability": "proposal-file",
+      "decision": "SKIP",
+      "example": "A 两次关联文件 F，另有同名文件 G。下载应各含一份 F 和 G。",
+      "expected": "建议同一凭证内按文件编号去重，不按文件名去重。",
+      "revision": 1,
+      "rule": "FILE-007",
+      "time": "2026-12-23T09:12:10.211027448Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "传输和打包可以改变外层格式，不能改变原件本身。",
+      "capability": "proposal-file",
+      "decision": "SKIP",
+      "example": "上传一份 PDF 后再下载原件，文件内容应相同。",
+      "expected": "下载原件后，文件内容应与存储的同一版本原件一致。",
+      "revision": 1,
+      "rule": "FILE-008",
+      "time": "2026-12-23T09:12:26.717087511Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 的 files-only 断言要求文件列表非空。",
+      "capability": "proposal-mode",
+      "decision": "ADOPT",
+      "example": "对有附件的 A 传 1，应收到文件且没有结构化数据。",
+      "expected": "模式 1 返回文件，jsonData 不返回或为空。",
+      "revision": 1,
+      "rule": "MODE-001",
+      "time": "2026-12-23T09:14:28.824146752Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 的 data-only 断言要求 jsonData 非空。",
+      "capability": "proposal-mode",
+      "decision": "ADOPT",
+      "example": "对 A 传 2，应收到结构化数据且没有附件。",
+      "expected": "模式 2 返回结构化数据，files 不返回或为空。",
+      "revision": 1,
+      "rule": "MODE-002",
+      "time": "2026-12-23T09:14:34.394555521Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 的 both 断言要求两类内容都非空。",
+      "capability": "proposal-mode",
+      "decision": "ADOPT",
+      "example": "对有附件和明细的 A 传 3，两类内容都应返回。",
+      "expected": "模式 3 同时返回文件和结构化数据。",
+      "revision": 1,
+      "rule": "MODE-003",
+      "time": "2026-12-23T09:14:42.115511735Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "v5 将 filter 定为必填，文档只列出三种模式。异常响应形式待确认。",
+      "capability": "proposal-mode",
+      "decision": "REVISE",
+      "example": "",
+      "expected": "不是1,2,3时，直接拒绝",
+      "revision": 1,
+      "rule": "MODE-004",
+      "time": "2026-12-23T09:15:15.418040380Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "现有详情和批量查询都过滤删除标记，下载应保持一致。",
+      "capability": "proposal-state",
+      "decision": "ADOPT",
+      "example": "删除 A 后再请求下载，应拿不到 A 的文件。",
+      "expected": "已删除的凭证不得从正常下载入口返回文件或明细。",
+      "revision": 1,
+      "rule": "STATE-002",
+      "time": "2026-12-23T09:01:49.431654385Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "凭证不存在时，以错误码的形式返回到调用客户端",
+      "capability": "proposal-state",
+      "decision": "ADOPT",
+      "example": "输入不存在的编号，应提示找不到凭证。",
+      "expected": "编号不存在时返回明确的失败结果，不返回空文件或成功提示。",
+      "revision": 1,
+      "rule": "STATE-003",
+      "time": "2026-12-23T09:03:03.527572554Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "设计如此",
+      "capability": "proposal-state",
+      "decision": "REVISE",
+      "example": "",
+      "expected": "作为凭证，属于凭证的业务状态，不数据权限状态，和正常凭证同权限规则处理即可",
+      "revision": 1,
+      "rule": "STATE-004",
+      "time": "2026-12-23T09:04:01.265358530Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "归档后查阅权限是否沿用原业务权限，还需档案负责人确认。",
+      "capability": "proposal-state",
+      "decision": "SKIP",
+      "example": "甲能查阅归档的 A，乙没有查阅权限。甲能下载，乙不能。",
+      "expected": "建议归档后仍按归档查阅权限下载，未获权限时拒绝。",
+      "revision": 1,
+      "rule": "STATE-005",
+      "time": "2026-12-23T09:04:15.289680629Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "避免混用不同版本。需确认同一编号是否允许多版共存。",
+      "capability": "proposal-state",
+      "decision": "SKIP",
+      "example": "A 有正式版 1、正式版 2 和草稿 3，默认下载应得到正式版 2。",
+      "expected": "建议未指定版本时返回最新生效的正式版本，文件和明细必须来自同一版本。",
+      "revision": 1,
+      "rule": "STATE-006",
+      "time": "2026-12-23T09:04:40.370426046Z"
+    },
+    {
+      "author": "演示管理员",
+      "basis": "以现行 deleteEvoucherByVouIds / deleteEvoucherCollect 代码为准（2026-12-24 业务确认按代码现状门禁）。",
+      "capability": "proposal-state",
+      "decision": "ADOPT",
+      "example": "对已报销、已入账或已归档的凭证 A 调用 deleteVoucher，应整批报错；对未报销、未入账、未归档的本单位凭证可正常删除。",
+      "expected": "报销状态=1、入账状态=1、归档状态=1 任一成立时禁止删除；同时上传方式须与当前调用一致、单位须与 usicCode 一致，任一不满足整批报错。",
+      "revision": 1,
+      "rule": "STATE-007",
+      "time": "2026-12-24T00:29:18.334645469Z"
+    }
+  ],
+  "reportId": "bfe6bccf44dc33b9d7e24520551668af0561da3e9153c2aaa4a1fbd0f7941e7e",
+  "source": "193 只读读取 gate_review（仓库 evcsp-be 分支 evcsp-313-lkktest）",
+  "summary": {
+    "addedOn20261224": 11,
+    "byDecision": {
+      "ADOPT": 42,
+      "KEEP": 1,
+      "PENDING": 2,
+      "REVISE": 3,
+      "SKIP": 5
+    },
+    "note": "原始42条为页面人工复核；11条为2026-12-24按业务口径确认补录（演示管理员账号），包括AUTH-003、AUTH-005-*、AUTH-006、STATE-007、ENTRY-001/002、GW-001",
+    "originalRecords": 42,
+    "total": 53
+  }
 }
