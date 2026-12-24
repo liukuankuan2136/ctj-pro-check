@@ -63,3 +63,4 @@ python -I verification/boundaries.py
 - 文档用中文，代码标识符用英文；注释解释“为什么”，不复述代码。
 - 修改后运行与改动相关的验收命令；不能运行时明确报告未验证的部分。
 - 设计结论写进 `docs/02-架构与设计/`，不要在待办里展开实现细节。
+- 内部 GitLab（remote `abc`）推送统一使用工作项 `scrum -e 26095241`（用户 2026-12-24 指定，后续沿用）；提交到 `abc-pro` 分支时使用 `git push abc abc-pro:abc-pro`，提交说明包含该工作项以通过 pre-receive hook。
