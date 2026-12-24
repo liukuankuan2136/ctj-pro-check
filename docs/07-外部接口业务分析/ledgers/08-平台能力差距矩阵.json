@@ -1,0 +1,446 @@
+{
+   "directions" : {
+      "A" : "产品工程配合（测试环境、受控数据、第三方桩、必要接口可观测性；本阶段不改产品业务逻辑）",
+      "B" : "业务验收工程增加资产（业务规则、契约、场景、夹具、检查器、断言）",
+      "C" : "工程治理平台增加通用能力（编排、调度、证据、判定、覆盖管理）",
+      "verification" : "独立监督（基线、反例、受保护CI、审批与版本隔离）"
+   },
+   "generatedAt" : "2026-12-24",
+   "rows" : [
+      {
+         "acceptance" : "给定甲/乙两单位与有效/无效应用，自动执行矩阵测试；越权请求均被拒绝且DB无变化；鉴权失败码与规则一致。",
+         "coverage" : "部分（仅静态可查；无可执行的签名客户端与多单位鉴定）",
+         "existing" : "源码存在 WebFilter/ExternalAuthService 验签；Pro Check 可静态检查部分查询过滤；云端支持访问令牌但非外部业务系统鉴权。",
+         "gate" : "G01",
+         "id" : "CAP-01",
+         "locations" : [
+            "evasp WebFilter/ExternalAuthService",
+            "B/analysis/source_gate.py",
+            "C/cloud Access.java"
+         ],
+         "missing" : "外部签名请求夹具/客户端；多单位/多身份应用与凭证测试数据；越权负例执行；F006/F007/F008/F0010 服务层组织过滤疑似缺口确认。",
+         "priority" : "P0",
+         "requirement" : "外部接口需带 appId/usicCode/random/timestamp/signature 鉴权；按单位隔离；每请求校验凭证归属，替换编号不能越权。",
+         "rules" : [
+            "AUTH-001",
+            "AUTH-002",
+            "AUTH-003",
+            "AUTH-006"
+         ],
+         "suggestion" : "B+C：实现可配置鉴权签名请求器与多单位夹具；为每个接口补单位隔离/编号替换用例；对服务层过滤做静态检查；A 提供隔离测试环境与测试应用密钥。"
+      },
+      {
+         "acceptance" : "F001-F0010 均有结构化契约与对应静态/HTTP检查；对下载等已有反例MR能选对接口并产出BLOCK；新接口接入无需改C核心代码。",
+         "coverage" : "部分（仅F002及少量模拟接口；F001/F003-F0010未建契约/检查；无业务码契约）",
+         "existing" : "已有 source_gate.py（下载接口19项静态检查）、v5模型与编译器、通用GET/POST执行器、调用图MR影响分析（单仓库试点）。",
+         "gate" : "G01,G09",
+         "id" : "CAP-02",
+         "locations" : [
+            "B/analysis/source_gate.py",
+            "B/analysis/v5.py",
+            "B/analysis/compile_v5.py",
+            "B/call-graph",
+            "C/cloud/GraphJobs.java"
+         ],
+         "missing" : "F001/F003-F0010 的接口契约与源码/字节码检查；完整业务码与错误响应契约；多接口策略映射与批量影响；真实公司GitLab MR联调。",
+         "priority" : "P0",
+         "requirement" : "外部接口路径/方法/字段/类型/业务码兼容性需被检查，并在源码/字节码变化时识别受影响接口。",
+         "rules" : [
+            "API-001",
+            "API-002",
+            "API-003",
+            "API-004",
+            "API-006",
+            "API-007",
+            "API-008",
+            "API-009"
+         ],
+         "suggestion" : "B：按本分析逐个补 v5 契约/静态检查项；C：把影响策略从单接口扩展到门禁/多接口，接入真实MR；A：提供测试环境与错误码文档。"
+      },
+      {
+         "acceptance" : "用3类夹具自动验证全成功/部分失败/参数错误/重复；响应逐项断言与DB凭证/文件记录一致；失败时不产生成功凭证。",
+         "coverage" : "无",
+         "existing" : "现有 Pro Check 无F003执行器；工作簿只有成功用例，无异常/部分失败/重复用例。",
+         "gate" : "G02",
+         "id" : "CAP-03",
+         "locations" : [
+            "VoucherCollectConverter",
+            "BizResultConvertHandler",
+            "B/analysis/v5.py（仅通用HTTP）"
+         ],
+         "missing" : "上传文件夹具管理、base64请求构造、逐项响应断言执行器、失败/重复场景用例、DB回读。",
+         "priority" : "P1",
+         "requirement" : "批量上传1-10文件、每项必填、类型白名单、解析失败逐项返回、重复唯一码6002/重复文件5503等。",
+         "rules" : [
+            "UPLOAD-001",
+            "UPLOAD-002",
+            "UPLOAD-003",
+            "AUTH-005-UPLOAD"
+         ],
+         "suggestion" : "B：新增F003契约与上传夹具/检查器；C：文件夹具存储与脱敏证据；A：提供各票种合法/损坏/不支持文件样本（脱敏）与上传开关测试配置。"
+      },
+      {
+         "acceptance" : "形成单一确认口径并写入规则；受控样本下服务端摘要与独立计算一致；篡改/串文件负例必被拒绝；原件与衍生件按规则区分不误判。",
+         "coverage" : "无（口径未定）",
+         "existing" : "源码 FileServiceImpl 调用自定义 DigestUtil（实际为SM3）计算 sys_file.file_summary；接口字段名 fileHash/md5；193人工确认 FILE-003 要求用原件内容核对；任务口径称MD5。存在口径冲突。",
+         "gate" : "G02,G05",
+         "id" : "CAP-04",
+         "locations" : [
+            "evasp/.../encrypt/DigestUtil.java:19",
+            "FileServiceImpl.java:81,162",
+            "ExterBizFileDTO.java:21",
+            "ledgers/03-业务规则清单.json#FILE-009"
+         ],
+         "missing" : "业务确认最终算法/对象/字段；独立摘要计算器；文件样本管理；下载文件解码解密比对；上传fileHash与服务端摘要关系。",
+         "priority" : "P0",
+         "requirement" : "明确并验证文件摘要算法、计算对象、时机、存储位置和比较方式；文件完整性以MD5为当前验收边界；区分原件与衍生文件。",
+         "rules" : [
+            "FILE-009",
+            "FILE-003",
+            "files.digestSource"
+         ],
+         "suggestion" : "先由业务/接口负责人裁定 FILE-009；B+verification：独立摘要计算与负例（篡改1字节、替换文件、衍生格式）；A：确认接口文档中 fileHash/MD5/SM3 命名与预期。"
+      },
+      {
+         "acceptance" : "SF0013/14/16（及0015/17/18）可自动执行；禁止删除项返回6010且DB快照完全不变；允许删除项isDeleted=1且列表/下载不可见；人为去掉状态校验时负例必失败。",
+         "coverage" : "无（仅业务设计）",
+         "existing" : "source_gate 仅覆盖下载/明细/管理端批量下载的少量源码检查；尚无F004删除契约、HTTP执行或DB回读；193已确认STATE-007按代码口径。",
+         "gate" : "G03",
+         "id" : "CAP-05",
+         "locations" : [
+            "B/analysis/source_gate.py",
+            "B/assets/evcsp/capabilities.yml",
+            "docs/07-外部接口业务分析/08-票据状态与删除约束门禁详细设计.md"
+         ],
+         "missing" : "多状态凭证造数；删除接口HTTP执行；DB回读与前后快照；失败码断言；批量混合状态用例；测试数据清理。",
+         "priority" : "P0",
+         "requirement" : "按状态决策表验证删除允许/拒绝、返回码、删除后可见性和失败无副作用。",
+         "rules" : [
+            "STATE-007",
+            "STATE-002",
+            "STATE-003",
+            "STATE-004",
+            "AUTH-005-DELETE",
+            "SIDE-001"
+         ],
+         "suggestion" : "B：门禁夹具/断言与负例；C：状态造数/清理与DB只读回读执行器；A：隔离测试环境与数据重置支持。"
+      },
+      {
+         "acceptance" : "SF0003模板可自动跑通至少1票种完整链路；每步响应/DB断言可复跑；ENTRY-002只拦新增违规且不误阻断存量；注入错误（缺失entryStatus回退等）能被负例检出。",
+         "coverage" : "无（业务设计完成，执行缺失）",
+         "existing" : "v5通用执行器仅单次HTTP请求与固定fixtures，无多步骤场景/变量传递；ENTRY-002目标与基线代码冲突未实现挂账机制；F005/F006逻辑未接入Pro Check。",
+         "gate" : "G04",
+         "id" : "CAP-06",
+         "locations" : [
+            "B/analysis/v5.py",
+            "C/governance/accept.py",
+            "docs/07-外部接口业务分析/09-票据入账全生命周期门禁详细设计.md"
+         ],
+         "missing" : "步骤编排与变量提取（vouId/entryId）；状态等待/轮询；入账文件XML解析断言；解密/载荷校验；DB回读；基线挂账新违规判定。",
+         "priority" : "P0",
+         "requirement" : "完整生命周期需要跨接口编排，验证入账生成/查询/撤销/删除的状态与数据一致性；区分F005与F006入口，禁止有入账文件时通过另一入口撤销（目标规则挂账）。",
+         "rules" : [
+            "ENTRY-001",
+            "ENTRY-002",
+            "ENTRY-003",
+            "ENTRY-004",
+            "ENTRY-005",
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE"
+         ],
+         "suggestion" : "B：生命周期场景定义与断言；C：场景执行器最小能力+基线问题账本（只拦新增）；verification：用旧提交/删断言负例验证；A：提供受控入账样例、入账测试环境。"
+      },
+      {
+         "acceptance" : "使用合法测试密钥能解密并校验jsonData结构；缺失secretKey/空jsonData/结构不符/状态值不符被断言捕获；不对金额业务真伪做判断。",
+         "coverage" : "无（占位）",
+         "existing" : "v5 businessRules（voucher.decrypt、shape-by-type、meaning-by-type）仅有引用无执行器；现有独立验收报NO_EXECUTOR/INCOMPLETE；TYPE-1801/3000 PENDING。",
+         "gate" : "G04",
+         "id" : "CAP-07",
+         "locations" : [
+            "B/assets/v5/凭证下载.yml",
+            "B/analysis/contracts.py",
+            "verification/test_acceptance.py"
+         ],
+         "missing" : "按应用appId生成/派生密钥解密的测试客户端；解密后JSON Schema/票种结构校验；状态字段语义断言（仅平台存储值一致性，不做业务真实性判断）；票种差异模型与样本。",
+         "priority" : "P0",
+         "requirement" : "下载/入账返回的加密内容、密钥结构、票种结构、状态/字段语义需可验证；不验证金额业务真实性。",
+         "rules" : [
+            "DATA-001",
+            "DATA-002",
+            "DATA-003",
+            "DATA-004",
+            "DATA-005",
+            "DATA-006",
+            "DATA-007",
+            "TYPE-1801",
+            "TYPE-3000"
+         ],
+         "suggestion" : "B：实现解密/结构/字段断言执行器；A：提供测试应用密钥派生/模拟加密服务与合成票种数据；先只验证结构与状态码等平台数据，不验证金额真伪。"
+      },
+      {
+         "acceptance" : "文件内容/摘要/格式断言可执行；篡改内容或串凭证文件必失败；单笔与批量下载同一原件一致断言可复跑。",
+         "coverage" : "部分（仅结构字段，无内容）",
+         "existing" : "v5支持JSON Schema与文件字段非空断言（F002模拟服务），没有二进制文件base64解密/解包/摘要/内容比较执行器。",
+         "gate" : "G04,G05",
+         "id" : "CAP-08",
+         "locations" : [
+            "B/analysis/v5.py",
+            "B/analysis/contracts.py"
+         ],
+         "missing" : "文件base64解码与解密、ZIP/OFD/PDF等格式校验、独立摘要比较、单笔与批量解包一致比较、样本隔离。",
+         "priority" : "P1",
+         "requirement" : "跨接口校验文件关联、内容非空、格式/名称、摘要、单笔与批量下载一致。",
+         "rules" : [
+            "FILE-001",
+            "FILE-002",
+            "FILE-003",
+            "FILE-005",
+            "FILE-006",
+            "FILE-009",
+            "FILE-010",
+            "CROSS-001"
+         ],
+         "suggestion" : "B+verification：文件断言库与受控二进制样本；A：提供脱敏原件/衍生件样本与格式要求。"
+      },
+      {
+         "acceptance" : "filter=1/2/3及非法值在真实环境中按确认口径通过/拒绝；缺jsonData/files/secretKey等错误被BLOCK；结果可复跑且证据绑定版本。",
+         "coverage" : "部分（本地模拟通过，真实产品/票种未验证）",
+         "existing" : "v5 已实现条件断言与夹具矩阵，本地模拟服务已验证；完整真实响应未验证；filter非法值源码未拒绝与MODE-004口径冲突。",
+         "gate" : "G05,G04",
+         "id" : "CAP-09",
+         "locations" : [
+            "B/assets/v5/凭证下载.yml",
+            "B/analysis/v5.py",
+            "evasp EVoucherService.processVoucher"
+         ],
+         "missing" : "非法filter期望口径裁定；真实部署HTTP验证；解密后密钥/内容断言；vouId类型/格式实际响应确认。",
+         "priority" : "P1",
+         "requirement" : "filter=1/2/3 返回文件/结构化/两者，非法值拒绝；vouId回传一致；密钥字段结构正确。",
+         "rules" : [
+            "MODE-001",
+            "MODE-002",
+            "MODE-003",
+            "MODE-004",
+            "DATA-003"
+         ],
+         "suggestion" : "B：明确MODE-004现状/整改口径并写断言；C：接入真实隔离部署的fixture与部署证明；A：确认接口文档filter允许值与错误码。"
+      },
+      {
+         "acceptance" : "F003/F004/F005/F006/F007批量成功/部分/整批失败断言均自动执行；与确认口径不一致必BLOCK。",
+         "coverage" : "无",
+         "existing" : "无专门批量执行器与批量测试数据；工作簿仅正常批量流程（SF0012/21/22、SF0002）。",
+         "gate" : "G06",
+         "id" : "CAP-10",
+         "locations" : [
+            "B/assets/evcsp/voucher-proposals.json",
+            "docs/07-外部接口业务分析/ledgers/02-测试场景清单.json"
+         ],
+         "missing" : "批量请求生成器、逐项响应断言、混合存在/不存在/异单位/部分状态数据、批量矩阵夹具。",
+         "priority" : "P1",
+         "requirement" : "每个批量接口按自身语义验证部分成功/整批失败/逐条权限/混合输入。",
+         "rules" : [
+            "AUTH-005-DELETE",
+            "AUTH-005-STATUS",
+            "AUTH-005-ENTRY",
+            "AUTH-005-REVOKE",
+            "AUTH-005-UPLOAD",
+            "UPLOAD-001",
+            "UPLOAD-002",
+            "UPLOAD-003"
+         ],
+         "suggestion" : "B：补批量规则用例与断言；A：提供隔离测试单位与批量样本。"
+      },
+      {
+         "acceptance" : "支持/不支持票种、第三方成功/失败/超时场景可复跑；仅验证调用与记录流程，不判断票面真实性。",
+         "coverage" : "无",
+         "existing" : "无第三方桩、无F008契约/检查；CHECK-003权限口径未确认。",
+         "gate" : "G07",
+         "id" : "CAP-11",
+         "locations" : [
+            "VoucherBizApiServiceImpl.checkVoucher",
+            "ledgers/03-业务规则清单.json#CHECK-001"
+         ],
+         "missing" : "第三方查验服务测试替身/配置切换；日志/状态表可观测性；F008契约与异常用例；CHECK-003确认。",
+         "priority" : "P2",
+         "requirement" : "查验接口验证第三方调用、结果接收、日志和异常处理，不验证票据真实性。",
+         "rules" : [
+            "CHECK-001",
+            "CHECK-002",
+            "CHECK-003"
+         ],
+         "suggestion" : "B：F008契约与模拟服务测试；A：提供隔离环境第三方桩或录制回放机制；verification：负例验证查验失败不崩溃。"
+      },
+      {
+         "acceptance" : "指定月份/无记录/错误格式/异单位场景通过断言；查询不改任何凭证数据。",
+         "coverage" : "无",
+         "existing" : "无F009契约/造数/检查；无作废数据夹具。",
+         "gate" : "G08",
+         "id" : "CAP-12",
+         "locations" : [
+            "VoucherBizApiServiceImpl.getCancelVouIds",
+            "VoucherCancel"
+         ],
+         "missing" : "E_VOUCHER_CANCEL造数与清理、多单位隔离、key格式确认、HTTP契约。",
+         "priority" : "P2",
+         "requirement" : "按单位和月份查询作废清单，返回uniqueCode→撤销时间；不与数据删除混淆。",
+         "rules" : [
+            "CANCEL-001",
+            "STATE-004"
+         ],
+         "suggestion" : "B：F009契约与断言；A：隔离环境造数/测试数据口。"
+      },
+      {
+         "acceptance" : "失败操作前后快照一致；重复调用记录数/状态符合约定；故意部分提交负例可被检出。",
+         "coverage" : "无",
+         "existing" : "无DB连接/只读查询执行器、无事务后快照比较、无重复/并发调用执行。",
+         "gate" : "G03,G04,G06",
+         "id" : "CAP-13",
+         "locations" : [
+            "C/governance/accept.py",
+            "B/analysis/contracts.py"
+         ],
+         "missing" : "只读DB查询/快照哈希、前置/后置状态比较、重复调用/异常注入、幂等语义确认。",
+         "priority" : "P1",
+         "requirement" : "失败无副作用、事务一致、重复调用幂等；状态与数据回读验证。",
+         "rules" : [
+            "SIDE-001",
+            "IDEM-001"
+         ],
+         "suggestion" : "C：DB回读适配器（只读账号/白名单查询）；B：副作用断言；A：隔离数据库访问与数据重置；verification：负例确认部分提交能被检出。"
+      },
+      {
+         "acceptance" : "基线已有违规不阻断未改路径；新增/扩大违规被BLOCK；修改基线需审批留痕。",
+         "coverage" : "无",
+         "existing" : "accept.py 区分PASS/BLOCK/INCOMPLETE，但无基线问题账本/新增违规对比机制；193确认ENTRY-002需挂账。",
+         "gate" : "G03,G04,G05",
+         "id" : "CAP-14",
+         "locations" : [
+            "C/governance/accept.py",
+            "ledgers/03-业务规则清单.json#ENTRY-002"
+         ],
+         "missing" : "基线问题清单（按规则+位置/对象指纹）、本次变更与基线对比、审批流程、版本快照。",
+         "priority" : "P1",
+         "requirement" : "支持存量问题挂账/基线管理：只拦新增改动，不回溯阻断已存在违规；规则/基线版本化。",
+         "rules" : [
+            "STATE-003",
+            "STATE-007",
+            "ENTRY-002",
+            "query.excludeDraft"
+         ],
+         "suggestion" : "C：实现基线冻结与新增违规判定；B：登记ENTRY-002基线缺口；verification：用基线前/后提交正反例验证。"
+      },
+      {
+         "acceptance" : "任一规则可查到来源/确认人/版本/状态/关联接口场景/执行器/最近验证；报告变更不丢历史；发布快照可回滚。",
+         "coverage" : "部分（仅候选规则页面复核历史）",
+         "existing" : "193已有 gate_review 表与53条历史；但 proposals 固定在JAR内，报告id变化可能使原始检查复核记录失联；无正式规则库/审批流/发布绑定。",
+         "gate" : "ALL",
+         "id" : "CAP-15",
+         "locations" : [
+            "C/cloud GateReviews.java",
+            "C/cloud V3__gate_review.sql",
+            "B/assets/evcsp/voucher-proposals.json"
+         ],
+         "missing" : "结构化的规则资产（ruleId/版本/状态/来源/适用范围）、审批/发布流程、规则快照绑定、候选→正式→执行器→发布状态机、历史意见迁移/保留策略。",
+         "priority" : "P0",
+         "requirement" : "人工复核规则需要可追溯、可版本化，并能从候选规则晋升为正式规则/执行器/发布门禁；报告更新不丢失意见。",
+         "rules" : [
+            "ALL"
+         ],
+         "suggestion" : "B+C：将03规则台账转为正式规则库；规则变更走审批快照；前台显示规则生命周期和失效提醒；迁移现有53条历史。"
+      },
+      {
+         "acceptance" : "任一判定可追溯到输入/规则/引擎/部署/证据哈希；旧证据、篡改证据、缺证据均不被判PASS。",
+         "coverage" : "部分（基础框架已有）",
+         "existing" : "独立验收具备 manifest/policy/提交/图摘要校验；验收输出受控；但覆盖面仅单接口，缺少场景步骤、DB快照、文件摘要、第三方桩、部署证明等证据类型。",
+         "gate" : "ALL",
+         "id" : "CAP-16",
+         "locations" : [
+            "C/governance/accept.py",
+            "verification/collect.py",
+            "B/analysis/contracts.py"
+         ],
+         "missing" : "场景执行证据schema、DB/文件/模拟服务证据、证据有效期与访问控制、证据不可篡改存储、独立监督现场运行。",
+         "priority" : "P1",
+         "requirement" : "证据完整并与代码/规则/环境绑定，支持复跑、审计、区分未覆盖与通过。",
+         "rules" : [
+            "ALL"
+         ],
+         "suggestion" : "C：扩展证据模型与校验；verification：受保护CI与审批版本；A：提供部署/制品/测试环境证明。"
+      },
+      {
+         "acceptance" : "篡改断言/规则、使用旧报告、缺制品、跳过门禁时独立流程必失败；只有受保护审批版本可变更基线。",
+         "coverage" : "部分（本地原型）",
+         "existing" : "已有 verification/guard.py、boundaries.py、collect.py、test_acceptance.py 和 GitLab CI 模板；未部署受保护CI，未建立规则基线与发布审批。",
+         "gate" : "ALL",
+         "id" : "CAP-17",
+         "locations" : [
+            "verification/"
+         ],
+         "missing" : "受保护版本/审批流程、治理基线清单覆盖规则/执行器、负例套自动运行、现场权限隔离；规则资产变更需外部确认。",
+         "priority" : "P0",
+         "requirement" : "独立监督：C不能自证；验证规则/引擎/基线未被擅自放宽；负例证明检查器有效。",
+         "rules" : [
+            "ALL"
+         ],
+         "suggestion" : "verification+C：把规则库/场景断言/执行器纳入受保护基线；独立CI跑反例（改预期、跳过检查、旧证据等）；权限分离。"
+      },
+      {
+         "acceptance" : "9种SF0003同模板票种有对应样本/差异断言，可重复执行且清理后无残留。",
+         "coverage" : "无",
+         "existing" : "无票种样本库/矩阵；现有 v5 用户查询示例用合成数据；工作簿只给票种名与单接口示例，未提供实际文件。",
+         "gate" : "G04,G05",
+         "id" : "CAP-18",
+         "locations" : [
+            "B/assets/v5/配套资产示例.yml",
+            "docs/99-测试用例导出/"
+         ],
+         "missing" : "合成/脱敏票种文件样本、每票种输入输出预期、样本版本化与隔离存储、清理/重置脚本。",
+         "priority" : "P1",
+         "requirement" : "测试样本与票种数据矩阵：同流程多票种复用模板、数据隔离、脱敏与可清理。",
+         "rules" : [
+            "FILE-009",
+            "DATA-001",
+            "CROSS-001"
+         ],
+         "suggestion" : "B：建立票种夹具目录与矩阵；A：提供允许的脱敏样本或测试数据生成方式；测试数据不进入公开仓库。"
+      },
+      {
+         "acceptance" : "新增接口/规则/门禁只需改资产，校验器可检出引用缺失/重复；变更能选出相关门禁与场景。",
+         "coverage" : "部分（分析资产已有，运行未接入）",
+         "existing" : "现有 capabilities.yml仅3个能力且包含管理端接口；proposals JSON无正式接口/场景/门禁引用；本分析已首版建立JSON台账。",
+         "gate" : "G01-G11",
+         "id" : "CAP-19",
+         "locations" : [
+            "B/assets/evcsp/capabilities.yml",
+            "docs/07-外部接口业务分析/ledgers/"
+         ],
+         "missing" : "资产schema与校验、YAML/JSON编译/加载、变更影响时按门禁选检（多对多）、管理端展示与人工维护入口。",
+         "priority" : "P2",
+         "requirement" : "规则/场景/门禁/接口/门禁建立可查询映射并适用于未来扩展（含新接口/新票种）。",
+         "rules" : [
+            "ALL"
+         ],
+         "suggestion" : "B+C：将台账作为数据源演进为可加载资产，先静态校验再逐步接入选检；避免把接口简单等同门禁。"
+      },
+      {
+         "acceptance" : "修改共享下载/状态/删除/ID解析时，若调用图可达GW入口则产生回归提示；未命中不误报。",
+         "coverage" : "无（未纳入策略）",
+         "existing" : "已有字节码调用图与MR影响分析，但目前只按契约入口映射，未登记GW入口/回归；GW源码/接口存在。",
+         "gate" : "G11",
+         "id" : "CAP-20",
+         "locations" : [
+            "B/analysis/mr_impact.py",
+            "GwVoucherBizApiController",
+            "GwVouIdUtil"
+         ],
+         "missing" : "GW入口/路径清单、调用图命中GW链路的检测策略、GW回归用例/人工确认流程。",
+         "priority" : "P2",
+         "requirement" : "公务之家逻辑独立，其他代码修改不得影响GW接口。",
+         "rules" : [
+            "GW-001"
+         ],
+         "suggestion" : "C/B：将GW入口加入影响策略，命中则要求GW回归；B：补GW边界规则与样本（不覆盖其业务语义）。"
+      }
+   ],
+   "scope" : "基于本轮业务门禁需求反推 Pro Check（B 验证资产、C 治理平台、verification 独立监督）以及 A 产品工程配合项的能力差距"
+}
