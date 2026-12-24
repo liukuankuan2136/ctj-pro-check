@@ -1,0 +1,33 @@
+version: 1
+sources:
+  VoucherInfoQueryController: evasp/evasp-api-web/evasp-voucher-api-web/src/main/java/com/ctjsoft/evasp/voucher/controller/VoucherInfoQueryController.java
+  VoucherDownloadController: evasp/evasp-manager-web/evasp-voucher-web/src/main/java/com/ctjsoft/evasp/manager/voucher/controller/VoucherDownloadController.java
+  VoucherDownloadBizServiceImpl: evasp/evasp-voucher/src/main/java/com/ctjsoft/evasp/voucher/biz/impl/VoucherDownloadBizServiceImpl.java
+capabilities:
+  download:
+    title: 单笔凭证下载
+    controller: EVoucherController
+    method: queryFileByVouId
+    path: /api/external/downLoadFileByVouId
+    rules: [endpoint, filter.range, filter.files, filter.jsonData, data.jsonData, data.vouType,
+            files.fileName, files.fileType, files.fileBase64, files.fileHash, files.isStandard,
+            files.exclude, files.digestSource, query.conditionalOrg, query.idSeparator,
+            query.excludeDraft, query.org, query.deleted, payload.useStatus, payload.entryStatus,
+            payload.details, file.bytes]
+  detail:
+    title: 按 ID 查询凭证明细
+    controller: VoucherInfoQueryController
+    method: queryEvoucherDetail
+    path: /api/evoucher/queryEvoucherDetail
+    rules: [endpoint, detail.lookup, detail.response, query.excludeDraft, query.org, query.deleted, payload.details]
+  batch:
+    title: 管理端批量下载
+    controller: VoucherDownloadController
+    method: downLoad
+    path: /sys/evoucher/v2/batchDownload
+    rules: [endpoint, batch.mime, batch.write, batch.ids, batch.group, batch.permission,
+            query.excludeDraft, query.org, query.deleted, file.bytes]
+# 待业务负责人确认。源码差异只触发复核，不能单独证明业务违规。
+review: [query.excludeDraft, query.org, query.deleted, query.conditionalOrg, query.idSeparator,
+         payload.useStatus, payload.entryStatus, payload.details, files.exclude, files.digestSource,
+         batch.permission, batch.ids, batch.group, detail.lookup, file.bytes]

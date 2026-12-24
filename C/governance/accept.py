@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -43,7 +44,7 @@ def evaluate(args, report):
     asset_data = args.policy.read_bytes()
     asset = json.loads(asset_data)
     require(asset["repositoryId"] == manifest["repositoryId"], "WRONG_REPOSITORY")
-    contract_data = (ROOT / asset["contracts"]).read_bytes()
+    contract_data = graph.contract_bytes(asset, ROOT, args.policy)
     items = contracts.load(contract_data)
     require(items.keys() == asset["entries"].keys(), "ENTRY_COVERAGE_MISMATCH")
     report.update({k: manifest[k] for k in ("repositoryId", "mrIid", "baseSha", "headSha", "snapshotId")})
@@ -55,6 +56,16 @@ def evaluate(args, report):
     run = json.loads(run_bytes)
     report["cloud"] = cloud_run(run, manifest, asset)
     report["runSha256"] = manifest["run"]["sha256"]
+    if asset.get("bundleVersion") == 2 and "evasp.voucher.download-by-id" in items:
+        source = os.environ.get("PC_PRODUCT_GIT")
+        if not source:
+            report["gaps"].append("MISSING_PRODUCT_GIT")
+        else:
+            try:
+                from analysis import source_gate
+                report["source"] = source_gate.evaluate(args.policy, Path(source), args.base, args.head)
+            except Exception as exc:
+                report["gaps"].append("SOURCE_ANALYSIS_" + type(exc).__name__)
     require(manifest["deployment"]["commit"] == args.head and
             manifest["deployment"]["sha256"] == manifest["head"]["sha256"], "STALE_DEPLOYMENT")
     report["environment"] = manifest["deployment"]["kind"]
@@ -92,6 +103,18 @@ def evaluate(args, report):
     if not selected:
         gaps.append("NO_MATCHED_CASE")
     for key in sorted(selected):
+        if asset.get("bundleVersion") == 2:
+            version = str(items[key]["version"])
+            if not any(asset["alertRules"].get(r["ruleId"]) == key
+                       and r.get("activationStatus") == "READY"
+                       and r.get("ruleVersion") == version and r.get("detectorVersion") == version
+                       and r.get("detectorId") == "mr-code-change." + key for r in run["coverage"]):
+                gaps.append("INACTIVE_CONTRACT_VERSION")
+                continue
+            impact = run.get("graphImpact", {})
+            if impact.get("contractSha256", report["contractSha256"]) != report["contractSha256"]:
+                gaps.append("GRAPH_CONTRACT_MISMATCH")
+                continue
         report["cases"].extend(contracts.execute(items[key], manifest["fixtures"].get(key, {}), manifest["origin"]))
 
 
@@ -110,15 +133,19 @@ def main():
         code = str(exc) if type(exc) is ValueError and re.fullmatch("[A-Z_]+", str(exc)) else type(exc).__name__
         report["gaps"].append(code)
     states = [report.get("cloud", {}).get("status")] + [r["status"] for r in report["cases"]]
+    if "source" in report:
+        states.append(report["source"]["status"])
     if "BLOCK" in states:
         verdict = "BLOCK"
+    elif "REVIEW" in states:
+        verdict = "REVIEW"
     elif report["gaps"] or not report["cases"] or any(s != "PASS" for s in states):
         verdict = "INCOMPLETE"
     else:
         verdict = "PASS"
     report["verdict"] = verdict
     print(json.dumps(report, ensure_ascii=True, sort_keys=True))
-    return {"PASS": 0, "BLOCK": 1, "INCOMPLETE": 2}[verdict]
+    return {"PASS": 0, "BLOCK": 1, "INCOMPLETE": 2, "REVIEW": 3}[verdict]
 
 
 if __name__ == "__main__":

@@ -17,6 +17,17 @@ def digest(path):
     return sha.hexdigest()
 
 
+def contract_bytes(policy, root, policy_file=None):
+    if "bundleVersion" not in policy:
+        return (root / policy["contracts"]).read_bytes()
+    if policy["bundleVersion"] != 2 or policy["contracts"] != "resolved.json":
+        raise ValueError("UNKNOWN_BUNDLE")
+    data = (Path(policy_file).resolve().parent / "resolved.json").read_bytes()
+    if hashlib.sha256(data).hexdigest() != policy["contractSha256"]:
+        raise ValueError("CONTRACT_DIGEST_MISMATCH")
+    return data
+
+
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 

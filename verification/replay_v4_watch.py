@@ -32,7 +32,7 @@ public class Probe {
 """
 
 
-def run_cloud(repo_root, source, revision, mutation, control, jars, policy):
+def run_cloud(repo_root, source, revision, mutation, control, jars, policy, use_v5):
     def change(repo, content, number):
         write(repo, FILE, content)
         git(repo, "add", FILE)
@@ -49,9 +49,20 @@ def run_cloud(repo_root, source, revision, mutation, control, jars, policy):
         return revision, change(repo, mutation, 1)
 
     # Only the isolated demo repository ID differs from the deployed policy.
+    version = "5" if use_v5 else "4"
     config = repo_root / "impact.json"
+    if use_v5:
+        from analysis.compile_v5 import compile_bundle
+        assets = ROOT / "B/assets/v5"
+        config = repo_root / "v5/impact.json"
+        compile_bundle([assets / "凭证下载.yml"], assets / "配套资产示例.yml",
+                       policy["repositoryId"], policy["requiredRules"], config.parent)
+        compiled = json.loads(config.read_bytes())
+        require(compiled["entries"] == policy["entries"], "entry binding changed")
+        policy = compiled
     config.write_text(json.dumps(dict(policy, repositoryId="repo-demo")), encoding="utf-8")
     app = Cloud(repo_root, initializer=initialize, extra_environment={
+        "PROCHECK_INTERFACE_DIR": str(config.parent) if use_v5 else "",
         "PROCHECK_GRAPH_POLICY": str(config),
         "PROCHECK_GRAPH_WORKER": str(ROOT / "B/analysis/mr_impact.py"),
         "PROCHECK_GRAPH_PYTHON": sys.executable,
@@ -66,7 +77,7 @@ def run_cloud(repo_root, source, revision, mutation, control, jars, policy):
     observations = []
     try:
         app.start()
-        app.publish(app.snapshot(), [{"ruleId": RULE, "ruleVersion": "4", "enabled": True,
+        app.publish(app.snapshot(), [{"ruleId": RULE, "ruleVersion": version, "enabled": True,
                                       "recipientRole": "DEVELOPER"}])
         for number, expected in enumerate(([], ["VoucherFieldUniformConfig#convertDataType"])):
             head = change(app.repo, control, 2) if number else app.head
@@ -93,7 +104,7 @@ def run_cloud(repo_root, source, revision, mutation, control, jars, policy):
                 require(impact["status"] == "ANALYZED" and impact["pathCount"] == 2, impact)
                 require(impact["artifactSha256"] == dict(zip(("base", "head"), map(graph.digest, jars))), impact)
                 require([p["version"] for p in impact["paths"]] == ["base", "head"], impact)
-                require(all(p["contractVersion"] == "4" and p["ruleId"] == RULE
+                require(all(p["contractVersion"] == version and p["ruleId"] == RULE
                             and p["path"][-1] == CLASS + ":getDateTypeMap()" for p in impact["paths"]), impact)
             observations.append({"runId": run["runId"], "headSha": head, "alerts": alerts,
                                  "rootStatus": coverage[0], "graphImpact": impact})
@@ -134,7 +145,7 @@ def replay(args, tmp):
                                         "Probe", *inputs], text=True, timeout=30).splitlines()
                for jar in (args.jar, test)]
     require(results == [["113.00", "113.00"], ["CNY 113.00", "113.00"]], results)
-    observations = run_cloud(tmp, args.source, revision, mutation, control, (args.jar, test), policy)
+    observations = run_cloud(tmp, args.source, revision, mutation, control, (args.jar, test), policy, args.v5)
     base, head = [graph.extract(jar, graph.digest(jar), ROOT / "B/call-graph/target") for jar in (args.jar, test)]
     delta = graph.compare(base, head, policy["entries"])
     require(delta["changedMethods"] == [CLASS + ":getDateTypeMap()"], delta["changedMethods"])
@@ -143,7 +154,8 @@ def replay(args, tmp):
             [p["path"] for p in delta["paths"]], "cloud paths differ from standalone graph")
     key = item["id"]
     audit = inventory(base, policy["entries"][key], item["codeWatch"])
-    return {"commit": revision, "jarSha256": graph.digest(args.jar), "contractSha256": graph.digest(spec),
+    return {"commit": revision, "jarSha256": graph.digest(args.jar),
+            "contractSha256": observations[0]["graphImpact"]["contractSha256"],
             "graph": base.summary(), "interfaces": {key: audit},
             "control": {"inputs": inputs, "base": results[0], "mutation": results[1], "cloud": observations,
                         "changedMethods": delta["changedMethods"], "paths": delta["paths"]}}
@@ -153,6 +165,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("source", "jar", "jdk8", "output"):
         cli.add_argument("--" + field, type=Path, required=True)
+    cli.add_argument("--v5", action="store_true", help="Replay using the compiled format-2 bundle")
     args = cli.parse_args()
     with TemporaryDirectory(prefix="v4-") as temp:
         result = replay(args, Path(temp))

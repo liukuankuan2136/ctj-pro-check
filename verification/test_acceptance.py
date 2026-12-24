@@ -34,7 +34,10 @@ class Endpoint(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
-        self.wfile.write(json.dumps(self.server.cloud_run).encode())
+        if self.path == "/users/U001":
+            self.wfile.write(b'{"data":{"id":"U001","enabled":false}}')
+        else:
+            self.wfile.write(json.dumps(self.server.cloud_run).encode())
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -96,9 +99,8 @@ class Acceptance(unittest.TestCase):
                            origin="http://127.0.0.1:%d" % self.server.server_port,
                            fixtures={KEY: {"body": {"vouId": "sample"}, "success": {"code": 0}}})
 
-    def replay(self, verdict, full=False, digest=None):
-        policy = POLICY
-        if not full:
+    def replay(self, verdict, full=False, digest=None, policy=POLICY):
+        if not full and policy == POLICY:
             # A deliberately smaller independent test scope, never the product policy.
             contract = json.loads(json.dumps(self.contract))
             contract["interfaces"][0]["assertions"] = contract["interfaces"][0]["assertions"][:1]
@@ -117,6 +119,53 @@ class Acceptance(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(verdict, report["verdict"])
         return report
+
+    def test_v5_get_verdict(self):
+        sys.path.insert(0, str(ROOT / "B"))
+        from analysis.compile_v5 import compile_bundle, read
+        assets = ROOT / "B/assets/v5"
+        # Bind the generic GET contract to the synthetic JAR's only entry for this test.
+        config = read(assets / "配套资产示例.yml")
+        key = "example.user.get"
+        binding = config["bindings"][key + "@1"]
+        binding.update(repositoryId=self.context["repositoryId"], entry=self.policy["entries"][KEY])
+        source = self.folder / "get-assets.json"
+        save(source, config)
+        bundle = self.folder / "compiled-get"
+        compile_bundle([assets / "用户查询.yml"], source, self.context["repositoryId"],
+                       self.policy["requiredRules"], bundle)
+        policy = bundle / "impact.json"
+        self.run_data["coverage"].append(dict(ruleId=binding["ruleId"], ruleVersion="1",
+                                             detectorVersion="1", activationStatus="READY",
+                                             detectorId="mr-code-change." + key))
+        self.inputs["fixtures"] = {key: {"approved": True, "version": 1, "schemaOnly": True}}
+        report = self.replay("PASS", policy=policy)
+        self.assertEqual(report["cases"][0]["assertions"], ["echo-user"])
+        self.run_data["graphImpact"] = {"contractSha256": "0" * 64}
+        self.assertIn("GRAPH_CONTRACT_MISMATCH", self.replay("INCOMPLETE", policy=policy)["gaps"])
+
+    def test_v5_compiled_policy(self):
+        sys.path.insert(0, str(ROOT / "B"))
+        from analysis.compile_v5 import compile_bundle
+        assets = ROOT / "B/assets/v5"
+        bundle = self.folder / "compiled"
+        compile_bundle([assets / "凭证下载.yml"], assets / "配套资产示例.yml", self.context["repositoryId"],
+                       self.policy["requiredRules"], bundle)
+        policy = bundle / "impact.json"
+        self.inputs["fixtures"][KEY] = {"approved": True, "version": 5, "success": {"/code": 0}}
+        self.assertIn("INACTIVE_CONTRACT_VERSION", self.replay("INCOMPLETE", policy=policy)["gaps"])
+        self.run_data["coverage"].append(dict(ruleId="API-01.voucher-download-change",
+                                             ruleVersion="5", detectorVersion="5", activationStatus="READY",
+                                             detectorId="mr-code-change." + KEY))
+        report = self.replay("INCOMPLETE", policy=policy)
+        cases = report["cases"]
+        self.assertEqual(3, sum(c["status"] == "PASS" for c in cases), report)
+        self.assertEqual(3, sum(c.get("reason") == "NO_EXECUTOR" for c in cases))
+        self.server.broken = "nested"
+        report = self.replay("BLOCK", policy=policy)
+        self.assertEqual(3, sum(c["status"] == "BLOCK" for c in report["cases"]))
+        (bundle / "resolved.json").write_bytes(b"{}")
+        self.assertIn("CONTRACT_DIGEST_MISMATCH", self.replay("INCOMPLETE", policy=policy)["gaps"])
 
     def test_indirect_change_and_determinism(self):
         report = self.replay("PASS")

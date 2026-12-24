@@ -27,11 +27,10 @@ def artifact(directory, repo, commit):
     return folder / "application.jar", sha
 
 
-def analyze(policy, directory, repo, base, head, active):
+def analyze(policy, directory, repo, base, head, active, policy_file=None):
     if repo != policy["repositoryId"]:
         raise ValueError("repository mismatch")
-    spec = ROOT / policy["contracts"]
-    contents = spec.read_bytes()
+    contents = graph.contract_bytes(policy, ROOT, policy_file)
     interfaces = {i["id"]: i for i in yaml.safe_load(contents)["interfaces"]}
     bindings = {}
     skipped = []
@@ -78,5 +77,5 @@ def analyze(policy, directory, repo, base, head, active):
 if __name__ == "__main__":
     policy_file, directory, repo, base, head, output = sys.argv[1:]
     report = analyze(json.loads(Path(policy_file).read_bytes()), Path(directory),
-                     repo, base, head, json.load(sys.stdin))
+                     repo, base, head, json.load(sys.stdin), policy_file)
     Path(output).write_text(json.dumps(report), encoding="utf-8")

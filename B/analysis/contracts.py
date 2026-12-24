@@ -1,4 +1,4 @@
-"""Run reviewed JSON POST cases. No scripts, URLs or executable expressions from the product."""
+"""Run reviewed JSON cases. No scripts, URLs or executable expressions from the product."""
 import hashlib
 import http.client
 import json
@@ -10,7 +10,12 @@ import yaml
 
 def load(data):
     contracts = {}
-    for item in yaml.safe_load(data)["interfaces"]:
+    doc = yaml.safe_load(data)
+    if doc.get("formatVersion", 1) not in (1, 2):
+        raise ValueError("UNKNOWN_FORMAT")
+    for item in doc["interfaces"]:
+        if (doc.get("formatVersion") == 2) != ("runtime" in item):
+            raise ValueError("INVALID_RUNTIME")
         key = item["id"]
         if not key or key in contracts or not item["assertions"]:
             raise ValueError("missing or duplicated contract")
@@ -20,11 +25,12 @@ def load(data):
     return contracts
 
 
-def request(origin, endpoint, body):
+def send(origin, endpoint, body):
     url = urlsplit(origin)
     path = endpoint["path"]
     if (not url.hostname or url.username or url.path not in ("", "/") or url.query or url.fragment
-            or endpoint["method"] != "POST" or not path.startswith("/") or path.startswith("//")):
+            or endpoint["method"] not in {"GET", "POST", "PUT", "PATCH", "DELETE"}
+            or not path.startswith("/") or path.startswith("//")):
         raise ValueError("invalid controlled test target")
     if url.scheme == "https":
         client = http.client.HTTPSConnection(url.hostname, url.port, timeout=10, context=ssl.create_default_context())
@@ -33,14 +39,24 @@ def request(origin, endpoint, body):
     else:
         raise ValueError("HTTPS required outside loopback")
     try:
-        client.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+        client.request(endpoint["method"], path, None if body is None else json.dumps(body).encode(),
+                       {"Content-Type": "application/json"})
         response = client.getresponse()
         raw = response.read(8_388_609)
-        if response.status != 200 or len(raw) > 8_388_608:
+        if len(raw) > 8_388_608:
             raise ValueError("unexpected HTTP status or response size")
-        return json.loads(raw), hashlib.sha256(raw).hexdigest()
+        return response.status, raw
     finally:
         client.close()
+
+
+def request(origin, endpoint, body):
+    if endpoint["method"] != "POST":
+        raise ValueError("legacy endpoint must use POST")
+    status, raw = send(origin, endpoint, body)
+    if status != 200:
+        raise ValueError("unexpected HTTP status")
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
 def field(obj, path):
@@ -108,6 +124,9 @@ def check_modes(item, assertion, fixture, origin):
 
 
 def execute(item, fixture, origin):
+    if "runtime" in item:
+        from . import v5
+        return v5.execute(item, fixture, origin, send)
     results = []
     for assertion in item["assertions"]:
         check = assertion["verification"]

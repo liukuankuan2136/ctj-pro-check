@@ -1,4 +1,4 @@
-# 设计示例。按类型列出独立资产，可拆文件存储。只演示引用关系，不是现行 impact.json。
+# 编译器输入。按项目选择下方绑定，所有夹具均为合成数据。
 schemas:
   example.response@1:
     type: object
@@ -61,11 +61,15 @@ businessRules:
 bindings:
   evasp.voucher.download-by-id@5:
     repositoryId: evcsp-be
+    ruleId: API-01.voucher-download-change
     entry: 'com.ctjsoft.evasp.external.voucher.controller.EVoucherController:queryFileByVouId'
     fixtures: [download-modes@1]
     watchBaseline: evasp.voucher.download-by-id@4
   example.user.get@1:
     repositoryId: example
+    ruleId: API-02.user-get
+    codeWatch:
+      - {file: src/main/java/example/UserController.java, symbol: "UserController#get", observation: 用户查询入口}
     entry: 'example.UserController:get'
     fixtures: [get-user@1]
 fixtures:

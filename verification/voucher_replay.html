@@ -1,0 +1,63 @@
+﻿<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凭证业务门禁 · Pro Check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f4;color:#172b30;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#102e2c;color:white}main,header div{max-width:1220px;margin:auto;padding:0 24px}
+header div,.flex,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{height:64px;font-size:18px;font-weight:700}header i{background:#bcf2d5;color:#133b33;font-style:normal;border-radius:8px;width:28px;text-align:center}
+header small{font-weight:400;color:#bcd6d0;margin-left:auto}main{padding-bottom:60px}
+h1{font-size:28px;margin:0}.hero{margin:30px 0 20px}.muted,small{color:#536d67;font-size:13px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #d1ded9;border-radius:9px;padding:8px 12px}
+nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{text-align:left;padding:14px 18px;position:relative}
+nav strong{display:block;font-size:28px;color:var(--ink,#172b30)}button:hover,select:hover{border-color:#115f53}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #115f53;background:#f6fffb}
+.BLOCK{--ink:#b02c36;--fill:#ffeded}.REVIEW{--ink:#915300;--fill:#fff3dc}.INCOMPLETE{--ink:#315c9e;--fill:#ecf3ff}.PASS{--ink:#116655;--fill:#e0f5eb}
+.tag{color:var(--ink);background:var(--fill);padding:4px 10px;border-radius:6px;font-size:13px;font-weight:650;white-space:nowrap}
+.tools{margin:24px 0 12px}.tools span{margin-left:auto}section{border:1px solid #d8e3de;background:white;border-radius:12px;margin-bottom:18px;overflow:hidden}
+h2{font-size:17px;margin:0}section>div{padding:16px 20px;background:#fafcfb}section>div small{overflow-wrap:anywhere}
+article,.cols{display:grid;grid-template-columns:100px 1.7fr 1fr 1fr;gap:18px;align-items:start;padding:18px 20px;border-top:1px solid #e2eae6;overflow-wrap:anywhere}
+.cols{padding:9px 20px;color:#526660;font-size:13px}article:hover{background:#f9fcfb}article .tag{justify-self:start}
+article p{font-size:14px;color:#506361;margin:5px 0}details{font-size:13px;color:#176756}summary{cursor:pointer}
+article>div:last-child{font-weight:600;color:var(--ink)}.empty{padding:32px;text-align:center}
+@media(max-width:760px){main,header div{padding:0 12px}header small{font-size:12px}nav{gap:4px}nav button{padding:9px 2px;text-align:center;font-size:12px}nav strong{font-size:21px}.cols{display:none}article{grid-template-columns:1fr 1fr;gap:10px;padding:15px}article>div:first-of-type{grid-column:1/-1}article>div[data-label]:before{content:attr(data-label);display:block;font-size:12px;color:#607973;font-weight:400}h1{font-size:23px}.hero{margin:18px 0}.tools{gap:6px}select{max-width:100%}}
+</style>
+<header><div><i>✓</i>Pro Check <small>V5　/　源码回放报告</small></div></header>
+<main><div class="hero"><div class="flex"><h1>凭证业务门禁</h1><span id="verdict"></span></div><div class="muted" id="meta"></div></div>
+<nav aria-label="按判定筛选"></nav>
+<div class="flex tools"><select aria-label="业务能力"><option value="">全部业务能力</option></select>
+<label><input type="checkbox"> 只看本次变化</label><span class="muted" id="count"></span></div>
+<div id="list"></div><p class="muted">按能力统计，共用规则在各自能力下分别计数。通过仅表示本项源码检查符合预期。未执行真实 HTTP、ZIP 解包或 GitLab 流水线。</p></main>
+<script>
+const {full,latest,labels,notes,stamp}=/*DATA*/;
+const $=s=>document.querySelector(s), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names={'endpoint':'原接口地址兼容性','filter.range':'可用的下载模式','filter.jsonData':'结构化数据返回条件','filter.files':'文件返回条件','data.vouType':'凭证类型格式','data.jsonData':'结构化数据字段','files.fileBase64':'文件正文','files.fileName':'文件名称','files.fileType':'文件类型','files.fileHash':'文件摘要字段赋值','files.isStandard':'标准化标识','files.exclude':'附件筛选方向','files.digestSource':'文件摘要来源','query.idSeparator':'复合凭证 ID 解析','query.excludeDraft':'草稿凭证过滤','query.deleted':'已删除凭证过滤','query.org':'单位数据隔离','query.conditionalOrg':'单位过滤条件','payload.useStatus':'报销状态编码','payload.entryStatus':'入账状态字段名','payload.details':'凭证明细字段名','file.bytes':'下载文件字节','detail.lookup':'凭证详情查询','detail.response':'详情结果封装','batch.mime':'压缩包响应类型','batch.write':'压缩包内容写入','batch.ids':'批量查询凭证范围','batch.group':'按凭证归集附件','batch.permission':'批量下载权限声明','coverage':'源码解析与检查覆盖'};
+const terms={string:'字符串',integer:'整数',Integer:'整数',Boolean:'布尔值',getFileSummary:'文件摘要',getId:'文件编号',lastIndexOf:'最后一个下划线',indexOf:'第一个下划线',notIn:'排除 JSON、ENTRY',in:'仅保留 JSON、ENTRY','null org argument':'未传单位参数','verified scope':'已核实授权范围'};
+function val(k,v){
+ if(v==null)return v===null?'未找到原字段':'无法确认';
+ if(typeof v==='boolean')return ({'query.excludeDraft':['未发现草稿过滤','排除草稿'],'query.conditionalOrg':['始终按单位过滤','按需过滤单位'],'files.fileBase64':['未写入文件正文','写入文件正文'],'query.deleted':['未发现删除过滤','过滤已删除记录'],'query.org':['未发现单位条件','包含单位条件']}[k]||[k.startsWith('files.')?'未赋值':'未检测到',k.startsWith('files.')?'已赋值':'已检测到'])[+v];
+ if(Array.isArray(v))return v.map(x=>k.startsWith('filter.')?['','仅文件','仅数据','全部'][x]:val(k,x)).join('、')||'无';
+ return esc(Object.hasOwn(terms,v)?terms[v]:v)
+}
+const caps=Object.entries(full.capabilities),order=Object.keys(labels);
+const badge=s=>'<span class="tag '+s+'">'+labels[s]+'</span>';
+$('#verdict').innerHTML=badge(full.status);
+$('#meta').textContent=stamp+' 北京时间　·　基线 '+full.baseSha.slice(0,9)+' → 提交 '+full.headSha.slice(0,9);
+caps.forEach(([k,c])=>$('select').add(new Option(c.title,k)));
+let filter='';
+function draw(){
+ let all=caps.flatMap(([k,c])=>Object.entries(c.checks).map(([n,r])=>({k,c,n,r,delta:latest.capabilities[k].checks[n]}))).filter(x=>(!$('select').value||x.k===$('select').value)&&(!$('input').checked||x.delta?.changed));
+ $('nav').innerHTML=['',...order].map(s=>'<button class="'+s+'" aria-pressed="'+(filter===s)+'" data-s="'+s+'">'+(labels[s]||'全部检查')+'<strong>'+all.filter(x=>!s||x.r.status===s).length+'</strong></button>').join('');
+ const rows=all.filter(x=>!filter||x.r.status===filter).sort((a,b)=>order.indexOf(a.r.status)-order.indexOf(b.r.status));
+ $('#count').textContent='当前显示 '+rows.length+' 项';
+ $('#list').innerHTML=caps.map(([k,c])=>{
+ const part=rows.filter(x=>x.k===k);if(!part.length)return '';
+ return '<section><div><h2>'+esc(c.title)+'　<small>'+part.length+' 项</small></h2><small>POST '+esc(c.path)+'</small></div><div class="cols"><span>判定</span><span>门禁要求与影响</span><span>基线</span><span>本次提交</span></div>'+part.map(({n,r,delta})=>{
+ const desc=r.status==='PASS'?'':n==='query.org'&&k==='batch'?'基线已存在。批量查询未传单位，需要核对上游授权，尚不能判定越权。':notes[n]||'请复核源码与业务约定。';
+ return '<article class="'+r.status+'">'+badge(r.status)+'<div><strong>'+esc(names[n]||n)+'</strong><p>'+esc(desc)+'</p><details><summary>检查依据</summary>'+esc(n)+' · '+(r.line?'第 '+r.line+' 行附近':'缺少位置')+'<br>预期值　'+val(n,r.expected)+(latest.baseSha!==full.baseSha&&delta?.changed?'<br>上次提交　'+val(n,delta.base):'')+'</details></div><div data-label="基线">'+val(n,r.base)+'</div><div data-label="本次提交">'+val(n,r.actual)+'</div></article>'
+ }).join('')+'</section>'
+ }).join('')||'<section class="empty">当前条件下没有检查项</section>'
+}
+$('nav').onclick=e=>{let b=e.target.closest('button');if(b){filter=b.dataset.s;draw()}};
+$('select').onchange=$('input').onchange=draw;draw()
+</script></html>

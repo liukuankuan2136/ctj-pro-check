@@ -229,8 +229,17 @@ async function render() {
     if (link.dataset.view === state.view) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
   }
   const next = el("div");
-  const views = {rules:renderRules, runs:renderRuns, queue:renderFindings, mine:renderFindings};
-  await views[state.view](next);
+  const views = new Map([
+    ["rules", renderRules], ["runs", renderRuns], ["gates", window.renderGateReview],
+    ["queue", renderFindings], ["mine", renderFindings]
+  ]);
+  const view = views.get(state.view);
+  if (typeof view !== "function") {
+    next.append(el("p","该页面的组件未加载，请重新加载管理后台。"),
+      button("重新加载", () => location.reload()));
+  } else {
+    await view(next);
+  }
   if (sequence === state.sequence) $("content").replaceChildren(next);
 }
 function readiness(rule, node) {
@@ -412,6 +421,7 @@ async function renderRuns(root) {
   const tools=el("div",null,"toolbar");
   const demo = repository().repositoryId === "repo-demo";
   const branchPath = prefix() + "/branch-runs" + branchQuery();
+  tools.append(button("业务门禁与复核", async () => { state.view="gates"; await render(); }));
   tools.append(button("刷新",render));
   if (reviews()) {
     const scan = button(demo ? "扫描演示分支" : "审查最新提交", async () => {
