@@ -1,7 +1,8 @@
 {
-  "runId": "cc0c3959-9342-496d-b51b-2795e65d9471",
+  "runId": "0db02399-0926-4532-a429-364e5ff459d8",
   "gateId": "G03",
-  "generatedAt": "2026-12-24T06:00:33.428732+00:00",
+  "gateName": "票据渠道删除与状态约束门禁",
+  "generatedAt": "2026-12-24T06:56:02.815160+00:00",
   "evidenceKind": "SIMULATED_MOCK",
   "environment": "isolated-mock (MockEvcsp + in-memory readback; not a real product/db)",
   "productVersion": "mock-source-model-f443a262",
@@ -32,13 +33,21 @@
     "G03-SF0017",
     "G03-SF0018",
     "G03-SF0001",
-    "G03-SF0002"
+    "G03-SF0002",
+    "G03-CH02",
+    "G03-CH03",
+    "G03-CH09",
+    "G03-CH10",
+    "G03-CH11"
   ],
-  "requirementsSha256": "7af6a4248acc57ed9441865c9640da241b2878413176a43702766c701127e4f6",
+  "requirementsSha256": "eafb26b657a939aed19aa2e1353b542bf6e3cc96dd3359684ecc80ffa15df982",
   "status": "PASS",
   "gaps": [
     "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
-    "G03-C09/G03-C10 not yet automated in this suite"
+    "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: CH04-CH08 source-only (externalAuth does not set collect platformType); no fabricated external scenario",
+    "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
+    "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
+    "ENTRY-002 target behavior (G03-C10) not yet automated in this suite"
   ],
   "notRealBusinessAcceptance": true,
   "results": [
@@ -52,6 +61,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "9d43dc3a096d10ce16e04bb6cd15acdadd1cd09971c5433d9f5640e20099838c",
           "assertions": 3,
           "status": "PASS"
@@ -59,8 +72,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "c8b1c6d06487adfa02f44abc48fd6f4469ef6c95fa848af34bdef376a52a68cd",
           "readbackRows": 1,
+          "readbackSha256": "65f59cf3ceb9acfe150db06bdfe46250f3566a851a404f2cc79658d4958769e2",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -69,10 +82,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0001"
+            ],
+            "actualIds": [
+              "V0001"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0001"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0001",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -82,15 +126,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "2538f940c5b775e5b17313d2367c4de8e02f7f29af5bb316204b21426b4d472a",
           "readbackRows": 1,
+          "readbackSha256": "6530ca66a5704702d72719a3e7fd2cd227eabd606b794c62ea6068fe0728b23a",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -99,10 +147,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0001"
+            ],
+            "actualIds": [
+              "V0001"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0001"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0001",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -112,15 +191,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "2538f940c5b775e5b17313d2367c4de8e02f7f29af5bb316204b21426b4d472a",
           "readbackRows": 1,
+          "readbackSha256": "6530ca66a5704702d72719a3e7fd2cd227eabd606b794c62ea6068fe0728b23a",
           "readbackData": [
             {
               "vouId": "V0001",
@@ -129,10 +212,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0001"
+            ],
+            "actualIds": [
+              "V0001"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0001"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0001",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -153,6 +267,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "2b48195142db0d1c1f07f1f9f0de7fda9510bea99365e86d17deae1f0403140d",
           "assertions": 3,
           "status": "PASS"
@@ -160,8 +278,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "b65c9dad3dc3b843d7b300cdefa71b6cffb5dde07841697c1063dd1b9f04449f",
           "readbackRows": 1,
+          "readbackSha256": "d22168e3a6b22889d2b25beb8c89217fb8be7a5e1ddf68888661d2f9f1f88b69",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -170,10 +288,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0002"
+            ],
+            "actualIds": [
+              "V0002"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0002"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0002",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -183,15 +332,19 @@
           "method": "POST",
           "path": "/api/external/generateEvoucherEntry",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "8af9e3853bdb7cde16d816862d5d072ce4d4515fa7b22ded9c74b952a2cfb5a6",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "b9f37776b65a3be51696ffccd6ff1ec54d6ea852c145529b7586c6729c3d1045",
           "readbackRows": 1,
+          "readbackSha256": "7f13f659cf31c7793951aa0d56df5735f9c1022e6ea2bb3d90d4c756c4e453ba",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -200,23 +353,82 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0002"
+            ],
+            "actualIds": [
+              "V0002"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0002"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0002",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
           "id": "snapshot-entry-count",
           "role": "readback",
-          "readbackSha256": "f998e32d9e2de5560755b3a15b1ddea56e9f84b150924dfd69c2fff1246968c4",
           "readbackRows": 1,
+          "readbackSha256": "30370b060eb294cc7c353da2e8f68df99622931b8d2e2dd8cbbbc1ca898f6453",
           "readbackData": [
             {
+              "vouId": "V0002",
               "entryCount": 1
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0002"
+            ],
+            "actualIds": [
+              "V0002"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "entryCount",
+            "params": [
+              "V0002"
+            ],
+            "stepId": "snapshot-entry-count"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0002",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -226,15 +438,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "b9f37776b65a3be51696ffccd6ff1ec54d6ea852c145529b7586c6729c3d1045",
           "readbackRows": 1,
+          "readbackSha256": "7f13f659cf31c7793951aa0d56df5735f9c1022e6ea2bb3d90d4c756c4e453ba",
           "readbackData": [
             {
               "vouId": "V0002",
@@ -243,10 +459,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0002"
+            ],
+            "actualIds": [
+              "V0002"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0002"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0002",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -267,6 +514,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "5a08e2e41146cec20bcaecedf14850e8e92e77938759ba26d2bff4660c30f1c9",
           "assertions": 3,
           "status": "PASS"
@@ -274,8 +525,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "b2e9ef8b06720cc35b129c889d78a0ecda0f2b2bdbf632c09acf0d90f3275586",
           "readbackRows": 1,
+          "readbackSha256": "d2b22b4ee203117d665072789fa548f467b91693198ef503cee71bc7810c1c2a",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -284,10 +535,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0003"
+            ],
+            "actualIds": [
+              "V0003"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0003"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0003",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -297,15 +579,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "b83c6f230eba201ec5b4b6b6c3a7cfb6a0a249569fa97234c389cade6799890b",
           "readbackRows": 1,
+          "readbackSha256": "50dc838530cb67d5d802ab501a0a6f5b48c367f852b1ebc12909a71d8c971084",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -314,10 +600,41 @@
               "useStatus": 1,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0003"
+            ],
+            "actualIds": [
+              "V0003"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0003"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0003",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -327,15 +644,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "b83c6f230eba201ec5b4b6b6c3a7cfb6a0a249569fa97234c389cade6799890b",
           "readbackRows": 1,
+          "readbackSha256": "50dc838530cb67d5d802ab501a0a6f5b48c367f852b1ebc12909a71d8c971084",
           "readbackData": [
             {
               "vouId": "V0003",
@@ -344,10 +665,41 @@
               "useStatus": 1,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0003"
+            ],
+            "actualIds": [
+              "V0003"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0003"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0003",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -368,6 +720,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "78fb01c4f3268938773a0d42cddceaa7f3eb291c472c8e8e4811f5eccc334d21",
           "assertions": 3,
           "status": "PASS"
@@ -375,8 +731,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "6f4ef965b0140fe176683c97d355ba3612332617d7b85ac0d9c09acb82cc9400",
           "readbackRows": 1,
+          "readbackSha256": "b14f0cd3814ffd60f543e82926a066a090dfaebae33e880232ccb2659aacf3f5",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -385,10 +741,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0004"
+            ],
+            "actualIds": [
+              "V0004"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0004"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0004",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -398,15 +785,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "7c97235c5d9338c9fb8541467bf5fb0d07bedf86abab52482f7f0fc3eade7560",
           "readbackRows": 1,
+          "readbackSha256": "9a977c729e442d7a71f32b9747a041163f65d6756500d9a4c5764c3602e953b6",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -415,10 +806,41 @@
               "useStatus": 2,
               "archivedStatus": 1,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0004"
+            ],
+            "actualIds": [
+              "V0004"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0004"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0004",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -428,15 +850,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "7c97235c5d9338c9fb8541467bf5fb0d07bedf86abab52482f7f0fc3eade7560",
           "readbackRows": 1,
+          "readbackSha256": "9a977c729e442d7a71f32b9747a041163f65d6756500d9a4c5764c3602e953b6",
           "readbackData": [
             {
               "vouId": "V0004",
@@ -445,10 +871,41 @@
               "useStatus": 2,
               "archivedStatus": 1,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0004"
+            ],
+            "actualIds": [
+              "V0004"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0004"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0004",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -469,6 +926,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "8cd73bf41d93e8a69fde5e60a3de5cb2eb30b2e6e9b1b25a6ea142b4cea2037c",
           "assertions": 3,
           "status": "PASS"
@@ -476,8 +937,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "bab791ed7bcd073d9af2235c53b8c8892feb2268a0b6a9367206a247e2074e10",
           "readbackRows": 1,
+          "readbackSha256": "26c2b4b0f83f3631b99f772537d152081f9c61b4a3dd9c256e131d078687a5a8",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -486,10 +947,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 1,
+          "byIdAssertions": 1,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0005"
+            ],
+            "actualIds": [
+              "V0005"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0005"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0005",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -499,15 +991,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "c41625ced8f4cc7bb862cc66253c47415498f7474a6b23950a938c36ace1bf1a",
           "readbackRows": 1,
+          "readbackSha256": "5fd4f8ddd781557db0b40979dcc39c6b80591641174ddff82d2c894e1c8fd2d3",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -516,10 +1012,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 1
+              "verTruthStatus": 1,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0005"
+            ],
+            "actualIds": [
+              "V0005"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0005"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0005",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -529,15 +1056,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "2ddb0fec8ebb040d9d9022fa920ac38a3bf6cdb40ac05a3a4b0ee3d29e497d4f",
           "readbackRows": 1,
+          "readbackSha256": "280d250334b354b03a734337426683888ac3fc1f9972eb07714d165b243c54ca",
           "readbackData": [
             {
               "vouId": "V0005",
@@ -546,10 +1077,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 1
+              "verTruthStatus": 1,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0005"
+            ],
+            "actualIds": [
+              "V0005"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0005"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0005",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -570,6 +1132,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "adc27ba76f28e90883dcb7eac95f78ee15bdd78630ea7aeb427f9ae0659d19d7",
           "assertions": 3,
           "status": "PASS"
@@ -577,8 +1143,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "431ed46fda54212fa103ceb3ab739f9dd0c90cf3b0858a754e5b3c6c1d2b288f",
           "readbackRows": 1,
+          "readbackSha256": "4ecb369b73e79b131962c98bc783147d5feaec16861bb86b53518350e656a02a",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -587,10 +1153,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0006"
+            ],
+            "actualIds": [
+              "V0006"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0006"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0006",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -600,15 +1197,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "e204241eab458fe32a24c08629713b0411777d2fdf14ce341f2b74de55a82761",
           "readbackRows": 1,
+          "readbackSha256": "4f53f4119fb5c0dfc7c8254fa3a751045dcb685f33dd24b200dac4bf6cbce90e",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -617,10 +1218,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 1,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0006"
+            ],
+            "actualIds": [
+              "V0006"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0006"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0006",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -630,15 +1262,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "306c7f835666553875d88b81df4a77f18ebfd2665a7e565e735317774aee3820",
           "readbackRows": 1,
+          "readbackSha256": "f0ac4714ed4df56353d3433b9b9c2294a003e57b2cd49686220bac33eb0cbfd6",
           "readbackData": [
             {
               "vouId": "V0006",
@@ -647,10 +1283,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 1,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0006"
+            ],
+            "actualIds": [
+              "V0006"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0006"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0006",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -671,6 +1338,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "8e87f9d951c88ac6c141055ef78fa8cdc3b05197f013774aab36f632988eadd5",
           "assertions": 3,
           "status": "PASS"
@@ -682,6 +1353,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "b354fef738cae0f621c74a32218228c74ac0e2a6b6775872d739c691d66a0dfd",
           "assertions": 3,
           "status": "PASS"
@@ -693,6 +1368,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "706bb8a6bd378de97d62ba346b2c454b875513be34694387c9c8e33e1c2b974e",
           "assertions": 3,
           "status": "PASS"
@@ -700,8 +1379,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "675844e2f85774b1e4deee192d1f8c9184e071db0fc19117ce0d52dff0ff2133",
           "readbackRows": 3,
+          "readbackSha256": "2875b8a0d5fd9c7ca4892e181fdc4714f383582911e12cf77c17cc23aebaf3c0",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -710,7 +1389,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0008",
@@ -719,7 +1402,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0009",
@@ -728,10 +1415,55 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "actualIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0007",
+              "status": "PASS"
+            },
+            {
+              "key": "V0008",
+              "status": "PASS"
+            },
+            {
+              "key": "V0009",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -741,15 +1473,19 @@
           "method": "POST",
           "path": "/api/external/updateVoucherStatus",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-update",
           "role": "readback",
-          "readbackSha256": "91a4987f0de3d01a2fbc5e8020f9a6b261989888cc9222e2ad67984755498cb0",
           "readbackRows": 3,
+          "readbackSha256": "0dae1fa5727fedcfe90bf1a47047522b3acf9879f09d7020feb1b8449bf5e146",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -758,7 +1494,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0008",
@@ -767,7 +1507,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0009",
@@ -776,10 +1520,55 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "actualIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0007",
+              "status": "PASS"
+            },
+            {
+              "key": "V0008",
+              "status": "PASS"
+            },
+            {
+              "key": "V0009",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -789,15 +1578,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "91a4987f0de3d01a2fbc5e8020f9a6b261989888cc9222e2ad67984755498cb0",
           "readbackRows": 3,
+          "readbackSha256": "0dae1fa5727fedcfe90bf1a47047522b3acf9879f09d7020feb1b8449bf5e146",
           "readbackData": [
             {
               "vouId": "V0007",
@@ -806,7 +1599,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0008",
@@ -815,7 +1612,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0009",
@@ -824,10 +1625,55 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "actualIds": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0007",
+              "V0008",
+              "V0009"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0007",
+              "status": "PASS"
+            },
+            {
+              "key": "V0008",
+              "status": "PASS"
+            },
+            {
+              "key": "V0009",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -850,6 +1696,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "9e27629281cb8033c044a07509ec5ca98e87002b78d6264e293c65eb09f6bd2d",
           "assertions": 3,
           "status": "PASS"
@@ -857,8 +1707,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "36108fb65188fe11327cfa4cf24f1e88ec4eb02e0e9e4a312c8394b7f5d625ff",
           "readbackRows": 1,
+          "readbackSha256": "e03bd01a51aff4a61f394637096778994e048cc1a39fc30d3a80787fc5e04b22",
           "readbackData": [
             {
               "vouId": "V0010",
@@ -867,10 +1717,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0010"
+            ],
+            "actualIds": [
+              "V0010"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0010"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0010",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -880,15 +1761,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "7841ab3d741743e5adf740ae98ec09c6968ab65a23ea5ada3111d953e7a19e2b",
           "readbackRows": 1,
+          "readbackSha256": "185a0b45fbe559a9150320fe7d6a0a495519c01bcebadec8239acec3178825e9",
           "readbackData": [
             {
               "vouId": "V0010",
@@ -897,10 +1782,41 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0010"
+            ],
+            "actualIds": [
+              "V0010"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0010"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0010",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -921,6 +1837,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "1a55124594971e142bc5917ffc87c865a52421b13aa7f7663168ab44c99a73a1",
           "assertions": 3,
           "status": "PASS"
@@ -932,6 +1852,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "cf5f954f6963dbb288548c6480adb638c206bb85ddc4fc04614b15a960db3394",
           "assertions": 3,
           "status": "PASS"
@@ -943,6 +1867,10 @@
           "method": "POST",
           "path": "/api/external/batchUploadVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "d9ef324c46e48ee06494ab7cf91ffd32cb87c3c8c0e1342a6152f67d54395f74",
           "assertions": 3,
           "status": "PASS"
@@ -950,8 +1878,8 @@
         {
           "id": "snapshot-before",
           "role": "readback",
-          "readbackSha256": "48b8610f1b137af493802190ad3e1207af20f321ac38c251eb958da215828282",
           "readbackRows": 3,
+          "readbackSha256": "dd082ddc6c5a328b3368d76008db4709c560edd42309b9b6c2917b7d1c548602",
           "readbackData": [
             {
               "vouId": "V0011",
@@ -960,7 +1888,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0012",
@@ -969,7 +1901,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0013",
@@ -978,10 +1914,55 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "actualIds": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0011",
+              "status": "PASS"
+            },
+            {
+              "key": "V0012",
+              "status": "PASS"
+            },
+            {
+              "key": "V0013",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         },
         {
@@ -991,15 +1972,19 @@
           "method": "POST",
           "path": "/api/external/deleteVoucher",
           "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
           "responseSha256": "4d440a2cb504ccd3d29611f1ae10b4955893e00788abede34508f45c780cdedb",
-          "assertions": 2,
+          "assertions": 3,
           "status": "PASS"
         },
         {
           "id": "snapshot-after-delete",
           "role": "readback",
-          "readbackSha256": "d99fd5ecc436ee7ddc85cc31e633015dd1a2a5b1e0b965a9307350062cf58417",
           "readbackRows": 3,
+          "readbackSha256": "57be466e5cc9c443d116997451f58892461933300b35999ce3715e493bf72ffe",
           "readbackData": [
             {
               "vouId": "V0011",
@@ -1008,7 +1993,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0012",
@@ -1017,7 +2006,11 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             },
             {
               "vouId": "V0013",
@@ -1026,10 +2019,55 @@
               "useStatus": 2,
               "archivedStatus": 2,
               "payStatus": 2,
-              "verTruthStatus": 2
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
             }
           ],
-          "assertions": 2,
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "actualIds": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0011",
+              "V0012",
+              "V0013"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0011",
+              "status": "PASS"
+            },
+            {
+              "key": "V0012",
+              "status": "PASS"
+            },
+            {
+              "key": "V0013",
+              "status": "PASS"
+            }
+          ],
           "status": "PASS"
         }
       ],
@@ -1040,6 +2078,908 @@
         "vouId1": "V0011",
         "vouId2": "V0012",
         "vouId3": "V0013"
+      }
+    },
+    {
+      "scenarioId": "G03-CH02",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "7f95a6178d6c520b141f20a54e0412a0ea414855fed147c66e7d1b7c328f29c0",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "dcd38acc0109a7db8c922ce884f115be13c7691f21c47ae3a7dd239f32ed0a1b",
+          "readbackData": [
+            {
+              "vouId": "V0014",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 3,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0014"
+            ],
+            "actualIds": [
+              "V0014"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0014"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0014",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "93341ce644b9d61d523c7b88c14da03872945ab6377288ee85a03ab270b2a291",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "6fe3ae5d3f4e68f7936875dce05feaaaaba9f9138360c3c685ad95c840de74a5",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "dcd38acc0109a7db8c922ce884f115be13c7691f21c47ae3a7dd239f32ed0a1b",
+          "readbackData": [
+            {
+              "vouId": "V0014",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0014"
+            ],
+            "actualIds": [
+              "V0014"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0014"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0014",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0014"
+      }
+    },
+    {
+      "scenarioId": "G03-CH03",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "7b5ff9c82ccd077f119c7a5932c3ea06572a55e974a35c9d0a4010d3e38a152f",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "6b2b29ff0db30afaea9b9e427d2061a9ee36cc5ab5b5f59ebc6cce178df15093",
+          "readbackData": [
+            {
+              "vouId": "V0015",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-OTHER",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 3,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0015"
+            ],
+            "actualIds": [
+              "V0015"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0015"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0015",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "f8904d2a685974117b364cf4f86e9dfde6829055ceec6ac2c12396de607a6117",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "48e104b2a078bc4845e5cebf4611b050f91a8171983b1f4ce9aa79196efb3a67",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "6b2b29ff0db30afaea9b9e427d2061a9ee36cc5ab5b5f59ebc6cce178df15093",
+          "readbackData": [
+            {
+              "vouId": "V0015",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-OTHER",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 2,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0015"
+            ],
+            "actualIds": [
+              "V0015"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0015"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0015",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0015"
+      }
+    },
+    {
+      "scenarioId": "G03-CH09",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "ca78225615f2206017fcea4750c9be0039ef3e7a125894514375e72e2c88a8e3",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "52e2c5c8568decbd31bd9954214d7034560d3b4b379bbadfb7690dbdc2f9e10f",
+          "readbackData": [
+            {
+              "vouId": "V0016",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 1,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0016"
+            ],
+            "actualIds": [
+              "V0016"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0016"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0016",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "12e7ce1ae91e4cbe91fbe8d15bd75fda0a581b99d88d552fcc2029efc6978048",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 1,
+          "readbackSha256": "52e2c5c8568decbd31bd9954214d7034560d3b4b379bbadfb7690dbdc2f9e10f",
+          "readbackData": [
+            {
+              "vouId": "V0016",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 1,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0016"
+            ],
+            "actualIds": [
+              "V0016"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherState",
+            "params": [
+              "V0016"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0016",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0016"
+      }
+    },
+    {
+      "scenarioId": "G03-CH10",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "f575846ffaea63e34443249818a0e7ef38d0a4b1b0d13b979665b7741d998584",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-2",
+          "role": "prepare",
+          "requestSha256": "7c1ccdc9b943279964a13e50980c0788497093ca7d83eb2b3268ef7703d4cc46",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "24314415e9e61e4d83d8bc5659b77634283fbe33d5effea5487856ab46e662d2",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "e74e56bc57de582562ed08cf274d6e9f8e16e8cbda8df91df05a8fc335f263da",
+          "readbackData": [
+            {
+              "vouId": "V0017",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0018",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0017",
+              "V0018"
+            ],
+            "actualIds": [
+              "V0017",
+              "V0018"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0017",
+              "V0018"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0017",
+              "status": "PASS"
+            },
+            {
+              "key": "V0018",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "edeb33cc2ffbf1b1f73b30e7386617c4b0c2d824fab192c4c93f27383aa73dc3",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "6fe3ae5d3f4e68f7936875dce05feaaaaba9f9138360c3c685ad95c840de74a5",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "e74e56bc57de582562ed08cf274d6e9f8e16e8cbda8df91df05a8fc335f263da",
+          "readbackData": [
+            {
+              "vouId": "V0017",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0018",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 2,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 6,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0017",
+              "V0018"
+            ],
+            "actualIds": [
+              "V0017",
+              "V0018"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0017",
+              "V0018"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0017",
+              "status": "PASS"
+            },
+            {
+              "key": "V0018",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0017",
+        "vouId2": "V0018"
+      }
+    },
+    {
+      "scenarioId": "G03-CH11",
+      "steps": [
+        {
+          "id": "upload-1",
+          "role": "prepare",
+          "requestSha256": "c9b8ae5419ecaf4648d72d9a55fa3769feff48090f2ade28b7c93d39b4c93540",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "97df938bbe03c9064d7f0f502c60b788554550b2e6440ba6a400cb435cecf9c9",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "upload-2",
+          "role": "prepare",
+          "requestSha256": "7c1ccdc9b943279964a13e50980c0788497093ca7d83eb2b3268ef7703d4cc46",
+          "method": "POST",
+          "path": "/api/external/batchUploadVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "b1156638dbff3e9e25f3accfa16aea764cb2e68c5a12d899ed34c15e74677a4d",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-before",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "a4f2409f051d240ca14729e67399c6d27228906e670402dd32d79c02447a7b4f",
+          "readbackData": [
+            {
+              "vouId": "V0019",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0020",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0019",
+              "V0020"
+            ],
+            "actualIds": [
+              "V0019",
+              "V0020"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0019",
+              "V0020"
+            ],
+            "stepId": "snapshot-before"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0019",
+              "status": "PASS"
+            },
+            {
+              "key": "V0020",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "update-status",
+          "role": "business",
+          "requestSha256": "c18e41d2893efca8595531d75b26e0a599cba2b5f13aea9dee62ed53c8cd38c7",
+          "method": "POST",
+          "path": "/api/external/updateVoucherStatus",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "7a6ca6cca1246e38605e62a114ade1a19d33134cebf867345d107f8d25dbbbae",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-update",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "cc569b34bf6d67ef1b18ec457d259dc79ca6064487e1c3e18f5a3e4eff52c550",
+          "readbackData": [
+            {
+              "vouId": "V0019",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0020",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0019",
+              "V0020"
+            ],
+            "actualIds": [
+              "V0019",
+              "V0020"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0019",
+              "V0020"
+            ],
+            "stepId": "snapshot-after-update"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0019",
+              "status": "PASS"
+            },
+            {
+              "key": "V0020",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "delete",
+          "role": "business",
+          "requestSha256": "83fb1b935f06e128d919ac645fafcd200a529faaa79bd98cb86346134c3135c5",
+          "method": "POST",
+          "path": "/api/external/deleteVoucher",
+          "httpStatus": 200,
+          "expectedHttpStatus": [
+            200
+          ],
+          "httpStatusOk": true,
+          "responseSha256": "09de9949565b515a9d70d2777c0a6e5313d693e41fcf6baad64df3616a0c3509",
+          "assertions": 3,
+          "status": "PASS"
+        },
+        {
+          "id": "snapshot-after-delete",
+          "role": "readback",
+          "readbackRows": 2,
+          "readbackSha256": "cc569b34bf6d67ef1b18ec457d259dc79ca6064487e1c3e18f5a3e4eff52c550",
+          "readbackData": [
+            {
+              "vouId": "V0019",
+              "isDeleted": 0,
+              "entryStatus": 2,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            },
+            {
+              "vouId": "V0020",
+              "isDeleted": 0,
+              "entryStatus": 1,
+              "useStatus": 2,
+              "archivedStatus": 2,
+              "payStatus": 2,
+              "verTruthStatus": 2,
+              "uploadType": 22,
+              "agencyCode": "USCI-EXT",
+              "userId": "user-1",
+              "userName": "synthetic-user"
+            }
+          ],
+          "byIdAssertions": 4,
+          "readbackIdentity": {
+            "mode": "id_set",
+            "field": "vouId",
+            "expectedIds": [
+              "V0019",
+              "V0020"
+            ],
+            "actualIds": [
+              "V0019",
+              "V0020"
+            ],
+            "result": "PASS",
+            "missing": [],
+            "extra": [],
+            "duplicates": [],
+            "missingFieldRows": [],
+            "query": "voucherStates",
+            "params": [
+              "V0019",
+              "V0020"
+            ],
+            "stepId": "snapshot-after-delete"
+          },
+          "assertions": 0,
+          "byIdResults": [
+            {
+              "key": "V0019",
+              "status": "PASS"
+            },
+            {
+              "key": "V0020",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "gaps": [],
+      "reason": "ALL_REQUIRED_ASSERTIONS_PASSED",
+      "context": {
+        "vouId1": "V0019",
+        "vouId2": "V0020"
       }
     }
   ],
@@ -1155,6 +3095,58 @@
     {
       "method": "POST",
       "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/deleteVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/batchUploadVoucher"
+    },
+    {
+      "method": "POST",
+      "path": "/api/external/updateVoucherStatus"
     },
     {
       "method": "POST",

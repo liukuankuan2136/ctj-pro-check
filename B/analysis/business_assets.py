@@ -72,6 +72,12 @@ def has_cjk(text: str) -> bool:
     return any("一" <= ch <= "鿿" for ch in text)
 
 
+def has_meaningful_text(text: str) -> bool:
+    """CJK text or CJK punctuation; catches punctuation-only double-encoded fragments."""
+    return any(("一" <= ch <= "鿿") or ("　" <= ch <= "〿") or ("＀" <= ch <= "￯")
+               or ch in "、。；：（）“”‘’！？【】《》·—…" for ch in text)
+
+
 def _decode_mojibake_run(run: str) -> str | None:
     if not any(ord(ch) >= 128 for ch in run):
         return None
@@ -80,7 +86,7 @@ def _decode_mojibake_run(run: str) -> str | None:
             fixed = run.encode(encoding).decode("utf-8")
         except (UnicodeEncodeError, UnicodeDecodeError):
             continue
-        if fixed != run and has_cjk(fixed):
+        if fixed != run and has_meaningful_text(fixed):
             return fixed
     return None
 

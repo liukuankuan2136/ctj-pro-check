@@ -63,6 +63,7 @@ def base_flow():
                 ],
                 "readback": {
                     "query": "state", "params": ["${vouId}"], "minRows": 1,
+                    "identity": {"mode": "id_set", "field": "vouId", "expected": ["${vouId}"]},
                     "assert": [
                         {"id": "rb-deleted", "type": "jsonEquals", "path": "$[0].isDeleted", "equals": 0},
                         {"id": "rb-entry", "type": "jsonEquals", "path": "$[0].entryStatus", "equals": 1},
@@ -251,7 +252,7 @@ class ScenarioRegressionTests(unittest.TestCase):
             return 200, json.dumps({"code": "6010", "message": "删除失败：凭证状态为已使用无法删除"}, ensure_ascii=False).encode()
         result = self.run_flow(send=send, readback=Readback([]))
         self.assertEqual("BLOCK", result["status"])
-        self.assertIn("READBACK_MIN_ROWS", result["steps"][-1]["failed"])
+        self.assertIn("READBACK_IDENTITY", "".join(result["steps"][-1]["failed"]))
 
     def test_neg18_invalid_assertion_config_incomplete(self):
         for assertion in (
@@ -280,9 +281,12 @@ class ScenarioRegressionTests(unittest.TestCase):
 
     def test_neg03b_explicit_http_error_expectation_allowed(self):
         scenario = {"id": "EXPECTED_500", "steps": [{
-            "id": "s1", "path": "/t", "assert": [{"type": "httpStatus", "equals": 500}],
+            "id": "s1", "path": "/t", "assert": [
+                {"type": "httpStatus", "equals": 500},
+                {"type": "jsonEquals", "path": "$.code", "equals": "SYS_ERROR"},
+            ],
         }]}
-        result = self.run_flow(scenario=scenario, send=lambda *a: (500, b"error"))
+        result = self.run_flow(scenario=scenario, send=lambda *a: (500, b'{"code":"SYS_ERROR"}'))
         self.assertEqual("PASS", result["status"])
 
 

@@ -215,14 +215,14 @@
             "F002"
          ],
          "maturity" : "L3",
-         "maturityNote" : "L3仅模拟验证：决策表、9个可执行场景、独立必需断言清单、MockEvcsp+内存只读回读模拟正反例通过；真实产品/DB联调未做(SUP-04~07)，非真实业务验收。",
+         "maturityNote" : "L3仅模拟验证：决策表按渠道/来源/删除行为(LOGICAL_DELETE/UNLINK_PERSONAL_FOLDER/REJECT_DELETE)扩展，14个可执行外部非采集端场景、独立必需断言清单、外键集合身份回读、HTTP状态默认2xx、MockEvcsp+内存只读回读模拟正反例通过；采集端分支CH04-CH08为源码分析未伪造外部场景；真实产品/DB联调未做(SUP-04~07)，非真实业务验收。",
          "missingCapabilities" : [
             "状态造数/夹具与清理",
             "DB回读与快照比较执行器",
             "F005状态与F002解密后jsonData映射断言",
             "SF0013/14/16等的明确输入数据/期望提取"
          ],
-         "name" : "票据状态与删除约束门禁",
+         "name" : "票据渠道删除与状态约束门禁",
          "negativeCases" : [
             "已入账/已报销/已归档单张或批量删除返回6010并回滚",
             "删除异单位凭证整批6009/查不到",
@@ -265,7 +265,7 @@
             "SF0001",
             "SF0002"
          ],
-         "scope" : "重点样板1；覆盖F003、F005、F004，辅以F001/F002回读。",
+         "scope" : "重点样板1：票据渠道删除与状态约束；覆盖F003、F005、F004，按产品源码区分非采集端(外部入口可达)与采集端分支(外部入口当前不可达)，仅校验源码有依据的删除字段。",
          "sourcePaths" : [
             "VoucherBizApiServiceImpl.deleteVoucher:180",
             "deleteEvoucherByVouIds:648",

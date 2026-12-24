@@ -1,8 +1,15 @@
-"""G03 status/delete-constraint gate: scenario builder, stateful mock and evidence.
+"""G03 delete-channel & status-constraint gate: scenario builder, stateful mock and evidence.
 
 This is a deterministic SIMULATED verification of the G03 gate program and its
-assertions. It uses a stateful mock of F003/F005/F006/F004 and an in-memory
+assertions. It uses a stateful mock of the product delete logic (baseline
+f443a262: externalAuth -> non-collect deleteEvoucherByVouIds) and an in-memory
 readback model; it is NOT a real product/database acceptance run.
+
+Collect-branch behavior (deleteEvoucherCollect: LOGICAL_DELETE for mail,
+UNLINK_PERSONAL_FOLDER for direct source, REJECT_DELETE otherwise) is documented
+in the decision table with externalReachable=false; it is not fabricated as an
+external HTTP scenario because current /api/external entry does not set the
+collect platform type.
 """
 from __future__ import annotations
 
@@ -32,38 +39,85 @@ DEFAULT_CONTEXT = {
     "sampleFileName3": "synthetic-3.xml", "sampleContent3": "eA==", "sampleHash3": "0" * 64,
     "entryInfo": {"synthetic": True},
 }
+CALLER_UPLOAD_TYPE = 22  # UploadTypeEnum.MANUAL_ORG set by WebFilter.externalAuth
+CALLER_AGENCY = "USCI-EXT"
+DELETE_BEHAVIORS = {"LOGICAL_DELETE", "UNLINK_PERSONAL_FOLDER", "REJECT_DELETE"}
+READBACK_FIELDS = ("isDeleted", "entryStatus", "useStatus", "archivedStatus",
+                   "payStatus", "verTruthStatus", "uploadType", "agencyCode", "userId", "userName")
+MESSAGES = {
+    "6008": "删除失败：凭证不存在或已删除",
+    "6009": "删除失败：单位统一社会信用代码不匹配",
+    "6010_USED": "删除失败：凭证状态为已使用无法删除",
+    "6010_UPLOAD_TYPE": "删除失败：包含上传类型不匹配的凭证",
+}
+
+
+def _case_id_from(headers: Mapping[str, str] | None) -> str | None:
+    if not headers:
+        return None
+    for key, value in headers.items():
+        if str(key).lower() == "x-g03-case":
+            return str(value)
+    return None
 
 
 class MockEvcsp:
-    """Stateful model of F003 upload / F005 status / F006 entry / F004 delete."""
+    """Stateful model of external non-collect F003 upload / F005 / F006 / F004 delete."""
 
-    def __init__(self, *, faults: Mapping[str, bool] | None = None,
-                 initial_override: Mapping[str, int] | None = None):
+    def __init__(self, *, faults: Mapping[str, Any] | None = None,
+                 initial_override: Mapping[str, Any] | None = None,
+                 case_setups: Mapping[str, Mapping[str, Any]] | None = None):
         self.faults = dict(faults or {})
         self.initial_override = dict(initial_override or {})
-        self.vouchers: dict[str, dict[str, int]] = {}
+        self.case_setups = {k: dict(v) for k, v in (case_setups or {}).items()}
+        self.vouchers: dict[str, dict[str, Any]] = {}
         self.counter = 0
+        self.case_uploads: dict[str, int] = {}
         self.readback = MockReadback(self)
         self.calls: list[dict[str, Any]] = []
 
-    def _new_voucher(self) -> str:
+    def _new_voucher(self, case_id: str | None) -> str:
         self.counter += 1
         vou_id = f"V{self.counter:04d}"
-        state = {"isDeleted": 0, "entryStatus": 2, "useStatus": 2, "archivedStatus": 2,
-                 "payStatus": 2, "verTruthStatus": 2}
+        setup = self.case_setups.get(case_id or "", {})
+        state: dict[str, Any] = {
+            "isDeleted": 0, "entryStatus": 2, "useStatus": 2, "archivedStatus": 2,
+            "payStatus": 2, "verTruthStatus": 2, "uploadType": CALLER_UPLOAD_TYPE,
+            "agencyCode": CALLER_AGENCY, "userId": "user-1", "userName": "synthetic-user",
+            "updateTime": "T0", "entryCount": 0, "detailDeleted": False,
+        }
         state.update(self.initial_override)
+        index = self.case_uploads.get(case_id or "", 0)
+        self.case_uploads[case_id or ""] = index + 1
+        upload_types = setup.get("uploadTypes")
+        if isinstance(upload_types, list) and index < len(upload_types):
+            state["uploadType"] = int(upload_types[index])
+        elif "uploadType" in setup:
+            state["uploadType"] = int(setup["uploadType"])
+        if "agencyCode" in setup:
+            state["agencyCode"] = str(setup["agencyCode"])
+        if isinstance(setup.get("initialState"), Mapping):
+            state.update(setup["initialState"])
         self.vouchers[vou_id] = state
         return vou_id
 
     def _json(self, status: int, payload: Mapping[str, Any]):
         return status, json.dumps(payload, ensure_ascii=False).encode("utf-8")
 
+    def _logical_delete(self, vou_ids: list[str]) -> None:
+        for vou_id in vou_ids:
+            state = self.vouchers[vou_id]
+            state["isDeleted"] = 1
+            state["updateTime"] = "T-DELETED"
+            state["detailDeleted"] = True
+
     def send(self, method: str, origin: str, path: str, body: bytes | None, headers):
         data = json.loads(body.decode("utf-8")) if body else {}
+        case_id = _case_id_from(headers)
         self.calls.append({"method": method, "path": path})
         if path.endswith("/batchUploadVoucher"):
             files = data.get("files", [])
-            ids = [self._new_voucher() for _ in files]
+            ids = [self._new_voucher(case_id) for _ in files]
             return self._json(200, {"code": "0000", "reason": "响应成功",
                                     "data": {"successCount": len(ids),
                                              "successList": [{"vouId": v} for v in ids]}})
@@ -95,20 +149,32 @@ class MockEvcsp:
             return self._json(200, {"code": "0000", "reason": "生成入账信息成功"})
         if path.endswith("/deleteVoucher"):
             vou_ids = [str(v) for v in data.get("vouIds", [])]
-            visible = [v for v in vou_ids if v in self.vouchers and self.vouchers[v]["isDeleted"] == 0]
+            caller_agency = CALLER_AGENCY
+            caller_upload = CALLER_UPLOAD_TYPE
+            visible = [v for v in vou_ids if v in self.vouchers
+                       and self.vouchers[v].get("isDeleted") == 0
+                       and str(self.vouchers[v].get("agencyCode", "")).lower() == caller_agency.lower()]
             if not visible:
-                return self._json(200, {"code": "6008", "reason": "删除失败：凭证不存在或已删除"})
-            blocked = [v for v in visible if any(self.vouchers[v].get(k) == 1
-                       for k in ("useStatus", "entryStatus", "archivedStatus"))]
-            if blocked:
-                if self.faults.get("report_fail_but_delete"):
-                    for v in visible:
-                        self.vouchers[v]["isDeleted"] = 1
-                return self._json(200, {"code": "6010", "reason": "删除失败：凭证状态为已使用无法删除"})
+                return self._json(200, {"code": "6008", "reason": MESSAGES["6008"]})
+            for vou_id in visible:
+                state = self.vouchers[vou_id]
+                if any(state.get(k) == 1 for k in ("useStatus", "entryStatus", "archivedStatus")):
+                    if self.faults.get("report_fail_but_delete"):
+                        self._logical_delete(visible)
+                    return self._json(200, {"code": "6010", "reason": MESSAGES["6010_USED"]})
+                if state.get("uploadType") != caller_upload:
+                    if self.faults.get("report_fail_but_delete"):
+                        self._logical_delete(visible)
+                    return self._json(200, {"code": "6010", "reason": MESSAGES["6010_UPLOAD_TYPE"]})
+                if str(state.get("agencyCode", "")).lower() != caller_agency.lower():
+                    if self.faults.get("report_fail_but_delete"):
+                        self._logical_delete(visible)
+                    return self._json(200, {"code": "6009", "reason": MESSAGES["6009"]})
             if self.faults.get("report_success_no_delete"):
                 return self._json(200, {"code": "0000", "reason": "删除成功"})
-            for v in visible:
-                self.vouchers[v]["isDeleted"] = 1
+            if self.faults.get("http500_on_delete"):
+                return self._json(500, {"code": "0000", "reason": "删除成功"})
+            self._logical_delete(visible)
             return self._json(200, {"code": "0000", "reason": "删除成功"})
         return self._json(404, {"code": "9907", "reason": "unknown mock endpoint"})
 
@@ -117,6 +183,13 @@ class MockReadback:
     def __init__(self, mock: MockEvcsp):
         self.mock = mock
 
+    def _row(self, vou_id: str) -> dict[str, Any]:
+        state = self.mock.vouchers.get(vou_id, {})
+        row: dict[str, Any] = {"vouId": vou_id}
+        for field in READBACK_FIELDS:
+            row[field] = state.get(field, 0)
+        return row
+
     def query(self, name: str, params=()):
         if self.mock.faults.get("readback_unavailable"):
             raise RuntimeError("mock readback unavailable")
@@ -124,51 +197,77 @@ class MockReadback:
             return []
         if name == "voucherState":
             vou_id = str(params[0])
-            state = self.mock.vouchers.get(vou_id)
-            if state is None:
-                return []
-            row = {"vouId": vou_id}
-            row.update({k: state.get(k, 0) for k in ("isDeleted", "entryStatus", "useStatus",
-                                                       "archivedStatus", "payStatus", "verTruthStatus")})
-            return [row]
-        if name == "voucherStates":
-            rows = []
-            for vou_id in [str(p) for p in params]:
-                state = self.mock.vouchers.get(vou_id)
-                if state is None:
-                    continue
-                row = {"vouId": vou_id}
-                row.update({k: state.get(k, 0) for k in ("isDeleted", "entryStatus", "useStatus",
-                                                           "archivedStatus", "payStatus", "verTruthStatus")})
-                rows.append(row)
-            return sorted(rows, key=lambda r: r["vouId"])
-        if name == "entryCount":
+            rows = [self._row(vou_id)] if vou_id in self.mock.vouchers else []
+        elif name == "voucherStates":
+            rows = [self._row(str(vou_id)) for vou_id in params if str(vou_id) in self.mock.vouchers]
+            rows.sort(key=lambda r: r["vouId"])
+        elif name == "entryCount":
             vou_id = str(params[0])
-            state = self.mock.vouchers.get(vou_id, {})
-            return [{"entryCount": state.get("entryCount", 0)}]
-        raise ValueError("UNKNOWN_QUERY:" + name)
+            state = self.mock.vouchers.get(vou_id)
+            rows = [] if state is None else [{"vouId": vou_id, "entryCount": state.get("entryCount", 0)}]
+        else:
+            raise ValueError("UNKNOWN_QUERY:" + name)
+        faults = self.mock.faults
+        if faults.get("readback_missing_field") and rows:
+            for row in rows:
+                row.pop("vouId", None)
+        if faults.get("readback_wrong_id") and rows:
+            for row in rows:
+                row["vouId"] = "OTHER"
+        if faults.get("readback_duplicate") and rows:
+            rows = rows + [dict(rows[0])]
+        if faults.get("readback_extra") and rows:
+            extra = dict(rows[0])
+            extra["vouId"] = "EXTRA"
+            rows = rows + [extra]
+        if faults.get("readback_drop") and rows:
+            rows = rows[1:]
+        if faults.get("readback_reorder") and len(rows) > 1:
+            rows = list(reversed(rows))
+        return rows
 
 
-def _expected(value: int, uploads: int):
-    return [value] * uploads if uploads > 1 else value
+def _value_for(value: Any, index: int) -> Any:
+    """Values may be uniform or a per-upload list (1-based index)."""
+    if isinstance(value, list):
+        return value[index - 1] if index <= len(value) else value[-1]
+    return value
 
 
-def _path(field: str, uploads: int) -> str:
-    return "$.." + field if uploads > 1 else "$[0]." + field
+def _by_id_assertions(specs: list[tuple[str, Any]], uploads: int) -> list[dict[str, Any]]:
+    items = []
+    for index in range(1, uploads + 1):
+        assertions = [{"id": assertion_id, "type": "jsonEquals",
+                       "path": "$." + field, "equals": _value_for(value, index)}
+                      for assertion_id, field, value in specs]
+        items.append({"key": "${vouId%d}" % index, "assert": assertions})
+    return items
 
 
-def _readback_step(step_id: str, query: str, params: list[str], assertions: list[dict],
-                   uploads: int) -> dict:
-    return {"id": step_id, "role": "readback",
-            "readback": {"query": query, "params": params, "minRows": uploads, "assert": assertions}}
+def _readback_step(step_id: str, query: str, params: list[str], specs: list[tuple[str, Any]],
+                   uploads: int) -> dict[str, Any]:
+    expected = ["${vouId%d}" % index for index in range(1, uploads + 1)]
+    return {
+        "id": step_id, "role": "readback",
+        "readback": {
+            "query": query, "params": params, "minRows": uploads,
+            "identity": {"mode": "id_set", "field": "vouId", "expected": expected},
+            "byId": _by_id_assertions(specs, uploads),
+        },
+    }
 
 
-def _upload_steps(case: Mapping[str, Any]) -> list[dict]:
+def _headers(case: Mapping[str, Any]) -> dict[str, str]:
+    return {"X-G03-Case": case["id"]} if case.get("mockSetup") else {}
+
+
+def _upload_steps(case: Mapping[str, Any]) -> list[dict[str, Any]]:
     steps = []
     for index in range(1, int(case["uploads"]) + 1):
         steps.append({
             "id": f"upload-{index}", "role": "prepare", "method": "POST",
-            "path": "/api/external/batchUploadVoucher",
+            "path": "/api/external/batchUploadVoucher", "headers": _headers(case),
+            "expectedHttpStatus": 200,
             "body": {"files": [{"fileName": "${sampleFileName%d}" % index,
                                  "content": "${sampleContent%d}" % index,
                                  "fileHash": "${sampleHash%d}" % index}]},
@@ -182,32 +281,36 @@ def _upload_steps(case: Mapping[str, Any]) -> list[dict]:
     return steps
 
 
-def build_scenario(case: Mapping[str, Any]) -> dict:
+def build_scenario(case: Mapping[str, Any]) -> dict[str, Any]:
     uploads = int(case.get("uploads", 1))
+    behavior = case.get("deleteBehavior", "LOGICAL_DELETE")
+    if behavior not in DELETE_BEHAVIORS:
+        raise ValueError("UNSUPPORTED_DELETE_BEHAVIOR")
+    if case.get("channel", "EXTERNAL_NON_COLLECT") != "EXTERNAL_NON_COLLECT":
+        raise ValueError("ONLY_EXTERNAL_NON_COLLECT_IS_EXECUTABLE_FROM_EXTERNAL_API")
     params = [f"${{vouId{i}}}" for i in range(1, uploads + 1)]
     query = "voucherState" if uploads == 1 else "voucherStates"
     rparams = ["${vouId1}"] if uploads == 1 else params
     steps = _upload_steps(case)
-    before_assert = [{"id": "before-isDeleted", "type": "jsonEquals", "path": _path("isDeleted", uploads),
-                      "equals": _expected(0, uploads)}]
+
+    before_specs: list[tuple[str, Any]] = [("before-isDeleted", "isDeleted", 0)]
     for field, value in (case.get("initialExpect") or {}).items():
-        before_assert.append({"id": "before-" + field, "type": "jsonEquals", "path": _path(field, uploads),
-                              "equals": _expected(int(value), uploads)})
-    steps.append(_readback_step("snapshot-before", query, rparams, before_assert, uploads))
+        before_specs.append(("before-" + field, field, value))
+    steps.append(_readback_step("snapshot-before", query, rparams, before_specs, uploads))
 
     update = case.get("update")
     if update:
         if update["type"] == "F005":
-            if uploads == 1:
-                vou_info = [{"vouId": "${vouId1}", "status": update["status"], "remark": "G03 synthetic"}]
-            else:
-                vou_info = [{"vouId": "${vouId" + str(i) + "}", "status": update["status"],
-                             "remark": "G03 synthetic"} for i in range(1, uploads + 1)]
+            targets = update.get("targets") or list(range(1, uploads + 1))
+            vou_info = [{"vouId": "${vouId" + str(i) + "}", "status": update["status"],
+                         "remark": "G03 synthetic"} for i in targets]
             steps.append({
                 "id": "update-status", "role": "business", "method": "POST",
-                "path": "/api/external/updateVoucherStatus",
+                "path": "/api/external/updateVoucherStatus", "headers": _headers(case),
+                "expectedHttpStatus": 200,
                 "body": {"bizType": update["bizType"], "vouInfo": vou_info},
                 "assert": [
+                    {"id": "update-status-http", "type": "httpStatus", "equals": 200},
                     {"id": "update-code", "type": "jsonEquals", "path": "$.code", "equals": "0000"},
                     {"id": "update-text", "type": "bodyContains", "value": "更新成功"},
                 ],
@@ -215,34 +318,35 @@ def build_scenario(case: Mapping[str, Any]) -> dict:
         elif update["type"] == "F006":
             steps.append({
                 "id": "update-entry", "role": "business", "method": "POST",
-                "path": "/api/external/generateEvoucherEntry",
+                "path": "/api/external/generateEvoucherEntry", "headers": _headers(case),
+                "expectedHttpStatus": 200,
                 "body": {"entryInfos": [{"vouId": "${vouId1}", "entryInfo": "${entryInfo}"}]},
                 "assert": [
+                    {"id": "f006-http", "type": "httpStatus", "equals": 200},
                     {"id": "f006-code", "type": "jsonEquals", "path": "$.code", "equals": "0000"},
                     {"id": "f006-text", "type": "bodyContains", "value": "生成入账信息成功"},
                 ],
             })
         else:
             raise ValueError("UNSUPPORTED_UPDATE_TYPE")
-        after_assert = [{"id": "afterUpdate-isDeleted", "type": "jsonEquals",
-                         "path": _path("isDeleted", uploads), "equals": _expected(0, uploads)}]
+        after_specs: list[tuple[str, Any]] = [("afterUpdate-isDeleted", "isDeleted", 0)]
         for field, value in (update.get("expect") or {}).items():
-            after_assert.append({"id": "afterUpdate-" + field, "type": "jsonEquals",
-                                 "path": _path(field, uploads), "equals": _expected(int(value), uploads)})
-        steps.append(_readback_step("snapshot-after-update", query, rparams, after_assert, uploads))
+            after_specs.append(("afterUpdate-" + field, field, value))
+        steps.append(_readback_step("snapshot-after-update", query, rparams, after_specs, uploads))
         if update["type"] == "F006" and "entryCount" in update:
             steps.append(_readback_step("snapshot-entry-count", "entryCount", ["${vouId1}"], [
-                {"id": "entryCount-minRows", "type": "jsonNotEmpty", "path": "$[0].entryCount"},
-                {"id": "entryCount-value", "type": "jsonEquals", "path": "$[0].entryCount",
-                 "equals": int(update["entryCount"])},
+                ("entryCount-minRows", "entryCount", int(update["entryCount"])),
+                ("entryCount-value", "entryCount", int(update["entryCount"])),
             ], 1))
 
     delete = case["delete"]
     vou_ids = ["${vouId1}"] if uploads == 1 else params
     steps.append({
         "id": "delete", "role": "business", "method": "POST", "path": "/api/external/deleteVoucher",
+        "headers": _headers(case), "expectedHttpStatus": 200,
         "body": {"vouIds": vou_ids},
         "assert": [
+            {"id": "delete-status", "type": "httpStatus", "equals": 200},
             {"id": "delete-code", "type": "jsonEquals", "path": "$.code", "equals": delete["code"]},
             {"id": "delete-text", "type": "bodyContains", "value": delete["message"]},
         ],
@@ -250,10 +354,12 @@ def build_scenario(case: Mapping[str, Any]) -> dict:
     target = delete.get("changed") if delete.get("allowed") else delete.get("unchanged")
     if not target:
         raise ValueError("MISSING_DELETE_EXPECTATION")
-    after_delete = [{"id": "afterDelete-" + field, "type": "jsonEquals",
-                     "path": _path(field, uploads), "equals": _expected(int(value), uploads)}
-                    for field, value in target.items()]
-    steps.append(_readback_step("snapshot-after-delete", query, rparams, after_delete, uploads))
+    post_specs: list[tuple[str, Any]] = []
+    for field, value in target.items():
+        post_specs.append(("afterDelete-" + field, field, value))
+    for field, value in (delete.get("postExpect") or {}).items():
+        post_specs.append(("afterDelete-" + field, field, value))
+    steps.append(_readback_step("snapshot-after-delete", query, rparams, post_specs, uploads))
     return {"id": case["id"], "title": case.get("sourceScenario", case["id"]) + " " + case.get("caseId", ""),
             "requiredSteps": [s["id"] for s in steps], "steps": steps,
             "case": case}
@@ -270,12 +376,14 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
             contexts: Mapping[str, Mapping[str, Any]] | None = None) -> dict[str, Any]:
     config, requirements = load_definition(scenarios_path, requirements_path)
     mock = mock or MockEvcsp()
+    for case in config["cases"]:
+        if case.get("mockSetup"):
+            mock.case_setups.setdefault(case["id"], dict(case["mockSetup"]))
     scenario_list = [build_scenario(case) for case in config["cases"]]
     merged_contexts = {case["id"]: dict(DEFAULT_CONTEXT, **(contexts or {}).get(case["id"], {}))
                        for case in config["cases"]}
     suite = scenario_runner.run_suite(scenario_list, requirements, "http://simulated.local",
                                       send=mock.send, readback=mock.readback, contexts=merged_contexts)
-    rule_ids = sorted({rid for case in config["cases"] for rid in [case.get("caseId")] if rid})
     rules_raw = json.loads(RULES_FILE.read_text(encoding="utf-8"))
     rules_by_id = {r["id"]: r for r in rules_raw["rules"]}
     rule_version = {rid: {"confirmation": rules_by_id.get(rid, {}).get("confirmation"),
@@ -285,6 +393,7 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
     evidence = {
         "runId": str(uuid.uuid4()),
         "gateId": "G03",
+        "gateName": "票据渠道删除与状态约束门禁",
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "evidenceKind": "SIMULATED_MOCK",
         "environment": "isolated-mock (MockEvcsp + in-memory readback; not a real product/db)",
@@ -295,7 +404,10 @@ def run_g03(*, mock: MockEvcsp | None = None, scenarios_path: Path = DEFAULT_SCE
         "status": suite["status"],
         "gaps": list(suite["gaps"]) + [
             "REAL_ENV_NOT_RUN: missing approved isolated environment/credentials/read-only DB/samples (SUP-04..07,SUP-13)",
-            "G03-C09/G03-C10 not yet automated in this suite",
+            "COLLECT_BRANCH_NOT_EXTERNALLY_REACHABLE: CH04-CH08 source-only (externalAuth does not set collect platformType); no fabricated external scenario",
+            "DELETE_DETAIL_HANDLER_NOT_SIMULATED: detail deletion handlers/pilot factory behavior kept as source analysis, not asserted in mock",
+            "NONEXISTENT_DRAFT_DELETE not yet automated in mock suite (decision table coverage gap)",
+            "ENTRY-002 target behavior (G03-C10) not yet automated in this suite",
         ],
         "notRealBusinessAcceptance": True,
         "results": suite["results"],

@@ -24,6 +24,7 @@ procheck-acceptance:
     - python verification/test_business_toolkit.py -v
     - python verification/test_business_regressions.py -v
     - python verification/test_g03_gate.py -v
+    - python verification/test_g03_r2.py -v
     - python B/analysis/g03_gate.py --output "$CI_PROJECT_DIR/g03-evidence.json"
     - PROOF=$(python -I verification/collect.py "$PC_INPUTS")
     - test -n "$PROOF"

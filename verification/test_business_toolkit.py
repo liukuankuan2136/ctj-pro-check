@@ -193,6 +193,7 @@ class ScenarioRunnerTests(unittest.TestCase):
                     ],
                     "readback": {
                         "query": "voucher_state", "params": ["${vouId}"],
+                        "identity": {"mode": "id_set", "field": "vouId", "expected": ["${vouId}"]},
                         "assert": [
                             {"type": "jsonEquals", "path": "$[0].isDeleted", "equals": 0},
                             {"type": "jsonEquals", "path": "$[0].entryStatus", "equals": 1},
@@ -211,7 +212,7 @@ class ScenarioRunnerTests(unittest.TestCase):
                 return 200, json.dumps({"code": "0000", "data": {"successCount": 1, "successList": [{"vouId": "V1"}]}}).encode()
             return 200, json.dumps({"code": "6010", "message": "删除失败：凭证状态为已使用无法删除"}, ensure_ascii=False).encode()
 
-        runner = scenario_runner.ScenarioRunner(send=send, readback=FakeReadback([{"isDeleted": 0, "entryStatus": 1}]))
+        runner = scenario_runner.ScenarioRunner(send=send, readback=FakeReadback([{"vouId": "V1", "isDeleted": 0, "entryStatus": 1}]))
         result = runner.run(self._scenario(), "http://127.0.0.1", {"content": "eA==", "hash": "abc"})
         self.assertEqual("PASS", result["status"], result)
         self.assertEqual("V1", result["context"]["vouId"])
